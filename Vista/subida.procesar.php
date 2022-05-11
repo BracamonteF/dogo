@@ -1,9 +1,30 @@
 <?php
+include_once '../vendor/autoload.php';
 
-/* Carga el CSV en un Array */
-var_dump($_POST);
-$csvAsArray = array_map(function($v){return str_getcsv($v, $_POST['delimitador'] != 'tab' ? $_POST['delimitador'] : "\t");}, file($_FILES['csvfile']['tmp_name']));
-var_dump($csvAsArray);
+// Alternativa estática para parsear el CSV.
+$csvAsArray = \Uargflow\HandlerCSV::parsearArchivo();
+
+// Alternativa Dinámica (instanciando objeto).
+//$Handler = new Uargflow\HandlerDinamico();
+//$csvAsArray = $Handler->parsearArchivo();
+
+/*
+ * 
+ * El if y el header implementan el patrón de diseño PRG.
+ * @see https://www.phptutorial.net/php-tutorial/php-prg/
+ * @todo 11/05/2022 Ese redirect debería ser a un mensaje de confirmación, luego de que este script procese el archivo.
+ * @internal NO se debe aplicar el uso de sesión para este caso, pues se procesan archivos grandes.
+ * 
+ */
+
+//if ($_SERVER['REQUEST_METHOD'] === "POST") {
+//    $csvAsArray = HandlerCSV::subirArchivo();
+//    header("Location: {$_SERVER['REQUEST_URI']}", true, 303);
+//}
+
+
+
+
 die();
 
 /**
