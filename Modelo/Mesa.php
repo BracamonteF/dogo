@@ -20,7 +20,7 @@ class Mesa extends \Uargflow\ModeloGenerico {
      *
      * @var String 
      */
-    protected $carrera, $asignatura;
+    protected $carrera, $asignatura, $departamento, $fechaCarga;
 
     /**
      *

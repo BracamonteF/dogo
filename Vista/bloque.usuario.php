@@ -7,8 +7,8 @@
         <!--<small>Si Ud. no es Eder, por favor click en el bot&oacute;n <b>Salir</b></small>-->
         <p>Opciones</p>
         <div class="list-group">
-            <a href="#" class="list-group-item list-group-item-action list-group-item-danger"><span class="oi oi-account-logout"></span> Salir del Sistema</a>
-            <a href="index.php" class="list-group-item list-group-item-action list-group-item-danger"><span class="oi oi-home"></span> Ir a Inicio</a>
+            <a href="#" class="list-group-item list-group-item-action border-info bg-light"><span class="oi oi-account-logout"></span> Salir del Sistema</a>
+            <a href="index.php" class="list-group-item list-group-item-action border-info bg-light"><span class="oi oi-home"></span> Ir a Inicio</a>
         </div>                            
     </div>
 </div>

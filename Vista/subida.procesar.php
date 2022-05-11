@@ -3,6 +3,7 @@
 /* Carga el CSV en un Array */
 var_dump($_POST);
 $csvAsArray = array_map(function($v){return str_getcsv($v, $_POST['delimitador'] != 'tab' ? $_POST['delimitador'] : "\t");}, file($_FILES['csvfile']['tmp_name']));
+var_dump($csvAsArray);
 die();
 
 /**
@@ -15,8 +16,6 @@ die();
  */
 
 /**
- * 
- * 
  * 
  * -- Crear arrayDatos con el turno de POST
  * $arrayDatos["turno"] = $_POST['turno']

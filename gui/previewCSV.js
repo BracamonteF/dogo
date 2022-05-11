@@ -122,10 +122,7 @@ $(document).ready(function () {
         // Carga de Datos / Filas
         var totalFilasPreview = 12;
         for (var i = 0; i < (filasArchivoCsv.length > totalFilasPreview ? totalFilasPreview : filasArchivoCsv.length); i++) {
-
-            console.log(filasArchivoCsv[i]);
             if (filasArchivoCsv[i] != "") {
-
                 row = "<tr>";
                 for (var j = 0; j < Object.values(filasArchivoCsv[i]).length; j++) {
                     var cols = "<td>" + Object.values(filasArchivoCsv[i])[j] + "</td>";
@@ -167,9 +164,7 @@ $(document).ready(function () {
                     // Este if verifica preselecciona el campo en el select caso este coincida con la columna del CSV.
                     // Ejemplo 1: Cuando se encuentre un campo CARRERAS en el CSV y se esté preseleccionando el selectCarrera.
                     // Ejemplo 2: Cuando se encuentre un campo SUPLENTE1 en el CSV y se esté preseleccionando el SelectSuplente1.
-                    if (arrayPrecargaCamposSelect[camposArchivoCsv[j]] == obj.id) {
-                        campoEncontrado = " selected ";
-                    }
+                    campoEncontrado = (arrayPrecargaCamposSelect[camposArchivoCsv[j]] == obj.id) ? " selected " : null;
                 }
                 $('#' + obj.id).append('<option value="' + parseInt(j + 1) + '"' + campoEncontrado + '>' + camposArchivoCsv[j] + '</option>');
 

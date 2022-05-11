@@ -20,14 +20,47 @@
                                 <h5 class="card-title"><i class="oi oi-spreadsheet"> </i> Subir Mesas</h5>
                             </div>
                             <div class="card-body">
-                                <h3>Subir Mesas</h3>
+                                <p>Elija el turno, departamento y archivo que desea subir.</p>
+                                <p>Recuerde que el archivo debe estar en formato CSV.</p>
+                                <div class="form-row">
+                                    <div class="form-group col-md-4">
+                                        <label for="turno">Turno</label>
+                                        <select name="turno" id="turno" class="form-control" required="">
+                                            <option value="">Elija el Turno correspondiente</option>
+                                            <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
+                                                <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label for="departament">Departamento</label>
+                                        <select name="departamento" id="departamento" class="form-control" required="">
+                                            <option value="">Elija el Departamento correspondiente</option>
+                                            <?php foreach (Constantes::DEPARTAMENTOS as $departamento) { ?>
+                                                <option value="<?= $departamento ?>"><?= $departamento ?></option>
+                                            <?php } ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label for="csvfile">Archivo</label>
+                                        <input type="file" name="csvfile" id="csvfile" accept=".csv" required="" class="form-control" />
+                                    </div>
+                                </div>
+                                <!--
                                 <p>Turno: 
                                     <select name="turno">
-                                        <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
-                                            <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
-                                        <?php } ?>
+                                <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
+                                                <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
+                                <?php } ?>
+                                    </select>
+                                </p><p>
+                                    <select name="turno">
+                                <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
+                                                <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
+                                <?php } ?>
                                     </select>
                                 </p>
+                                <p></p>
                                 <p>Elija el archivo que desea subir. Luego, siga los pasos a continuaci&oacute;n.</p>
                                 <p>Recuerde que el archivo debe estar en formato CSV.</p>
                                 <input type="file" name="csvfile" id="csvfile" accept=".csv" required="" />  <br />
