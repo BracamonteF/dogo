@@ -156,8 +156,8 @@ $(document).ready(function () {
 
         // 3. Carga de opciones
         $('.selectPreview').each(function (i, obj) {
-            var campoEncontrado = null;
             for (var j = 0; j < camposArchivoCsv.length; j++) {
+                var campoEncontrado = null;
                 // Este if verifica que el campo se encuentre entre los predeterminados.
                 // @todo 09/05/2022 Renombrar superrArray.
                 if (camposArchivoCsv[j] in arrayPrecargaCamposSelect) {
@@ -195,10 +195,11 @@ $(document).ready(function () {
         arrayCamposSelect["SUPLENTE 2"] = "selectSuplente2";
         arrayCamposSelect["SUPLENTE3"] = "selectSuplente3";
         arrayCamposSelect["SUPLENTE 3"] = "selectSuplente3";
-        arrayCamposSelect["1   llamado"] = "selectFecha1";
         arrayCamposSelect["1 llamado"] = "selectFecha1";
+        arrayCamposSelect["1   llamado"] = "selectFecha1";
         arrayCamposSelect["HORA"] = "selectHora1";
         arrayCamposSelect["2 llamado"] = "selectFecha2";
+        arrayCamposSelect["2   llamado"] = "selectFecha2";
 
         return arrayCamposSelect;
     }

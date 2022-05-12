@@ -1,12 +1,51 @@
 <?php
 include_once '../vendor/autoload.php';
 
-// Alternativa estática para parsear el CSV.
-$csvAsArray = \Uargflow\HandlerCSV::parsearArchivo();
+try {
+    /* Paso 1      */
+    // Alternativa estática para parsear el CSV.
+    $csvAsArray = \Uargflow\HandlerCSV::parsearArchivo();
 
-// Alternativa Dinámica (instanciando objeto).
-//$Handler = new Uargflow\HandlerDinamico();
-//$csvAsArray = $Handler->parsearArchivo();
+    // Alternativa Dinámica (instanciando objeto).
+    //$Handler = new Uargflow\HandlerDinamico();
+    //$csvAsArray = $Handler->parsearArchivo();
+
+    /* Paso 2 - Crear Objetos  */
+    /* 2.1. Carga de los Select Options */
+    $arrayDatos["turno"] = $_POST['turno']; // preguntar ??????? - es el encabezado del csv ????
+    $arrayDatos["departamento"] = $_POST['departamento'];
+
+    /* 2.2. Creación de objetos y ejecución de setters */
+    foreach ($csvAsArray as $numeroFila => $arrayFila) {
+        $MesaExamen = new \Modelo\Mesa($arrayDatos);
+        $MesaExamen->setCarrera($arrayFila[$_POST["selectCarrera"] - 1]);
+        $MesaExamen->setAsignatura($arrayFila[$_POST["selectAsignatura"] - 1]);
+        $MesaExamen->setDocente_presidente($arrayFila[$_POST["selectPresidente"] - 1]);
+        $MesaExamen->setDocente_vocal1($arrayFila[$_POST["selectVocal1"] - 1]);
+        $MesaExamen->setDocente_vocal2($arrayFila[$_POST["selectVocal2"] - 1]);
+        $MesaExamen->setDocente_suplente1($arrayFila[$_POST["selectSuplente1"] - 1]);
+        $MesaExamen->setDocente_suplente2($arrayFila[$_POST["selectSuplente2"] - 1]);
+        $MesaExamen->setDocente_suplente3($arrayFila[$_POST["selectSuplente3"] - 1]);
+        $MesaExamen->setLlamado1_fecha($arrayFila[$_POST["selectFecha1"] - 1]);
+        $MesaExamen->setLlamado1_hora($arrayFila[$_POST["selectHora1"] - 1]);
+        $MesaExamen->setLlamado2_fecha($arrayFila[$_POST["selectFecha2"] - 1]);
+        $MesaExamen->setLlamado2_hora($arrayFila[$_POST["selectHora2"] - 1]);
+        $MesasExamen[] = $MesaExamen;
+    }
+
+    /* Paso 3 - BD     */
+    /* 3.1. Limpiar tabla */
+    $MesaMappers = new \Mappers\Mesa();
+    $MesaMappers->deleteAll($_POST['departamento']);
+
+    /* 3.2. Incluir datos en la BD */
+    foreach ($MesasExamen as $Mesa) {
+        $MesaMappers->insert($Mesa);
+    }
+} catch (Exception $ex) {
+    $mensajeError = true;
+}
+
 
 /*
  * 
@@ -16,78 +55,49 @@ $csvAsArray = \Uargflow\HandlerCSV::parsearArchivo();
  * @internal NO se debe aplicar el uso de sesión para este caso, pues se procesan archivos grandes.
  * 
  */
-    
+
 //if ($_SERVER['REQUEST_METHOD'] === "POST") {
 //    $csvAsArray = HandlerCSV::subirArchivo();
 //    header("Location: {$_SERVER['REQUEST_URI']}", true, 303);
 //}
-
-
-
-
-die();
-
-/**
- * Acá se está cargando todo el array.
- * Tareas / Algoritmo a implementar :
- * 
- * -- Eliminar todo lo que haya en la tabla Mesa mediante Mapper, ver todo de método deleteAll()
- * @see \Mappers\Mesa
- * 
- */
-
-/**
- * 
- * -- Crear arrayDatos con el turno de POST
- * $arrayDatos["turno"] = $_POST['turno']
-
- *  * -- Iterar sobre el array csvAsArray[de 1 a X, ya que línea 0 es encabezado]
- * foreach / for ...
- *
- * -- Crear un Objeto Mesa para cada elemento
- * objeto = new Mesa($arrayDatos)
- * 
- * -- Mapear los campos elegidos con las columnas, mediante setters.
- * objeto->setCarrera(csvAsArray[x][$_POST["selectCarrera"]]). TIENE UN PATRÓN AUTOMATIZABLE.
- * - 1 set por campo
- * - el input del post
- * -- 
- * -- Realizar Insert con el Mapper.
- * 
- */
-
-$MesaMappers = new \Mappers\Mesa; 
-//$MesaMappers->deleteALL(); 
-// atrapar la excepcion
-try {
-    $MesaMappers->deleteALL();  
-} catch (Exception $ex) {
-    throw $ex;
-}
-
-
-$arrayDatos["turno"] = $_POST['turno']; // preguntar ??????? - es el encabezado del csv ????
-
-$total_de_elementos = count($csvAsArray);
-
-for($i=1; $i<=$total_de_elementos; $i++){
-   
-    $MesaExamen = new \Modelo\Mesa($arrayDatos);
-    $MesaExamen->setTurno($csvAsArray[$i][$_POST["selectTurno"]]);
-    $MesaExamen->setCarrera($csvAsArray[$i][$_POST["selectCarrera"]]);
-    $MesaExamen->setAsignatura($csvAsArray[$i][$_POST["selectAsignatura"]]);
-    $MesaExamen->setDocente_presidente($csvAsArray[$i][$_POST["selectPresidente"]]);
-    $MesaExamen->setDocente_vocal1($csvAsArray[$i][$_POST["selectVocal1"]]);
-    $MesaExamen->setDocente_vocal2($csvAsArray[$i][$_POST["selectVocal2"]]);
-    $MesaExamen->setDocente_suplente1($csvAsArray[$i][$_POST["selectSuplente1"]]);
-    $MesaExamen->setDocente_suplente2($csvAsArray[$i][$_POST["selectSuplente2"]]);
-    $MesaExamen->setDocente_suplente3($csvAsArray[$i][$_POST["selectSuplente3"]]);
-    $MesaExamen->setLlamado1_fecha($csvAsArray[$i][$_POST["selectFecha1"]]);
-    $MesaExamen->setLlamado1_hora($csvAsArray[$i][$_POST["selectHora1"]]);
-    $MesaExamen->setLlamado2_fecha($csvAsArray[$i][$_POST["selectFecha2"]]);
-    $MesaExamen->setLlamado2_hora($csvAsArray[$i][$_POST["selectHora2"]]);
-
-
-    $MesaMappers->insert($MesaExamen); //
-// tratar error
-}
+?>
+<?php include_once '../lib/ControlAcceso.class.php'; ?>
+<html>
+    <head>
+        <?php include_once '../lib/includesCss.php'; ?>
+        <?php include_once '../lib/includesJs.php'; ?>
+        <?php include_once '../lib/Constantes.Class.php'; ?>
+        <title>Subir Mesas</title>
+        <script src="https://code.jquery.com/jquery-3.1.1.slim.min.js" integrity="sha256-/SIrNqv8h6QGKDuNoLGA4iret+kyesCkHGzVUUV0shc=" crossorigin="anonymous"></script>
+        <script src="../lib/PapaParse-5.0.2/papaparse.min.js" type="text/javascript"></script>
+        <script src="../gui/previewCSV.js" type="text/javascript"></script>
+    </head>
+    <body>
+        <?php include_once '../gui/navbar.php'; ?>
+        <form action="subida.procesar.php" method="post" enctype="multipart/form-data">
+            <div class="container-fluid">
+                <!--<div class="row">-->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title"><i class="oi oi-data-transfer-upload"> </i> Subir Mesas</h5>
+                    </div>
+                    <div class="card-body">
+                        <?php if (isset($mensajeError)) { ?>
+                            <p class="alert alert-danger">Hubo un error</p>
+                            <p>No fue posible realizar la operaci&oacute;n. Por favor, intente nuevamente. Si el problema persiste, contacte el administrador del sistema.</p>
+                        <?php } ?>      
+                        <?php if (!isset($mensajeError)) { ?>
+                            <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
+                            <p>Elija una de las opciones a continuaci&oacute;n.</p>
+                        <?php } ?>
+                    </div>
+                    <div class="card-footer">
+                        <p>Opciones:</p>
+                        <p><a href="index.php"><input type="button"  class="btn btn-outline-danger" value="Salir" /></a></p>
+                    </div>
+                </div>
+                <!--</div>-->
+            </div>
+        </form>
+    </body>
+</html>

@@ -17,7 +17,7 @@
                     <div class="col-lg-9 col-sm-12">
                         <div class="card">
                             <div class="card-header">
-                                <h5 class="card-title"><i class="oi oi-spreadsheet"> </i> Subir Mesas</h5>
+                                <h5 class="card-title"><i class="oi oi-data-transfer-upload"> </i> Subir Mesas</h5>
                             </div>
                             <div class="card-body">
                                 <p>Elija el turno, departamento y archivo que desea subir.</p>

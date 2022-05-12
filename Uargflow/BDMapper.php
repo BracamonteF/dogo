@@ -4,17 +4,20 @@ namespace Uargflow;
 
 class BDMapper implements \Uargflow\MapperInterface {
 
-    /** @var String **/
+    /** @var String * */
     protected $query;
 
-    /** @var Int Description **/
+    /** @var Int Description * */
     protected $id;
 
-    /** @var String **/
+    /** @var String * */
     protected $nombreTabla;
 
-    /** @var String **/
+    /** @var String * */
     protected $nombreAtributoId;
+
+    /** @var StdClass[] */
+    protected $coleccion;
 
     /**
      *
@@ -54,10 +57,10 @@ class BDMapper implements \Uargflow\MapperInterface {
      */
     function ejecutarQuery() {
         $this->resultset = $this->bdconexion->query($this->query);
-        
+
         if(!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
-        }        
+        }
     }
 
     /**
@@ -71,8 +74,8 @@ class BDMapper implements \Uargflow\MapperInterface {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla;
         $this->resultset = $this->bdconexion->query($this->query);
-        return $this->resultset->fetch_assoc();
         
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     /**
@@ -98,7 +101,7 @@ class BDMapper implements \Uargflow\MapperInterface {
      */
     function delete($idObjeto) {
         $this->query = "DELETE FROM {$this->nombreTabla} "
-        . "WHERE {$this->nombreAtributoId} = {$idObjeto}";
+                . "WHERE {$this->nombreAtributoId} = {$idObjeto}";
 
         try {
             $this->ejecutarQuery();

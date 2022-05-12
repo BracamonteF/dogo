@@ -3,7 +3,7 @@
         <h5><span class="oi oi-person"></span> Usuario</h5>
     </div>
     <div class="card-body">        
-        <p>Usuario: <?= $_SESSION['usuarioEMesas']->nombre; ?>.</p>
+        <p>Usuario: <?= $_SESSION['usuarioEMesas']->nombre; ?></p>
         <!--<small>Si Ud. no es Eder, por favor click en el bot&oacute;n <b>Salir</b></small>-->
         <p>Opciones</p>
         <div class="list-group">

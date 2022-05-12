@@ -14,10 +14,19 @@ class Mesa extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
     function __construct() {
         $this->nombreTabla = "mesa";
         $this->nombreAtributoId = "id";
+        parent::__construct();
     }
 
+    /**
+     * 
+     * @param array $filtrosBusqueda
+     * @return \Modelo\Mesa[]
+     */
     public function findAll($filtrosBusqueda = null) {
-        parent::findAll($filtrosBusqueda);
+        foreach (parent::findAll($filtrosBusqueda) as $item => $arrayDatos) {
+            $this->coleccion[] = new \Modelo\Mesa($arrayDatos);
+        }
+        return $this->coleccion;
     }
 
     /**
@@ -40,13 +49,19 @@ class Mesa extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
      * 
      * @return void 
      * @author Franco Bianchiotti <fbianchitotti>
+     * @param String $departamento
+     * @throws \Exception
      */
-    public function deleteALL() {
+    public function deleteAll($departamento_ = null) {
         $this->query = "DELETE FROM {$this->nombreTabla} ";
+        
+        if(isset($departamento_)) {
+            $this->query .= " WHERE departamento = '" . filter_var($departamento_, FILTER_SANITIZE_STRING) . "'";
+        }
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
-            throw new Exception($this->bdconexion->error);
+            throw new \Exception($this->bdconexion->error);
         }
     }
 
@@ -55,26 +70,29 @@ class Mesa extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
      * @return Int id del objeto creado.
      */
     public function insert($Objeto) {
+
         $this->query = "INSERT INTO {$this->nombreTabla} VALUES ("
                 . "NULL,"
                 . "'{$Objeto->getTurno()}',"
                 . "'{$Objeto->getCarrera()}',"
                 . "'{$Objeto->getAsignatura()}',"
-                . "'{$Objeto->getLlamado1_fecha()}',"
-                . "'{$Objeto->getLlamado1_hora()}',"
-                . "'{$Objeto->getLlamado2_fecha()}',"
-                . "'{$Objeto->getLlamado2_hora()}',"
                 . "'{$Objeto->getDocente_presidente()}',"
                 . "'{$Objeto->getDocente_vocal1()}',"
                 . "'{$Objeto->getDocente_vocal2()}',"
                 . "'{$Objeto->getDocente_suplente1()}',"
                 . "'{$Objeto->getDocente_suplente2()}',"
-                . "'{$Objeto->getDocente_suplente3()}')"
+                . "'{$Objeto->getDocente_suplente3()}',"
+                . "'{$Objeto->getLlamado1_fecha()}',"
+                . "'{$Objeto->getLlamado1_hora()}',"
+                . "'{$Objeto->getLlamado2_fecha()}',"
+                . "'{$Objeto->getLlamado2_hora()}',"
+                . "'{$Objeto->getDepartamento()}',"
+                . "NOW())"
         ;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
-            throw new Exception($this->bdconexion->error);
+            throw new \Exception($this->bdconexion->error);
         }
 
         return $this->bdconexion->insert_id;
@@ -103,9 +121,8 @@ class Mesa extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
-            throw new Exception($this->bdconexion->error);
+            throw new \Exception($this->bdconexion->error);
         }
-
     }
 
 }
