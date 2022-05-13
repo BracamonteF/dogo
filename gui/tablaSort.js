@@ -1,6 +1,6 @@
 $(document).ready(function () {
     $('#csvtable').DataTable({
-        "pageLength": 5,
+        "pageLength": 15,
         "aaSorting" : [],
         columnDefs: [{
                 orderable: false

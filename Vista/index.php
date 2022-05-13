@@ -20,8 +20,10 @@ $Mesas = $Mapper->findAll();
                         <i class="oi oi-home"> </i> Bienvenida</h5>
                 </div>
                 <div class="card-body">
-                    <p>Para buscar la/s mesa/s que desea averiguar, ingrese el nombre de la carrera, el nombre de la asignatura y/o el apellido del Docente en el campo <b>Buscar</b>.</p>
-                    <p>Opciones:</p>
+                    <!--<h5>Le damos la bienvenida al sistema de consulta en l&iacute;nea de las Mesas de Examen UNPA/UARG.</h5>-->
+                    <!--<h5>Ingrese el nombre de la carrera, el nombre de la asignatura y/o el apellido del Docente en el campo <b>Buscar</b>.</h5>-->
+                    <p class="lead">Le damos la bienvenida al sistema de consulta en l&iacute;nea de las Mesas de Examen UNPA/UARG.</p>
+                    <p class="lead">Ingrese el nombre de la carrera, el nombre de la asignatura y/o el apellido del Docente en el campo <b>Buscar</b>.</p>
                     <script>var columnasSinSort = [5];</script>
                     <script src="../gui/tablaSort.js"></script>
                     <table id="csvtable" class="table table-striped table-hover table-bordered table-responsive-lg btn-lg">
