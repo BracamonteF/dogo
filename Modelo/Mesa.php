@@ -100,7 +100,7 @@ class Mesa extends \Uargflow\ModeloGenerico {
     }
 
     function getFechaCarga() {
-        return $this->fechaCarga;
+        return date("d/m/Y", strtotime($this->fechaCarga));
     }
 
     function setDepartamento($departamento) {

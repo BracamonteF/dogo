@@ -56,7 +56,7 @@ $Mesas = $Mapper->findAll();
                     </table>           
                 </div>
                 <div class="card-footer text-center">
-                    <p><i class="oi oi-info"> </i> Turno Actual : <?= Constantes::TURNOS_MESAS[$Mesa->getTurno()]; ?>. <i class="oi oi-calendar"> </i> Ultima actualizaci&oacute;n: <?= $Mesa->getFechaCarga(); ?>. <i class="oi oi-warning"></i> Datos sujetos a modificaci&oacute;n sin aviso previo. Secretar&iacute;a Acad&eacute;mica UNPA / UARG.</p>
+                    <p><i class="oi oi-info"> </i> Turno Actual : <?= $Mesas[0]->getTurno() ?>. <i class="oi oi-calendar"> </i> Ultima actualizaci&oacute;n: <?= $Mesa->getFechaCarga(); ?>. <i class="oi oi-warning"></i> Datos sujetos a modificaci&oacute;n sin aviso previo. Secretar&iacute;a Acad&eacute;mica UNPA / UARG.</p>
                     <p><a href="login.php">Acceso Restringido Secretar&iacute;a Acad&eacute;mica</a></p>
                 </div>
             </div>

@@ -27,7 +27,10 @@
                                         <label for="turno">Turno</label>
                                         <select name="turno" id="turno" class="form-control" required="">
                                             <option value="">Elija el Turno correspondiente</option>
-                                            <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
+<?php 
+$paramTurnos = array(2=>"Febrero / Marzo", 4 => "Abril", 5=>"Mayo", 6 => "Junio", 7 => "Julio / Agosto", 9 => "Septiembre", 10 => "Octubre", 12 => "Diciembre");
+$paramDepartamentos = array("Exactas", "Sociales"); ?>
+                                            <?php foreach ($paramTurnos as $idTurno => $mesesTurno) { ?>
                                                 <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
                                             <?php } ?>
                                         </select>
@@ -36,7 +39,7 @@
                                         <label for="departament">Departamento</label>
                                         <select name="departamento" id="departamento" class="form-control" required="">
                                             <option value="">Elija el Departamento correspondiente</option>
-                                            <?php foreach (Constantes::DEPARTAMENTOS as $departamento) { ?>
+                                            <?php foreach ($paramDepartamentos as $departamento) { ?>
                                                 <option value="<?= $departamento ?>"><?= $departamento ?></option>
                                             <?php } ?>
                                         </select>
@@ -46,25 +49,7 @@
                                         <input type="file" name="csvfile" id="csvfile" accept=".csv" required="" class="form-control" />
                                     </div>
                                 </div>
-                                <!--
-                                <p>Turno: 
-                                    <select name="turno">
-                                <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
-                                                <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
-                                <?php } ?>
-                                    </select>
-                                </p><p>
-                                    <select name="turno">
-                                <?php foreach (Constantes::TURNOS_MESAS as $idTurno => $mesesTurno) { ?>
-                                                <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
-                                <?php } ?>
-                                    </select>
-                                </p>
-                                <p></p>
-                                <p>Elija el archivo que desea subir. Luego, siga los pasos a continuaci&oacute;n.</p>
-                                <p>Recuerde que el archivo debe estar en formato CSV.</p>
-                                <input type="file" name="csvfile" id="csvfile" accept=".csv" required="" />  <br />
-                                <!--<input type="button" id="viewfile" value="Previsualizar" />-->  
+                                
                             </div>
                         </div>
                     </div>
