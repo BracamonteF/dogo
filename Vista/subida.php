@@ -27,10 +27,8 @@
                                         <label for="turno">Turno</label>
                                         <select name="turno" id="turno" class="form-control" required="">
                                             <option value="">Elija el Turno correspondiente</option>
-<?php 
-$paramTurnos = array(2=>"Febrero / Marzo", 4 => "Abril", 5=>"Mayo", 6 => "Junio", 7 => "Julio / Agosto", 9 => "Septiembre", 10 => "Octubre", 12 => "Diciembre");
-$paramDepartamentos = array("Exactas", "Sociales"); ?>
-                                            <?php foreach ($paramTurnos as $idTurno => $mesesTurno) { ?>
+                                            <?php $ParametrosSistema = new Modelo\ParametrosSistema(); ?>
+                                            <?php foreach ($ParametrosSistema->getTurnos() as $idTurno => $mesesTurno) { ?>
                                                 <option value="<?= $idTurno ?>"><?= $mesesTurno ?></option>
                                             <?php } ?>
                                         </select>
@@ -39,7 +37,7 @@ $paramDepartamentos = array("Exactas", "Sociales"); ?>
                                         <label for="departament">Departamento</label>
                                         <select name="departamento" id="departamento" class="form-control" required="">
                                             <option value="">Elija el Departamento correspondiente</option>
-                                            <?php foreach ($paramDepartamentos as $departamento) { ?>
+                                            <?php foreach ($ParametrosSistema->getDepartamentos() as $departamento) { ?>
                                                 <option value="<?= $departamento ?>"><?= $departamento ?></option>
                                             <?php } ?>
                                         </select>
@@ -49,7 +47,7 @@ $paramDepartamentos = array("Exactas", "Sociales"); ?>
                                         <input type="file" name="csvfile" id="csvfile" accept=".csv" required="" class="form-control" />
                                     </div>
                                 </div>
-                                
+
                             </div>
                         </div>
                     </div>
