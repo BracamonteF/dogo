@@ -15,15 +15,15 @@ class Permiso extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
     }
 
     public function findAll($filtrosBusqueda = null) {
-        parent::findAll($filtrosBusqueda);
+        return parent::findAll($filtrosBusqueda);
     }
 
     public function findById($id) {
-        parent::findById($id);
+        return parent::findById($id);
     }
 
     public function delete($idObjeto) {
-        parent::delete($idObjeto);
+        return parent::delete($idObjeto);
     }
 
     /**

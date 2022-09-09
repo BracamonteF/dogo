@@ -1,15 +1,15 @@
 $(document).ready(function () {
     $('#csvtable').DataTable({
         "pageLength": 15,
-        "aaSorting" : [],
+        "aaSorting": [],
         columnDefs: [{
-                orderable: false
-//                orderable: false,
-//                targets: columnasSinSort
-            }],
+            //orderable: false
+            orderable: false,
+            targets: columnasSinSort
+        }],
         dom: 'Bfrtip',
         buttons: [
-//            'copy', 'csv', 'excel', 'pdf', 'print',
+            //            'copy', 'csv', 'excel', 'pdf', 'print',
             {
                 extend: 'excel',
                 text: 'Exportar a Excel (Alt+X)',

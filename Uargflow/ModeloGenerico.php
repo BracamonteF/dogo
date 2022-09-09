@@ -12,6 +12,7 @@ class ModeloGenerico {
 
     protected $id;
     protected $nombre;
+    protected $descripcion;
 
     function getId() {
         return $this->id;
@@ -22,11 +23,18 @@ class ModeloGenerico {
     }
 
     /**
+	 * @return string
+	 */
+	function getDescripcion() {
+		return $this->descripcion;
+	}
+
+    /**
      * 
      * Asigna los atributos de un array asociativo a los atributo del objeto, a partir del nombre de cada atributo.
      * 
      * @param Array $arrayDatos
-     * @throws Exception
+     * @throws \Exception
      */
     protected function mapeoAtributosArray($arrayDatos) {
         if (!$arrayDatos) {
@@ -56,6 +64,7 @@ class ModeloGenerico {
             throw $ex;
         }
     }
+
 
 }
 

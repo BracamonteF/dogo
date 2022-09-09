@@ -1,8 +1,12 @@
 <?php
 
 namespace Uargflow;
+use NewException;
 
 class BDMapper implements \Uargflow\MapperInterface {
+
+    const PRG_OK = -1;
+    const PRG_ERROR = "Error";
 
     /** @var String * */
     protected $query;
@@ -75,6 +79,10 @@ class BDMapper implements \Uargflow\MapperInterface {
         $this->query = "SELECT * FROM " . $this->nombreTabla;
         $this->resultset = $this->bdconexion->query($this->query);
         
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
@@ -89,6 +97,11 @@ class BDMapper implements \Uargflow\MapperInterface {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE " . $this->nombreAtributoId . "=" . $id;
         $this->resultset = $this->bdconexion->query($this->query);
+
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
         return $this->resultset->fetch_assoc();
     }
 

@@ -1,8 +1,18 @@
 <!-- Los estilos de navbar son definidos en la libreria css de Bootstrap -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="padding: 20px 5%">
+<?php
+/**
+ * @see https://getbootstrap.com/docs/4.0/components/navbar/
+ */
+?>
+<style>
+    .navbar {
+        border-bottom-color: #ffc107 !important;
+        border-bottom-width: 2px !important;
+    }
+    </style>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark " style="padding: 20px 5%">
 
-    <a class="navbar-brand" href="<?= Constantes::HOMEURL ?>">
-        <!--<img src="../lib/logopreoped.png" width="35" height="35" class="d-inline-block align-top" alt="">-->
+    <a class="navbar-brand text-warning" href="<?= Constantes::HOMEURL ?>">
         <i class="oi oi-monitor" ></i>
         <?= Constantes::NOMBRE_SISTEMA; ?>
     </a>

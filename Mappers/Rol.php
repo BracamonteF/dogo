@@ -16,11 +16,11 @@ class Rol extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
     }
 
     public function findAll($filtrosBusqueda = null) {
-        parent::findAll($filtrosBusqueda);
+        return parent::findAll($filtrosBusqueda);
     }
 
     public function findById($id) {
-        parent::findById($id);
+        return parent::findById($id);
     }
 
     /**
