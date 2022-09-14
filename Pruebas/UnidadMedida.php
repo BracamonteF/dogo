@@ -113,7 +113,6 @@ echo "Prueba 6 STRING CON COMILLAS INSERT <br />";
 try {
     $id = $Mapper->insert($ObjetoStringConComillas);
     $resultado = $Mapper->findById($id);
-    var_dump($resultado);
    
     
 } catch (\Exception $th) {
@@ -129,7 +128,6 @@ echo "Prueba 6 STRING CON COMILLAS INSERT <br />";
 try {
     $resultado = $Mapper->findAll();
     $Coleccion = new \Modelo\UnidadMedidaColeccion($resultado);
-    var_dump($Coleccion->getColeccion());
    
     
 } catch (\Exception $th) {

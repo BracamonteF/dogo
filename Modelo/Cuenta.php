@@ -15,4 +15,9 @@ class Cuenta extends \Uargflow\ModeloGenerico {
         parent::mapeoAtributosArray($arrayDatos);
     }
 
+    function __toString()
+    {
+        return $this->getId() . " - " . $this->descripcion;
+    }
+
 }

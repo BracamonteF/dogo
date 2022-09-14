@@ -11,8 +11,7 @@ include_once '../vendor/autoload.php';
 $Mapper = new \Mappers\UnidadMedida();
 try {
     $ObjetoEliminado = $Mapper->delete($_GET['id']);
-}
-catch (\Exception $th) {
+} catch (\Exception $th) {
     echo $th->getMessage();
 }
 
@@ -37,22 +36,11 @@ catch (\Exception $th) {
         <div class="card">
             <div class="card-header">
                 <h5>
-                    <i class="oi oi-pencil"> </i> Eliminar Unidad de Medida
+                    <i class="oi oi-circle-x"> </i> Eliminar Unidad de Medida
                 </h5>
             </div>
             <div class="card-body">
-                <?php if ($ObjetoEliminado) { ?>
-                <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
-                <p>Unidad de Medida eliminada correctamente.</p>
-                <?php
-}?>
-                <?php if (!$ObjetoEliminado) { ?>
-                <p class="alert alert-danger">Hubo un error</p>
-                <p>No fue posible eliminar la Unidad de Medida. Por favor, intente nuevamente. Si el problema persiste,
-                    contacte
-                    el administrador del sistema.</p>
-                <?php
-}?>
+                <?php include_once "GuiABM.MensajeEliminar.php" ?>
             </div>
             <div class="card-footer">
                 <p>Opciones:</p>

@@ -8,26 +8,30 @@ namespace Uargflow;
  *
  * @author Eder dos Santos <esantos@uarg.unpa.edu.ar>
  */
-class ModeloGenerico {
+class ModeloGenerico
+{
 
     protected $id;
     protected $nombre;
     protected $descripcion;
 
-    function getId() {
+    function getId()
+    {
         return $this->id;
     }
 
-    function getNombre() {
+    function getNombre()
+    {
         return $this->nombre;
     }
 
     /**
-	 * @return string
-	 */
-	function getDescripcion() {
-		return $this->descripcion;
-	}
+     * @return string
+     */
+    function getDescripcion()
+    {
+        return $this->descripcion;
+    }
 
     /**
      * 
@@ -36,7 +40,8 @@ class ModeloGenerico {
      * @param Array $arrayDatos
      * @throws \Exception
      */
-    protected function mapeoAtributosArray($arrayDatos) {
+    protected function mapeoAtributosArray($arrayDatos)
+    {
         if (!$arrayDatos) {
             throw new \Exception("Datos Invalidos");
         }
@@ -48,23 +53,21 @@ class ModeloGenerico {
         }
     }
 
-    public function __construct($arrayDatos = null) {
-        
-        if ( (func_num_args() === 0) ) {
+    public function __construct($arrayDatos = null)
+    {
+
+        if ((func_num_args() === 0)) {
             throw new \Exception("ERROR. Objeto sin parámetros.", 100);
         }
-        
+
         if (!is_array($arrayDatos)) {
-            throw new \Exception("ERROR. Array de datos vacío.", 101);            
+            throw new \Exception("ERROR. Array de datos vacío.", 101);
         }
-        
+
         try {
             $this->mapeoAtributosArray($arrayDatos);
         } catch (\Exception $ex) {
             throw $ex;
         }
     }
-
-
 }
-

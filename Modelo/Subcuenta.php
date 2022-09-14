@@ -7,15 +7,25 @@ namespace Modelo;
  *
  * @author usuario
  */
-class Subcuenta extends \Uargflow\ModeloGenerico {
+class Subcuenta extends \Uargflow\ModeloGenerico
+{
 
     /**
      *
      * @var int
      */
-    private $cuenta;
+    protected $fk_cuenta;
 
-    function __construct($arrayDatos) {
+    /**
+     *
+     * @var Cuenta
+     */
+    protected $cuenta;
+
+
+
+    function __construct($arrayDatos)
+    {
 
         parent::mapeoAtributosArray($arrayDatos);
     }
@@ -25,7 +35,28 @@ class Subcuenta extends \Uargflow\ModeloGenerico {
      * Get the value of cuenta
      *
      * @return  int
-     */ 
+     */
+    public function getFk_cuenta()
+    {
+        return $this->fk_cuenta;
+    }
+
+    /**
+     * Set the value of cuenta
+     *
+     * @param  int  $cuenta
+     *
+     */
+    public function setFk_cuenta(int $cuenta)
+    {
+        $this->fk_cuenta = $cuenta;
+    }
+
+    /**
+     * Get the value of cuenta
+     *
+     * @return Cuenta
+     */
     public function getCuenta()
     {
         return $this->cuenta;
@@ -34,15 +65,11 @@ class Subcuenta extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of cuenta
      *
-     * @param  int  $cuenta
+     * @param  Cuenta  $cuenta
      *
-     * @return  self
-     */ 
-    public function setCuenta(int $cuenta)
+     */
+    public function setCuenta($cuenta)
     {
         $this->cuenta = $cuenta;
-
-        return $this;
     }
-
 }

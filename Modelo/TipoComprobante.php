@@ -13,11 +13,14 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      *
      * @var boolean
      */
-    private $esEntrada, $esSalida;
+    protected $es_entrada = false, $es_salida = false;
 
     function __construct($arrayDatos) {
-
+        
         parent::mapeoAtributosArray($arrayDatos);
+        $this->es_entrada = (bool) $this->es_entrada;
+        $this->es_salida = (bool) $this->es_salida;
+
     }
 
 
@@ -28,7 +31,7 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      */ 
     public function getEsEntrada()
     {
-        return $this->esEntrada;
+        return $this->es_entrada;
     }
 
     /**
@@ -38,7 +41,7 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      */ 
     public function getEsSalida()
     {
-        return $this->esSalida;
+        return $this->es_salida;
     }
 
     /**
@@ -48,9 +51,9 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      *
      * @return  self
      */ 
-    public function setEsSalida(boolean $esSalida)
+    public function setEsSalida($esSalida)
     {
-        $this->esSalida = $esSalida;
+        $this->es_salida = $esSalida;
 
         return $this;
     }
@@ -62,9 +65,9 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      *
      * @return  self
      */ 
-    public function setEsEntrada(boolean $esEntrada)
+    public function setEsEntrada($esEntrada)
     {
-        $this->esEntrada = $esEntrada;
+        $this->es_entrada = $esEntrada;
 
         return $this;
     }

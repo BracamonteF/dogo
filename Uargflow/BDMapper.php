@@ -78,7 +78,6 @@ class BDMapper implements \Uargflow\MapperInterface {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla;
         $this->resultset = $this->bdconexion->query($this->query);
-        
         if(!$this->resultset){
             throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
@@ -118,7 +117,7 @@ class BDMapper implements \Uargflow\MapperInterface {
 
         try {
             $this->ejecutarQuery();
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             throw $ex;
         }
 
