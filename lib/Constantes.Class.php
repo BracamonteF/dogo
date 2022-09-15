@@ -21,17 +21,17 @@ class Constantes {
     const NOMBRE_SISTEMA = "DOGO AGVP";
     const ID_SISTEMA = "AGVPDOGO";
     
-    const WEBROOT = "/var/www/html/eMesas";
-    const APPDIR = "eMesas";
+    const WEBROOT = "/var/www/html/agvp_dogo";
+    const APPDIR = "agvp_dogo";
         
-    const SERVER = "https://www.uarg.unpa.edu.ar";
-    const APPURL = "https://localhost/DogoUargFlow";
-    const HOMEURL = "https://www.uarg.unpa.edu.ar/eMesas/Vista/login.php";
-    const HOMEAUTH = "https://www.uarg.unpa.edu.ar/eMesas/Vista/subida.php";
-    const HOMEADMIN = "https://www.uarg.unpa.edu.ar/eMesas/Vista/subida.php";
+    const SERVER = "https://localhost";
+    const APPURL = "https://localhost/agvp_dogo";
+    const HOMEURL = "https://localhost/agvp_dogo";
+    const HOMEAUTH = "https://localhost/agvp_dogo";
+    const HOMEADMIN = "https://localhost/agvp_dogo";
     
-    const BD_SCHEMA = "eMesas";
-    const BD_USERS = "eMesas";
+    const BD_SCHEMA = "dogo";
+    const BD_USERS = "dogo";
     
 
 }
