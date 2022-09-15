@@ -62,6 +62,8 @@
                             classes: {
                                 "ui-tooltip": "ui-state-highlight"
                             }
+                        }).focus(function(){
+                            $(this).val('');
                         });
 
                         this._on(this.input, {
