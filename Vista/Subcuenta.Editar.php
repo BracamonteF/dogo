@@ -13,10 +13,9 @@ $ObjetoCreado = new \Modelo\Subcuenta($Mapper->findById($_GET['id']));
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/Constantes.Class.php'; ?>
-
-    <?php include_once 'GuiABM.ScriptAutocpmplete.php'; ?>
+    <?php include_once '../lib/includeComboboxJQueryUI.php'; ?>
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - SubCuentas</title>
     
-    <title><?= Constantes::NOMBRE_SISTEMA; ?> - Inicio</title>
 </head>
 
 <body>

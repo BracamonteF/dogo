@@ -9,7 +9,7 @@ include_once '../lib/Constantes.Class.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <title>
-        <?= Constantes::NOMBRE_SISTEMA; ?>
+        <?= Constantes::NOMBRE_SISTEMA; ?> Agregar Elemento
     </title>
 </head>
 

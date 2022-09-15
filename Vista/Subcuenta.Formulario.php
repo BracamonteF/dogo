@@ -3,16 +3,7 @@ $MapperCuenta = new \Mappers\Cuenta();
 $ArrayFindAllCuenta = $MapperCuenta->findAll();
 $ColeccionCuenta = new \Modelo\CuentaColeccion($ArrayFindAllCuenta);
 ?>
-<script>
-    $('.custom-combobox-input').focus(
-    function(){
-        $(this).val('');
-    });
-    $('.custom-combobox-input').click(
-    function(){
-        $(this).val('');
-    });
-</script>
+
 <div class="form-row">
 
     <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">

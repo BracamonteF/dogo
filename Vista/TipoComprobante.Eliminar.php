@@ -25,9 +25,7 @@ try {
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <title>
-        <?= Constantes::NOMBRE_SISTEMA; ?> - Inicio
-    </title>
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
 </head>
 
 <body>

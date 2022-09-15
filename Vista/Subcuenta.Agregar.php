@@ -9,12 +9,8 @@ include_once '../vendor/autoload.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/Constantes.Class.php'; ?>
-    
-    <?php include_once 'GuiABM.ScriptAutocpmplete.php'; ?>
-
-    <title>
-        <?= Constantes::NOMBRE_SISTEMA; ?>
-    </title>
+    <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - SubCuentas</title>
 </head>
 
 <body>

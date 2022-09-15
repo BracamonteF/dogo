@@ -13,9 +13,7 @@ $Coleccion = new \Modelo\SubcuentaColeccion($ArrayFindAll);
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/Constantes.Class.php'; ?>
-    <title>
-        <?= Constantes::NOMBRE_SISTEMA; ?>
-    </title>
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - SubCuentas</title>
 </head>
 
 <body>
