@@ -1,7 +1,6 @@
 <?php include_once '../vendor/autoload.php'; ?>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">        
-<link rel="stylesheet" href="../lib/bootstrap-4.1.1-dist/css/bootstrap.css" />
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
 <link rel="stylesheet" href="../lib/mdb/css/addons/datatables.min.css">
