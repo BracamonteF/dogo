@@ -65,7 +65,6 @@
                         }).focus(function(){
                             $(this).val('');
                         });
-                        sad
 
                         this._on(this.input, {
                             autocompleteselect: function(event, ui) {
