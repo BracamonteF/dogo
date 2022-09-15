@@ -45,10 +45,8 @@ $Coleccion = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
-                    <!--<thead class="thead-light">-->
                     <thead>
                         <tr class="table-info">
-                            <!--                        <tr class="bg-secondary text-white"> -->
                             <th>Descripci&oacute;n</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>

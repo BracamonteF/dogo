@@ -72,4 +72,10 @@ class Subcuenta extends \Uargflow\ModeloGenerico
     {
         $this->cuenta = $cuenta;
     }
+
+    function __toString()
+    {
+        return sprintf("%04d", $this->getId()) . " - " . $this->descripcion;
+    }
+    
 }

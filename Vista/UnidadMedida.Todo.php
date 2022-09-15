@@ -20,6 +20,7 @@ $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
 <body>
     <script>
         var idObjeto = 0;
+
         function cambiaHrefBottonEliminar(idObjetoAEliminar) {
             $("#enlaceEliminar").attr("href", "UnidadMedida.Eliminar.php?id=" + idObjetoAEliminar);
         }
@@ -39,41 +40,34 @@ $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
                     </a>
                 </p>
 
-                <script>var columnasSinSort = [1];</script>
+                <script>
+                    var columnasSinSort = [1];
+                </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
-                    <!--<thead class="thead-light">-->
                     <thead>
                         <tr class="table-info">
-                            <!--                        <tr class="bg-secondary text-white"> -->
                             <th>Descripci&oacute;n</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
-                        <tr>
-                            <td>
-                                <?= $Item->getDescripcion(); ?>
-                            </td>
-                            <td>
-                                <a name="" id="" class="btn btn-outline-warning"
-                                    href="UnidadMedida.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i
-                                        class="oi oi-pencil"> </i> Editar</a>
-                                <a name="" id="" class="btn btn-outline-danger"
-                                    href="UnidadMedida.Eliminar.php?id=<?= $Item->getId(); ?>" role="button"
-                                    data-toggle="modal" data-target="#exampleModalCenter"
-                                    onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);"><i class="oi oi-circle-x">
-                                    </i>
-                                    Eliminar</a>
-                            </td>
-                        </tr>
-                        <?php
-}?>
+                            <tr>
+                                <td>
+                                    <?= $Item->getDescripcion(); ?>
+                                </td>
+                                <td>
+                                    <a name="" id="" class="btn btn-outline-warning" href="UnidadMedida.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
+                                    <a name="" id="" class="btn btn-outline-danger" href="UnidadMedida.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#exampleModalCenter" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);"><i class="oi oi-circle-x">
+                                        </i>
+                                        Eliminar</a>
+                                </td>
+                            </tr>
+                        <?php } ?>
 
                         <!-- Modal -->
-                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
-                            aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
@@ -92,8 +86,7 @@ $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-secondary" data-dismiss="modal">No quiero
                                             Eliminar</button>
-                                        <a name="" id="enlaceEliminar" class="btn btn-outline-danger" role="button"
-                                            href="#"><i class="oi oi-trash"> </i> Confirmar</a>
+                                        <a name="" id="enlaceEliminar" class="btn btn-outline-danger" role="button" href="#"><i class="oi oi-trash"> </i> Confirmar</a>
                                     </div>
                                 </div>
                             </div>

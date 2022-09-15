@@ -24,11 +24,11 @@ class Constantes {
     const WEBROOT = "/var/www/html/agvp_dogo";
     const APPDIR = "agvp_dogo";
         
-    const SERVER = "https://localhost";
-    const APPURL = "https://localhost/agvp_dogo";
-    const HOMEURL = "https://localhost/agvp_dogo";
-    const HOMEAUTH = "https://localhost/agvp_dogo";
-    const HOMEADMIN = "https://localhost/agvp_dogo";
+    const SERVER = "http://localhost";
+    const APPURL = "http://localhost/agvp_dogo";
+    const HOMEURL = "http://localhost/agvp_dogo";
+    const HOMEAUTH = "http://localhost/agvp_dogo";
+    const HOMEADMIN = "http://localhost/agvp_dogo";
     
     const BD_SCHEMA = "dogo";
     const BD_USERS = "dogo";

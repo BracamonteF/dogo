@@ -45,10 +45,8 @@ $Coleccion = new \Modelo\CuentaColeccion($ArrayFindAll);
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
-                    <!--<thead class="thead-light">-->
                     <thead>
                         <tr class="table-info">
-                            <!--                        <tr class="bg-secondary text-white"> -->
                             <th>Descripci&oacute;n</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>
@@ -58,7 +56,7 @@ $Coleccion = new \Modelo\CuentaColeccion($ArrayFindAll);
                             <tr>
 
                                 <td>
-                                    <?= $Item->getDescripcion(); ?>
+                                    <?= $Item; ?>
                                 </td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-warning" href="Cuenta.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
