@@ -25,51 +25,45 @@ include_once '../lib/Constantes.Class.php';
             <div class="card-body">
 
                 <?php
-/*
- Escenario 1: Ya fue cargado anteriormente (Refresh). No vuelve a cargar.
- */
-if ($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] == \Uargflow\BDMapper::PRG_OK) {
-?>
+                /*  Escenario 1: Ya fue cargado anteriormente (Refresh). No vuelve a cargar.  */
+                if ($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] == \Uargflow\BDMapper::PRG_OK) {
+                ?>
 
-                <p class="alert alert-warning">Hubo un error</p>
-                <p>No es posible cargar dos veces el mismo elemento. Esto puede suceder por una actualizaci&oacute;n de
-                    p&aacute;gina.</p>
+                    <p class="alert alert-warning">Hubo un error</p>
+                    <p>No es posible cargar dos veces el mismo elemento. Esto puede suceder por una actualizaci&oacute;n de
+                        p&aacute;gina.</p>
 
                 <?php
-}?>
+                } ?>
 
                 <?php
-/*
- Escenario 2: Se cargó exitosamente. Se carga flag PRG_OK en sesion.
- */
-if (is_int($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG']) && $_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] >= 0) {
-    $_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] = \Uargflow\BDMapper::PRG_OK;
-?>
+                /* Escenario 2: Se cargó exitosamente. Se carga flag PRG_OK en sesion. */
+                if (is_int($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG']) && $_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] >= 0) {
+                    $_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] = \Uargflow\BDMapper::PRG_OK;
+                ?>
 
-                <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
-                <p>Los datos fueron cargados correctamente.</p>
+                    <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
+                    <p>Los datos fueron cargados correctamente.</p>
 
                 <?php
 
-}?>
+                } ?>
 
 
 
                 <?php
-/*
- Escenario 3: Error capturado por excepción.
- */
-if ($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] == \Uargflow\BDMapper::PRG_ERROR) {
-?>
+                /*  Escenario 3: Error capturado por excepción.  */
+                if ($_SESSION[Constantes::ID_SISTEMA]['idObjetoPRG'] == \Uargflow\BDMapper::PRG_ERROR) {
+                ?>
 
-                <p class="alert alert-danger">Hubo un error</p>
-                <p>No fue posible cargar los datos en el sistema. Por favor, intente nuevamente. Si el problema
-                    persiste, contacte el administrador del sistema.</p>
+                    <p class="alert alert-danger">Hubo un error</p>
+                    <p>No fue posible cargar los datos en el sistema. Por favor, intente nuevamente. Si el problema
+                        persiste, contacte el administrador del sistema.</p>
 
 
                 <?php
 
-}?>
+                } ?>
             </div>
             <div class="card-footer">
                 <p>Opciones:</p>
