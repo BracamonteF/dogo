@@ -10,7 +10,7 @@ $ObjetoCreado = new \Modelo\UnidadMedida($Mapper->findById($_GET['id']));
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>
-        <title><?= Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
+        <title><?= Constantes::NOMBRE_SISTEMA; ?> - Unidades de Medida</title>
     </head>
     <body>
         <?php include_once '../gui/navbar.php'; ?>

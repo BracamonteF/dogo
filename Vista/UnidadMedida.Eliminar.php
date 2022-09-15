@@ -23,9 +23,7 @@ try {
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <title>
-        <?= Constantes::NOMBRE_SISTEMA; ?> - Inicio
-    </title>
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - Unidades de Medida</title>
 </head>
 
 <body>
