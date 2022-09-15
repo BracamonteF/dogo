@@ -91,13 +91,10 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $proveedor
      *
-     * @return  self
      */ 
     public function setProveedor(int $proveedor)
     {
         $this->proveedor = $proveedor;
-
-        return $this;
     }
 
     /**
@@ -105,13 +102,10 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $distrito
      *
-     * @return  self
      */ 
     public function setDistrito(int $distrito)
     {
         $this->distrito = $distrito;
-
-        return $this;
     }
 
     /**
@@ -119,13 +113,10 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $telefono
      *
-     * @return  self
      */ 
     public function setTelefono(int $telefono)
     {
         $this->telefono = $telefono;
-
-        return $this;
     }
 
     /**
@@ -133,13 +124,10 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $domicilio
      *
-     * @return  self
      */ 
     public function setDomicilio(string $domicilio)
     {
         $this->domicilio = $domicilio;
-
-        return $this;
     }
 
     /**
@@ -147,13 +135,10 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $localidad
      *
-     * @return  self
      */ 
     public function setLocalidad(string $localidad)
     {
         $this->localidad = $localidad;
-
-        return $this;
     }
 
     /**
@@ -161,12 +146,9 @@ class Contacto extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $email
      *
-     * @return  self
      */ 
     public function setEmail(string $email)
     {
         $this->email = $email;
-
-        return $this;
     }
 }

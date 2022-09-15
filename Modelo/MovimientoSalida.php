@@ -45,13 +45,10 @@ class MovimientoSalida extends \Modelo\Movimiento {
      *
      * @param  int  $movimiento
      *
-     * @return  self
      */ 
     public function setMovimiento(int $movimiento)
     {
         $this->movimiento = $movimiento;
-
-        return $this;
     }
 
     /**
@@ -59,12 +56,10 @@ class MovimientoSalida extends \Modelo\Movimiento {
      *
      * @param  int  $destino
      *
-     * @return  self
      */ 
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
-
-        return $this;
     }
+    
 }

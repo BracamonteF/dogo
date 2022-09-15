@@ -45,13 +45,10 @@ class Destino extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $legajo
      *
-     * @return  self
      */ 
     public function setLegajo(string $legajo)
     {
         $this->legajo = $legajo;
-
-        return $this;
     }
 
     /**
@@ -59,13 +56,10 @@ class Destino extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $observaciones
      *
-     * @return  self
      */ 
     public function setObservaciones(string $observaciones)
     {
         $this->observaciones = $observaciones;
-
-        return $this;
     }
     
 }

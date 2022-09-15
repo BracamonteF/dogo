@@ -97,13 +97,10 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $movimiento
      *
-     * @return  self
      */ 
     public function setMovimiento(int $movimiento)
     {
         $this->movimiento = $movimiento;
-
-        return $this;
     }
 
     /**
@@ -111,13 +108,10 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $articulo
      *
-     * @return  self
      */ 
     public function setArticulo(int $articulo)
     {
         $this->articulo = $articulo;
-
-        return $this;
     }
 
     /**
@@ -125,13 +119,10 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $cantidad
      *
-     * @return  self
      */ 
     public function setCantidad(int $cantidad)
     {
         $this->cantidad = $cantidad;
-
-        return $this;
     }
 
     /**
@@ -139,13 +130,10 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $estado
      *
-     * @return  self
      */ 
     public function setEstado(int $estado)
     {
         $this->estado = $estado;
-
-        return $this;
     }
 
     /**
@@ -153,13 +141,10 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  double  $precioUnitario
      *
-     * @return  self
      */ 
-    public function setPrecioUnitario(double $precioUnitario)
+    public function setPrecioUnitario($precioUnitario)
     {
         $this->precioUnitario = $precioUnitario;
-
-        return $this;
     }
 
     /**
@@ -167,12 +152,9 @@ class ArticulosMovimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $observaciones
      *
-     * @return  self
      */ 
     public function setObservaciones(string $observaciones)
     {
         $this->observaciones = $observaciones;
-
-        return $this;
     }
 }

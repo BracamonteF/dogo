@@ -51,13 +51,10 @@ class DestinoMovil extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $destino
      *
-     * @return  self
      */ 
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
-
-        return $this;
     }
 
     /**
@@ -65,13 +62,10 @@ class DestinoMovil extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $dominio
      *
-     * @return  self
      */ 
     public function setDominio(string $dominio)
     {
         $this->dominio = $dominio;
-
-        return $this;
     }
     
 }

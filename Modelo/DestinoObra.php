@@ -35,13 +35,10 @@ class DestinoObra extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $destino
      *
-     * @return  self
      */ 
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
-
-        return $this;
     }
     
 }

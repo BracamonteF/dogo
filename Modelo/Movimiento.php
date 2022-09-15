@@ -55,13 +55,10 @@ class Movimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $tipoComprobante
      *
-     * @return  self
      */ 
     public function setTipoComprobante(int $tipoComprobante)
     {
         $this->tipoComprobante = $tipoComprobante;
-
-        return $this;
     }
 
     /**
@@ -69,13 +66,10 @@ class Movimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $fechaMovimiento
      *
-     * @return  self
      */ 
     public function setFechaMovimiento(int $fechaMovimiento)
     {
         $this->fechaMovimiento = $fechaMovimiento;
-
-        return $this;
     }
 
     /**
@@ -83,13 +77,10 @@ class Movimiento extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $fechaRegistro
      *
-     * @return  self
      */ 
     public function setFechaRegistro(int $fechaRegistro)
     {
         $this->fechaRegistro = $fechaRegistro;
-
-        return $this;
     }
     
 }

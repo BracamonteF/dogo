@@ -81,13 +81,10 @@ class StockDistrito extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $distrito
      *
-     * @return  self
      */ 
     public function setDistrito(int $distrito)
     {
         $this->distrito = $distrito;
-
-        return $this;
     }
 
     /**
@@ -95,13 +92,10 @@ class StockDistrito extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $articulo
      *
-     * @return  self
      */ 
     public function setArticulo(int $articulo)
     {
         $this->articulo = $articulo;
-
-        return $this;
     }
 
     /**
@@ -109,27 +103,20 @@ class StockDistrito extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $stock
      *
-     * @return  self
      */ 
     public function setStock(int $stock)
     {
         $this->stock = $stock;
-
-        return $this;
     }
 
     /**
      * Set the value of precio
      *
      * @param  double  $precio
-     *
-     * @return  self
      */ 
-    public function setPrecio(double $precio)
+    public function setPrecio($precio)
     {
         $this->precio = $precio;
-
-        return $this;
     }
 
     /**
@@ -137,12 +124,9 @@ class StockDistrito extends \Uargflow\ModeloGenerico {
      *
      * @param  double  $saldo
      *
-     * @return  self
      */ 
-    public function setSaldo(double $saldo)
+    public function setSaldo($saldo)
     {
         $this->saldo = $saldo;
-
-        return $this;
     }
 }

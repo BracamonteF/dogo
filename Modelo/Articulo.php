@@ -101,13 +101,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $cuenta
      *
-     * @return  self
      */ 
     public function setCuenta(int $cuenta)
     {
         $this->cuenta = $cuenta;
-
-        return $this;
     }
 
     /**
@@ -115,13 +112,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $subcuenta
      *
-     * @return  self
      */ 
     public function setSubcuenta(int $subcuenta)
     {
         $this->subcuenta = $subcuenta;
-
-        return $this;
     }
 
     /**
@@ -129,13 +123,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $unidadMedida
      *
-     * @return  self
      */ 
     public function setUnidadMedida(int $unidadMedida)
     {
         $this->unidadMedida = $unidadMedida;
-
-        return $this;
     }
 
     /**
@@ -143,27 +134,21 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $fechaAlta
      *
-     * @return  self
      */ 
     public function setFechaAlta(int $fechaAlta)
     {
         $this->fechaAlta = $fechaAlta;
-
-        return $this;
     }
 
     /**
      * Set the value of numerado
      *
      * @param  string  $numerado
-     *
-     * @return  self
+     * 
      */ 
     public function setNumerado(string $numerado)
     {
         $this->numerado = $numerado;
-
-        return $this;
     }
 
     /**
@@ -171,13 +156,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $resumen
      *
-     * @return  self
      */ 
     public function setResumen(string $resumen)
     {
         $this->resumen = $resumen;
-
-        return $this;
     }
 
     /**
@@ -185,12 +167,9 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $ubicacion
      *
-     * @return  self
      */ 
     public function setUbicacion(string $ubicacion)
     {
         $this->ubicacion = $ubicacion;
-
-        return $this;
     }
 }

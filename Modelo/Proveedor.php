@@ -120,14 +120,11 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      * Set the value of cuitCuil
      *
      * @param  int  $cuitCuil
-     *
-     * @return  self
+     * 
      */ 
     public function setCuitCuil(int $cuitCuil)
     {
         $this->cuitCuil = $cuitCuil;
-
-        return $this;
     }
 
     /**
@@ -135,13 +132,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $categoria
      *
-     * @return  self
      */ 
     public function setCategoria(int $categoria)
     {
         $this->categoria = $categoria;
-
-        return $this;
     }
 
     /**
@@ -149,13 +143,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $exento
      *
-     * @return  self
      */ 
     public function setExento(int $exento)
     {
         $this->exento = $exento;
-
-        return $this;
     }
 
     /**
@@ -163,13 +154,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $convenio
      *
-     * @return  self
      */ 
     public function setConvenio(int $convenio)
     {
         $this->convenio = $convenio;
-
-        return $this;
     }
 
     /**
@@ -177,13 +165,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $iva
      *
-     * @return  self
      */ 
     public function setIva(int $iva)
     {
         $this->iva = $iva;
-
-        return $this;
     }
 
     /**
@@ -191,13 +176,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $cbu
      *
-     * @return  self
      */ 
     public function setCbu(int $cbu)
     {
         $this->cbu = $cbu;
-
-        return $this;
     }
 
     /**
@@ -205,13 +187,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $razonSocial
      *
-     * @return  self
      */ 
     public function setRazonSocial(string $razonSocial)
     {
         $this->razonSocial = $razonSocial;
-
-        return $this;
     }
 
     /**
@@ -219,13 +198,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $iibb
      *
-     * @return  self
      */ 
     public function setIibb(string $iibb)
     {
         $this->iibb = $iibb;
-
-        return $this;
     }
 
     /**
@@ -233,12 +209,9 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $beneficiario
      *
-     * @return  self
      */ 
     public function setBeneficiario(string $beneficiario)
     {
         $this->beneficiario = $beneficiario;
-
-        return $this;
     }
 }

@@ -49,13 +49,10 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      *
      * @param  boolean  $esSalida
      *
-     * @return  self
      */ 
     public function setEsSalida($esSalida)
     {
         $this->es_salida = $esSalida;
-
-        return $this;
     }
 
     /**
@@ -63,13 +60,10 @@ class TipoComprobante extends \Uargflow\ModeloGenerico {
      *
      * @param  boolean  $esEntrada
      *
-     * @return  self
      */ 
     public function setEsEntrada($esEntrada)
     {
         $this->es_entrada = $esEntrada;
-
-        return $this;
     }
     
 }

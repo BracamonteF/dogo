@@ -61,13 +61,10 @@ class DestinoAgente extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $destino
      *
-     * @return  self
      */ 
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
-
-        return $this;
     }
 
     /**
@@ -75,13 +72,10 @@ class DestinoAgente extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $documento
      *
-     * @return  self
      */ 
     public function setDocumento(int $documento)
     {
         $this->documento = $documento;
-
-        return $this;
     }
 
     /**
@@ -89,13 +83,10 @@ class DestinoAgente extends \Uargflow\ModeloGenerico {
      *
      * @param  string  $nombre
      *
-     * @return  self
      */ 
     public function setNombre(string $nombre)
     {
         $this->nombre = $nombre;
-
-        return $this;
     }
     
 }

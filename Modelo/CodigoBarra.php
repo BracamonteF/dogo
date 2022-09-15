@@ -45,13 +45,10 @@ class CodigoBarra extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $articulo
      *
-     * @return  self
      */ 
     public function setArticulo(int $articulo)
     {
         $this->articulo = $articulo;
-
-        return $this;
     }
 
     /**
@@ -59,12 +56,9 @@ class CodigoBarra extends \Uargflow\ModeloGenerico {
      *
      * @param  int  $numero
      *
-     * @return  self
      */ 
     public function setNumero(int $numero)
     {
         $this->numero = $numero;
-
-        return $this;
     }
 }

@@ -119,13 +119,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  int  $movimiento
      *
-     * @return  self
      */ 
     public function setMovimiento(int $movimiento)
     {
         $this->movimiento = $movimiento;
-
-        return $this;
     }
 
     /**
@@ -133,13 +130,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  int  $areaSolicita
      *
-     * @return  self
      */ 
     public function setAreaSolicita(int $areaSolicita)
     {
         $this->areaSolicita = $areaSolicita;
-
-        return $this;
     }
 
     /**
@@ -147,13 +141,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  int  $distritoRecepcion
      *
-     * @return  self
      */ 
     public function setDistritoRecepcion(int $distritoRecepcion)
     {
         $this->distritoRecepcion = $distritoRecepcion;
-
-        return $this;
     }
 
     /**
@@ -161,27 +152,21 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  int  $proveedor
      *
-     * @return  self
      */ 
     public function setProveedor(int $proveedor)
     {
         $this->proveedor = $proveedor;
-
-        return $this;
     }
 
     /**
      * Set the value of numeroOrdenCompra
      *
      * @param  int  $numeroOrdenCompra
-     *
-     * @return  self
+     * 
      */ 
     public function setNumeroOrdenCompra(int $numeroOrdenCompra)
     {
         $this->numeroOrdenCompra = $numeroOrdenCompra;
-
-        return $this;
     }
 
     /**
@@ -189,13 +174,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  int  $anioOrdenCompra
      *
-     * @return  self
      */ 
     public function setAnioOrdenCompra(int $anioOrdenCompra)
     {
         $this->anioOrdenCompra = $anioOrdenCompra;
-
-        return $this;
     }
 
     /**
@@ -203,13 +185,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  string  $autorizacionIngreso
      *
-     * @return  self
      */ 
     public function setAutorizacionIngreso(string $autorizacionIngreso)
     {
         $this->autorizacionIngreso = $autorizacionIngreso;
-
-        return $this;
     }
 
     /**
@@ -217,13 +196,10 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @param  double  $totalComprobante
      *
-     * @return  self
      */ 
-    public function setTotalComprobante(double $totalComprobante)
+    public function setTotalComprobante($totalComprobante)
     {
         $this->totalComprobante = $totalComprobante;
-
-        return $this;
     }
     
 }
