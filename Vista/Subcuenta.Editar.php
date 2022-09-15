@@ -7,28 +7,36 @@ $Mapper = new \Mappers\Subcuenta();
 $ObjetoCreado = new \Modelo\Subcuenta($Mapper->findById($_GET['id']));
 ?>
 <html>
-    <head>
-        <?php include_once '../lib/includesCss.php'; ?>
-        <?php include_once '../lib/includesJs.php'; ?>
-        <title><?= Constantes::NOMBRE_SISTEMA; ?> - Inicio</title>
-    </head>
-    <body>
-        <?php include_once '../gui/navbar.php'; ?>
 
-        <div class="container-fluid">
-            <div class="card">
-                <div class="card-header">
+<head>
+
+    <?php include_once '../lib/includesCss.php'; ?>
+    <?php include_once '../lib/includesJs.php'; ?>
+    <?php include_once '../lib/Constantes.Class.php'; ?>
+
+    <?php include_once 'GuiABM.ScriptAutocpmplete.php'; ?>
+    
+    <title><?= Constantes::NOMBRE_SISTEMA; ?> - Inicio</title>
+</head>
+
+<body>
+    <?php include_once '../gui/navbar.php'; ?>
+
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header">
                 <h5 class="card-title">
                     <i class="oi oi-pencil"> </i> Editar Subcuenta
                 </h5>
-                </div>
-                <div class="card-body">
-                    <form action="Subcuenta.Editar.Procesar.php" method="post">
-                            <?php include_once 'Subcuenta.Formulario.php'; ?>
-                    </form>
-                </div>
-            </div>   
+            </div>
+            <div class="card-body">
+                <form action="Subcuenta.Editar.Procesar.php" method="post">
+                    <?php include_once 'Subcuenta.Formulario.php'; ?>
+                </form>
+            </div>
         </div>
-        <?php include_once '../gui/footer.php'; ?>
-    </body>
+    </div>
+    <?php include_once '../gui/footer.php'; ?>
+</body>
+
 </html>
