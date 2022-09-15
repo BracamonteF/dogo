@@ -1,0 +1,63 @@
+/* VERSIONES DE ABM AGVP */
+1. Base : ABM Clásico
+Visión  : Establecer marco de trabajo. Premisas: Patrón Data Mapper. Esquema Modelo - Vista. Estándares de codificación PSR. Diseño responsivo (uso de Bootstrap). Código abierto. Orientado a Objetos.
+Novedad en Documentación : Diagrama de actividades con Formulario
+TABLA LISTAR
+AGREGAR - AGREGAR PROCESAR
+EDITAR - EDITAR PROCESAR
+ELIMINAR - ELIMINAR PROCESAR
+
+
+2. Base : Datatables.
+Visión  : mejorar la experiencia del usuario y el acceso a los datos mediante un componente dinámico con búsqueda, ordenamiento y paginación de resultados. 
+
+Esta versión es una obra derivada del producto software ... y está relacionada con la característica de calidad externa del producto software Usabilidad, según las definiciones de la norma ISO 25010:2011 - System and software quality models.
+
+
+3. Modal FULL : Borrado con Modal - 1 para cada item del BUCLE / Colección
+Visión : mejorar la navegación / usabilidad del sistema.
+Novedad en Documentación : Diagrama de actividades con Formulario
+ELIMINAR - ELIMINAR PROCESAR pasa A MODAL DE CONFIRMACIÓN - ELIMINAR PROCESAR 
+
+
+4. Modal Dinámico : Se crea 1 solo Modal y se actualiza el id del Elemento a eliminar como un parámetro JavaScript / JQeury
+Visión : mejorar la performance (evitar la carga excesiva / repetida de una misma función / componente)
+ELIMINAR - ELIMINAR PROCESAR pasa A MODAL DE CONFIRMACIÓN - ELIMINAR PROCESAR 
+
+
+5. PRG Individual (PRG-I)
+Visión : Mejorar la integridad / confiabilidad del sistema, evitando que el usuario ingrese dos veces un determinado elemento.
+AGREGAR - AGREGAR.PROCESAR pasa a AGREGAR - AGREGAR.PROCESAR - PRG
+Novedad en Documentación : Diagrama de actividades con Formulario
+
+
+6. PRG Genérico (PRG-G)
+Visión : Mejorar la Mantenibilidad / Reusabilidad / Modularidad del sistema, evitando que se haga un PRG para cada futuro Elemento.
+AGREGAR - AGREGAR.PROCESAR pasa a AGREGAR - AGREGAR.PROCESAR - PRG
+Pendiente : Incorporar en la rama DOS CASOS DE USO de tipo AGREGAR.
+
+
+7. Formulario Dinámicos Incrustados (FDI)
+Visión : Mejorar la Reusabilidad mediante la implementación de un único formulario para los casos AGREGAR y EDITAR
+Novedad en Documentación : Diagrama de actividades con Formulario
+
+
+8. ComboBox (JQuery Autocomplete)
+Visión : mejorar la recuperación de datos anidados o preseleccionados mediante un sistema de sugerencias de búsqueda.
+Implementación: Caso CUENTA / SUBCUENTA.
+
+
+9. URL Check de Delete 
+Evita que el usuario intente eliminar un dato directamente por URL, obliga a que venga desde el Panel de Control.
+
+
+10. URL Check general de parámetros GET/POST.
+Averigua que el usuario esté pasando datos de formulario y/o el id de cada elemento vía URL.
+Eso puede acompañar verificación de página anterior.
+
+
+11. Export XLS - Buttons
+
+
+12. Export PDF - Buttons
+/* VERSIONES DE ABM AGVP */
