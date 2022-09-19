@@ -61,3 +61,7 @@ Eso puede acompañar verificación de página anterior.
 
 12. Export PDF - Buttons
 /* VERSIONES DE ABM AGVP */
+
+
+PDF compatibilidad 
+XML Interoperavilidad
