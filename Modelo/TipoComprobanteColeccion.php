@@ -1,6 +1,6 @@
 <?php 
 namespace Modelo;
-class TipoComprobanteColeccion extends ColeccionGenerica {
+class TipoComprobanteColeccion extends \Uargflow\ColeccionGenerica {
     
     public function __construct($array) {
         parent::__construct($array, TipoComprobante::class);

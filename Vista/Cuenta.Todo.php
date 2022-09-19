@@ -45,7 +45,7 @@ $Coleccion = new \Modelo\CuentaColeccion($ArrayFindAll);
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
                     <thead>
                         <tr class="table-info">
-                            <th>Descripci&oacute;n</th>
+                            <th class="exporta">Descripci&oacute;n</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>
                     </thead>

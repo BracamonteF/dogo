@@ -13,6 +13,9 @@ $(document).ready(function () {
             {
                 extend: 'excel',
                 text: 'Exportar a Excel (Alt+X)',
+                exportOptions: {
+                    columns: ".exporta"
+                },
                 key: {
                     key: 'x',
                     altKey: true
