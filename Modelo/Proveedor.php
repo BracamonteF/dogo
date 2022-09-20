@@ -43,7 +43,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      */ 
     public function getCuitCuil()
     {
-        return $this->cuitCuil;
+        return $this->cuit_cuil;
     }
 
     /**
@@ -103,7 +103,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      */ 
     public function getRazonSocial()
     {
-        return $this->razonSocial;
+        return $this->razon_social;
     }
 
     /**
@@ -134,7 +134,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      */ 
     public function setCuitCuil(int $cuitCuil)
     {
-        $this->cuitCuil = $cuitCuil;
+        $this->cuit_cuil = $cuitCuil;
     }
 
     /**
@@ -200,7 +200,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      */ 
     public function setRazonSocial(string $razonSocial)
     {
-        $this->razonSocial = $razonSocial;
+        $this->razon_social = $razonSocial;
     }
 
     /**

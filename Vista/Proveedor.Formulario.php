@@ -3,26 +3,28 @@
     <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
     <div class="form-group col-md-6">
         <label for="cuit_cuil">CUIT/CUIL</label>
-        <input type="text" name="cuit_cuil" class="form-control" id="cuit_cuil" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCuitCuil() : null; ?>" required>
+        <input type="number" name="cuit_cuil" class="form-control" id="cuit_cuil" aria-describedby="cuitHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCuitCuil() : null; ?>" required>
+        <small id="cuitHelp" class="form-text text-muted">Ingrese solo n&uacute;meros sin puntos ni separadores.</small>
+
     </div>
     <div class="form-group col-md-6">
         <label for="razon_social">Raz&oacute;n Social</label>
-        <input type="text" name="razon_social" class="form-control" id="razon_social" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getRazonSocial() : null; ?>" required>
+        <input type="text" name="razon_social" class="form-control" id="razon_social" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getRazonSocial()) : null; ?>" required>
     </div>
 </div>
 <div class="form-row">
     <div class="form-group col-md-6">
         <label for="iibb">Ingresos Brutos</label>
-        <input type="text" name="iibb" class="form-control" id="iibb" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getIibb() : null; ?>" required>
+        <input type="text" name="iibb" class="form-control" id="iibb" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getIibb()) : null; ?>" required>
     </div>
     <div class="form-group col-md-6">
-        <label for="cbu">CBU</label>
-        <input type="text" name="cbu" class="form-control" id="cbu" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCbu() : null; ?>" required>
+        <label for="cbu">CBU o Alias</label>
+        <input type="text" name="cbu" class="form-control" id="cbu" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getCbu()) : null; ?>" required>
     </div>
 </div>
 <div class="form-group">
     <label for="beneficiario">Beneficiario</label>
-    <input type="text" name="beneficiario" class="form-control" id="beneficiario" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getBeneficiario() : null; ?>" required>
+    <input type="text" name="beneficiario" class="form-control" id="beneficiario" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getBeneficiario()) : null; ?>" required>
 </div>
 <div class="form-group">
     <div class="form-control" style="border: 0cm;">

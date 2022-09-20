@@ -34,9 +34,6 @@ class Proveedor extends \Uargflow\BDMapper implements \Uargflow\MapperInterface 
      * @return Int 
      */
     public function insert($Objeto) {
-        
-        var_dump($Objeto);
-        die;
                
         $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, " 
@@ -59,8 +56,30 @@ class Proveedor extends \Uargflow\BDMapper implements \Uargflow\MapperInterface 
         return $this->bdconexion->insert_id;
     }
 
+     /**
+     * @param \modelo\Proveedor $Objeto
+     */
     public function update($Objeto) {
-        ;
+
+        $this->query = "UPDATE {$this->nombreTabla} "
+            . "SET cuit_cuil = {$this->bdconexion->escape_string($Objeto->getCuitCuil())} , "
+            . "razon_social = '{$this->bdconexion->escape_string($Objeto->getRazonSocial())}', "
+            . "categoria = " . (int)($Objeto->getCategoria()) . ", "
+            . "exento = " . (int)($Objeto->getExento()) . ", "
+            . "convenio = " . (int)($Objeto->getConvenio()) . ", "
+            . "iva = " . (int)($Objeto->getIva()) . ", "
+            . "iibb = '{$this->bdconexion->escape_string($Objeto->getIibb())}', "
+            . "cbu = {$this->bdconexion->escape_string($Objeto->getCbu())} , "
+            . "beneficiario = '{$this->bdconexion->escape_string($Objeto->getBeneficiario())}' "
+            . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return true;
     }
 
 }

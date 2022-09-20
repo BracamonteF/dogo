@@ -39,7 +39,7 @@ $Coleccion = new \Modelo\ProveedorColeccion($ArrayFindAll);
                 </p>
 
                 <script>
-                    var columnasSinSort = [3];
+                    var columnasSinSort = [4];
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
@@ -48,6 +48,7 @@ $Coleccion = new \Modelo\ProveedorColeccion($ArrayFindAll);
                             <th class="exporta">Raz&oacute;n Social</th>
                             <th class="exporta">CUIT/CUIL</th>
                             <th class="exporta">CBU</th>
+                            <th class="exporta" style="display: none;">Beneficiario</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>
                     </thead>
@@ -56,15 +57,10 @@ $Coleccion = new \Modelo\ProveedorColeccion($ArrayFindAll);
                             <tr>
 
 
-                                <td>
-                                    <?= $Item->getRazonSocial(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getCuitCuil(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getCbu(); ?>
-                                </td>
+                                <td><?= $Item->getRazonSocial(); ?></td>
+                                <td><?= $Item->getCuitCuil(); ?></td>
+                                <td><?= $Item->getCbu(); ?></td>
+                                <td style="display: none;"><?= $Item->getBeneficiario(); ?></td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-primary" href="Proveedor.Ver.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-magnifying-glass"> </i> Ver</a>
                                     <a name="" id="" class="btn btn-outline-warning" href="Proveedor.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
