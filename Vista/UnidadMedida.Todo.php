@@ -1,5 +1,4 @@
 <?php
-
 include_once '../vendor/autoload.php';
 
 $Mapper = new \Mappers\UnidadMedida();
@@ -105,5 +104,4 @@ $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
     </div>
     <?php include_once "../gui/footer.php"; ?>
 </body>
-
 </html>
