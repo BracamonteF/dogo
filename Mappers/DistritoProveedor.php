@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase Contacto
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Contacto extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class DistritoProveedor extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "distrito_proveedor";
@@ -28,7 +28,7 @@ class Contacto extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
 
     /**
      * 
-     * @param \Modelo\Contacto $Objeto
+     * @param \Modelo\DistritoProveedor $Objeto
      * @return Int 
      */
     public function insert($Objeto) {
