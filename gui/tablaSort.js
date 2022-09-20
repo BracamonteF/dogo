@@ -24,6 +24,9 @@ $(document).ready(function () {
             {
                 extend: 'print',
                 text: 'Imprimir (Alt+P)',
+                exportOptions: {
+                    columns: ".exporta"
+                },
                 key: {
                     key: 'p',
                     altKey: true
@@ -31,8 +34,11 @@ $(document).ready(function () {
             },
             {
                 extend: 'pdf',
-                text: 'Exportar a PDF'
-            },
+                text: 'Exportar a PDF',
+                exportOptions: {
+                    columns: ".exporta"
+                }
+            }/*,
             {
                 extend: 'copy',
                 text: 'Copiar en Portapeles (Alt+C)',
@@ -40,7 +46,7 @@ $(document).ready(function () {
                     key: 'c',
                     altKey: true
                 }
-            }
+            }*/
 
         ],
         "language": {

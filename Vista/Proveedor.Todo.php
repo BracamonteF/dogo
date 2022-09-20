@@ -48,7 +48,7 @@ $Coleccion = new \Modelo\ProveedorColeccion($ArrayFindAll);
                             <th class="exporta">Raz&oacute;n Social</th>
                             <th class="exporta">CUIT/CUIL</th>
                             <th class="exporta">CBU</th>
-                            <th class="exporta" style="display: none;">Beneficiario</th>
+                            <th class="exporta exporta-oculto">Beneficiario</th>
                             <th style="width: 20%;">Opciones</th>
                         </tr>
                     </thead>
