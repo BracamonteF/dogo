@@ -1,0 +1,47 @@
+<input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
+<div class="form-row">
+    <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
+    <div class="form-group col-md-6">
+        <label for="cuit_cuil">CUIT/CUIL</label>
+        <input type="text" name="cuit_cuil" class="form-control" id="cuit_cuil" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCuitCuil() : null; ?>" required>
+    </div>
+    <div class="form-group col-md-6">
+        <label for="razon_social">Raz&oacute;n Social</label>
+        <input type="text" name="razon_social" class="form-control" id="razon_social" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getRazonSocial() : null; ?>" required>
+    </div>
+</div>
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="iibb">Ingresos Brutos</label>
+        <input type="text" name="iibb" class="form-control" id="iibb" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getIibb() : null; ?>" required>
+    </div>
+    <div class="form-group col-md-6">
+        <label for="cbu">CBU</label>
+        <input type="text" name="cbu" class="form-control" id="cbu" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCbu() : null; ?>" required>
+    </div>
+</div>
+<div class="form-group">
+    <label for="beneficiario">Beneficiario</label>
+    <input type="text" name="beneficiario" class="form-control" id="beneficiario" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getBeneficiario() : null; ?>" required>
+</div>
+<div class="form-group">
+    <div class="form-control" style="border: 0cm;">
+        <input type="checkbox" name="categoria" id="categoria" <?php if (isset($ObjetoCreado)) echo $ObjetoCreado->getCategoria() ? "checked" : "" ?>>
+        <label for="categoria">Categor&iacute;a</label>
+    </div>
+    <div class="form-control" style="border: 0cm; padding-top: 0cm;">
+        <input type="checkbox" name="exento" id="exento" <?php if (isset($ObjetoCreado)) echo ($ObjetoCreado->getExento()) ? "checked" : "" ?>>
+        <label for="exento">Exento</label>
+    </div>
+    <div class="form-control" style="border: 0cm;">
+        <input type="checkbox" name="convenio" id="convenio" <?php if (isset($ObjetoCreado)) echo $ObjetoCreado->getConvenio() ? "checked" : "" ?>>
+        <label for="convenio">Convenio</label>
+    </div>
+    <div class="form-control" style="border: 0cm; padding-top: 0cm;">
+        <input type="checkbox" name="iva" id="iva" <?php if (isset($ObjetoCreado)) echo ($ObjetoCreado->getIva()) ? "checked" : "" ?>>
+        <label for="iva">IVA</label>
+    </div>
+</div>
+
+<input type="submit" class="btn btn-success" value="Confirmar" />
+<a href="Proveedor.Todo.php" class="btn btn-outline-danger"><i class="oi oi-account-logout"> </i> Cancelar </a>

@@ -27,23 +27,28 @@ class Proveedor extends \Uargflow\BDMapper implements \Uargflow\MapperInterface 
     }
 
     /**
+     * @see CAST (int)((bool) Elmento) 
+     * Valida los elementos checkbox como booleanos, y los convierte a 0 o 1.
      * 
      * @param \Modelo\Proveedor $Objeto
      * @return Int 
      */
     public function insert($Objeto) {
         
+        var_dump($Objeto);
+        die;
+               
         $this->query = "INSERT INTO {$this->nombreTabla} "
-                . "VALUES (NULL, '" 
-                . $this->bdconexion->escape_string($Objeto->getCuitCuil()) 
-                . $this->bdconexion->escape_string($Objeto->getRazonSocial()) 
-                . $this->bdconexion->escape_string($Objeto->getCategoria()) 
-                . $this->bdconexion->escape_string($Objeto->getExento())
-                . $this->bdconexion->escape_string($Objeto->getConvenio())
-                . $this->bdconexion->escape_string($Objeto->getIva())
-                . $this->bdconexion->escape_string($Objeto->getIibb())
-                . $this->bdconexion->escape_string($Objeto->getCbu())
-                . $this->bdconexion->escape_string($Objeto->getBeneficiario()) . "')";
+                . "VALUES (NULL, " 
+                . $this->bdconexion->escape_string($Objeto->getCuitCuil()) . ", "
+                . "'{$this->bdconexion->escape_string($Objeto->getRazonSocial())}', "
+                . (int)($Objeto->getCategoria()) . ", " 
+                . (int)($Objeto->getExento()) . ", "
+                . (int)($Objeto->getConvenio()) . ", "
+                . (int)($Objeto->getIva()) . ", "
+                . "'{$this->bdconexion->escape_string($Objeto->getIibb())}', "
+                . $this->bdconexion->escape_string($Objeto->getCbu()) . ", "
+                . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}')";
 
         try {
             $this->ejecutarQuery();

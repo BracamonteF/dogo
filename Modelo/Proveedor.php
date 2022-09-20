@@ -13,17 +13,27 @@ class Proveedor extends \Uargflow\ModeloGenerico {
      *
      * @var int
      */
-    private $cuitCuil, $categoria, $exento, $convenio, $iva, $cbu;
+    protected $cuit_cuil, $cbu;
 
     /**
      *
      * @var string
      */
-    private $razonSocial, $iibb, $beneficiario;
+    protected $razon_social, $iibb, $beneficiario;
+
+    /**
+     *
+     * @var boolean
+     */
+    protected $categoria = false, $exento = false, $convenio = false, $iva = false;
 
     function __construct($arrayDatos) {
 
         parent::mapeoAtributosArray($arrayDatos);
+        $this->categoria = (bool) $this->categoria;
+        $this->exento = (bool) $this->exento;
+        $this->convenio = (bool) $this->convenio;
+        $this->iva = (bool) $this->iva;
     }
 
     /**
@@ -39,7 +49,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of categoria
      *
-     * @return  int
+     * @return  boolean
      */ 
     public function getCategoria()
     {
@@ -49,7 +59,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of exento
      *
-     * @return  int
+     * @return  boolean
      */ 
     public function getExento()
     {
@@ -59,7 +69,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of convenio
      *
-     * @return  int
+     * @return  boolean
      */ 
     public function getConvenio()
     {
@@ -69,7 +79,7 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of iva
      *
-     * @return  int
+     * @return  boolean
      */ 
     public function getIva()
     {
@@ -130,10 +140,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of categoria
      *
-     * @param  int  $categoria
+     * @param  boolean  $categoria
      *
      */ 
-    public function setCategoria(int $categoria)
+    public function setCategoria($categoria)
     {
         $this->categoria = $categoria;
     }
@@ -141,10 +151,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of exento
      *
-     * @param  int  $exento
+     * @param  boolean  $exento
      *
      */ 
-    public function setExento(int $exento)
+    public function setExento($exento)
     {
         $this->exento = $exento;
     }
@@ -152,10 +162,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of convenio
      *
-     * @param  int  $convenio
+     * @param  boolean  $convenio
      *
      */ 
-    public function setConvenio(int $convenio)
+    public function setConvenio($convenio)
     {
         $this->convenio = $convenio;
     }
@@ -163,10 +173,10 @@ class Proveedor extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of iva
      *
-     * @param  int  $iva
+     * @param  boolean  $iva
      *
      */ 
-    public function setIva(int $iva)
+    public function setIva($iva)
     {
         $this->iva = $iva;
     }
