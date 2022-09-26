@@ -13,23 +13,51 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @var int
      */
-    private $cuenta, $subcuenta, $unidadMedida, $fechaAlta;
+    protected $fk_cuenta, $fk_subcuenta, $fk_unidad_medida;
+
+
+    /**
+     *
+     * @var boolean
+     */
+    protected $numerado = false, $resumen = false;
+
+
+    /**
+     *
+     * @var Cuenta;
+     */
+    protected $cuenta;
+
+    /**
+     *
+     * @var Subcuenta;
+     */
+    protected $subcuenta;
+
+    /**
+     *
+     * @var UnidadMedida;
+     */
+    protected $unidadMedida;
 
     /**
      *
      * @var string
      */
-    private $numerado, $resumen, $ubicacion;
+    protected $ubicacion, $fechaAlta;
 
     function __construct($arrayDatos) {
 
         parent::mapeoAtributosArray($arrayDatos);
+        $this->numerado = (bool) $this->numerado;
+        $this->resumen = (bool) $this->resumen;
     }
 
     /**
      * Get the value of cuenta
      *
-     * @return  int
+     * @return  Cuenta
      */ 
     public function getCuenta()
     {
@@ -39,7 +67,7 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of subcuenta
      *
-     * @return  int
+     * @return  Subcuenta
      */ 
     public function getSubcuenta()
     {
@@ -49,7 +77,7 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of unidadMedida
      *
-     * @return  int
+     * @return  UnidadMedida
      */ 
     public function getUnidadMedida()
     {
@@ -69,7 +97,7 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of numerado
      *
-     * @return  string
+     * @return  boolean
      */ 
     public function getNumerado()
     {
@@ -79,7 +107,7 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Get the value of resumen
      *
-     * @return  string
+     * @return  boolean
      */ 
     public function getResumen()
     {
@@ -97,12 +125,42 @@ class Articulo extends \Uargflow\ModeloGenerico {
     }
 
     /**
+     * Get the value of fk_cuenta
+     *
+     * @return  int
+     */ 
+    public function getFk_cuenta()
+    {
+        return $this->fk_cuenta;
+    }
+
+    /**
+     * Get the value of fk_subcuenta
+     *
+     * @return  int
+     */ 
+    public function getFk_subcuenta()
+    {
+        return $this->fk_subcuenta;
+    }
+    
+    /**
+     * Get the value of fk_unidadMedida
+     *
+     * @return  int
+     */ 
+    public function getFk_unidadMedida()
+    {
+        return $this->fk_unidad_medida;
+    }
+
+    /**
      * Set the value of cuenta
      *
-     * @param  int  $cuenta
+     * @param  Cuenta  $cuenta
      *
      */ 
-    public function setCuenta(int $cuenta)
+    public function setCuenta($cuenta)
     {
         $this->cuenta = $cuenta;
     }
@@ -110,10 +168,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of subcuenta
      *
-     * @param  int  $subcuenta
+     * @param  Subcuenta  $subcuenta
      *
      */ 
-    public function setSubcuenta(int $subcuenta)
+    public function setSubcuenta($subcuenta)
     {
         $this->subcuenta = $subcuenta;
     }
@@ -121,10 +179,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of unidadMedida
      *
-     * @param  int  $unidadMedida
+     * @param  UnidadMedida  $unidadMedida
      *
      */ 
-    public function setUnidadMedida(int $unidadMedida)
+    public function setUnidadMedida($unidadMedida)
     {
         $this->unidadMedida = $unidadMedida;
     }
@@ -132,10 +190,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of fechaAlta
      *
-     * @param  int  $fechaAlta
+     * @param  string                                                                                                                                                                                                                                                                                             $fechaAlta
      *
      */ 
-    public function setFechaAlta(int $fechaAlta)
+    public function setFechaAlta($fechaAlta)
     {
         $this->fechaAlta = $fechaAlta;
     }
@@ -143,10 +201,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of numerado
      *
-     * @param  string  $numerado
+     * @param  boolean  $numerado
      * 
      */ 
-    public function setNumerado(string $numerado)
+    public function setNumerado($numerado)
     {
         $this->numerado = $numerado;
     }
@@ -154,10 +212,10 @@ class Articulo extends \Uargflow\ModeloGenerico {
     /**
      * Set the value of resumen
      *
-     * @param  string  $resumen
+     * @param  boolean  $resumen
      *
      */ 
-    public function setResumen(string $resumen)
+    public function setResumen($resumen)
     {
         $this->resumen = $resumen;
     }
@@ -171,5 +229,38 @@ class Articulo extends \Uargflow\ModeloGenerico {
     public function setUbicacion(string $ubicacion)
     {
         $this->ubicacion = $ubicacion;
+    }
+
+    /**
+     * Set the value of fk_cuenta
+     *
+     * @param  int  $fk_cuenta
+     *
+     */ 
+    public function setFk_cuenta(int $fk_cuenta)
+    {
+        $this->fk_cuenta = $fk_cuenta;
+    }
+
+    /**
+     * Set the value of fk_subcuenta
+     *
+     * @param  int  $fk_subcuenta
+     *
+     */ 
+    public function setFk_subcuenta(int $fk_subcuenta)
+    {
+        $this->fk_subcuenta = $fk_subcuenta;
+    }
+
+    /**
+     * Set the value of fk_unidadMedida
+     *
+     * @param  int  $fk_unidadMedida
+     *
+     */ 
+    public function setFk_unidadMedida(int $fk_unidadMedida)
+    {
+        $this->fk_unidadMedida = $fk_unidadMedida;
     }
 }

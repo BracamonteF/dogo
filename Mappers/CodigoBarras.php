@@ -3,10 +3,10 @@
 namespace Mappers;
 
 /**
- * Mapper de la clase CodigoBarra
+ * Mapper de la clase CodigoBarras
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class CodigoBarra extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class CodigoBarras extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "articulo_barras";
@@ -28,7 +28,7 @@ class CodigoBarra extends \Uargflow\BDMapper implements \Uargflow\MapperInterfac
 
     /**
      * 
-     * @param \Modelo\CodigoBarra $Objeto
+     * @param \Modelo\CodigoBarras $Objeto
      * @return Int 
      */
     public function insert($Objeto) {

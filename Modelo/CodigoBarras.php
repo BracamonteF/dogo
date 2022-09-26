@@ -3,11 +3,11 @@
 namespace Modelo;
 
 /**
- * Description of CodigoBarra
+ * Description of CodigoBarras
  *
  * @author usuario
  */
-class CodigoBarra extends \Uargflow\ModeloGenerico {
+class CodigoBarras extends \Uargflow\ModeloGenerico {
 
     /**
      *

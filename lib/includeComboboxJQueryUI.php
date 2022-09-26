@@ -19,7 +19,7 @@
                         value = selected.val() ? selected.text() : "";
 
                     // this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").addClass("form-control").autocomplete({
-                    this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").addClass("custom-combobox-input ui-widget ui-widget-content ui-state-default ui-corner-left").autocomplete({
+                    this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").attr("required","").addClass("custom-combobox-input ui-widget ui-widget-content ui-state-default ui-corner-left").autocomplete({
                         delay: 0,
                         minLength: 0,
                         source: this._source.bind(this),
@@ -146,5 +146,18 @@
         $("#toggle").on("click", function() {
             $("#combobox").toggle();
         });
-    });
+
+        $("#combobox2").combobox();
+
+        $("#toggle").on("click", function() {
+            $("#combobox2").toggle();
+        });
+
+        $("#combobox3").combobox();
+
+        $("#toggle").on("click", function() {
+            $("#combobox3").toggle();
+        });
+   
+   });
 </script>

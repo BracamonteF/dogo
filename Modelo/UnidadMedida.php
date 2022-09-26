@@ -15,6 +15,9 @@ class UnidadMedida extends \Uargflow\ModeloGenerico {
         parent::mapeoAtributosArray($arrayDatos);
     }
 
-
+    function __toString()
+    {
+        return $this->descripcion;
+    }
     
 }
