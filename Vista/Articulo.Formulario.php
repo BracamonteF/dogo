@@ -1,11 +1,7 @@
 <?php
-$MapperCuenta = new \Mappers\Cuenta();
-$ArrayFindAllCuenta = $MapperCuenta->findAll();
-$ColeccionCuenta = new \Modelo\CuentaColeccion($ArrayFindAllCuenta);
-
-$MapperSubcuenta = new \Mappers\Subcuenta();
-$ArrayFindAllSubcuenta = $MapperSubcuenta->findAll();
-$ColeccionSubcuenta = new \Modelo\SubcuentaColeccion($ArrayFindAllSubcuenta);
+$MapperNomenclador = new \Mappers\Nomenclador();
+$ArrayFindAllNomenclador = $MapperNomenclador->findAll();
+$ColeccionNomenclador = new \Modelo\NomencladorColeccion($ArrayFindAllNomenclador);
 
 $MapperUnidadMedida = new \Mappers\UnidadMedida();
 $ArrayFindAllUnidadMedida = $MapperUnidadMedida->findAll();
@@ -28,24 +24,13 @@ $ColeccionUnidadMedida = new \Modelo\UnidadMedidaColeccion($ArrayFindAllUnidadMe
     </div>
 </div>
 <div class="form-row">
-    <div class="form-group col-md-6">
-        <label for="combobox">Cuenta</label>
+    <div class="form-group col-md-12">
+        <label for="combobox">Nomenclador</label>
         <div class="ui-widget">
-            <select id="combobox" name="fk_cuenta" class="form-control" aria-describedby="emailHelp" required>
+            <select id="combobox" name="fk_nomenclador" class="form-control" aria-describedby="emailHelp" required>
                 <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
-                <?php foreach ($ColeccionCuenta->getColeccion() as $ItemCuenta) { ?>
-                    <option value="<?= $ItemCuenta->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_cuenta() == $ItemCuenta->getId())) echo "selected"; ?>><?= $ItemCuenta; ?></option>
-                <?php } ?>
-            </select>
-        </div>
-    </div>
-    <div class="form-group col-md-6">
-        <label for="combobox">Subcuenta</label>
-        <div class="ui-widget">
-            <select id="combobox2" name="fk_subcuenta" class="form-control" aria-describedby="emailHelp" required>
-                <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
-                <?php foreach ($ColeccionSubcuenta->getColeccion() as $ItemSubcuenta) { ?>
-                    <option value="<?= $ItemSubcuenta->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_subcuenta() == $ItemSubcuenta->getId())) echo "selected"; ?>><?= $ItemSubcuenta; ?></option>
+                <?php foreach ($ColeccionNomenclador->getColeccion() as $ItemNomenclador) { ?>
+                    <option value="<?= $ItemNomenclador->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_nomenclador() == $ItemNomenclador->getId())) echo "selected"; ?>><?= $ItemNomenclador; ?></option>
                 <?php } ?>
             </select>
         </div>

@@ -29,8 +29,7 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `articulo` (
   `id` int(11) NOT NULL,
-  `fk_cuenta` int(11) NOT NULL,
-  `fk_subcuenta` int(11) NOT NULL,
+  `fk_nomenclador` int(11) NOT NULL,
   `fk_unidad_medida` int(11) NOT NULL,
   `descripcion` varchar(250) NOT NULL,
   `numerado` char(1) NOT NULL,
@@ -50,28 +49,6 @@ CREATE TABLE `articulo_barras` (
   `fk_articulo` int(11) NOT NULL,
   `numero` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `cuenta`
---
-
-CREATE TABLE `cuenta` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Volcado de datos para la tabla `cuenta`
---
-
-INSERT INTO `cuenta` (`id`, `descripcion`) VALUES
-(9, 'Consumibles'),
-(10, 'Repuestos'),
-(13, 'Uso Precario'),
-(14, 'Varios'),
-(15, 'Sustancias Toxicas');
 
 -- --------------------------------------------------------
 
@@ -256,29 +233,6 @@ CREATE TABLE `proveedor` (
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `subcuenta`
---
-
-CREATE TABLE `subcuenta` (
-  `id` int(11) NOT NULL,
-  `fk_cuenta` int(11) NOT NULL,
-  `descripcion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Volcado de datos para la tabla `subcuenta`
---
-
-INSERT INTO `subcuenta` (`id`, `fk_cuenta`, `descripcion`) VALUES
-(11, 9, 'Utiles de escritorio'),
-(16, 9, 'Combustibles'),
-(17, 9, 'Aceites y Lubricantes'),
-(20, 10, 'Topadora John Deere 1050'),
-(21, 14, 'Otro distinto');
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `tipo_comprobante`
 --
 
@@ -321,8 +275,7 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 ALTER TABLE `articulo`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_ARTICULO_UNIDAD_MEDIDA` (`fk_unidad_medida`),
-  ADD KEY `fk_SUBCUENTA` (`fk_subcuenta`),
-  ADD KEY `fk_CUENTA` (`fk_cuenta`);
+  ADD KEY `fk_NOMENCLADOR` (`fk_nomenclador`);
 
 --
 -- Indices de la tabla `articulo_barras`
@@ -330,12 +283,6 @@ ALTER TABLE `articulo`
 ALTER TABLE `articulo_barras`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_BARRAS_ARTICULO` (`fk_articulo`);
-
---
--- Indices de la tabla `cuenta`
---
-ALTER TABLE `cuenta`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Indices de la tabla `destino`
@@ -434,13 +381,6 @@ ALTER TABLE `proveedor`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indices de la tabla `subcuenta`
---
-ALTER TABLE `subcuenta`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_SUBCUENTA_CUENTA` (`fk_cuenta`);
-
---
 -- Indices de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
@@ -467,12 +407,6 @@ ALTER TABLE `articulo`
 --
 ALTER TABLE `articulo_barras`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `cuenta`
---
-ALTER TABLE `cuenta`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT de la tabla `destino`
@@ -553,12 +487,6 @@ ALTER TABLE `proveedor`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de la tabla `subcuenta`
---
-ALTER TABLE `subcuenta`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
-
---
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
@@ -569,104 +497,6 @@ ALTER TABLE `tipo_comprobante`
 --
 ALTER TABLE `unidad_medida`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=173;
-
---
--- Restricciones para tablas volcadas
---
-
---
--- Filtros para la tabla `articulo`
---
-ALTER TABLE `articulo`
-  ADD CONSTRAINT `fk_ARTICULO_UNIDAD_MEDIDA` FOREIGN KEY (`fk_unidad_medida`) REFERENCES `unidad_medida` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_CUENTA` FOREIGN KEY (`fk_cuenta`) REFERENCES `subcuenta` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_SUBCUENTA` FOREIGN KEY (`fk_subcuenta`) REFERENCES `subcuenta` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `articulo_barras`
---
-ALTER TABLE `articulo_barras`
-  ADD CONSTRAINT `fk_BARRAS_ARTICULO` FOREIGN KEY (`fk_articulo`) REFERENCES `articulo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `destino_agente`
---
-ALTER TABLE `destino_agente`
-  ADD CONSTRAINT `fk_AGENTE_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `destino_area`
---
-ALTER TABLE `destino_area`
-  ADD CONSTRAINT `fk_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `destino_distrito`
---
-ALTER TABLE `destino_distrito`
-  ADD CONSTRAINT `fk_DISTRITO_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `destino_movil`
---
-ALTER TABLE `destino_movil`
-  ADD CONSTRAINT `fk_MOVIL_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `destino_obra`
---
-ALTER TABLE `destino_obra`
-  ADD CONSTRAINT `fk_OBRA_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `distrito_articulo`
---
-ALTER TABLE `distrito_articulo`
-  ADD CONSTRAINT `fk_ARTICULO_DISTRITO` FOREIGN KEY (`fk_distrito`) REFERENCES `destino_distrito` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_DISTRITO_ARTICULO` FOREIGN KEY (`fk_articulo`) REFERENCES `articulo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `distrito_proveedor`
---
-ALTER TABLE `distrito_proveedor`
-  ADD CONSTRAINT `fk_DISTRITO_PROVEEDOR` FOREIGN KEY (`fk_proveedor`) REFERENCES `proveedor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_PROVEEDOR_DISTRITO` FOREIGN KEY (`fk_distrito`) REFERENCES `destino_distrito` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `movimiento`
---
-ALTER TABLE `movimiento`
-  ADD CONSTRAINT `fk_TIPO_COMPROBANTE` FOREIGN KEY (`fk_tipo_comprobante`) REFERENCES `tipo_comprobante` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `movimiento_articulo`
---
-ALTER TABLE `movimiento_articulo`
-  ADD CONSTRAINT `fk_ARTICULO_MOVIMIENTO` FOREIGN KEY (`fk_movimiento`) REFERENCES `movimiento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_MOVIMIENTO_ARTICULO` FOREIGN KEY (`fk_articulo`) REFERENCES `articulo` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `movimiento_entrada`
---
-ALTER TABLE `movimiento_entrada`
-  ADD CONSTRAINT `fk_AREA_SOLICITA` FOREIGN KEY (`fk_area_solicita`) REFERENCES `destino_area` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_DISTRITO_RECEPCION` FOREIGN KEY (`fk_distrito_recepcion`) REFERENCES `destino_distrito` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_ENTRADA_MOVIMIENTO` FOREIGN KEY (`fk_movimiento`) REFERENCES `movimiento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_PROVEEDOR` FOREIGN KEY (`fk_proveedor`) REFERENCES `proveedor` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `movimiento_salida`
---
-ALTER TABLE `movimiento_salida`
-  ADD CONSTRAINT `fk_SALIDA_DESTINO` FOREIGN KEY (`fk_destino`) REFERENCES `destino` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_SALIDA_MOVIMIENTO` FOREIGN KEY (`fk_movimiento`) REFERENCES `movimiento` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `subcuenta`
---
-ALTER TABLE `subcuenta`
-  ADD CONSTRAINT `fk_SUBCUENTA_CUENTA` FOREIGN KEY (`fk_cuenta`) REFERENCES `cuenta` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

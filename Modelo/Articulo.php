@@ -13,7 +13,7 @@ class Articulo extends \Uargflow\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_cuenta, $fk_subcuenta, $fk_unidad_medida;
+    protected $fk_nomenclador, $fk_unidad_medida;
 
 
     /**
@@ -25,15 +25,9 @@ class Articulo extends \Uargflow\ModeloGenerico {
 
     /**
      *
-     * @var Cuenta;
+     * @var Nomenclador;
      */
-    protected $cuenta;
-
-    /**
-     *
-     * @var Subcuenta;
-     */
-    protected $subcuenta;
+    protected $nomenclador;
 
     /**
      *
@@ -55,23 +49,13 @@ class Articulo extends \Uargflow\ModeloGenerico {
     }
 
     /**
-     * Get the value of cuenta
+     * Get the value of nomenclador
      *
-     * @return  Cuenta
+     * @return  Nomenclador
      */ 
-    public function getCuenta()
+    public function getNomenclador()
     {
-        return $this->cuenta;
-    }
-
-    /**
-     * Get the value of subcuenta
-     *
-     * @return  Subcuenta
-     */ 
-    public function getSubcuenta()
-    {
-        return $this->subcuenta;
+        return $this->nomenclador;
     }
 
     /**
@@ -125,23 +109,13 @@ class Articulo extends \Uargflow\ModeloGenerico {
     }
 
     /**
-     * Get the value of fk_cuenta
+     * Get the value of fk_nomenclador
      *
      * @return  int
      */ 
-    public function getFk_cuenta()
+    public function getFk_nomenclador()
     {
-        return $this->fk_cuenta;
-    }
-
-    /**
-     * Get the value of fk_subcuenta
-     *
-     * @return  int
-     */ 
-    public function getFk_subcuenta()
-    {
-        return $this->fk_subcuenta;
+        return $this->fk_nomenclador;
     }
     
     /**
@@ -155,25 +129,14 @@ class Articulo extends \Uargflow\ModeloGenerico {
     }
 
     /**
-     * Set the value of cuenta
+     * Set the value of nomenclador
      *
-     * @param  Cuenta  $cuenta
-     *
-     */ 
-    public function setCuenta($cuenta)
-    {
-        $this->cuenta = $cuenta;
-    }
-
-    /**
-     * Set the value of subcuenta
-     *
-     * @param  Subcuenta  $subcuenta
+     * @param  Nomenclador  $nomenclador
      *
      */ 
-    public function setSubcuenta($subcuenta)
+    public function setNomenclador($nomenclador)
     {
-        $this->subcuenta = $subcuenta;
+        $this->nomenclador = $nomenclador;
     }
 
     /**
@@ -232,25 +195,14 @@ class Articulo extends \Uargflow\ModeloGenerico {
     }
 
     /**
-     * Set the value of fk_cuenta
+     * Set the value of fk_nomenclador
      *
-     * @param  int  $fk_cuenta
-     *
-     */ 
-    public function setFk_cuenta(int $fk_cuenta)
-    {
-        $this->fk_cuenta = $fk_cuenta;
-    }
-
-    /**
-     * Set the value of fk_subcuenta
-     *
-     * @param  int  $fk_subcuenta
+     * @param  int  $fk_nomenclador
      *
      */ 
-    public function setFk_subcuenta(int $fk_subcuenta)
+    public function setFk_nomenclador(int $fk_nomenclador)
     {
-        $this->fk_subcuenta = $fk_subcuenta;
+        $this->fk_nomenclador = $fk_nomenclador;
     }
 
     /**

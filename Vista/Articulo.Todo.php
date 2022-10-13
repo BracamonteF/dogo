@@ -46,9 +46,8 @@ $Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
                     <thead>
                         <tr class="table-info">
+                            <th class="exporta">Nomenclador</th>
                             <th class="exporta">Descripci&oacute;n</th>
-                            <th class="exporta">Cuenta</th>
-                            <th class="exporta">Subcuenta</th>
                             <th class="exporta">Unidad</th>
                             <th >Opciones</th>
                         </tr>
@@ -63,19 +62,15 @@ $Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
                             $CuentaInstanciada = new \Modelo\Cuenta($arrayBD);
                             $Item->setCuenta($CuentaInstanciada);
                             */
-                            $Item->setCuenta(new \Modelo\Cuenta($Mapper->findCuentaById($Item->getFk_cuenta())));
-                            $Item->setSubcuenta(new \Modelo\Subcuenta($Mapper->findSubcuentaById($Item->getFk_subcuenta())));
+                            $Item->setNomenclador(new \Modelo\Nomenclador($Mapper->findNomencladorById($Item->getFk_nomenclador())));
                             $Item->setUnidadMedida(new \Modelo\UnidadMedida($Mapper->findUnidadMedidaById($Item->getFk_unidadMedida())));
                             ?>
                             <tr>
+                                <td title="<?= $Item->getNomenclador(); ?>">
+                                    <?= $Item->getNomenclador(); ?>
+                                </td>
                                 <td>
                                     <?= $Item->getDescripcion(); ?>
-                                </td>
-                                <td title="<?= $Item->getCuenta(); ?>">
-                                    <?= $Item->getCuenta()->getId(); ?>
-                                </td>
-                                <td title="<?= $Item->getSubcuenta(); ?>">
-                                    <?= $Item->getSubcuenta()->getId(); ?>
                                 </td>
                                 <td>
                                     <?= $Item->getUnidadMedida(); ?>

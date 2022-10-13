@@ -41,8 +41,7 @@ class Articulo extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
 
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
-                . (int)($Objeto->getFk_cuenta()) . ", "
-                . (int)($Objeto->getFk_subcuenta()) . ", "
+                . (int)($Objeto->getFk_nomenclador()) . ", "
                 . (int)($Objeto->getFk_unidadMedida()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
@@ -86,17 +85,14 @@ class Articulo extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
      */
     public function update($Objeto)
     {
-
         $this->query = "UPDATE {$this->nombreTabla} SET "
-            . "fk_cuenta = " . (int)($Objeto->getFk_cuenta()) . ", "
-            . "fk_subcuenta = " . (int)($Objeto->getFk_subcuenta()) . ", "
+            . "fk_nomenclador = " . (int)($Objeto->getFk_nomenclador()) . ", "
             . "fk_unidad_medida = " . (int)($Objeto->getFk_unidadMedida()) . ", '"
             . "descripcion = '" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
             . "numerado = " . (int)($Objeto->getNumerado()) . ", "
             . "resumen = " . (int)($Objeto->getResumen()) . ", '"
             . "ubicacion = '" . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "' "
             . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
-
 
         try {
             $this->ejecutarQuery();
@@ -110,19 +106,10 @@ class Articulo extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
     /**
      * @return array 
      */
-    function findCuentaById($idCuenta)
+    function findNomencladorById($idNomenclador)
     {
-        $MapperCuenta = new \Mappers\Cuenta();
-        return $MapperCuenta->findById($idCuenta);
-    }
-
-    /**
-     * @return array 
-     */
-    function findSubcuentaById($idSubcuenta)
-    {
-        $MapperSubcuenta = new \Mappers\Subcuenta();
-        return $MapperSubcuenta->findById($idSubcuenta);
+        $MapperNomenclador = new \Mappers\Nomenclador();
+        return $MapperNomenclador->findById($idNomenclador);
     }
 
     /**
