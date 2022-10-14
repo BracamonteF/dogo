@@ -40,7 +40,7 @@ $ColeccionUnidadMedida = new \Modelo\UnidadMedidaColeccion($ArrayFindAllUnidadMe
     <div class="form-group col-md-4">
         <label for="combobox">Unidad de medida</label>
         <div class="ui-widget">
-            <select id="combobox3" name="fk_unidad_medida" class="form-control" aria-describedby="emailHelp" required>
+            <select id="combobox3" name="fk_unidad_medida" class="form-control" aria-describedby="emailHelp" >
                 <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
                 <?php foreach ($ColeccionUnidadMedida->getColeccion() as $ItemUnidadMedida) { ?>
                     <option value="<?= $ItemUnidadMedida->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_unidadMedida() == $ItemUnidadMedida->getId())) echo "selected"; ?>><?= $ItemUnidadMedida; ?></option>
