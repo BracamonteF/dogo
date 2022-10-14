@@ -16,8 +16,6 @@
             _createAutocomplete: function(paramRequired) {
                     var selected = this.element.children(":selected"),
                         value = selected.val() ? selected.text() : "";
-                        alert(paramRequired);
-                       
 
                     // this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").addClass("form-control").autocomplete({
                     this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").attr("required",paramRequired).addClass("custom-combobox-input ui-widget ui-widget-content ui-state-default ui-corner-left").autocomplete({

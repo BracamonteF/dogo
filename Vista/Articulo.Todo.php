@@ -40,7 +40,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
                 </p>
 
                 <script>
-                    var columnasSinSort = [4];
+                    var columnasSinSort = [3];
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
@@ -63,11 +63,12 @@ $Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
                             $Item->setCuenta($CuentaInstanciada);
                             */
                             $Item->setNomenclador(new \Modelo\Nomenclador($Mapper->findNomencladorById($Item->getFk_nomenclador())));
-                            $Item->setUnidadMedida(new \Modelo\UnidadMedida($Mapper->findUnidadMedidaById($Item->getFk_unidadMedida())));
+                            if($Item->getFk_unidadMedida())
+                                $Item->setUnidadMedida(new \Modelo\UnidadMedida($Mapper->findUnidadMedidaById($Item->getFk_unidadMedida())));
                             ?>
                             <tr>
                                 <td title="<?= $Item->getNomenclador(); ?>">
-                                    <?= $Item->getNomenclador(); ?>
+                                    <?= $Item->getNomenclador()->getId(); ?>
                                 </td>
                                 <td>
                                     <?= $Item->getDescripcion(); ?>
