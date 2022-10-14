@@ -87,10 +87,10 @@ class Articulo extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
     {
         $this->query = "UPDATE {$this->nombreTabla} SET "
             . "fk_nomenclador = " . (int)($Objeto->getFk_nomenclador()) . ", "
-            . "fk_unidad_medida = " . (int)($Objeto->getFk_unidadMedida()) . ", '"
+            . "fk_unidad_medida = " . (int)($Objeto->getFk_unidadMedida()) . ", "
             . "descripcion = '" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
             . "numerado = " . (int)($Objeto->getNumerado()) . ", "
-            . "resumen = " . (int)($Objeto->getResumen()) . ", '"
+            . "resumen = " . (int)($Objeto->getResumen()) . ", "
             . "ubicacion = '" . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "' "
             . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
