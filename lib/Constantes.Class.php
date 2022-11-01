@@ -18,7 +18,7 @@ setlocale(LC_TIME, 'es_AR.utf8');
 class Constantes {
 
     
-    const NOMBRE_SISTEMA = "D.O.G.O.";
+    const NOMBRE_SISTEMA = "Intranet Vial";
     const ID_SISTEMA = "AGVPDOGO";
     
     const WEBROOT = "/var/www/html/agvp_dogo";
