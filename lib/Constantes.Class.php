@@ -26,7 +26,7 @@ class Constantes {
         
     const SERVER = "http://localhost";
     const APPURL = "http://localhost/agvp_dogo";
-    const HOMEURL = "http://localhost/agvp_dogo/Vista/indexJumbo.php";
+    const HOMEURL = "http://localhost/agvp_dogo/Vista/";
     const HOMEAUTH = "http://localhost/agvp_dogo";
     const HOMEADMIN = "http://localhost/agvp_dogo";
     

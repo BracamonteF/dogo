@@ -48,9 +48,10 @@
                     <i class="bi bi-gear"></i> Configuraciones
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php"><i class="bi bi-rulers"></i> Unidades de Medida</a>
+                    <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php"><i class="bi-rulers"></i> Unidades de Medida</a>
                     <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php"><i class="oi oi-document"></i> Tipos de Comprobante</a>
-                    <a class="dropdown-item" href="../Vista/Proveedor.Todo.php"><i class="bi bi-person-rolodex"></i> Proveedores</a>
+                    <a class="dropdown-item" href="../Vista/Proveedor.Todo.php"><i class="bi-person-rolodex"></i> Proveedores</a>
+                    <a class="dropdown-item" href="../Vista/Articulo.Todo.php"><i class="bi-list-columns-reverse"></i> Nomenclador</a>
                 </div>
             </li>
         </ul>
