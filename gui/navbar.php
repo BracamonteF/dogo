@@ -41,7 +41,7 @@
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#"><i class="bi bi-file-spreadsheet"></i> Reportes</a>
+                <a class="nav-link" href="#"><i class="oi oi-file"></i> Reportes</a>
             </li>
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
