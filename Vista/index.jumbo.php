@@ -10,8 +10,9 @@
         <div class="col-lg-4 col-sm-6 col-xs-12">
             <p><i class="admin-bi bi-list-columns-reverse text-white btn btn-warning rounded-circle border-secondary" style="font-size: 5rem; padding: 1.5rem;"> </i> </p>
             <h2>Nomenclador</h2>
-            <p>Codificador Art&iacute;culos</p>
-            <p><a class="btn btn-primary btn-lg" href="../../agvp_nomenclador" role="button"> <i class="oi oi-account-login"> </i> Ingresar a Nomenclador</a></p>
+            <p>Nomenclador de Art&iacute;culos de Dep&oacute;sito y Patrimonio</p>
+            <p><a class="btn btn-primary btn-lg" href="../../agvp_nomenclador" role="button"> <i class="oi oi-account-login"> </i> Ingresar a Nomenclador</a></a></p>
+            <br />
         </div><!-- /.col-lg-4 -->
         <div class="col-lg-4 col-sm-6 col-xs-12">
             <p><i class="admin-bi oi oi-account-login text-white btn btn-warning rounded-circle border-secondary" style="font-size: 5rem; padding: 1.5rem;"> </i> </p>
@@ -28,8 +29,9 @@
         <div class="col-lg-4 col-sm-6 col-xs-12">
             <p><i class="admin-bi oi oi-file text-white btn btn-warning rounded-circle border-secondary" style="font-size: 5rem; padding: 1.5rem;"> </i> </p>
             <h2>Reportes</h2>
-            <p>ABM </p>
-            <p><a class="btn btn-primary btn-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ingresar a Reportes</a></p>
+            <p>Generador de informes </p>
+            <p><a class="btn btn-primary btn-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ingresar a Reporte</a></p>
+            <br />
         </div><!-- /.col-lg-4 -->
     </div><!-- /.row -->
 </div>
