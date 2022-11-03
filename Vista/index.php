@@ -25,7 +25,7 @@ include_once '../vendor/autoload.php';
 
     <!-- </div> -->
 
-    <?php include './indexJumboIncludeAppmenu2.php' ?>
+    <?php include './index.jumbo.php' ?>
     <br />
     <?php include_once '../gui/footer.php'; ?>
 </body>
