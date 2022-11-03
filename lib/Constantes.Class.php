@@ -18,7 +18,7 @@ setlocale(LC_TIME, 'es_AR.utf8');
 class Constantes {
 
     
-    const NOMBRE_SISTEMA = "DOGO AGVP";
+    const NOMBRE_SISTEMA = "Intranet Vial";
     const ID_SISTEMA = "AGVPDOGO";
     
     const WEBROOT = "/var/www/html/agvp_dogo";
@@ -26,7 +26,7 @@ class Constantes {
         
     const SERVER = "http://localhost";
     const APPURL = "http://localhost/agvp_dogo";
-    const HOMEURL = "http://localhost/agvp_dogo";
+    const HOMEURL = "http://localhost/agvp_dogo/Vista/indexJumbo.php";
     const HOMEAUTH = "http://localhost/agvp_dogo";
     const HOMEADMIN = "http://localhost/agvp_dogo";
     
