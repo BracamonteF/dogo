@@ -26,7 +26,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent-333">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item active">
-                <a class="nav-link" href="#"><i class="bi bi-house-fill"></i> Portada
+                <a class="nav-link" href="../Vista/index.php"><i class="bi bi-house-fill"></i> Portada
                     <span class="sr-only">(current)</span>
                 </a>
             </li>
@@ -42,6 +42,16 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="#"><i class="bi bi-file-spreadsheet"></i> Reportes</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="bi bi-gear"></i> Configuraciones
+                </a>
+                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                    <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php"><i class="bi bi-rulers"></i> Unidades de Medida</a>
+                    <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php"><i class="oi oi-document"></i> Tipos de Comprobante</a>
+                    <a class="dropdown-item" href="../Vista/Proveedor.Todo.php"><i class="bi bi-person-rolodex"></i> Proveedores</a>
+                </div>
             </li>
         </ul>
         <ul class="navbar-nav ml-auto nav-flex-icons">

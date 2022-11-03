@@ -8,7 +8,6 @@ include_once '../vendor/autoload.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/Constantes.Class.php'; ?>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
     <title><?= Constantes::NOMBRE_SISTEMA; ?> - Portada</title>
 </head>
 
