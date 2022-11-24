@@ -432,6 +432,7 @@ CREATE TABLE `distrito_proveedor` (
 
 CREATE TABLE `movimiento` (
   `id` int(11) NOT NULL,
+  `numero_comprobante` int(30) NOT NULL,
   `fk_tipo_comprobante` int(11) NOT NULL,
   `fecha_movimiento` int(11) NOT NULL,
   `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
@@ -465,7 +466,6 @@ CREATE TABLE `movimiento_entrada` (
   `fk_area_solicita` int(11) NOT NULL,
   `fk_distrito_recepcion` int(11) NOT NULL,
   `fk_proveedor` int(11) NOT NULL,
-  `autorizacion_ingreso` varchar(10) NOT NULL,
   `numero_orden_compra` int(11) NOT NULL,
   `anio_orden_compra` year(4) NOT NULL,
   `derivado_total_comprobante` double(12,2) NOT NULL
@@ -500,6 +500,18 @@ CREATE TABLE `proveedor` (
   `iibb` varchar(45) NOT NULL,
   `cbu` int(11) NOT NULL,
   `beneficiario` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `autorizacion_ingreso`
+--
+
+CREATE TABLE `autorizacion_ingreso` (
+  `id` int(11) NOT NULL,
+  `anio` int(11) NOT NULL,
+  `fk_proveedor` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -657,6 +669,13 @@ ALTER TABLE `proveedor`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indices de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_AUTORIZACION_INGRESO_PROVEEDOR` (`fk_proveedor`);
+
+--
 -- Indices de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
@@ -761,6 +780,13 @@ ALTER TABLE `movimiento_salida`
 --
 ALTER TABLE `proveedor`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- Indices de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
