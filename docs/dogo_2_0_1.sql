@@ -18,11 +18,11 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `dogo_2_0_0`
+-- Base de datos: `dogo_2_0_1`
 --
 
-CREATE SCHEMA IF NOT EXISTS `dogo_2_0_0`;
-USE `dogo_2_0_0`;
+CREATE SCHEMA IF NOT EXISTS `dogo_2_0_1`;
+USE `dogo_2_0_1`;
 
 DELIMITER $$
 --
@@ -541,33 +541,6 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 (175, 'g - Gramos'),
 (176, 'T/Tn - Toneladas');
 
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `comprobante`
---
-
-CREATE TABLE `comprobante` (
- `id` int(11) NOT NULL,
-  `numero_comprobante` int(30) NOT NULL,
-  `fk_tipo_comprobante` int(11) NOT NULL,
-  `fk_proveedor` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `comprobante_articulo`
---
-
-CREATE TABLE `comprobante_articulo` (
-  `id` int(11) NOT NULL,
-  `fk_comprobante` int(11) NOT NULL,
-  `fk_articulo` int(11) NOT NULL,
-  `cantidad` int(11) NOT NULL,
-  `numero_comprobante` int(30) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
 --
 -- Índices para tablas volcadas
 --
@@ -694,22 +667,6 @@ ALTER TABLE `tipo_comprobante`
 --
 ALTER TABLE `unidad_medida`
   ADD PRIMARY KEY (`id`);
-  
---
--- Indices de la tabla `comprobante`
---
-ALTER TABLE `comprobante`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_COMPROBANTE_TIPO_COMPROBANTE` (`fk_tipo_comprobante`),
-  ADD KEY `fk_COMPROBANTE_PROVEEDOR` (`fk_proveedor`);
-  
---
--- Indices de la tabla `comprobante_articulo`
---
-ALTER TABLE `comprobante_articulo`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_COMPROBANTE_ARTICULO` (`fk_articulo`),
-  ADD KEY `fk_ARTICULO_COMPROBANTE` (`fk_comprobante`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -816,12 +773,6 @@ ALTER TABLE `tipo_comprobante`
 --
 ALTER TABLE `unidad_medida`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
-  
-ALTER TABLE `comprobante`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE `comprobante_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
