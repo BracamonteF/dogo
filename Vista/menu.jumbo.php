@@ -12,7 +12,6 @@
             <br />
             <p><i class="shadow-lg admin-bi oi oi-account-login text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
             <h2>Ingreso Art&iacute;culos</h2>
-            <p>Movimientos de Entrada de Art&iacute;culos</p>
             <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ir a Entradas</a></a></p>
             <br />
         </div><!-- /.col-lg-4 -->
@@ -20,7 +19,6 @@
             <br />
             <p><i class="shadow-lg admin-bi oi oi-account-logout text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
             <h2>Salida Art&iacute;culos</h2>
-            <p>Movimientos de Salida de Art&iacute;culos</p>
             <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ir a Salidas</a></p>
             <br />
         </div><!-- /.col-lg-4 -->
@@ -28,7 +26,6 @@
             <br />
             <p><i class="shadow-lg admin-bi oi oi-file text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
             <h2>Reportes</h2>
-            <p>Generador de informes </p>
             <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ir a Reportes</a></p>
             <br />
         </div><!-- /.col-lg-4 -->
@@ -36,7 +33,6 @@
             <br />
             <p><i class="shadow-lg admin-bi oi oi-list text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"></i></p>
             <h2>Nomenclador</h2>
-            <p>Codificador de Art&iacute;culos</p>
             <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="../Vista/Articulo.Todo.php" role="button"> <i class="oi oi-account-login"> </i> Ir a Nomenclador</a></p>
             <br />
         </div><!-- /.col-lg-4 -->
