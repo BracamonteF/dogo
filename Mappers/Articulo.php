@@ -2,13 +2,13 @@
 
 namespace Mappers;
 
-use Uargflow\BDConexion;
+use Cruda\BDConexion;
 
 /**
  * Mapper de la clase Artículo
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Articulo extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
+class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     function __construct()

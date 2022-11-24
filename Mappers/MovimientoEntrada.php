@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase MovimientoEntrada
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class MovimientoEntrada extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "movimiento_entrada";

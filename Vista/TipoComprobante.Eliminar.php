@@ -2,14 +2,14 @@
 
 use PHPUnit\Framework\IncompleteTest;
 
-include_once '../lib/Constantes.Class.php';
 
-if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Constantes::APPURL . "/Vista/TipoComprobante.Todo.php")) {
+
+if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/TipoComprobante.Todo.php")) {
     header("Location: TipoComprobante.Todo.php");
     die();
 }
 
-include_once '../vendor/autoload.php';
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\TipoComprobante();
 try {
     $ObjetoEliminado = $Mapper->delete($_GET['id']);
@@ -25,7 +25,7 @@ try {
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <title><?= Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
+    <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
 </head>
 
 <body>

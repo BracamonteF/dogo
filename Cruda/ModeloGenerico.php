@@ -1,6 +1,6 @@
 <?php
 
-namespace Uargflow;
+namespace Cruda;
 
 /**
  * Esta clase contiene los atributos genéricos de cualquier tabla de la base de datos (id, nombre), así como el método genérico para asociar los valores de un array hacia atributos de un objeto.

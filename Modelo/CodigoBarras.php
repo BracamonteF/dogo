@@ -7,7 +7,7 @@ namespace Modelo;
  *
  * @author usuario
  */
-class CodigoBarras extends \Uargflow\ModeloGenerico {
+class CodigoBarras extends \Cruda\ModeloGenerico {
 
     /**
      *

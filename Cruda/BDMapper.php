@@ -1,9 +1,8 @@
 <?php
 
-namespace Uargflow;
-use NewException;
+namespace Cruda;
 
-class BDMapper implements \Uargflow\MapperInterface {
+class BDMapper implements \Cruda\MapperInterface {
 
     const PRG_OK = -1;
     const PRG_ERROR = "Error";

@@ -1,6 +1,6 @@
 <?php 
 namespace Modelo;
-class ProveedorColeccion extends \Uargflow\ColeccionGenerica {
+class ProveedorColeccion extends \Cruda\ColeccionGenerica {
     
     public function __construct($array) {
         parent::__construct($array, Proveedor::class);

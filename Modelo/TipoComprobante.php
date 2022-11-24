@@ -7,7 +7,7 @@ namespace Modelo;
  *
  * @author usuario
  */
-class TipoComprobante extends \Uargflow\ModeloGenerico {
+class TipoComprobante extends \Cruda\ModeloGenerico {
 
     /**
      *

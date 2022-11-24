@@ -10,7 +10,7 @@ namespace Modelo;
  * 
  * @author Eder
  */
-class Rol extends \Uargflow\ModeloGenerico {
+class Rol extends \Cruda\ModeloGenerico {
 
     /**
      *

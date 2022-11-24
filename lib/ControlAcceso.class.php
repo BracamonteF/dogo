@@ -1,5 +1,5 @@
 <?php
-include_once '../vendor/autoload.php';
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 include_once 'Workflow.class.php';
 
 /**
@@ -55,7 +55,7 @@ class ControlAcceso {
      */
     static function requierePermiso($permiso_) {
         if (!self::verificaPermiso($permiso_, $_SESSION['usuarioEMesas'])) {
-            header("Location: " . Constantes::HOMEURL);
+            header("Location: " . Cruda\Constantes::HOMEURL);
             die();
         }
         return true;
@@ -73,7 +73,7 @@ class ControlAcceso {
      */
     static function chequeaParametroId($id) {
         if (!$id || !is_numeric($id)) {
-            header("Location: " . Constantes::HOMEURL);
+            header("Location: " . Cruda\Constantes::HOMEURL);
             die();
         }
     }
@@ -111,7 +111,7 @@ class ControlAcceso {
     static function verificaLogin() {
 
         if (!isset($_SESSION['usuarioEMesas']) || (!is_a($_SESSION['usuarioEMesas'], "Usuario"))) {
-            header("Location: " . Constantes::HOMEURL);
+            header("Location: " . Cruda\Constantes::HOMEURL);
         } else if ($_SESSION['usuarioEMesas']->estado == Usuario::USUARIO_INHABILITADO) {
             header("Location: " . self::URL_INVALIDO);
         }
@@ -138,12 +138,12 @@ class ControlAcceso {
      */
     function __construct() {
 
-        $this->ubicacion = Constantes::SERVER . $_SERVER["PHP_SELF"];
+        $this->ubicacion = Cruda\Constantes::SERVER . $_SERVER["PHP_SELF"];
 
         /**
          * Crea la sesión del Usuario caso la página de origen de los datos pasados por formulario sea el index.
          */
-        if (isset($_SERVER["HTTP_REFERER"]) && $_SERVER["HTTP_REFERER"] == Constantes::HOMEURL && isset($_POST['email'])) {
+        if (isset($_SERVER["HTTP_REFERER"]) && $_SERVER["HTTP_REFERER"] == Cruda\Constantes::HOMEURL && isset($_POST['email'])) {
             $this->creaSesion($_POST['email'], Usuario::METODO_GOOGLE, $_POST['googleid'], $_POST['imagen'], $_POST['nombre']);
             $this->redireccionaIndex();
         }
@@ -151,11 +151,11 @@ class ControlAcceso {
         /**
          * Verificación Inicial del Usuario caso la página no sea el index.
          */
-        if ($this->ubicacion != Constantes::HOMEURL && $this->ubicacion != self::URL_INVALIDO) {
+        if ($this->ubicacion != Cruda\Constantes::HOMEURL && $this->ubicacion != self::URL_INVALIDO) {
             unset($_SESSION["HTTP_REFERER"]);
             self::verificaLogin();
         } else {
-            $_SESSION["HTTP_REFERER"] = Constantes::HOMEURL;
+            $_SESSION["HTTP_REFERER"] = Cruda\Constantes::HOMEURL;
         }
 
         $this->usuario = isset($_SESSION['usuarioEMesas']) ? $_SESSION['usuarioEMesas'] : null;
@@ -165,7 +165,7 @@ class ControlAcceso {
          * Luego de loguear, redireccion al index correspondiente a cada usuario.
          */
         if (
-                ($this->ubicacion == Constantes::HOMEURL) &&
+                ($this->ubicacion == Cruda\Constantes::HOMEURL) &&
                 (isset($_SESSION['usuarioEMesas'])) &&
                 (is_a($_SESSION['usuarioEMesas'], 'UsuarioGoogle'))
         ) {

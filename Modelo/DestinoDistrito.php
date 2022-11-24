@@ -6,7 +6,7 @@ namespace Modelo;
  * Description of DestinoDistrito
  * @author usuario
  */
-class DestinoDistrito extends \Uargflow\ModeloGenerico {
+class DestinoDistrito extends \Cruda\ModeloGenerico {
 
     /**
      *

@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase DestinoObra
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class DestinoObra extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class DestinoObra extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "destino_obra";

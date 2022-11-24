@@ -7,7 +7,7 @@ namespace Modelo;
  *
  * @author usuario
  */
-class DestinoMovil extends \Uargflow\ModeloGenerico {
+class DestinoMovil extends \Cruda\ModeloGenerico {
 
     /**
      *

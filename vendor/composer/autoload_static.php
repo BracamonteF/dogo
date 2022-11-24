@@ -7,22 +7,18 @@ namespace Composer\Autoload;
 class ComposerStaticInit717c0d97f8d114f6bb19eb1745dfec6d
 {
     public static $prefixLengthsPsr4 = array (
-        'U' => 
-        array (
-            'Uargflow\\' => 9,
-        ),
         'M' => 
         array (
             'Modelo\\' => 7,
             'Mappers\\' => 8,
         ),
+        'C' => 
+        array (
+            'Cruda\\' => 6,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Uargflow\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Uargflow',
-        ),
         'Modelo\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Modelo',
@@ -30,6 +26,10 @@ class ComposerStaticInit717c0d97f8d114f6bb19eb1745dfec6d
         'Mappers\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Mappers',
+        ),
+        'Cruda\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Cruda',
         ),
     );
 

@@ -7,7 +7,7 @@ namespace Modelo;
  *
  * @author usuario
  */
-class Proveedor extends \Uargflow\ModeloGenerico {
+class Proveedor extends \Cruda\ModeloGenerico {
 
     /**
      *

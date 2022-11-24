@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase Permiso
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Rol extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class Rol extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
 

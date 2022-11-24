@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase StockDistrito
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class StockDistrito extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class StockDistrito extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "distrito_articulo";

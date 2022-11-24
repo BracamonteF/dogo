@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase Nomenclador
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Nomenclador extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
+class Nomenclador extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     function __construct()

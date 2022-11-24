@@ -8,7 +8,7 @@ use phpDocumentor\Reflection\Types\Boolean;
  * Mapper de la clase TipoComprobante
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class TipoComprobante extends \Uargflow\BDMapper implements \Uargflow\MapperInterface
+class TipoComprobante extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     function __construct()

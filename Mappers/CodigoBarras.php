@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase CodigoBarras
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class CodigoBarras extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class CodigoBarras extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "articulo_barras";

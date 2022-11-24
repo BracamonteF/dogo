@@ -6,7 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Uargflow\\' => array($baseDir . '/Uargflow'),
     'Modelo\\' => array($baseDir . '/Modelo'),
     'Mappers\\' => array($baseDir . '/Mappers'),
+    'Cruda\\' => array($baseDir . '/Cruda'),
 );

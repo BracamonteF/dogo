@@ -1,4 +1,4 @@
-<?php include_once '../vendor/autoload.php'; ?>
+<?php include_once __DIR__ . '/../Cruda/Core.Init.php'; ?>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Las librerías fontawesome no funcionan descargadas -->
@@ -11,6 +11,7 @@
 <!-- <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.2/css/buttons.dataTables.min.css" /> -->
 <link rel="stylesheet" href="../lib/mdb/css/addons/buttons.dataTables.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../lib/style.css" />
 
 <style>
     table.dataTable thead .sorting:after,

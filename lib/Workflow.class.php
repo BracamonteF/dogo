@@ -1,6 +1,6 @@
 <?php
 
-session_start();
+
 include_once 'Constantes.Class.php';
 include_once 'ObjetoDatos.class.php';
 
@@ -42,8 +42,8 @@ class Rol {
 
         $this->datos = ObjetoDatos::getInstancia()->ejecutarQuery(""
                 . "SELECT p.idpermiso, nombre "
-                . "FROM " . Constantes::BD_USERS . ".PERMISO p "
-                . "JOIN " . Constantes::BD_USERS . ".ROL_PERMISO rp ON p.idpermiso = rp.idpermiso "
+                . "FROM " . Cruda\Constantes::BD_USERS . ".PERMISO p "
+                . "JOIN " . Cruda\Constantes::BD_USERS . ".ROL_PERMISO rp ON p.idpermiso = rp.idpermiso "
                 . "WHERE rp.idrol = {$this->idrol} ");
 
         for ($x = 0; $x < $this->datos->num_rows; $x++) {
@@ -82,7 +82,7 @@ class Usuario {
 
         $this->datos = ObjetoDatos::getInstancia()->ejecutarQuery(""
                 . "SELECT idusuario, nombre "
-                . "FROM " . Constantes::BD_USERS . ".USUARIO "
+                . "FROM " . Cruda\Constantes::BD_USERS . ".USUARIO "
                 . "WHERE email = '{$email_}' "
                 . "AND metodologin = '{$metodo_}'");
 
@@ -109,9 +109,9 @@ class Usuario {
 
         $this->datos = ObjetoDatos::getInstancia()->ejecutarQuery(""
                 . "SELECT r.idrol, r.nombre "
-                . "FROM " . Constantes::BD_USERS . ".USUARIO u "
-                . "JOIN " . Constantes::BD_USERS . ".USUARIO_ROL ur ON (u.idusuario = ur.idusuario) "
-                . "JOIN " . Constantes::BD_USERS . ".ROL r ON (r.idrol = ur.idrol) "
+                . "FROM " . Cruda\Constantes::BD_USERS . ".USUARIO u "
+                . "JOIN " . Cruda\Constantes::BD_USERS . ".USUARIO_ROL ur ON (u.idusuario = ur.idusuario) "
+                . "JOIN " . Cruda\Constantes::BD_USERS . ".ROL r ON (r.idrol = ur.idrol) "
                 . "WHERE u.idusuario = {$this->idusuario} ");
 
 
@@ -137,7 +137,7 @@ class UsuarioGoogle extends Usuario {
         $this->metodologin = Usuario::METODO_GOOGLE;
 
         if ($this->idusuario == null) {
-            header("Location: " . Constantes::APPURL . "/Vista/errorSistema_1.php");
+            header("Location: " . Cruda\Constantes::APPURL . "/Vista/errorSistema_1.php");
             die("Usuario no registrado.");
 //            $this->registraUsuarioGoogle();
         }
@@ -165,20 +165,20 @@ class UsuarioGoogle extends Usuario {
     function registraUsuarioGoogle() {
 
         ObjetoDatos::getInstancia()->ejecutarQuery(""
-                . "INSERT INTO " . Constantes::BD_USERS . ".USUARIO "
+                . "INSERT INTO " . Cruda\Constantes::BD_USERS . ".USUARIO "
                 . "VALUES (NULL, '{$this->email}', '{$this->nombre}', '" . Usuario::METODO_GOOGLE . "')");
 
         $this->idusuario = (Int) ObjetoDatos::getInstancia()->insert_id;
 
         ObjetoDatos::getInstancia()->ejecutarQuery(""
-                . "INSERT INTO " . Constantes::BD_USERS . ".USUARIO_GOOGLE "
+                . "INSERT INTO " . Cruda\Constantes::BD_USERS . ".USUARIO_GOOGLE "
                 . "VALUES ({$this->idusuario}, {$this->googleid}, '{$this->imagen}')");
 
 
         ObjetoDatos::getInstancia()->ejecutarQuery(""
-                . "INSERT INTO " . Constantes::BD_USERS . ".USUARIO_ROL "
+                . "INSERT INTO " . Cruda\Constantes::BD_USERS . ".USUARIO_ROL "
                 . "SELECT idrol, {$this->idusuario} "
-                . "FROM " . Constantes::BD_USERS . ".ROL "
+                . "FROM " . Cruda\Constantes::BD_USERS . ".ROL "
                 . "WHERE nombre = '" . PermisosSistema::ROL_ESTANDAR . "'");
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Uargflow;
+namespace Cruda;
 
 /**
  * Interfaz para objetos Data Mapper.

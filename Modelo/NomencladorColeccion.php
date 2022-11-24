@@ -1,6 +1,6 @@
 <?php 
 namespace Modelo;
-class NomencladorColeccion extends \Uargflow\ColeccionGenerica {
+class NomencladorColeccion extends \Cruda\ColeccionGenerica {
     
     public function __construct($array) {
         parent::__construct($array, Nomenclador::class);

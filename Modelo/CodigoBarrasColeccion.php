@@ -1,6 +1,6 @@
 <?php 
 namespace Modelo;
-class CodigoBarrasColeccion extends \Uargflow\ColeccionGenerica {
+class CodigoBarrasColeccion extends \Cruda\ColeccionGenerica {
     
     public function __construct($array) {
         parent::__construct($array, CodigoBarras::class);

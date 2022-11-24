@@ -6,7 +6,7 @@ namespace Mappers;
  * Mapper de la clase Permiso
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Permiso extends \Uargflow\BDMapper implements \Uargflow\MapperInterface {
+class Permiso extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "PERMISO";

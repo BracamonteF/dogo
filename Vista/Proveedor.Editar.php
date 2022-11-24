@@ -1,7 +1,7 @@
 <?php
 
-include_once '../lib/Constantes.Class.php';
-include_once '../vendor/autoload.php';
+
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Proveedor();
 $ObjetoCreado = new \Modelo\Proveedor($Mapper->findById($_GET['id']));
@@ -10,7 +10,7 @@ $ObjetoCreado = new \Modelo\Proveedor($Mapper->findById($_GET['id']));
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>
-        <title><?= Constantes::NOMBRE_SISTEMA; ?> - Proveedores</title>
+        <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Proveedores</title>
     </head>
     <body>
         <?php include_once '../gui/navbar.php'; ?>

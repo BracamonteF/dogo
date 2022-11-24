@@ -7,7 +7,7 @@ namespace Modelo;
  *
  * @author usuario
  */
-class StockDistrito extends \Uargflow\ModeloGenerico {
+class StockDistrito extends \Cruda\ModeloGenerico {
 
     /**
      *

@@ -1,7 +1,7 @@
 <?php
 
-include_once '../lib/Constantes.Class.php';
-include_once '../vendor/autoload.php';
+
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\TipoComprobante(); 
 $ObjetoCreado = new \Modelo\TipoComprobante($_POST); 
@@ -12,7 +12,7 @@ $idObjetoEditado = $Mapper->update($ObjetoCreado);
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>
-        <title><?= Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
+        <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Tipos de Comprobante</title>
     </head>
     <body>
         <?php include_once '../gui/navbar.php'; ?>

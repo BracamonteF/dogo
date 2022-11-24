@@ -1,3 +1,4 @@
+<?php include_once __DIR__ . '/../Cruda/Core.Init.php'; ?>
 <style>
     .admin-bi {
         font-size: 3rem;
@@ -6,7 +7,7 @@
 </style>
 
 <div class="container-fluid bg-light card card-body">
-    <div class="row text-center">
+<div class="row text-center">
         <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
             <br />
             <p><i class="shadow-lg admin-bi oi oi-account-login text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
