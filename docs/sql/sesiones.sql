@@ -20,6 +20,7 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `sesiones`
 --
+DROP SCHEMA IF EXISTS `sesiones`;
 CREATE SCHEMA IF NOT EXISTS `sesiones`;
 USE `sesiones`;
 

@@ -22,48 +22,40 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
 
     <script>
+
+        function calculaTotal(id) {
+            var cantidadFloat = $('#cantidad_' + id).val().replaceAll(',', '.');
+            $('#cantidad_' + id).val(cantidadFloat);
+
+            var precioUnitarioFloat = $('#preciounitario_' + id).val().replaceAll(',', '.');
+            $('#preciounitario_' + id).val(precioUnitarioFloat);
+
+            $('#total_' + id).val(parseFloat(cantidadFloat * precioUnitarioFloat).toFixed(2));
+        }
+
         $(function() {
+
             $("#fk_articulo").autocomplete({
                 source: "jqas.php",
                 minLength: 1,
                 select: function(event, ui) {
                     // log("Selected: " + ui.item.id + " aka " + ui.item.descripcion);
 
-                    var linea = '<td>';
-                        linea += ui.item.label;    
-                        linea += '</td>';
-                        linea += '<td id="cantidad" contenteditable="true">';
-                        linea += '</td>';
-                        linea += '<td id="preciounitario" contenteditable="true">';
-                        linea += '</td>';
-                        linea += '<td id="total" contenteditable="true">';
-                        linea += '</td>';
-                        linea += '<td style="text-align: center;">';
-                        linea += '<i class="btn btn-danger oi oi-circle-x">';
-                        linea += '</i>';
-                        linea += '</a>';
-                        linea += '</td>';
-            
-                    /* var linea = '<div class="form-group col-md-6 table table-hover">' + ui.item.id + " - " + ui.item.label + '</div>';
-                             linea += '<div class="form-group col-md-2">';
-                             linea += '<label for="numero_comprobante">Cantidad</label>';
-                             linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
-                             linea += '</div>';
+                    var linea = '<td>' + ui.item.label + '</td>';
+                    linea += '<td><input type="numeric" class="form-control" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+                    linea += '<td><input type="numeric" class="form-control inputPrecio" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+                    linea += '<td><input type="numeric" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
+                    linea += '<td style="text-align: center;">';
+                    linea += '<a href="#" onclick=$("#formRow_' + ui.item.id + '").remove()> <i class="btn btn-danger oi oi-circle-x"> </i></a>';
+                    linea += '</td>';
+                    
 
-                             linea += '<div class="form-group col-md-2">';
-                             linea += '<label for="numero_comprobante">Precio Unitario</label>';
-                             linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
-                             linea += '</div>';
+                    $("#tbody").after('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
+                    $("#cantidad_" + ui.item.id).focus();
 
-                             linea += '<div class="form-group col-md-2">';
-                             linea += '<label for="solicitud_elementos">Total</label>';
-                             linea += '<input type="text" name="solicitud_elementos" class="form-control" aria-describedby="solicitudElementosHelp" />';
-                             linea += '</div>';*/
-                    $("#tbody").after('<tr>'+linea+'</tr>');
                 }
             });
-        });       
-        
+        });
     </script>
 
 </head>
@@ -84,12 +76,12 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-8">
                             <label for="combobox">Proveedor</label>
                             <div class="ui-widget">
-                                <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="emailHelp" required>
+                                <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="proveedorHelp" required>
                                     <?php foreach ($ColeccionProveedores->getColeccion() as $ItemNomenclador) { ?>
                                         <option value="<?= $ItemNomenclador->getId() ?>"><?= $ItemNomenclador; ?></option>
                                     <?php } ?>
                                 </select>
-                                <small><i class="bi bi-exclamation-diamond text-warning"> </i> El proveedor no se encuentra en el listado.</small>
+                                <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a este enlace.</small>
                             </div>
                         </div>
                         <div class="form-group col-md-4">
@@ -128,16 +120,18 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                     <div class="form-row">
 
                         <div class="form-group col">
-                            <label for="fk_articulo">Detalle / Nombre del Art&iacute;culo</label>
+                            <label for="fk_articulo"></label>
                             <div class="ui-widget">
-                                <input id="fk_articulo" name="fk_articulo" class="form-control" />
+                                <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
+                                <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre o c&oacute;digo del Art&iacute;culo. Ejemplos: 256.1, Toyota 256, Toyota Filtro</small><br />
+                                <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el art&iacute;culo no se encuentra en el listado, ingrese a este enlace.</small>
                             </div>
                         </div>
 
                         <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
                             <thead>
                                 <tr>
-                                    <th>Articulo</th>
+                                    <th class="col-md-6">Articulo</th>
                                     <th>Cantidad</th>
                                     <th>Precio Unitario</th>
                                     <th>total</th>
@@ -147,31 +141,13 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                             <tbody id="tbody">
                             </tbody>
                         </table>
-
-                        <!--
-                    <div class="form-group col-md-2">
-                            <label for="numero_comprobante">Cantidad</label>
-                            <input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />
-                        </div>
-
-                        <div class="form-group col-md-2">
-                            <label for="numero_comprobante">Precio Unitario</label>
-                            <input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />
-                        </div>
-
-                        <div class="form-group col-md-2">
-                            <label for="solicitud_elementos">Total</label>
-                            <input type="text" name="solicitud_elementos" class="form-control" aria-describedby="solicitudElementosHelp" />
-                        </div>
-                    </div>
-                                    -->
-
                 </form>
             </div>
-
         </div>
     </div>
+    
     <?php include_once "../gui/footer.php"; ?>
+
 </body>
 
 </html>

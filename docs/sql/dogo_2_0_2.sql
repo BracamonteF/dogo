@@ -20,6 +20,7 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `dogo_2_0_2`
 --
+DROP SCHEMA IF EXISTS `dogo_2_0_2`;
 CREATE SCHEMA IF NOT EXISTS `dogo_2_0_2`;
 USE `dogo_2_0_2`;
 
