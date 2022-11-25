@@ -14,6 +14,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     function __construct()
     {
         $this->nombreTabla = "articulo";
+        $this->view = "vw_articulo_descripcion_completa";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -21,6 +22,26 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findAll($filtrosBusqueda = null)
     {
         return parent::findAll($filtrosBusqueda);
+    }
+
+    public function findBusqueda($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        $this->query = "SELECT * " .
+            " FROM {$this->view} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function findById($id)

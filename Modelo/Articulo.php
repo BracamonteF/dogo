@@ -35,6 +35,8 @@ class Articulo extends \Cruda\ModeloGenerico {
      */
     protected $unidadMedida;
 
+    protected $codigo;
+
     /**
      *
      * @var string
@@ -214,5 +216,10 @@ class Articulo extends \Cruda\ModeloGenerico {
     public function setFk_unidadMedida(int $fk_unidadMedida)
     {
         $this->fk_unidadMedida = $fk_unidadMedida;
+    }
+
+    public function __toString()
+    {
+        return $this->fk_nomenclador . "." . $this->codigo . " - " . $this->getDescripcion();
     }
 }

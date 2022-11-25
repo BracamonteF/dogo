@@ -1,0 +1,66 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.0
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 25-11-2022 a las 13:10:42
+-- Versión del servidor: 10.4.24-MariaDB
+-- Versión de PHP: 7.4.29
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `sesiones`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `session`
+--
+
+CREATE TABLE `session` (
+  `Session_Id` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `Session_Expires` datetime NOT NULL,
+  `Session_Data` text COLLATE utf8_unicode_ci DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `session`
+--
+
+INSERT INTO `session` (`Session_Id`, `Session_Expires`, `Session_Data`) VALUES
+('191rp71e8hf6d4hrtguttgejj9', '2022-11-17 14:14:21', 'cLApHZMNXZQu8hkjZcmCfEJDUXhhK2dzUjlmbll3TS9wa1lUdWVrPQ=='),
+('1r2u2gc54bol6dfpmdesj55fc0', '2022-11-25 14:02:46', 'RpQiFV/jAxALJ/ZFZ1guE1VwaHgwQUhEZnc0RnRoWmUwVWVPVC9rRzJ6OEtYWWpEMjZaZnFocHhhblhTNUd5bjYyRTRpMlU2d1pEd0dQUURuWFByU1hHaENweTIxZ1FWVkNrRGVtUEpmNnlmczlWYTJHMDFFWnMyMTEwQXdJVGluc3RyV0p2RHBZRUtMdlhnaFpBZ1lXL0ZOSThCQU5JWDJGM0p3d2RJUkh3TmN3SWVQTlFLK0xPT1ZSOEhrU1lYelFXL0s3cWxBL0xXSmFneFpvbWo3Y0MxdnUwM3VBM1NXemZZcnArbQ=='),
+('427nb30771rp8p3vpnc2l54ru6', '2022-11-23 13:48:07', 'sN508lcHQI7DtRBZTRbQnw=='),
+('70avm0nra0fispr6i3o0peo2qg', '2022-11-25 13:53:51', 'ayJzgaOak++1RWh6XepVhQ=='),
+('97ttc5gpasbl532e5177mm7eee', '2022-11-22 15:36:35', '0n+irzKTD2qadLWWIwhdbw=='),
+('9f8o3f89sboah03s9mpfmd1oj5', '2022-11-01 15:05:39', 'RxuiLEpAEzaU90ySajhG4k1WR3diZktjV1p0czlmbllZK1V6ZXBBamZsdGRSN0VrQnR6akU1Nk1Fd3VWbVMzU25nNSs2ZitBVmNuOG9BK1gwSU45a3FEU29sN24vOTFsOVZIRkRJbjBnY2NreEJHZkdKcEo3UTRQcHdaTnByRHVPdUlDNmVZT3FvNXo='),
+('dhf1hi0dsu68amrntvpanii21d', '2022-11-22 16:49:20', 'GX3cuN83AylAA7IhsU4Fo2tVc3FDamJDQmN3TVRCV2hCemVqRC9xTngrdDd4d1Q5Y0kxWWlKWm5mMHlXR1Z3b3JKRTNrUDNScnFVS3I4eCs3L1ZWbHhOdXNaa0RDRGRiVkxXbkNBa3JQSUx0bzNVQThTOUJjSHp0L3NjZTVsSUwwcnZjVGdFR2x2WHR3OEhXVVBJaElmclZQR1NxVktPNGZHbzFGb2FXZVE9PQ=='),
+('kp0s0vgd8n5n7j1kq6immu8ro9', '2022-11-22 16:54:44', 'klOeMvqgG9KlsC9p15UaWjJHV2hHcStRU3ZwTy80RHhyT2xZUkEyQ3FoRWNIY2Rjb05ObXc5MGsxS2l6cFlhVFFqZHY2aUlYZnBVSjlpd2RiQkZwK0s5WmVac2FyR1k1R0J5VkF2QnFRSUdwWTRsalNCMmxmZXpud3R2ZFNEU3NSK1NJNmZLZU1BTEFQaFdtZnNHMUwxeGxTTFdQ'),
+('la161cp58g70dbha8psk5bidm0', '2022-11-18 17:34:23', 'GaQAH7T3H4oWMNPKWE/ReDJYS29yVDhQaFFwaVYvc1NZdE1DZVU2UmJmUnl6V2hVY2tKc2RHbnZleElwWm1xOFJMWnVmc2NadGFxb3k2Sldwdkp5UXJ3OFFQVlFrRW9OekNTT2ZEbmRMdjY3Ny8xL2hJL1VLb01VbkpqclZMS096T050VHcvNy9laUplWW1ob3F2Qm4zcVNPZWtE'),
+('q2459vpk9v66gfb3l0vvtj8vvl', '2022-11-17 15:13:24', 'ynU9OHBsZT0k+zG2dA5zTWkvTzFEL25KcWRqRU96TTJ0cVplUGxRNGxqUDhTb1hHT0VwK0lqZE1CNzVoUVlFUGRiSFJqL3N4YUxoL3ZqK1JjQjNTR1ZlbVFpQ2pPOTRVZXFjUENrS3BxUGhOcU94MktyUHkyaGRKQkpXT3V3N2JSRmJyVkZCZkJPWU5MUmNva3p1enBYV0p6dEJz'),
+('sgvjmdtniojl538dplaumkjp49', '2022-11-23 14:07:40', 'Y4PLzNp0iVkcJSX57vXrXWhjMjA0TEl1SThxdzJhVW5uazdPZ3FidmtKR1BRNFozdVpyZEtxOXY5M1hyQW1wT0c0TTRKSk1EeTJGLzdkbXhGUS9va3IxM2FWRjNxaU5JUzl1cDc2b3htOTVDbzVoZW1mMXplVkJlcm1LempwSklSRzMvSzNBd05oNk41TXhLNGJnYjI0cWEvV1EvMTBSUmhkRXBHMGVPcmllR2F6d05Rd2VKek1DL2RNc1RzdVE9');
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `session`
+--
+ALTER TABLE `session`
+  ADD PRIMARY KEY (`Session_Id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

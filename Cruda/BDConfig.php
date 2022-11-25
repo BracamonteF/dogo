@@ -7,8 +7,8 @@ class BDConfig {
     const USUARIO = "agvp";
     const PASS = "agvp";
 
-    const SCHEMA = "dogo";
+    const SCHEMA = "dogo_2_0_2";
     const SCHEMA_SESIONES = "sesiones";
-    const SCHEMA_USUARIOS = "usuarios";
-    const SCHEMA_LOGS = "logs";
+    const SCHEMA_USUARIOS = "usuarios_1_15_1";
+    const SCHEMA_LOGS = "logs_1_15_1";
 }

@@ -44,7 +44,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface {
                 . (int)($Objeto->getConvenio()) . ", "
                 . (int)($Objeto->getIva()) . ", "
                 . "'{$this->bdconexion->escape_string($Objeto->getIibb())}', "
-                . $this->bdconexion->escape_string($Objeto->getCbu()) . ", "
+                . "'{$this->bdconexion->escape_string($Objeto->getCbu())}', "
                 . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}')";
 
         try {
@@ -69,7 +69,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface {
             . "convenio = " . (int)($Objeto->getConvenio()) . ", "
             . "iva = " . (int)($Objeto->getIva()) . ", "
             . "iibb = '{$this->bdconexion->escape_string($Objeto->getIibb())}', "
-            . "cbu = {$this->bdconexion->escape_string($Objeto->getCbu())} , "
+            . "cbu = '{$this->bdconexion->escape_string($Objeto->getCbu())}' , "
             . "beneficiario = '{$this->bdconexion->escape_string($Objeto->getBeneficiario())}' "
             . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 

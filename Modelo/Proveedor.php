@@ -224,4 +224,9 @@ class Proveedor extends \Cruda\ModeloGenerico {
     {
         $this->beneficiario = $beneficiario;
     }
+
+    public function __toString()
+    {
+        return $this->razon_social . " (" . $this->cuit_cuil . ")";
+    }
 }
