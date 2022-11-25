@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 24-11-2022 a las 15:07:10
+-- Tiempo de generación: 25-11-2022 a las 16:32:14
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 7.4.29
 
@@ -18,9 +18,8 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `dogo_2_0_1`
+-- Base de datos: `dogo_2_0_2`
 --
-
 CREATE SCHEMA IF NOT EXISTS `dogo_2_0_2`;
 USE `dogo_2_0_2`;
 
@@ -325,6 +324,18 @@ INSERT INTO `articulo_codificador` (`id_nomenclador`, `id_ultimo_articulo`) VALU
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `autorizacion_ingreso`
+--
+
+CREATE TABLE `autorizacion_ingreso` (
+  `id` int(11) NOT NULL,
+  `anio` int(11) NOT NULL,
+  `fk_proveedor` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `destino`
 --
 
@@ -502,17 +513,12 @@ CREATE TABLE `proveedor` (
   `beneficiario` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
--- --------------------------------------------------------
-
 --
--- Estructura de tabla para la tabla `autorizacion_ingreso`
+-- Volcado de datos para la tabla `proveedor`
 --
 
-CREATE TABLE `autorizacion_ingreso` (
-  `id` int(11) NOT NULL,
-  `anio` int(11) NOT NULL,
-  `fk_proveedor` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`) VALUES
+(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', 0, 'Bahia Blanca');
 
 -- --------------------------------------------------------
 
@@ -526,6 +532,13 @@ CREATE TABLE `tipo_comprobante` (
   `es_entrada` tinyint(4) NOT NULL,
   `es_salida` tinyint(4) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `tipo_comprobante`
+--
+
+INSERT INTO `tipo_comprobante` (`id`, `descripcion`, `es_entrada`, `es_salida`) VALUES
+(2, 'Remito', 1, 0);
 
 -- --------------------------------------------------------
 
@@ -553,6 +566,26 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 (175, 'g - Gramos'),
 (176, 'T/Tn - Toneladas');
 
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_articulo_descripcion_completa`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_articulo_descripcion_completa` (
+`id` int(11)
+,`descripcioncompleta` varchar(275)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_articulo_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`;
+
 --
 -- Índices para tablas volcadas
 --
@@ -571,6 +604,13 @@ ALTER TABLE `articulo`
 ALTER TABLE `articulo_barras`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_BARRAS_ARTICULO` (`fk_articulo`);
+
+--
+-- Indices de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_AUTORIZACION_INGRESO_PROVEEDOR` (`fk_proveedor`);
 
 --
 -- Indices de la tabla `destino`
@@ -669,13 +709,6 @@ ALTER TABLE `proveedor`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indices de la tabla `autorizacion_ingreso`
---
-ALTER TABLE `autorizacion_ingreso`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_AUTORIZACION_INGRESO_PROVEEDOR` (`fk_proveedor`);
-
---
 -- Indices de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
@@ -702,7 +735,13 @@ ALTER TABLE `articulo`
 --
 ALTER TABLE `articulo_barras`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-  
+
+--
+-- AUTO_INCREMENT de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT de la tabla `destino`
 --
@@ -779,20 +818,13 @@ ALTER TABLE `movimiento_salida`
 -- AUTO_INCREMENT de la tabla `proveedor`
 --
 ALTER TABLE `proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- Indices de la tabla `autorizacion_ingreso`
---
-ALTER TABLE `autorizacion_ingreso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `unidad_medida`

@@ -29,25 +29,41 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                 select: function(event, ui) {
                     // log("Selected: " + ui.item.id + " aka " + ui.item.descripcion);
 
-                    var linea = '<div class="form-group col-md-6 table table-hover">' + ui.item.id + " - " + ui.item.label + '</div>';
-                            linea += '<div class="form-group col-md-2">';
-                            linea += '<label for="numero_comprobante">Cantidad</label>';
-                            linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
-                            linea += '</div>';
+                    var linea = '<td>';
+                        linea += ui.item.label;    
+                        linea += '</td>';
+                        linea += '<td id="cantidad" contenteditable="true">';
+                        linea += '</td>';
+                        linea += '<td id="preciounitario" contenteditable="true">';
+                        linea += '</td>';
+                        linea += '<td id="total" contenteditable="true">';
+                        linea += '</td>';
+                        linea += '<td style="text-align: center;">';
+                        linea += '<i class="btn btn-danger oi oi-circle-x">';
+                        linea += '</i>';
+                        linea += '</a>';
+                        linea += '</td>';
+            
+                    /* var linea = '<div class="form-group col-md-6 table table-hover">' + ui.item.id + " - " + ui.item.label + '</div>';
+                             linea += '<div class="form-group col-md-2">';
+                             linea += '<label for="numero_comprobante">Cantidad</label>';
+                             linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
+                             linea += '</div>';
 
-                            linea += '<div class="form-group col-md-2">';
-                            linea += '<label for="numero_comprobante">Precio Unitario</label>';
-                            linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
-                            linea += '</div>';
+                             linea += '<div class="form-group col-md-2">';
+                             linea += '<label for="numero_comprobante">Precio Unitario</label>';
+                             linea += '<input type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />';
+                             linea += '</div>';
 
-                            linea += '<div class="form-group col-md-2">';
-                            linea += '<label for="solicitud_elementos">Total</label>';
-                            linea += '<input type="text" name="solicitud_elementos" class="form-control" aria-describedby="solicitudElementosHelp" />';
-                            linea += '</div>';
-                    $("#fk_articulo").after("<div class='form-row' id='div_"+ "'>" + linea + "</div>");
+                             linea += '<div class="form-group col-md-2">';
+                             linea += '<label for="solicitud_elementos">Total</label>';
+                             linea += '<input type="text" name="solicitud_elementos" class="form-control" aria-describedby="solicitudElementosHelp" />';
+                             linea += '</div>';*/
+                    $("#tbody").after('<tr>'+linea+'</tr>');
                 }
             });
-        });
+        });       
+        
     </script>
 
 </head>
@@ -111,12 +127,26 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                     <h5>Articulos</h5>
                     <div class="form-row">
 
-                    <div class="form-group col">
+                        <div class="form-group col">
                             <label for="fk_articulo">Detalle / Nombre del Art&iacute;culo</label>
                             <div class="ui-widget">
                                 <input id="fk_articulo" name="fk_articulo" class="form-control" />
                             </div>
                         </div>
+
+                        <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
+                            <thead>
+                                <tr>
+                                    <th>Articulo</th>
+                                    <th>Cantidad</th>
+                                    <th>Precio Unitario</th>
+                                    <th>total</th>
+                                    <th style="width: 10%; text-align: center;">Eliminar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody">
+                            </tbody>
+                        </table>
 
                         <!--
                     <div class="form-group col-md-2">
@@ -135,7 +165,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         </div>
                     </div>
                                     -->
-                    
+
                 </form>
             </div>
 
