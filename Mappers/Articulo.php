@@ -42,6 +42,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . (int)($Objeto->getFk_nomenclador()) . ", "
+                . " NULL, "
                 . (int)($Objeto->getFk_unidadMedida()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
