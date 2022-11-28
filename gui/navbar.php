@@ -30,9 +30,9 @@
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_CRUDA)) ?>
-                    <a class="dropdown-item" href="#"><i class="oi oi-account-login"></i> Ingreso Art&iacute;culos</a>
+                    <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="oi oi-account-login"></i> Ingreso Art&iacute;culos</a>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_DOGO)) ?>
-                    <a class="dropdown-item" href="#"><i class="oi oi-account-logout"></i></i> Salida Art&iacute;culos</a>
+                    <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="oi oi-account-logout"></i></i> Salida Art&iacute;culos</a>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_NOMENCLADOR)) ?>
                     <a class="dropdown-item" href="#"><i class="oi oi-file"></i> Reportes</a>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_NOMENCLADOR)) ?>

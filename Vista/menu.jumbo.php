@@ -12,14 +12,14 @@
             <br />
             <p><i class="shadow-lg admin-bi oi oi-account-login text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
             <h2>Ingreso Art&iacute;culos</h2>
-            <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ir a Entradas</a></a></p>
+            <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="../Vista/Entrada.Agregar.php" role="button"> <i class="oi oi-account-login"> </i> Ir a Ingresos</a></a></p>
             <br />
         </div><!-- /.col-lg-4 -->
         <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
             <br />
             <p><i class="shadow-lg admin-bi oi oi-account-logout text-white bg-warning rounded-circle border-secondary" style="font-size: 2rem; padding: 1.5rem;"> </i> </p>
             <h2>Salida Art&iacute;culos</h2>
-            <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="#" role="button"> <i class="oi oi-account-login"> </i> Ir a Salidas</a></p>
+            <p><a class="btn btn-primary btn-lg btn-block shadow-lg" href="../Vista/Entrada.Agregar.php" role="button"> <i class="oi oi-account-login"> </i> Ir a Salidas</a></p>
             <br />
         </div><!-- /.col-lg-4 -->
         <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
