@@ -13,7 +13,13 @@ class Destino extends \Cruda\ModeloGenerico {
      *
      * @var string
      */
-    private $legajo, $observaciones;
+    protected $legajo, $observaciones;
+
+    /**
+     *
+     * @var int
+     */
+    protected $tipo;
 
     function __construct($arrayDatos) {
 
@@ -28,6 +34,16 @@ class Destino extends \Cruda\ModeloGenerico {
     public function getLegajo()
     {
         return $this->legajo;
+    }
+
+    /**
+     * Get the value of tipo
+     *
+     * @return  int
+     */ 
+    public function getTipo()
+    {
+        return $this->tipo;
     }
 
     /**
@@ -61,5 +77,17 @@ class Destino extends \Cruda\ModeloGenerico {
     {
         $this->observaciones = $observaciones;
     }
+
+     /**
+     * Set the value of tipo
+     *
+     * @param  int  $tipo
+     *
+     */ 
+    public function setTipo(string $tipo)
+    {
+        $this->tipo = $tipo;
+    }
+
     
 }
