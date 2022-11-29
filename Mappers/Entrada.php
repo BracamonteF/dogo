@@ -100,7 +100,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $idMovimientoCreado;
     }
 
-    function verificarComprobante($numero_comprobante)
+    function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante)
     {
 
         $this->query = "SELECT * FROM {$this->nombreTablaMovimiento} "
@@ -111,7 +111,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         } catch (\Exception $ex) {
             throw $ex;
         }
-        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+        return (bool) $this->resultset->num_rows;
     }
 
     /**
