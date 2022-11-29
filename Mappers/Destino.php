@@ -14,11 +14,6 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
         parent::__construct();
     }
 
-    const DESTINO = 1; 
-    const DISTRITO = 2; 
-    const AREA = 3; 
-    const OBRA = 4; 
-
     public function findAll($filtrosBusqueda = null) {
         return parent::findAll($filtrosBusqueda);
     }

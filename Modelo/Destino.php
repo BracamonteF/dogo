@@ -9,6 +9,13 @@ namespace Modelo;
  */
 class Destino extends \Cruda\ModeloGenerico {
 
+    const SUBTIPO_DESTINO_GENERICO = 1; 
+    const SUBTIPO_DESTINO_AGENTE = 2; 
+    const SUBTIPO_DESTINO_AREA = 3; 
+    const SUBTIPO_DESTINO_DISTRITO = 4; 
+    const SUBTIPO_DESTINO_MOVIL = 5; 
+    const SUBTIPO_DESTINO_OBRA = 6; 
+
     /**
      *
      * @var string
