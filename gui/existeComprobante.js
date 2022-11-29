@@ -11,13 +11,12 @@ function verificaDatosComprobante() {
         fk_tipo_comprobante: var_fk_tipo_comprobante,
         numero_comprobante: var_numero_comprobante 
     };
-    
+
 
     $.ajax({
             method: "POST",
             url: "Entrada.VerificaComprobante.php",
             data: datosForm
-        // @VictorHValentin @todo 29/11/2022 Tratar también resultado de tipo excepcion.
         }).done(function(result) {
             $("#tablaArticulos").hide();
             if (result == "Encontrado") {
