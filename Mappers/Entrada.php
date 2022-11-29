@@ -14,8 +14,8 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
     function __construct()
     {
         $this->nombreTablaMovimiento = "movimiento";
-        $this->nombreTablaMovimientoArticulo = "movmiento_articulo";
-        $this->nombreTablaMovimientoEntrada = "movmiento_entrada";
+        $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
+        $this->nombreTablaMovimientoEntrada = "movimiento_entrada";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreAtributoId = "id";
         parent::__construct();
@@ -102,16 +102,21 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante)
     {
-
-        $this->query = "SELECT * FROM {$this->nombreTablaMovimiento} "
-            . "WHERE numero_comprobante = {$numero_comprobante} ";
-
+        
+        $this->query = "SELECT Mov.*, Ent.* "
+            . "FROM {$this->nombreTablaMovimiento} Mov, {$this->nombreTablaMovimientoEntrada} Ent "
+            . "WHERE Mov.id = Ent.fk_movimiento "
+            . "AND Mov.numero_comprobante = {$numero_comprobante} "
+            . "AND Ent.fk_proveedor = {$fk_proveedor} "
+            . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
             throw $ex;
         }
+
         return (bool) $this->resultset->num_rows;
+
     }
 
     /**
