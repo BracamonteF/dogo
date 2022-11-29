@@ -1,16 +1,11 @@
-<?php
-include_once __DIR__ . '/../Cruda/Core.Init.php';
-
-?>
+<?php include_once __DIR__ . '/../Cruda/Core.Init.php'; ?>
 
 <html>
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
-    <?php include_once '../lib/includesJs.php'; ?>
-    
-    <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Art&iacute;culos</title>
+    <?php include_once '../lib/includesJs.php'; ?>    
+    <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Agregar Distrito</title>
 </head>
 
 <body>

@@ -1,10 +1,3 @@
-<?php
-
-$MapperDestino = new \Mappers\Destino;
-$ArrayFindAllDestino =  $MapperDestino->findAll();
-$ColeccionDestino = new \Modelo\DestinoColeccion($ArrayFindAllDestino);
-
-?>
 <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 
 <div class="form-group">
