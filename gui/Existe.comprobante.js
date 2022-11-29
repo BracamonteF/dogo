@@ -19,7 +19,8 @@ function verificaDatosComprobante() {
             data: datosForm
         }).done(function(result) {
             $("#tablaArticulos").hide();
-            if (result == "Encontrado") {
+            
+            if (result == "NoEncontrado") {
                 $("#tablaArticulos").show();
             }
             if (result == "Excepcion") {

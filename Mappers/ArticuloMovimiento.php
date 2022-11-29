@@ -3,10 +3,10 @@
 namespace Mappers;
 
 /**
- * Mapper de la clase ArtículosMovimiento
+ * Mapper de la clase ArtículoMovimiento
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class ArtículosMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterface {
+class ArtículoMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "movimiento_articulo";
@@ -28,19 +28,19 @@ class ArtículosMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInter
 
     /**
      * 
-     * @param \Modelo\ArticulosMovimiento $Objeto
+     * @param \Modelo\ArticuloMovimiento $Objeto
      * @return Int 
      */
     public function insert($Objeto) {
         
         $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, '" 
-                . $this->bdconexion->escape_string($Objeto->getMovimiento()) 
-                . $this->bdconexion->escape_string($Objeto->getArticulo()) 
+                . $this->bdconexion->escape_string($Objeto->getFk_movimiento()) 
+                . $this->bdconexion->escape_string($Objeto->getFk_articulo()) 
                 . $this->bdconexion->escape_string($Objeto->getCantidad())
                 . $this->bdconexion->escape_string($Objeto->getEstado()) 
-                . $this->bdconexion->escape_string($Objeto->getPrecioUnitario()) 
-                . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "')";
+                . $this->bdconexion->escape_string($Objeto->getPrecio_unitario()) 
+                . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "')";
 
         try {
             $this->ejecutarQuery();

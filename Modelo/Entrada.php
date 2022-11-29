@@ -14,15 +14,14 @@ class Entrada extends \Cruda\ModeloGenerico
      *
      * @var int
      */
-    protected $fk_tipo_comprobante, $fk_movimiento, $fk_articulo, $fk_area_solicita, $fk_distrito_recepcion,
-        $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $cantidad, $estado;
-
+    protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion,
+        $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $derivado_total_comprobante;
 
     /**
      *
-     * @var float
+     * @var ArticuloMovimiento[]
      */
-    protected $precio_unitario;
+    protected $articulos_movimiento; //$fk_movimiento, $fk_articulo, $cantidad, $estado, $precio_unitario
 
     /**
      *
@@ -54,46 +53,6 @@ class Entrada extends \Cruda\ModeloGenerico
     public function setFk_tipo_comprobante(int $fk_tipo_comprobante)
     {
         $this->fk_tipo_comprobante = $fk_tipo_comprobante;
-    }
-
-    /**
-     * Get the value of fk_movimiento
-     *
-     * @return  int
-     */
-    public function getFk_movimiento()
-    {
-        return $this->fk_movimiento;
-    }
-
-    /**
-     * Set the value of fk_movimiento
-     *
-     * @param  int  $fk_movimiento
-     */
-    public function setFk_movimiento(int $fk_movimiento)
-    {
-        $this->fk_movimiento = $fk_movimiento;
-    }
-
-    /**
-     * Get the value of fk_articulo
-     *
-     * @return  int
-     */
-    public function getFk_articulo()
-    {
-        return $this->fk_articulo;
-    }
-
-    /**
-     * Set the value of fk_articulo
-     *
-     * @param  int  $fk_articulo
-     */
-    public function setFk_articulo(int $fk_articulo)
-    {
-        $this->fk_articulo = $fk_articulo;
     }
 
     /**
@@ -201,42 +160,6 @@ class Entrada extends \Cruda\ModeloGenerico
     }
 
     /**
-     * Get the value of cantidad
-     */
-    public function getCantidad()
-    {
-        return $this->cantidad;
-    }
-
-    /**
-     * Set the value of cantidad
-     */
-    public function setCantidad($cantidad)
-    {
-        $this->cantidad = $cantidad;
-    }
-
-    /**
-     * Get the value of precio_unitario
-     *
-     * @return  double
-     */
-    public function getPrecio_unitario()
-    {
-        return $this->precio_unitario;
-    }
-
-    /**
-     * Set the value of precio_unitario
-     *
-     * @param  double  $precio_unitario
-     */
-    public function setPrecio_unitario($precio_unitario)
-    {
-        $this->precio_unitario = $precio_unitario;
-    }
-
-    /**
      * Get the value of anio_orden_compra
      *
      * @return  string
@@ -277,18 +200,40 @@ class Entrada extends \Cruda\ModeloGenerico
     }
 
     /**
-     * Get the value of estado
-     */
-    public function getEstado()
+     * Get the value of articulos_movimiento
+     *
+     * @return  ArticuloMovimiento[]
+     */ 
+    public function getArticulos_movimiento()
     {
-        return $this->estado;
+        return $this->articulos_movimiento;
     }
 
     /**
-     * Set the value of estado
-     */
-    public function setEstado($estado)
+     * Set the value of articulos_movimiento
+     *
+     * @param  array  $articulos_movimiento
+     */ 
+    public function setArticulos_movimiento($articulos_movimiento)
     {
-        $this->estado = $estado;
+        foreach ($articulos_movimiento as $articulo_movimiento) {
+            $this->articulos_movimiento[] = new \Modelo\ArticuloMovimiento($articulo_movimiento);
+        }
     }
+
+        /**
+         * Get the value of derivado_total_comprobante
+         */ 
+        public function getTotal_comprobante()
+        {
+                return $this->derivado_total_comprobante;
+        }
+
+        /**
+         * Set the value of derivado_total_comprobante
+         */ 
+        public function setTotal_comprobante($derivado_total_comprobante)
+        {
+                $this->derivado_total_comprobante = $derivado_total_comprobante;
+        }
 }

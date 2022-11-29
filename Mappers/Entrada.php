@@ -52,19 +52,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->ejecutarQuery();
 
             $idMovimientoCreado = $this->bdconexion->insert_id;
-
-            //INSERT tabla movimiento_articulo
-            $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
-                . "VALUES (NULL, "
-                . $idMovimientoCreado . ", "
-                . (int)($Objeto->getFk_articulo()) . ", "
-                . (int)($Objeto->getCantidad()) . ", "
-                . (int)($Objeto->getEstado()) . ", "
-                . (float)($Objeto->getPrecio_unitario()) . ", "
-                . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "')";
-
-            $this->ejecutarQuery();
-
+           
             //INSERT tabla movimiento_entrada (subtipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimientoEntrada} "
                 . "VALUES (NULL, "
@@ -74,21 +62,39 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getfk_proveedor()) . ", "
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . (int)($Objeto->getAnio_orden_compra()) . ", "
-                . "NULL)"; //Atributo derivado derivado_total_comprobante
-
+                . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
+               
             $this->ejecutarQuery();
 
-            //INSERT tabla distrito_articulo
-            $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
-                . "VALUES (NULL, "
-                . $idMovimientoCreado . ", "
-                . (int)($Objeto->getFk_distrito()) . ", "
-                . (int)($Objeto->getFk_articulo()) . ", "
-                . "NULL, " //Atributo derivado derivado_stock 
-                . "NULL, " //Atributo derivado derivado_precio
-                . "NULL)"; //Atributo derivado derivado_saldo
+            foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
 
-            $this->ejecutarQuery();
+                //INSERT tabla movimiento_articulo
+                $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
+                    . "VALUES (NULL, "
+                    . $idMovimientoCreado . ", "
+                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (int)($articulo_movimiento->getEstado()) . ", "
+                    . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
+
+                $this->ejecutarQuery();
+
+                //INSERT tabla distrito_articulo
+                $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
+                    . "VALUES (NULL, "
+                    . (int)($Objeto->getFk_distrito()) . ", "
+                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
+                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ") "
+                    . "ON DUPLICATE KEY UPDATE "
+                    . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
+                    . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
+                    . "derivado_saldo = derivado_stock * derivado_precio";
+
+                $this->ejecutarQuery();
+            }
         } catch (\Exception $ex) {
 
             $this->bdconexion->rollback();
@@ -102,13 +108,14 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante)
     {
-        
+
         $this->query = "SELECT Mov.*, Ent.* "
             . "FROM {$this->nombreTablaMovimiento} Mov, {$this->nombreTablaMovimientoEntrada} Ent "
             . "WHERE Mov.id = Ent.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Ent.fk_proveedor = {$fk_proveedor} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
+
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
@@ -116,7 +123,6 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return (bool) $this->resultset->num_rows;
-
     }
 
     /**
