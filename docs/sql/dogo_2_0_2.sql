@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-11-2022 a las 16:32:14
--- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 7.4.29
+-- Tiempo de generación: 29-11-2022 a las 15:27:20
+-- Versión del servidor: 10.4.25-MariaDB
+-- Versión de PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,9 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `dogo_2_0_2`
 --
-DROP SCHEMA IF EXISTS `dogo_2_0_2`;
-CREATE SCHEMA IF NOT EXISTS `dogo_2_0_2`;
-USE `dogo_2_0_2`;
 
 DELIMITER $$
 --
@@ -344,7 +341,8 @@ CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
-  `observaciones` text NOT NULL
+  `observaciones` text NOT NULL,
+  `tipo` int(2) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -585,7 +583,7 @@ CREATE TABLE `vw_articulo_descripcion_completa` (
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
 
 --
 -- Índices para tablas volcadas
@@ -747,7 +745,7 @@ ALTER TABLE `autorizacion_ingreso`
 -- AUTO_INCREMENT de la tabla `destino`
 --
 ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_agente`

@@ -48,8 +48,27 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
         return $this->bdconexion->insert_id;
     }
 
+    /**
+     * 
+     * @param \Modelo\Destino $Objeto
+     * @return bool 
+     */
+
     public function update($Objeto) {
-        ;
+        $this->query = "UPDATE {$this->nombreTabla} "
+            . "SET legajo = '{$this->bdconexion->escape_string($Objeto->getLegajo())}' , "
+            . "descripcion = '{$this->bdconexion->escape_string($Objeto->getDescripcion())}', "
+            . "observaciones = '{$this->bdconexion->escape_string($Objeto->getObservaciones())}', "
+            . "tipo = " . (int)($Objeto->getTipo()) 
+            . " WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return true;
     }
 
 }

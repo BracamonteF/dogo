@@ -18,9 +18,9 @@
                 </h5>
             </div>
             <div class="card-body">
-                <form action="Destino.Agregar.Procesar.php" method="post">
+                <form action="Distrito.Agregar.Procesar.php" method="post">
             
-                    <?php include_once './Destino.Formulario.php'; ?>
+                    <?php include_once './Distrito.Formulario.php'; ?>
 
                 </form>
             </div>
