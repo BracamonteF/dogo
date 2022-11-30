@@ -13,10 +13,11 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     function __construct()
     {
-        $this->nombreTablaMovimiento = "movimiento";
+        $this->nombreTabla = "movimiento";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimientoEntrada = "movimiento_entrada";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
+        $this->view = "vw_entradas_periodo";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -31,6 +32,21 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    public function findPeriodo($fechaDesde = "CURDATE() - 30", $fechaHasta = "CURDATE()")
+    {
+        $this->query = "SELECT * " 
+            . " FROM {$this->view} " 
+            . " WHERE fecha > {$fechaDesde} " 
+            . " AND fecha < {$fechaHasta} ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     /**
      * 
      * @param \Modelo\Entrada $Objeto
@@ -42,11 +58,11 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         try {
             //INSERT tabla movimiento (supertipo)
-            $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
+            $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
-                . (int)($Objeto->getFecha_movimiento()) . ", "
+                . $Objeto->getFecha_movimiento() . ", "
                 . "CURDATE())"; //Fecha real de carga
 
             $this->ejecutarQuery();
@@ -110,7 +126,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "SELECT Mov.*, Ent.* "
-            . "FROM {$this->nombreTablaMovimiento} Mov, {$this->nombreTablaMovimientoEntrada} Ent "
+            . "FROM {$this->nombreTabla} Mov, {$this->nombreTablaMovimientoEntrada} Ent "
             . "WHERE Mov.id = Ent.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Ent.fk_proveedor = {$fk_proveedor} "

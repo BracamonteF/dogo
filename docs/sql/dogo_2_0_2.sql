@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 29-11-2022 a las 15:27:20
--- Versión del servidor: 10.4.25-MariaDB
--- Versión de PHP: 8.1.10
+-- Tiempo de generación: 30-11-2022 a las 14:25:14
+-- Versión del servidor: 10.4.24-MariaDB
+-- Versión de PHP: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -341,8 +341,7 @@ CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
-  `observaciones` text NOT NULL,
-  `tipo` int(2) NOT NULL DEFAULT 1
+  `observaciones` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -418,6 +417,30 @@ CREATE TABLE `distrito_articulo` (
   `derivado_saldo` double(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+--
+-- Volcado de datos para la tabla `distrito_articulo`
+--
+
+INSERT INTO `distrito_articulo` (`id`, `fk_distrito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`) VALUES
+(1, 0, 1, 1, 50.00, 50.00),
+(2, 0, 4, 2, 100.00, 200.00),
+(3, 0, 4, 1, 50.00, 50.00),
+(4, 0, 1, 1, 350.00, 350.00),
+(5, 0, 67, 10, 700.00, 7000.00),
+(6, 0, 4, 1, 68000.00, 68000.00),
+(7, 0, 2, 1, 50.00, 50.00),
+(8, 0, 2, 1, 50.00, 50.00),
+(9, 0, 4, 5, 45.00, 225.00),
+(10, 0, 1, 4, 5.00, 20.00),
+(11, 0, 2, 1, 45.00, 45.00),
+(12, 0, 2, 5, 65.00, 325.00),
+(13, 0, 4, 8, 9.00, 72.00),
+(14, 0, 2, 4, 5.00, 20.00),
+(15, 0, 1, 5, 6.00, 30.00),
+(16, 0, 4, 5, 4.00, 20.00),
+(17, 0, 3, 1, 1.00, 1.00),
+(18, 0, 1, 1, 1.00, 1.00);
+
 -- --------------------------------------------------------
 
 --
@@ -444,9 +467,17 @@ CREATE TABLE `movimiento` (
   `id` int(11) NOT NULL,
   `numero_comprobante` int(30) NOT NULL,
   `fk_tipo_comprobante` int(11) NOT NULL,
-  `fecha_movimiento` int(11) NOT NULL,
+  `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
   `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `movimiento`
+--
+
+INSERT INTO `movimiento` (`id`, `numero_comprobante`, `fk_tipo_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
+(1, 123456, 2, '0000-00-00 00:00:00', '2022-11-29 12:50:49'),
+(9, 500003086, 2, '0000-00-00 00:00:00', '2022-11-30 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -464,6 +495,30 @@ CREATE TABLE `movimiento_articulo` (
   `observaciones` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+--
+-- Volcado de datos para la tabla `movimiento_articulo`
+--
+
+INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantidad`, `estado`, `precio_unitario`, `observaciones`) VALUES
+(1, 7, 1, 1, 1, 50.00, ''),
+(2, 7, 4, 2, 1, 100.00, ''),
+(3, 8, 4, 1, 1, 50.00, ''),
+(4, 8, 1, 1, 1, 350.00, ''),
+(5, 9, 67, 10, 1, 700.00, ''),
+(6, 9, 4, 1, 1, 68000.00, ''),
+(7, 10, 2, 1, 1, 50.00, ''),
+(8, 11, 2, 1, 1, 50.00, ''),
+(9, 12, 4, 5, 1, 45.00, ''),
+(10, 13, 1, 4, 1, 5.00, ''),
+(11, 14, 2, 1, 1, 45.00, ''),
+(12, 15, 2, 5, 1, 65.00, ''),
+(13, 16, 4, 8, 1, 9.00, ''),
+(14, 17, 2, 4, 1, 5.00, ''),
+(15, 18, 1, 5, 1, 6.00, ''),
+(16, 19, 4, 5, 1, 4.00, ''),
+(17, 20, 3, 1, 1, 1.00, ''),
+(18, 21, 1, 1, 1, 1.00, '');
+
 -- --------------------------------------------------------
 
 --
@@ -478,8 +533,30 @@ CREATE TABLE `movimiento_entrada` (
   `fk_proveedor` int(11) NOT NULL,
   `numero_orden_compra` int(11) NOT NULL,
   `anio_orden_compra` year(4) NOT NULL,
-  `derivado_total_comprobante` double(12,2) NOT NULL
+  `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `movimiento_entrada`
+--
+
+INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk_distrito_recepcion`, `fk_proveedor`, `numero_orden_compra`, `anio_orden_compra`, `derivado_total_comprobante`) VALUES
+(1, 1, 0, 0, 1, 123, 2022, 12.50),
+(2, 7, 0, 0, 1, 0, 0000, NULL),
+(3, 8, 0, 0, 1, 0, 0000, 400.00),
+(4, 9, 0, 0, 1, 0, 0000, 75000.00),
+(5, 10, 0, 0, 1, 0, 0000, 50.00),
+(6, 11, 0, 0, 1, 0, 0000, 50.00),
+(7, 12, 0, 0, 1, 0, 0000, 225.00),
+(8, 13, 0, 0, 1, 0, 0000, 20.00),
+(9, 14, 0, 0, 1, 0, 0000, 45.00),
+(10, 15, 0, 0, 1, 0, 0000, 325.00),
+(11, 16, 0, 0, 1, 0, 0000, 72.00),
+(12, 17, 0, 0, 1, 0, 0000, 20.00),
+(13, 18, 0, 0, 1, 0, 0000, 30.00),
+(14, 19, 0, 0, 1, 0, 0000, 20.00),
+(15, 20, 0, 0, 1, 0, 0000, 1.00),
+(16, 21, 0, 0, 1, 0, 0000, 1.00);
 
 -- --------------------------------------------------------
 
@@ -579,11 +656,38 @@ CREATE TABLE `vw_articulo_descripcion_completa` (
 -- --------------------------------------------------------
 
 --
+-- Estructura Stand-in para la vista `vw_entradas_periodo`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_entradas_periodo` (
+`id` int(11)
+,`fecha` timestamp
+,`total_comprobante` double(12,2)
+,`precio_unitario` double(12,2)
+,`cantidad_ariculo` int(11)
+,`total_articulo` double(19,2)
+,`articulo` varchar(275)
+,`comprobante` varchar(283)
+,`proveedor` varchar(264)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Estructura para la vista `vw_articulo_descripcion_completa`
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_entradas_periodo`
+--
+DROP TABLE IF EXISTS `vw_entradas_periodo`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_entradas_periodo`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha`, `move`.`derivado_total_comprobante` AS `total_comprobante`, `mova`.`precio_unitario` AS `precio_unitario`, `mova`.`cantidad` AS `cantidad_ariculo`, `mova`.`precio_unitario`* `mova`.`cantidad` AS `total_articulo`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `articulo`, concat(`comp`.`descripcion`,' (',`mov`.`numero_comprobante`,')') AS `comprobante`, concat(`prov`.`razon_social`,' (',`prov`.`cuit_cuil`,')') AS `proveedor` FROM (((((`movimiento_articulo` `mova` join `movimiento` `mov` on(`mova`.`fk_movimiento` = `mov`.`id`)) join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`))  ;
 
 --
 -- Índices para tablas volcadas
@@ -745,7 +849,7 @@ ALTER TABLE `autorizacion_ingreso`
 -- AUTO_INCREMENT de la tabla `destino`
 --
 ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_agente`
@@ -781,7 +885,7 @@ ALTER TABLE `destino_obra`
 -- AUTO_INCREMENT de la tabla `distrito_articulo`
 --
 ALTER TABLE `distrito_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
@@ -793,19 +897,19 @@ ALTER TABLE `distrito_proveedor`
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`

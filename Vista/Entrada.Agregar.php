@@ -50,7 +50,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-4">
                             <label for="combobox">Fecha de Ingreso</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_ingreso" class="form-control" id="fecha_ingreso" value="<?= date('d/m/Y', time()); ?>" />
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('Y/m/d', time()); ?>" />
                             </div>
                         </div>
                     </div>
