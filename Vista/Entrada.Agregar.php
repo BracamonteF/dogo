@@ -16,7 +16,8 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/existeComprobante.js"></script>
+    <script type="text/javascript" src="../gui/Movimiento.formulario.js"></script>
+    <script type="text/javascript" src="../gui/Existe.comprobante.js"></script>
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
     
@@ -105,7 +106,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                             <tfoot id="tFoot">
                                 <tr>
                                     <td colspan="4" style="text-align: right;">Total del Comprobante</td>
-                                    <td><input id="totalComp" required readonly /></td>
+                                    <td><input id="totalComp" name="derivado_total_comprobante" required readonly /></td>
                                 </tr>
                             </tfoot>
                         </table>
