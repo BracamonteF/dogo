@@ -17,7 +17,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimientoEntrada = "movimiento_entrada";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
-        $this->view = "vw_entradas_periodo";
+        $this->nombreViewEntrada = "vw_movimiento_entrada";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -32,14 +32,15 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
-    public function findPeriodo($fechaDesde = "CURDATE() - 30", $fechaHasta = "CURDATE()")
+    public function findEntradaPeriodo($fechaDesde, $fechaHasta)
     {
         $this->query = "SELECT * " 
-            . " FROM {$this->view} " 
-            . " WHERE fecha > {$fechaDesde} " 
-            . " AND fecha < {$fechaHasta} ";
+            . " FROM {$this->nombreViewEntrada} " 
+            . " WHERE fecha_movimiento >= '{$fechaDesde}' " 
+            . " AND fecha_movimiento <= '{$fechaHasta}' ";
 
         $this->resultset = $this->bdconexion->query($this->query);
+        
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
@@ -62,9 +63,9 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
-                . $Objeto->getFecha_movimiento() . ", "
+                . "'" . \Cruda\DateHandler::dmyTOymd($Objeto->getFecha_movimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
-
+               
             $this->ejecutarQuery();
 
             $idMovimientoCreado = $this->bdconexion->insert_id;

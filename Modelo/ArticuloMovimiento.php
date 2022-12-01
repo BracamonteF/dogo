@@ -13,13 +13,16 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_movimiento, $fk_articulo, $cantidad, $estado;
+    protected $fk_movimiento, $fk_articulo, $estado;
+
+    // ATRIBUTOS DERIVADOS
+    protected $total_articulo, $descripcion_articulo;
 
      /**
      *
      * @var float
      */
-    protected $precio_unitario;
+    protected $precio_unitario, $cantidad;
 
     function __construct($arrayDatos) {
 

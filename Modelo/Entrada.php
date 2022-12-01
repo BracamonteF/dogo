@@ -27,11 +27,19 @@ class Entrada extends \Cruda\ModeloGenerico
      *
      * @var string
      */
-    protected $anio_orden_compra, $fecha_movimiento;
+    protected $anio_orden_compra, $fecha_movimiento, $razon_social, $cuit_cuil, $tipo_comprobante;
 
     function __construct($arrayDatos)
     {
         parent::mapeoAtributosArray($arrayDatos);
+    }
+
+    public function getComprobante(){
+        return $this->tipo_comprobante . " (" . $this->numero_comprobante . ")";
+    }
+
+    public function getProveedor(){
+        return $this->razon_social . " (" . $this->cuit_cuil . ")";
     }
 
 
