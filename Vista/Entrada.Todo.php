@@ -3,8 +3,22 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Entrada();
-$ArrayFindAll = $Mapper->findAll();
+$ArrayFindAll = $Mapper->findEntradaPeriodo(\Cruda\DateHandler::fechaActualMenosTreinta(), \Cruda\DateHandler::fechaActual());
 $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
+
+/*$Coleccion = cargaEntradas();
+function cargaEntradas($fechaDesde = null, $fechaHasta = null)
+{
+    $Mapper = new \Mappers\Entrada();
+    $ArrayFindAll = $Mapper->findEntradaPeriodo(\Cruda\DateHandler::fechaActualMenosTreinta(), \Cruda\DateHandler::fechaActual());
+    if ($fechaDesde != null || $fechaHasta != null) {
+        $ArrayFindAll = $Mapper->findEntradaPeriodo($fechaDesde, $fechaHasta);
+    }
+        
+        $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
+        return $Coleccion;
+}*/
+
 
 ?>
 <html>
@@ -12,7 +26,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    
+
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Entradas</title>
 </head>
 
@@ -47,10 +61,9 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                     <thead>
                         <tr class="table-info">
                             <th></th>
-                            <th class="exporta">Tipo Comprobante</th>
-                            <th class="exporta">Nº Comprobante</th>
                             <th class="exporta">Fecha Entrada</th>
                             <th class="exporta">Proveedor</th>
+                            <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
                             <th>Opciones</th>
                         </tr>
@@ -69,19 +82,16 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                             <tr>
                                 <td></td>
                                 <td>
-                                    <?= $Item->getFk_tipo_comprobante() ?>
+                                    <?= \Cruda\DateHandler::ymdTOdmy($Item->getFecha_movimiento()) ?>
                                 </td>
                                 <td>
-                                    <?= $Item->getNumero_comprobante() ?>
+                                    <?= $Item->getProveedor(); ?>
                                 </td>
                                 <td>
-                                    <?= $Item->getFecha_movimiento() ?>
+                                    <?= $Item->getComprobante() ?>
                                 </td>
                                 <td>
-                                    <?= $Item->getFk_proveedor(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getTotal_comprobante(); ?>
+                                    $ <?= $Item->getTotal_comprobante(); ?>
                                 </td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-warning" href="Entrada.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
@@ -95,11 +105,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
             </div>
             <div class="card-footer">
                 <p>Opciones</p>
-                <p>
-                    <a href="Entrada.Agregar.php" class="btn btn-success">
-                        <i class="oi oi-plus"> </i> Agregar
-                    </a>
-                </p>
+
             </div>
         </div>
     </div>

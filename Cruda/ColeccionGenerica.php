@@ -8,6 +8,7 @@ class ColeccionGenerica {
 	
 	function __construct($array, $clase = StdClass::class) {
 		foreach($array as $elementoDelArray) {
+
 			$this->coleccion[] = new $clase($elementoDelArray);
 		}
 	}
