@@ -15,8 +15,9 @@ $tables = array();
 $sql = "SHOW TABLES";
 $result = mysqli_query($conn, $sql);
 
-while ($row = mysqli_fetch_row($result)) {
-    $tables[] = $row[0];
+while ($row = mysqli_fetch_row($result)) {   
+    if(substr($row[0], 0, 3) != "vw_") 
+        $tables[] = $row[0];
 }
 
 $sqlScript = "DROP SCHEMA IF EXISTS `" . $database_name . "`;\n\n";

@@ -1,14 +1,5 @@
 <?php
-/*
-$command = "mysql --user='agvp' --password='agvp' "
- . "-h localhost -D dogo_2_0_2 < ../dogo_2_0_2_backup.sql";
 
-$output = shell_exec($command . '/shellexec.sql');
-
-
-$commands = file_get_contents("dogo_2_0_2_backup.sql");   
-$this->_connection->multi_query($commands);
-*/
 function run_sql_file($location)
 {
     $host = "localhost";
