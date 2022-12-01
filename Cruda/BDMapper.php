@@ -66,6 +66,14 @@ class BDMapper implements \Cruda\MapperInterface {
         }
     }
 
+    function ejecturaMultyQuery() {
+        $this->resultset = $this->bdconexion->multi_query($this->query);
+
+        if(!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+    }
+
     /**
      * @todo Implementar filtros WHERE, LIMIT, ETC. ETC. ETC.
      * @param Array $filtrosBusqueda

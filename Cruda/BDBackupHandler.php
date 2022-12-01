@@ -6,19 +6,39 @@ class BDBackupHandler extends BDMapper
 {
 
     function dumpBinario($schema) {
-        exec("C:/xampp/mysql/bin/mysqldump.exe --opt --add-drop-database -u " . BDConfig::USUARIO . "  -p" . BDConfig::PASS . " {$schema} > C:/xampp/htdocs/agvp_dogo/docs/sql/{$schema}.sql");
+        exec("C:/xampp/mysql/bin/mysqldump.exe ".
+        "--opt --add-drop-database"
+        . " -u " . BDConfig::USUARIO 
+        . " -p" . BDConfig::PASS 
+        . " {$schema} > C:/xampp/htdocs/agvp_dogo/docs/sql/{$schema}.sql");
     }
 
     function restoreBinario($schema) {
-        // Ejectuar query estilo Mapper - drop schema if exists
-        // Ejecutar query estilo Mapper - create schema if not exists
-        // LUEGO, ejecutar Restore
+        $this->query = "DROP SCHEMA IF EXISTS `" . $schema . "`;\n\n";
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+        $this->query = "CREATE SCHEMA IF NOT EXISTS `" . $schema . "`;";
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+        //$restorer = new BDBackupRestore();
+        //$restorer->restore("../docs/sql/" .$schema. ".sql");
+        exec("mysql"
+        . " -h " . BDConfig::HOST 
+        . " -u " . BDConfig::USUARIO 
+        . " -p" . BDConfig::PASS 
+        . " " . $schema 
+        ." < C:/xampp/htdocs/agvp_dogo/docs/sql/". $schema .".sql");
+        
+        //exec("mysql < C:/xampp/htdocs/agvp_dogo/docs/sql/". $schema .".sql");
     }
-
 }
 
 $handler = new BDBackupHandler();
+$handler->restoreBinario(BDConfig::SCHEMA_USUARIOS);
 $handler->dumpBinario(BDConfig::SCHEMA);
-$handler->dumpBinario(BDConfig::SCHEMA_LOGS);
-$handler->dumpBinario(BDConfig::SCHEMA_SESIONES);
-$handler->dumpBinario(BDConfig::SCHEMA_USUARIOS);
