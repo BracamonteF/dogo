@@ -24,8 +24,19 @@
             </div>
         </div>
     </div>
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
 </body>
+
+<?php
+/*
+try {
+    $handler = new BDBackupHandler();
+    $handler->restoreBinario(BDConfig::SCHEMA_USUARIOS, '../docs/sql/usuarios_1_15_1.sql');
+    $handler->dumpBinario(BDConfig::SCHEMA);
+} catch (\Exception $ex) {
+    echo $ex->getMessage();
+    die();
+}
+*/
+?>
 
 </html>
