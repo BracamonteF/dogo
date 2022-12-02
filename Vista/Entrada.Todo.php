@@ -1,32 +1,24 @@
 <?php
-
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
+use \Cruda\DateHandler as DateHandler;
+
+$fechaDesdeDmy = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHandler::getFechaMesVencido(DateHandler::FORMATO_DMY);
+$fechaDesdeYmd = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHandler::getFechaMesVencido(DateHandler::FORMATO_YMD);
+
+$fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_DMY);
+$fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
+
 $Mapper = new \Mappers\Entrada();
-$ArrayFindAll = $Mapper->findEntradaPeriodo(\Cruda\DateHandler::fechaActualMenosTreinta(), \Cruda\DateHandler::fechaActual());
+$ArrayFindAll = $Mapper->findEntradaPeriodo($fechaDesdeYmd, $fechaHastaYmd);
 $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
-
-/*$Coleccion = cargaEntradas();
-function cargaEntradas($fechaDesde = null, $fechaHasta = null)
-{
-    $Mapper = new \Mappers\Entrada();
-    $ArrayFindAll = $Mapper->findEntradaPeriodo(\Cruda\DateHandler::fechaActualMenosTreinta(), \Cruda\DateHandler::fechaActual());
-    if ($fechaDesde != null || $fechaHasta != null) {
-        $ArrayFindAll = $Mapper->findEntradaPeriodo($fechaDesde, $fechaHasta);
-    }
-        
-        $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
-        return $Coleccion;
-}*/
-
-
 ?>
+
 <html>
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Entradas</title>
 </head>
 
@@ -47,11 +39,33 @@ function cargaEntradas($fechaDesde = null, $fechaHasta = null)
                 </h5>
             </div>
             <div class="card-body">
-                <p>
-                    <a href="Entrada.Agregar.php" class="btn btn-success">
-                        <i class="oi oi-plus"> </i> Agregar
-                    </a>
-                </p>
+
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label for="fecha_desde">Desde</label>
+                                <input type="date" name="fecha_desde" class="form-control" aria-describedby="emailHelp" value="<?= $fechaDesdeDmy; ?>" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label for="fecha_hasta">Hasta</label>
+                                <input type="date" name="fecha_hasta" class="form-control" aria-describedby="emailHelp" value="<?= $fechaHastaDmy; ?>">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-12">
+                            <div class="form-group">
+                                <label for="legajo">Presione para buscar por el per&iacute;odo</label>
+                                <input type="submit" name="legajo" class="form-control btn-primary btn-block" id="legajo" aria-describedby="emailHelp" value="Filtrar por Fecha">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
 
                 <script>
                     var columnasSinSort = [5];
@@ -82,7 +96,7 @@ function cargaEntradas($fechaDesde = null, $fechaHasta = null)
                             <tr>
                                 <td></td>
                                 <td>
-                                    <?= \Cruda\DateHandler::ymdTOdmy($Item->getFecha_movimiento()) ?>
+                                    <?= DateHandler::convertYmdTOdmy($Item->getFecha_movimiento()) ?>
                                 </td>
                                 <td>
                                     <?= $Item->getProveedor(); ?>
