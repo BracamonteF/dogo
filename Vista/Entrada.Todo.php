@@ -71,7 +71,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                     var columnasSinSort = [5];
                 </script>
                 <script src="../gui/tablaSort.js"></script>
-                <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
+                <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm">
                     <thead>
                         <tr class="table-info">
                             <th></th>
@@ -84,32 +84,13 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                     </thead>
                     <tbody>
                         <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
-                            <?php
-                            /*
-                            Explicación - descripción
-                            $idCuenta = $Item->getFk_cuenta();
-                            $arrayBD = $Mapper->findCuentaById($idCuenta);
-                            $CuentaInstanciada = new \Modelo\Cuenta($arrayBD);
-                            $Item->setCuenta($CuentaInstanciada);
-                            */
-                            ?>
                             <tr>
                                 <td></td>
-                                <td>
-                                    <?= DateHandler::convertYmdTOdmy($Item->getFecha_movimiento()) ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getProveedor(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getComprobante() ?>
-                                </td>
-                                <td>
-                                    $ <?= $Item->getTotal_comprobante(); ?>
-                                </td>
-                                <td>
-                                    <a name="" id="" class="btn btn-outline-warning" href="Entrada.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
-                                </td>
+                                <td><?= DateHandler::convertYmdTOdmy($Item->getFecha_movimiento()) ?></td>
+                                <td><?= $Item->getProveedor(); ?></td>
+                                <td><?= $Item->getComprobante() ?></td>
+                                <td>$ <?= $Item->getTotal_comprobante(); ?></td>
+                                <td><a name="" id="" class="btn btn-outline-warning btn-sm" href="Entrada.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>
                             </tr>
                         <?php
                         } ?>
