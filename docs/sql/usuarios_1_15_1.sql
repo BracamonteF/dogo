@@ -38,7 +38,7 @@ CREATE TABLE `permiso` (
 
 LOCK TABLES `permiso` WRITE;
 /*!40000 ALTER TABLE `permiso` DISABLE KEYS */;
-INSERT INTO `permiso` VALUES (1,'[Inactivo] Agregar Todo',3),(2,'Blanqueo Clave',3),(3,'[Inactivo] Editar Todo',3),(4,'Ver Usuarios',3),(5,'ABM General',3);
+INSERT INTO `permiso` VALUES (1,'Super Admin',1),(2,'Blanqueo Clave',3),(3,'[Inactivo] Editar Todo',3),(4,'Ver Usuarios',3),(5,'ABM General',3);
 /*!40000 ALTER TABLE `permiso` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -93,7 +93,7 @@ CREATE TABLE `rol_permiso` (
 
 LOCK TABLES `rol_permiso` WRITE;
 /*!40000 ALTER TABLE `rol_permiso` DISABLE KEYS */;
-INSERT INTO `rol_permiso` VALUES (1,2),(1,4),(1,5),(2,4);
+INSERT INTO `rol_permiso` VALUES (1,1),(1,2),(1,4),(1,5),(2,4);
 /*!40000 ALTER TABLE `rol_permiso` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -175,7 +175,7 @@ CREATE TABLE `usuario_rol` (
 
 LOCK TABLES `usuario_rol` WRITE;
 /*!40000 ALTER TABLE `usuario_rol` DISABLE KEYS */;
-INSERT INTO `usuario_rol` VALUES (4,1,'2022-11-17 15:51:19');
+INSERT INTO `usuario_rol` VALUES (4,1,'2022-11-17 15:51:19'),(8,1,'2022-12-02 16:07:46');
 /*!40000 ALTER TABLE `usuario_rol` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -188,4 +188,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-12-01 11:28:41
+-- Dump completed on 2022-12-02 13:09:38

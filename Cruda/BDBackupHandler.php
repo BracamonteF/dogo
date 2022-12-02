@@ -22,9 +22,9 @@ class BDBackupHandler extends BDMapper
         return (substr($haystack, 0, $length) === $needle);
     }
 
-    function restoreBinario($schema, $location)
+    function restoreBinario($schema)
     {
-
+        $location = ("../docs/sql/". $schema . ".sql"); 
         try {
 
             $this->query = "DROP SCHEMA IF EXISTS `" . $schema . "`;\n\n";
