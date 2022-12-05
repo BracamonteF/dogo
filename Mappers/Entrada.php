@@ -63,7 +63,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
-                . "'" . \Cruda\DateHandler::dmyTOymd($Objeto->getFecha_movimiento()) . "', "
+                . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
                
             $this->ejecutarQuery();

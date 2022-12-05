@@ -15,9 +15,6 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
      */
     protected $fk_movimiento, $fk_articulo, $estado;
 
-    // ATRIBUTOS DERIVADOS
-    protected $total_articulo, $descripcion_articulo;
-
      /**
      *
      * @var float
@@ -118,6 +115,8 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
     {
         return $this->precio_unitario;
     }
+
+    public function 
 
     /**
      * Set the value of precio_unitario
