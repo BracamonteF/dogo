@@ -22,6 +22,14 @@
 .jumbotron-subtitulo{
     padding-bottom: 4%;
 }
+
+.jumbo-icon{
+    font-size: 2rem !important; 
+    padding: 1.5rem !important;
+}
+.jumbo-tittle-card{
+    padding-top: 0.9rem !important;
+}
 .logo-santacruz{
     height: 100px;
     width: 100px;

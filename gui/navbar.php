@@ -26,21 +26,86 @@
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="oi oi-cog"> </i>
-                    Accesos Rápidos
+                    Movimientos
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_CRUDA)) ?>
-                    <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="oi oi-account-login"></i> Ingreso Art&iacute;culos</a>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_DOGO)) ?>
-                    <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="oi oi-account-logout"></i></i> Salida Art&iacute;culos</a>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_NOMENCLADOR)) ?>
-                    <a class="dropdown-item" href="#"><i class="oi oi-file"></i> Reportes</a>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\PermisosSistema::ACCESO_NOMENCLADOR)) ?>
-                    <a class="dropdown-item" href="../Vista/Articulo.Todo.php"><i class="oi oi-list"></i> Nomenclador</a>
+                    <a class="dropdown-item" href="#"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
+                    <a class="dropdown-item" href="#"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
+                    <a class="dropdown-item" href="#"><i class="bi bi-arrow-left-right"></i> Bienes</a>
+                    <a class="dropdown-item" href="#"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
                 </div>
             </li>
         </ul>
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="oi oi-cog"> </i>
+                    Par&aacute;metros
+                    <i class="fa fa-caret-down"></i>
+                </a>
+                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-box2"></i> 
+                        Art&iacute;culos
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-truck"></i></i> 
+                        Proveedores
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-receipt-cutoff"></i> 
+                        Tipos de Comprobantes
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-rulers"></i> 
+                        Unidades de Medida
+                    </a>
+                </div>
+            </li>
+        </ul>
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="oi oi-share-boxed"> </i>
+                    Destinatarios
+                    <i class="fa fa-caret-down"></i>
+                </a>
+                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-car-front-fill"></i> 
+                        M&oacute;viles
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-people-fill"></i></i> 
+                        Personas
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-diagram-3"></i> 
+                        &Aacute;reas
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-cone-striped"></i> 
+                        Obras
+                    </a>
+                    <a class="dropdown-item" href="#">
+                        <i class="bi bi-pin-map-fill"></i> 
+                        Distritos
+                    </a>
+                </div>
+            </li>
+        </ul>
+
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-file-earmark-text"></i>
+            Reportes
+        </a>
+
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-list-ul"></i>
+            Nomenclador
+        </a>
+
         <ul class="navbar-nav ml-auto nav-flex-icons">
             <li class="nav-item dropdown avatar">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
