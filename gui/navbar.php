@@ -14,7 +14,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
     <a class="navbar-brand text-warning" href="../Vista/menu.php">
-        <i class="bi-check-square"></i>
+        <i class="oi oi-home"></i>
         <?= Cruda\Constantes::NOMBRE_SISTEMA; ?>
     </a>
 
@@ -25,6 +25,7 @@
         <ul class="navbar-nav mr-auto">
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="oi oi-cog"> </i>
                     Accesos Rápidos
                     <i class="fa fa-caret-down"></i>
                 </a>
