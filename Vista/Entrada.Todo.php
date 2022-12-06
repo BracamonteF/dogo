@@ -10,7 +10,7 @@ $fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
 
 $Mapper = new \Mappers\Entrada();
-$ArrayFindAll = $Mapper->findEntradaPeriodo($fechaDesdeYmd, $fechaHastaYmd);
+$ArrayFindAll = $Mapper->jsonEntradas($fechaDesdeYmd, $fechaHastaYmd);
 $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
 ?>
 
@@ -116,7 +116,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
 
                                     }
                                     ?>
-                                 
+
                                 </td>
                             </tr>
                         <?php
@@ -125,9 +125,9 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                     </tbody>
                 </table>
 
+            </div>
         </div>
-    </div>
-    <?php include_once "../gui/footer.php"; ?>
+        <?php include_once "../gui/footer.php"; ?>
 </body>
 
 </html>

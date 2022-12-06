@@ -34,18 +34,48 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findEntradaPeriodo($fechaDesde, $fechaHasta)
     {
-        $this->query = "SELECT * " 
-            . " FROM {$this->nombreViewEntrada} " 
-            . " WHERE fecha_movimiento >= '{$fechaDesde}' " 
+        $this->query = "SELECT * "
+            . " FROM {$this->nombreViewEntrada} "
+            . " WHERE fecha_movimiento >= '{$fechaDesde}' "
             . " AND fecha_movimiento <= '{$fechaHasta}' ";
 
         $this->resultset = $this->bdconexion->query($this->query);
-        
+
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-
+       
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function jsonEntradas($fechaDesde, $fechaHasta)
+    {
+        $Entradas = array();
+        $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
+
+        $MapperArtculos = new \Mappers\ArticuloMovimiento();
+        
+        $i = 0;
+        foreach ($EntradasPeriodo as $Entrada) {
+
+            $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($Entrada["id"]);
+
+            $j = 0;
+            foreach($ArticulosByMovimiento as $Articulo) {
+
+                $Entrada["detalle"][$j]["descripcion"] = $Articulo["descripcion"];
+                $Entrada["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
+                $Entrada["detalle"][$j]["precio_unitario"] = $Articulo["precio_unitario"];
+
+                ++$j;
+            }
+            
+            $Entradas["data"][$i] = $Entrada;
+            ++$i;
+        }
+
+        print_r(json_encode($Entradas));
+
     }
 
     /**
@@ -65,11 +95,11 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
-               
+
             $this->ejecutarQuery();
 
             $idMovimientoCreado = $this->bdconexion->insert_id;
-           
+
             //INSERT tabla movimiento_entrada (subtipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimientoEntrada} "
                 . "VALUES (NULL, "
@@ -80,7 +110,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . (int)($Objeto->getAnio_orden_compra()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
-               
+
             $this->ejecutarQuery();
 
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
