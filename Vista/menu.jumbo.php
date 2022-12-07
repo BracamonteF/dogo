@@ -4,6 +4,12 @@
         font-size: 3rem;
         padding: 2rem;
     }
+    .bi {
+        line-height: 1 !important;
+        font-style: normal !important;
+        font-weight: normal !important;
+        font-family: Icons;
+    }
 </style>
 
 <div class="container-fluid bg-light card card-body">
@@ -11,7 +17,7 @@
         <div class="col-lg-3 col-md-6 col-sm-12">
             <div class="card">
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon shadow-lg admin-bi bi bi-box-arrow-in-right text-white bg-warning rounded-circle border-secondary"> </i> </p>
+                <p><i class="jumbo-icon shadow-lg bi bi-box-arrow-in-right text-white bg-warning rounded-circle border-secondary"> </i> </p>
                 <h2 class="jumbo-tittle-card">Entradas</h2>
                 <p>&nbsp;</p>
                 <p class="lead"></p>

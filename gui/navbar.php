@@ -36,8 +36,6 @@
                     <a class="dropdown-item" href="#"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
                 </div>
             </li>
-        </ul>
-        <ul class="navbar-nav mr-auto">
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="oi oi-cog"> </i>
@@ -46,25 +44,23 @@
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-box2"></i> 
+                        <i class="bi bi-box2"></i>
                         Art&iacute;culos
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-truck"></i></i> 
+                        <i class="bi bi-truck"></i></i>
                         Proveedores
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-receipt-cutoff"></i> 
+                        <i class="bi bi-receipt-cutoff"></i>
                         Tipos de Comprobantes
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-rulers"></i> 
+                        <i class="bi bi-rulers"></i>
                         Unidades de Medida
                     </a>
                 </div>
             </li>
-        </ul>
-        <ul class="navbar-nav mr-auto">
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="oi oi-share-boxed"> </i>
@@ -73,38 +69,34 @@
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-car-front-fill"></i> 
+                        <i class="bi bi-car-front-fill"></i>
                         M&oacute;viles
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-people-fill"></i></i> 
+                        <i class="bi bi-people-fill"></i></i>
                         Personas
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-diagram-3"></i> 
+                        <i class="bi bi-diagram-3"></i>
                         &Aacute;reas
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-cone-striped"></i> 
+                        <i class="bi bi-cone-striped"></i>
                         Obras
                     </a>
                     <a class="dropdown-item" href="#">
-                        <i class="bi bi-pin-map-fill"></i> 
+                        <i class="bi bi-pin-map-fill"></i>
                         Distritos
                     </a>
                 </div>
             </li>
+            <li class="navbar-item">
+                <a class="nav-link" href="#">
+                    <i class="bi bi-file-earmark-text"></i>
+                    Reportes
+                </a>
+            </li>
         </ul>
-
-        <a class="navbar-brand" href="#">
-            <i class="bi bi-file-earmark-text"></i>
-            Reportes
-        </a>
-
-        <a class="navbar-brand" href="#">
-            <i class="bi bi-list-ul"></i>
-            Nomenclador
-        </a>
 
         <ul class="navbar-nav ml-auto nav-flex-icons">
             <li class="nav-item dropdown avatar">
