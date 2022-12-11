@@ -16,8 +16,8 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/Movimiento.formulario.js"></script>
-    <script type="text/javascript" src="../gui/Existe.comprobante.js"></script>
+    <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
+    <script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script>
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
     
