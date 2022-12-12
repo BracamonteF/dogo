@@ -87,6 +87,7 @@ catch(Exception $e) {
                             <th class="exporta">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
+                            <th>Opciones</th>
                             
                         </tr>
                     </thead>
