@@ -1,9 +1,6 @@
 <?php
 
 namespace Cruda;
-
-include_once 'Core.Init.CheckOff.php';
-
 class BDBackupHandler extends BDMapper
 {
 

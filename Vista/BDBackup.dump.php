@@ -16,7 +16,7 @@
         <div class="card ">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="oi oi-plus"> </i> Guardar bases de datos
+                    <i class="bi bi-database-fill"> </i> Gestor de Bases de Datos
                 </h5>
             </div>
             <div class="card-body">
