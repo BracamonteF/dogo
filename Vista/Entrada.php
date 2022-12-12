@@ -9,9 +9,17 @@ $fechaDesdeYmd = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHand
 $fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_DMY);
 $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
 
-$Mapper = new \Mappers\Entrada();
-$ArrayFindAll = $Mapper->jsonEntradas($fechaDesdeYmd, $fechaHastaYmd);
-$Coleccion = json_encode($ArrayFindAll);
+try{
+    $Mapper = new \Mappers\Entrada();
+    $ArrayFindAll = $Mapper->jsonEntradas($fechaDesdeYmd, $fechaHastaYmd);;
+
+    $fp = fopen('../docs/datos.json', 'w');
+    fwrite($fp, json_encode($ArrayFindAll, JSON_PRETTY_PRINT));
+    fclose($fp);
+}
+catch(Exception $e) {
+    die('Error : '.$e->getMessage());
+}
 ?>
 
 <html>
@@ -74,12 +82,12 @@ $Coleccion = json_encode($ArrayFindAll);
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm">
                     <thead>
                         <tr class="table-info">
-                            <th></th>
+                            <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
                             <th class="exporta">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
-                            <th>Opciones</th>
+                            
                         </tr>
                     </thead>
                     

@@ -1,32 +1,28 @@
 <script>
-/* Formatting function for row details - modify as you need */
 function format(d) {
-    // `d` is the original data object for the row
-    return (
-        '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">' +
-        '<tr>' +
-        '<td>Descripcion:</td>' +
-        '<td>' +
-        d.detalle[0].descripcion +
-        '</td>' +
-        '</tr>' +
-        '<tr>' +
-        '<td>Cantidad:</td>' +
-        '<td>' +
-        d.detalle[0].cantidad +
-        '</td>' +
-        '</tr>' +
-        '<tr>' +
-        '<td>Extra info:</td>' +
-        '<td>And any further details here (images etc)...</td>' +
-        '</tr>' +
-        '</table>'
-    );
+       var hijos = '<table style="width: 100%;">'; 
+       var longitudDetalles = d.detalle.length;
+    for(var i = 0; i < longitudDetalles; i++){
+        hijos = hijos + '<tr>';
+        hijos = hijos + '<td style="width: 600; border: none; background: #FFF;">';
+        hijos = hijos + d.detalle[i].descripcion;
+        hijos = hijos + '</td>';
+        hijos = hijos + '<td style="width: 80;border: none; background: #FFF;">';
+        hijos = hijos + d.detalle[i].cantidad;
+        hijos = hijos + '</td>';
+        hijos = hijos + '<td style="width: 100;border: none; background: #FFF; text-align: justified;">';
+        hijos = hijos + d.detalle[i].precio_unitario;
+        hijos = hijos + '</td>';
+        hijos = hijos + '</tr>'; 
+    }
+        hijos = hijos + '</table>';  
+       
+        return ( hijos );
 }
 
 $(document).ready(function () {
     var table = $('#csvtable').DataTable({
-        ajax: '../docs/data.json',
+        ajax: '../docs/datos.json',
         columns: [
             {
                 className: 'dt-control',
@@ -40,7 +36,54 @@ $(document).ready(function () {
             { data: 'derivado_total_comprobante' },
         ],
         order: [[1, 'asc']],
+        dom: 'Bfrtip',
+        buttons: [
+            //            'copy', 'csv', 'excel', 'pdf', 'print',
+            {
+                extend: 'excel',
+                text: 'Exportar a Excel (Alt+X)',
+                exportOptions: {
+                    columns: ".exporta"
+                },
+                key: {
+                    key: 'x',
+                    altKey: true
+                },
+            },
+            {
+                extend: 'print',
+                text: 'Imprimir (Alt+P)',
+                exportOptions: {
+                    columns: ".exporta"
+                },
+                key: {
+                    key: 'p',
+                    altKey: true
+                }
+            },
+            {
+                extend: 'pdf',
+                text: 'Exportar a PDF',
+                exportOptions: {
+                    columns: ".exporta"
+                }
+            }/*,
+            {
+                extend: 'copy',
+                text: 'Copiar en Portapeles (Alt+C)',
+                key: {
+                    key: 'c',
+                    altKey: true
+                }
+            }*/
+
+        ],
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
+        }
     });
+    $('.dataTables_length').addClass('bs-select');
+    
 
     // Add event listener for opening and closing details
     $('#csvtable tbody').on('click', 'td.dt-control', function () {

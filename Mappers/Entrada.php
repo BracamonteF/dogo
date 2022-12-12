@@ -51,8 +51,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function jsonEntradas($fechaDesde, $fechaHasta)
     {
         $Entradas = array();
-        $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
-
+       $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
         $MapperArtculos = new \Mappers\ArticuloMovimiento();
         
         $i = 0;
@@ -74,7 +73,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
             ++$i;
         }
 
-        print_r(json_encode($Entradas));
+        return $Entradas;
 
     }
 

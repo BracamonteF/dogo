@@ -50,3 +50,12 @@
         display: none;
     }
 </style>
+<style>
+   td.dt-control {
+    background: url('https://www.datatables.net/examples/resources/details_open.png') no-repeat center center;
+    cursor: pointer;
+}
+tr.shown td.dt-control {
+    background: url('https://www.datatables.net/examples/resources/details_close.png') no-repeat center center;
+}
+    </style>
