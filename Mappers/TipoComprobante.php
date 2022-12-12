@@ -20,7 +20,7 @@ class TipoComprobante extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findAll($filtrosBusqueda = null)
     {
-        return parent::findAll($filtrosBusqueda);
+        return parent::findAll(" ORDER BY descripcion ");
     }
 
     public function findById($id)

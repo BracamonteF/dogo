@@ -76,7 +76,7 @@ class BDMapper implements \Cruda\MapperInterface {
 
     /**
      * @todo Implementar filtros WHERE, LIMIT, ETC. ETC. ETC.
-     * @param Array $filtrosBusqueda
+     * @param String $filtrosBusqueda
      * @return array Array asociativo con los registros de la BD. 
      * Cada elemento del array es una fila.
      * Este método NO debe devolver un array de objetos instanciados por definición del design pattern.

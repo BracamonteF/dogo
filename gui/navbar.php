@@ -30,9 +30,9 @@
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="#"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
-                    <a class="dropdown-item" href="#"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
-                    <a class="dropdown-item" href="#"><i class="bi bi-arrow-left-right"></i> Bienes</a>
+                    <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
+                    <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
+                    <a class="dropdown-item" href="../Vista/SalidaBienes.Agregar.php"><i class="bi bi-arrow-left-right"></i> Bienes</a>
                     <a class="dropdown-item" href="#"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
                 </div>
             </li>
@@ -43,19 +43,19 @@
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/Articulo.Todo.php">
                         <i class="bi bi-box2"></i>
                         Art&iacute;culos
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/Proveedor.Todo.php">
                         <i class="bi bi-truck"></i></i>
                         Proveedores
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php">
                         <i class="bi bi-receipt-cutoff"></i>
                         Tipos de Comprobantes
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php">
                         <i class="bi bi-rulers"></i>
                         Unidades de Medida
                     </a>
@@ -84,7 +84,7 @@
                         <i class="bi bi-cone-striped"></i>
                         Obras
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/Distrito.Todo.php">
                         <i class="bi bi-pin-map-fill"></i>
                         Distritos
                     </a>
