@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-12-2022 a las 14:48:07
+-- Tiempo de generación: 13-12-2022 a las 09:22:41
 -- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 7.4.29
+-- Versión de PHP: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -38,14 +38,15 @@ CREATE TABLE `permiso` (
 --
 
 INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
-(1, '[DOGO] Administrar el Sistema', 1),
-(2, '[FLOW] Blanquear Clave', 3),
+(1, '[Inactivo] Agregar Todo', 3),
+(2, 'Blanqueo Clave', 3),
 (3, '[Inactivo] Editar Todo', 3),
-(4, '[FLOW] Consultar Usuarios', 3),
-(5, '[FLOW] ABM General', 3),
-(6, '[DOGO] Acceder al Sistema', 1),
-(7, '[1078] Acceder al Sistema', 2),
-(8, '[FLOW] Acceder al Sistema', 3);
+(4, 'Ver Usuarios', 3),
+(5, 'ABM General', 3),
+(6, 'ABM Nomenclador', 2),
+(7, 'Acceso a sistema', 1),
+(8, 'Acceso a sistema', 2),
+(9, 'Acceso a sistema', 3);
 
 -- --------------------------------------------------------
 
@@ -65,7 +66,8 @@ CREATE TABLE `rol` (
 
 INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
 (1, 'Administrador del Sistema (Informatica)', 3),
-(2, 'Supervisor', 3);
+(2, 'Supervisor', 3),
+(5, 'Administrador', 2);
 
 -- --------------------------------------------------------
 
@@ -83,12 +85,14 @@ CREATE TABLE `rol_permiso` (
 --
 
 INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
-(1, 1),
 (1, 2),
 (1, 4),
 (1, 5),
+(1, 9),
 (2, 4),
-(2, 8);
+(2, 9),
+(5, 6),
+(5, 8);
 
 -- --------------------------------------------------------
 
@@ -122,17 +126,18 @@ CREATE TABLE `usuario` (
   `mail` varchar(250) COLLATE utf8_bin DEFAULT NULL,
   `whatsapp` varchar(250) COLLATE utf8_bin DEFAULT NULL,
   `password` varchar(1000) COLLATE utf8_bin NOT NULL,
-  `nombre_completo` varchar(250) CHARACTER SET utf8 NOT NULL
+  `nombre_completo` varchar(250) CHARACTER SET utf8 NOT NULL,
+  `distrito` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 --
 -- Volcado de datos para la tabla `usuario`
 --
 
-INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`) VALUES
-(4, 'victor_182', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin'),
-(7, 'esantos', 'eder@eder.com', '2966', '$argon2i$v=19$m=65536,t=4,p=1$Lk45eWR3VjhaTlQwZC5NYw$eIOXTu6Esfjgmj6aA9XE8HKtaXl6eYBzwqgGO0CnG68', 'Eder dos Santos'),
-(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte');
+INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`, `distrito`) VALUES
+(4, 'victor', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin', 1),
+(7, 'esantos', 'eder@eder.com', '2966', '$argon2i$v=19$m=65536,t=4,p=1$Lk45eWR3VjhaTlQwZC5NYw$eIOXTu6Esfjgmj6aA9XE8HKtaXl6eYBzwqgGO0CnG68', 'Eder dos Santos', 1),
+(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1);
 
 -- --------------------------------------------------------
 
@@ -152,8 +157,7 @@ CREATE TABLE `usuario_rol` (
 
 INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
 (4, 1, '2022-11-17 15:51:19'),
-(7, 1, '2022-12-02 16:07:46'),
-(8, 1, '2022-12-02 16:07:46');
+(8, 2, '2022-11-18 16:47:40');
 
 --
 -- Índices para tablas volcadas
@@ -210,13 +214,13 @@ ALTER TABLE `usuario_rol`
 -- AUTO_INCREMENT de la tabla `permiso`
 --
 ALTER TABLE `permiso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `sistema`
