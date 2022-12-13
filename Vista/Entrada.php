@@ -74,7 +74,7 @@ catch(Exception $e) {
                 </form>
 
                 <script>
-                    var columnasSinSort = [0, 5];
+                    var columnasSinSort = [1, 6];
                 </script>
 
                 <?php include_once '../gui/tabla.php'; ?>
@@ -82,6 +82,7 @@ catch(Exception $e) {
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm">
                     <thead>
                         <tr class="table-info">
+                        <th class="exporta">Index</th>
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
                             <th class="exporta">Proveedor</th>

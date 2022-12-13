@@ -2,7 +2,7 @@
     "data": [
         {
             "id": "28",
-            "fecha_movimiento": "3322-12-01 00:00:00",
+            "fecha_movimiento": "2022-12-01 00:00:00",
             "numero_comprobante": "500003086",
             "derivado_total_comprobante": "75000.00",
             "razon_social": "BAHIA BLANCA S.A.",
@@ -22,24 +22,8 @@
             ]
         },
         {
-            "id": "29",
-            "fecha_movimiento": "3022-09-01 00:00:00",
-            "numero_comprobante": "400004589",
-            "derivado_total_comprobante": "5700000.00",
-            "razon_social": "BAHIA BLANCA S.A.",
-            "cuit_cuil": "2147483647",
-            "tipo_comprobante": "Remito",
-            "detalle": [
-                {
-                    "descripcion": "256.1 - GASOIL",
-                    "cantidad": "30000",
-                    "precio_unitario": "190.00"
-                }
-            ]
-        },
-        {
             "id": "30",
-            "fecha_movimiento": "3022-11-05 00:00:00",
+            "fecha_movimiento": "2022-12-02 00:00:00",
             "numero_comprobante": "300008975",
             "derivado_total_comprobante": "3600000.00",
             "razon_social": "BAHIA BLANCA S.A.",
