@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 14-12-2022 a las 08:55:31
--- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 8.1.6
+-- Tiempo de generación: 14-12-2022 a las 15:50:53
+-- Versión del servidor: 10.4.25-MariaDB
+-- Versión de PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -341,7 +341,9 @@ CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
-  `observaciones` text NOT NULL
+  `observaciones` text NOT NULL,
+  `tipo` int(10) NOT NULL DEFAULT 1,
+  `fk_distrito` int(10) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -647,17 +649,6 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estructura Stand-in para la vista `vw_articulo_descripcion_completa`
--- (Véase abajo para la vista actual)
---
-CREATE TABLE `vw_articulo_descripcion_completa` (
-`id` int(11)
-,`descripcioncompleta` varchar(275)
-);
-
--- --------------------------------------------------------
-
---
 -- Estructura Stand-in para la vista `vw_movimiento_articulo`
 -- (Véase abajo para la vista actual)
 --
@@ -685,15 +676,6 @@ CREATE TABLE `vw_movimiento_entrada` (
 ,`cuit_cuil` int(11)
 ,`tipo_comprobante` varchar(250)
 );
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vw_articulo_descripcion_completa`
---
-DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
 
 -- --------------------------------------------------------
 
@@ -744,220 +726,6 @@ ALTER TABLE `autorizacion_ingreso`
 --
 ALTER TABLE `destino`
   ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `destino_agente`
---
-ALTER TABLE `destino_agente`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_AGENTE_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_area`
---
-ALTER TABLE `destino_area`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_distrito`
---
-ALTER TABLE `destino_distrito`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DISTRITO_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_movil`
---
-ALTER TABLE `destino_movil`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_MOVIL_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_obra`
---
-ALTER TABLE `destino_obra`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_OBRA_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `distrito_articulo`
---
-ALTER TABLE `distrito_articulo`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DISTRITO_ARTICULO` (`fk_articulo`),
-  ADD KEY `fk_ARTICULO_DISTRITO` (`fk_distrito`);
-
---
--- Indices de la tabla `distrito_proveedor`
---
-ALTER TABLE `distrito_proveedor`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DISTRITO_PROVEEDOR` (`fk_proveedor`),
-  ADD KEY `fk_PROVEEDOR_DISTRITO` (`fk_distrito`);
-
---
--- Indices de la tabla `movimiento`
---
-ALTER TABLE `movimiento`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_TIPO_COMPROBANTE` (`fk_tipo_comprobante`);
-
---
--- Indices de la tabla `movimiento_articulo`
---
-ALTER TABLE `movimiento_articulo`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_MOVIMIENTO_ARTICULO` (`fk_articulo`),
-  ADD KEY `fk_ARTICULO_MOVIMIENTO` (`fk_movimiento`);
-
---
--- Indices de la tabla `movimiento_entrada`
---
-ALTER TABLE `movimiento_entrada`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_ENTRADA_MOVIMIENTO` (`fk_movimiento`),
-  ADD KEY `fk_AREA_SOLICITA` (`fk_area_solicita`),
-  ADD KEY `fk_DISTRITO_RECEPCION` (`fk_distrito_recepcion`),
-  ADD KEY `fk_PROVEEDOR` (`fk_proveedor`);
-
---
--- Indices de la tabla `movimiento_salida`
---
-ALTER TABLE `movimiento_salida`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_SALIDA_DESTINO` (`fk_destino`),
-  ADD KEY `fk_SALIDA_MOVIMIENTO` (`fk_movimiento`);
-
---
--- Indices de la tabla `proveedor`
---
-ALTER TABLE `proveedor`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `tipo_comprobante`
---
-ALTER TABLE `tipo_comprobante`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `unidad_medida`
---
-ALTER TABLE `unidad_medida`
-  ADD PRIMARY KEY (`id`);
-
---
--- AUTO_INCREMENT de las tablas volcadas
---
-
---
--- AUTO_INCREMENT de la tabla `articulo`
---
-ALTER TABLE `articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=150;
-
---
--- AUTO_INCREMENT de la tabla `articulo_barras`
---
-ALTER TABLE `articulo_barras`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT de la tabla `autorizacion_ingreso`
---
-ALTER TABLE `autorizacion_ingreso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino`
---
-ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_agente`
---
-ALTER TABLE `destino_agente`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_area`
---
-ALTER TABLE `destino_area`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_distrito`
---
-ALTER TABLE `destino_distrito`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_movil`
---
-ALTER TABLE `destino_movil`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_obra`
---
-ALTER TABLE `destino_obra`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `distrito_articulo`
---
-ALTER TABLE `distrito_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
-
---
--- AUTO_INCREMENT de la tabla `distrito_proveedor`
---
-ALTER TABLE `distrito_proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `movimiento`
---
-ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
-
---
--- AUTO_INCREMENT de la tabla `movimiento_articulo`
---
-ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
-
---
--- AUTO_INCREMENT de la tabla `movimiento_entrada`
---
-ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
-
---
--- AUTO_INCREMENT de la tabla `movimiento_salida`
---
-ALTER TABLE `movimiento_salida`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `proveedor`
---
-ALTER TABLE `proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT de la tabla `tipo_comprobante`
---
-ALTER TABLE `tipo_comprobante`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- AUTO_INCREMENT de la tabla `unidad_medida`
---
-ALTER TABLE `unidad_medida`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
