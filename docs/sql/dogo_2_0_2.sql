@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 12-12-2022 a las 12:48:53
--- Versión del servidor: 10.4.25-MariaDB
--- Versión de PHP: 8.1.10
+-- Tiempo de generación: 14-12-2022 a las 08:55:31
+-- Versión del servidor: 10.4.24-MariaDB
+-- Versión de PHP: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,52 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `dogo_2_0_2`
 --
+
+DELIMITER $$
+--
+-- Procedimientos
+--
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_articulo_codifica` ()   BEGIN
+    DECLARE var_nuevo_id_nomenclador INT UNSIGNED;
+    DECLARE var_fk_actual INT UNSIGNED;
+    DECLARE var_id_articulo_actual INT UNSIGNED;
+    DECLARE var_total_filas INT UNSIGNED;
+    DECLARE var_fila_actual INT UNSIGNED;
+    DECLARE var_busca_codigo INT UNSIGNED;
+
+    SET var_fila_actual = 0;
+    SELECT COUNT(*) INTO var_total_filas FROM articulo;
+
+
+    WHILE var_fila_actual < var_total_filas DO
+
+	SET var_fk_actual = 0;
+	SET var_id_articulo_actual = 0;
+		
+    	  SELECT fk_nomenclador INTO var_fk_actual FROM articulo ORDER BY id LIMIT var_fila_actual, 1;
+        SELECT id INTO var_id_articulo_actual FROM articulo ORDER BY id LIMIT var_fila_actual, 1;
+
+        SELECT COUNT(id_nomenclador) INTO var_busca_codigo FROM articulo_codificador WHERE id_nomenclador = var_fk_actual;
+    	IF (var_busca_codigo < 1) THEN 
+        	BEGIN
+				INSERT INTO articulo_codificador VALUES (var_fk_actual, 1);
+                UPDATE articulo SET codigo = 1 WHERE id = var_id_articulo_actual;
+    		END;
+		ELSE
+    		BEGIN
+            	SELECT id_ultimo_articulo + 1 INTO var_nuevo_id_nomenclador FROM articulo_codificador WHERE id_nomenclador = var_fk_actual;
+            	UPDATE articulo_codificador SET id_ultimo_articulo = var_nuevo_id_nomenclador WHERE id_nomenclador = var_fk_actual;
+                UPDATE articulo SET codigo = var_nuevo_id_nomenclador WHERE id = var_id_articulo_actual;
+            END;
+        END IF;
+	SET var_fila_actual = var_fila_actual + 1;
+
+	END WHILE;
+	
+
+END$$
+
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -194,6 +240,28 @@ INSERT INTO `articulo` (`id`, `fk_nomenclador`, `codigo`, `fk_unidad_medida`, `d
 (148, 291, 25, 173, 'ESCOBILLONES BARRENDEROS', '0', 20221114, '0', ''),
 (149, 296, 53, 173, 'LAMPARA 12 VOL P/CABINA SIN CULOTE', '0', 20221114, '0', '');
 
+--
+-- Disparadores `articulo`
+--
+DELIMITER $$
+CREATE TRIGGER `tg_articulo_codificador` BEFORE INSERT ON `articulo` FOR EACH ROW BEGIN
+    DECLARE nuevo_id_nomenclador INT UNSIGNED;
+    SELECT id_ultimo_articulo + 1 INTO nuevo_id_nomenclador FROM articulo_codificador WHERE id_nomenclador = New.fk_nomenclador;
+    IF (nuevo_id_nomenclador IS NULL) THEN 
+    BEGIN
+	SET New.codigo = 1;
+        INSERT INTO articulo_codificador VALUES (NEW.fk_nomenclador, 1);
+    END;
+    ELSE
+    BEGIN
+        SET New.codigo = nuevo_id_nomenclador;
+        UPDATE articulo_codificador SET id_ultimo_articulo = nuevo_id_nomenclador WHERE id_nomenclador = NEW.fk_nomenclador;
+    END;
+    END IF;
+END
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -273,8 +341,7 @@ CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
-  `observaciones` text NOT NULL,
-  `tipo` int(2) NOT NULL DEFAULT 1
+  `observaciones` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -350,6 +417,38 @@ CREATE TABLE `distrito_articulo` (
   `derivado_saldo` double(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+--
+-- Volcado de datos para la tabla `distrito_articulo`
+--
+
+INSERT INTO `distrito_articulo` (`id`, `fk_distrito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`) VALUES
+(1, 0, 1, 1, 50.00, 50.00),
+(2, 0, 4, 2, 100.00, 200.00),
+(3, 0, 4, 1, 50.00, 50.00),
+(4, 0, 1, 1, 350.00, 350.00),
+(5, 0, 67, 10, 700.00, 7000.00),
+(6, 0, 4, 1, 68000.00, 68000.00),
+(7, 0, 2, 1, 50.00, 50.00),
+(8, 0, 2, 1, 50.00, 50.00),
+(9, 0, 4, 5, 45.00, 225.00),
+(10, 0, 1, 4, 5.00, 20.00),
+(11, 0, 2, 1, 45.00, 45.00),
+(12, 0, 2, 5, 65.00, 325.00),
+(13, 0, 4, 8, 9.00, 72.00),
+(14, 0, 2, 4, 5.00, 20.00),
+(15, 0, 1, 5, 6.00, 30.00),
+(16, 0, 4, 5, 4.00, 20.00),
+(17, 0, 3, 1, 1.00, 1.00),
+(18, 0, 1, 1, 1.00, 1.00),
+(19, 0, 4, 1, 2.00, 2.00),
+(20, 0, 1, 40, 190.00, 7600.00),
+(21, 0, 1, 4, 1.00, 4.00),
+(22, 0, 1, 1, 1.00, 1.00),
+(23, 0, 67, 10, 700.00, 7000.00),
+(24, 0, 4, 1, 68000.00, 68000.00),
+(25, 0, 1, 30000, 190.00, 5700000.00),
+(26, 0, 87, 30, 120000.00, 3600000.00);
+
 -- --------------------------------------------------------
 
 --
@@ -376,9 +475,18 @@ CREATE TABLE `movimiento` (
   `id` int(11) NOT NULL,
   `numero_comprobante` int(30) NOT NULL,
   `fk_tipo_comprobante` int(11) NOT NULL,
-  `fecha_movimiento` int(11) NOT NULL,
+  `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
   `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `movimiento`
+--
+
+INSERT INTO `movimiento` (`id`, `numero_comprobante`, `fk_tipo_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
+(28, 500003086, 2, '2022-12-01 03:00:00', '2022-12-01 03:00:00'),
+(29, 400004589, 2, '2022-09-01 03:00:00', '2022-12-01 03:00:00'),
+(30, 300008975, 2, '2022-11-05 03:00:00', '2022-12-01 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -396,6 +504,16 @@ CREATE TABLE `movimiento_articulo` (
   `observaciones` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+--
+-- Volcado de datos para la tabla `movimiento_articulo`
+--
+
+INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantidad`, `estado`, `precio_unitario`, `observaciones`) VALUES
+(24, 28, 4, 1, 1, 68000.00, ''),
+(25, 29, 1, 30000, 1, 190.00, ''),
+(26, 30, 87, 30, 1, 120000.00, ''),
+(27, 28, 1, 35, 1, 200.00, '');
+
 -- --------------------------------------------------------
 
 --
@@ -410,8 +528,37 @@ CREATE TABLE `movimiento_entrada` (
   `fk_proveedor` int(11) NOT NULL,
   `numero_orden_compra` int(11) NOT NULL,
   `anio_orden_compra` year(4) NOT NULL,
-  `derivado_total_comprobante` double(12,2) NOT NULL
+  `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `movimiento_entrada`
+--
+
+INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk_distrito_recepcion`, `fk_proveedor`, `numero_orden_compra`, `anio_orden_compra`, `derivado_total_comprobante`) VALUES
+(1, 1, 0, 0, 1, 123, 2022, 12.50),
+(2, 7, 0, 0, 1, 0, 0000, NULL),
+(3, 8, 0, 0, 1, 0, 0000, 400.00),
+(4, 9, 0, 0, 1, 0, 0000, 75000.00),
+(5, 10, 0, 0, 1, 0, 0000, 50.00),
+(6, 11, 0, 0, 1, 0, 0000, 50.00),
+(7, 12, 0, 0, 1, 0, 0000, 225.00),
+(8, 13, 0, 0, 1, 0, 0000, 20.00),
+(9, 14, 0, 0, 1, 0, 0000, 45.00),
+(10, 15, 0, 0, 1, 0, 0000, 325.00),
+(11, 16, 0, 0, 1, 0, 0000, 72.00),
+(12, 17, 0, 0, 1, 0, 0000, 20.00),
+(13, 18, 0, 0, 1, 0, 0000, 30.00),
+(14, 19, 0, 0, 1, 0, 0000, 20.00),
+(15, 20, 0, 0, 1, 0, 0000, 1.00),
+(16, 21, 0, 0, 1, 0, 0000, 1.00),
+(17, 22, 0, 0, 1, 0, 0000, 2.00),
+(18, 23, 0, 0, 1, 0, 0000, 7600.00),
+(19, 24, 0, 0, 1, 0, 0000, 4.00),
+(20, 27, 0, 0, 1, 0, 0000, 1.00),
+(21, 28, 0, 0, 1, 0, 0000, 75000.00),
+(22, 29, 0, 0, 1, 0, 0000, 5700000.00),
+(23, 30, 0, 0, 1, 0, 0000, 3600000.00);
 
 -- --------------------------------------------------------
 
@@ -424,29 +571,6 @@ CREATE TABLE `movimiento_salida` (
   `fk_movimiento` int(11) NOT NULL,
   `fk_destino` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `permiso`
---
-
-CREATE TABLE `permiso` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
-  `fk_sistema` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `permiso`
---
-
-INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
-(1, '[Inactivo] Agregar Todo', 3),
-(2, 'Blanqueo Clave', 3),
-(3, '[Inactivo] Editar Todo', 3),
-(4, 'Ver Usuarios', 3),
-(5, 'ABM General', 3);
 
 -- --------------------------------------------------------
 
@@ -473,67 +597,6 @@ CREATE TABLE `proveedor` (
 
 INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`) VALUES
 (1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', 0, 'Bahia Blanca');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `rol`
---
-
-CREATE TABLE `rol` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
-  `fk_sistema` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `rol`
---
-
-INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
-(1, 'Administrador del Sistema (Informatica)', 3),
-(2, 'Supervisor', 3);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `rol_permiso`
---
-
-CREATE TABLE `rol_permiso` (
-  `fk_rol` int(11) NOT NULL,
-  `fk_permiso` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `rol_permiso`
---
-
-INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
-(1, 2),
-(1, 4),
-(1, 5),
-(2, 4);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `sistema`
---
-
-CREATE TABLE `sistema` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `sistema`
---
-
-INSERT INTO `sistema` (`id`, `descripcion`) VALUES
-(1, 'D.O.G.O Depósitos -. Operativo y Gestión Online'),
-(2, 'Nomenclador 1078/19'),
-(3, 'CRUDA FLOW');
 
 -- --------------------------------------------------------
 
@@ -584,49 +647,6 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `usuario`
---
-
-CREATE TABLE `usuario` (
-  `id` int(11) NOT NULL,
-  `nombre_usuario` varchar(250) COLLATE utf8_bin NOT NULL,
-  `mail` varchar(250) COLLATE utf8_bin DEFAULT NULL,
-  `whatsapp` varchar(250) COLLATE utf8_bin DEFAULT NULL,
-  `password` varchar(1000) COLLATE utf8_bin NOT NULL,
-  `nombre_completo` varchar(250) CHARACTER SET utf8 NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `usuario`
---
-
-INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`) VALUES
-(4, 'victor_182', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin'),
-(7, 'esantos', 'eder@eder.com', '2966', '$argon2i$v=19$m=65536,t=4,p=1$Lk45eWR3VjhaTlQwZC5NYw$eIOXTu6Esfjgmj6aA9XE8HKtaXl6eYBzwqgGO0CnG68', 'Eder dos Santos'),
-(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `usuario_rol`
---
-
-CREATE TABLE `usuario_rol` (
-  `fk_usuario` int(11) NOT NULL,
-  `fk_rol` int(11) NOT NULL,
-  `fecha_desde` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-
---
--- Volcado de datos para la tabla `usuario_rol`
---
-
-INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
-(4, 1, '2022-11-17 15:51:19');
-
--- --------------------------------------------------------
-
---
 -- Estructura Stand-in para la vista `vw_articulo_descripcion_completa`
 -- (Véase abajo para la vista actual)
 --
@@ -638,11 +658,60 @@ CREATE TABLE `vw_articulo_descripcion_completa` (
 -- --------------------------------------------------------
 
 --
+-- Estructura Stand-in para la vista `vw_movimiento_articulo`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_movimiento_articulo` (
+`id` int(11)
+,`fk_movimiento` int(11)
+,`descripcion` varchar(275)
+,`fk_articulo` int(11)
+,`cantidad` int(11)
+,`precio_unitario` double(12,2)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_movimiento_entrada`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_movimiento_entrada` (
+`id` int(11)
+,`fecha_movimiento` timestamp
+,`numero_comprobante` int(30)
+,`derivado_total_comprobante` double(12,2)
+,`razon_social` varchar(250)
+,`cuit_cuil` int(11)
+,`tipo_comprobante` varchar(250)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Estructura para la vista `vw_articulo_descripcion_completa`
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_movimiento_articulo`
+--
+DROP TABLE IF EXISTS `vw_movimiento_articulo`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario` FROM (`movimiento_articulo` `mova` join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`))  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_movimiento_entrada`
+--
+DROP TABLE IF EXISTS `vw_movimiento_entrada`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`))  ;
 
 --
 -- Índices para tablas volcadas
@@ -761,37 +830,9 @@ ALTER TABLE `movimiento_salida`
   ADD KEY `fk_SALIDA_MOVIMIENTO` (`fk_movimiento`);
 
 --
--- Indices de la tabla `permiso`
---
-ALTER TABLE `permiso`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_PERMISO_SISTEMA1_idx` (`fk_sistema`);
-
---
 -- Indices de la tabla `proveedor`
 --
 ALTER TABLE `proveedor`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `rol`
---
-ALTER TABLE `rol`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_ROL_SISTEMA1_idx` (`fk_sistema`);
-
---
--- Indices de la tabla `rol_permiso`
---
-ALTER TABLE `rol_permiso`
-  ADD PRIMARY KEY (`fk_rol`,`fk_permiso`),
-  ADD KEY `fk_ROL_has_PERMISO_PERMISO1_idx` (`fk_permiso`),
-  ADD KEY `fk_ROL_has_PERMISO_ROL_idx` (`fk_rol`);
-
---
--- Indices de la tabla `sistema`
---
-ALTER TABLE `sistema`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -805,21 +846,6 @@ ALTER TABLE `tipo_comprobante`
 --
 ALTER TABLE `unidad_medida`
   ADD PRIMARY KEY (`id`);
-
---
--- Indices de la tabla `usuario`
---
-ALTER TABLE `usuario`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `nombre_usuario` (`nombre_usuario`);
-
---
--- Indices de la tabla `usuario_rol`
---
-ALTER TABLE `usuario_rol`
-  ADD PRIMARY KEY (`fk_usuario`,`fk_rol`),
-  ADD KEY `fk_USUARIO_has_ROL_ROL1_idx` (`fk_rol`),
-  ADD KEY `fk_USUARIO_has_ROL_USUARIO1_idx` (`fk_usuario`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -847,7 +873,7 @@ ALTER TABLE `autorizacion_ingreso`
 -- AUTO_INCREMENT de la tabla `destino`
 --
 ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_agente`
@@ -883,7 +909,7 @@ ALTER TABLE `destino_obra`
 -- AUTO_INCREMENT de la tabla `distrito_articulo`
 --
 ALTER TABLE `distrito_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
@@ -895,19 +921,19 @@ ALTER TABLE `distrito_proveedor`
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
@@ -916,28 +942,10 @@ ALTER TABLE `movimiento_salida`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de la tabla `permiso`
---
-ALTER TABLE `permiso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
-
---
 -- AUTO_INCREMENT de la tabla `proveedor`
 --
 ALTER TABLE `proveedor`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT de la tabla `rol`
---
-ALTER TABLE `rol`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT de la tabla `sistema`
---
-ALTER TABLE `sistema`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
@@ -950,42 +958,6 @@ ALTER TABLE `tipo_comprobante`
 --
 ALTER TABLE `unidad_medida`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
-
---
--- AUTO_INCREMENT de la tabla `usuario`
---
-ALTER TABLE `usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- Restricciones para tablas volcadas
---
-
---
--- Filtros para la tabla `permiso`
---
-ALTER TABLE `permiso`
-  ADD CONSTRAINT `fk_PERMISO_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `rol`
---
-ALTER TABLE `rol`
-  ADD CONSTRAINT `fk_ROL_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `rol_permiso`
---
-ALTER TABLE `rol_permiso`
-  ADD CONSTRAINT `fk_ROL_PERMISO_PERMISO1` FOREIGN KEY (`fk_permiso`) REFERENCES `permiso` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_ROL_PERMISO_ROL` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
-
---
--- Filtros para la tabla `usuario_rol`
---
-ALTER TABLE `usuario_rol`
-  ADD CONSTRAINT `fk_USUARIO_ROL_ROL1` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_USUARIO_ROL_USUARIO1` FOREIGN KEY (`fk_usuario`) REFERENCES `usuario` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
