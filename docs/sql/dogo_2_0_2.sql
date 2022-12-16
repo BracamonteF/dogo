@@ -29,7 +29,7 @@ CREATE TABLE `articulo` (
   `fk_unidad_medida` int(11) NOT NULL,
   `descripcion` varchar(250) NOT NULL,
   `numerado` char(1) NOT NULL,
-  `fecha_alta` date NOT NULL DEFAULT current_timestamp(),
+  `fecha_alta` date NOT NULL,
   `resumen` char(1) NOT NULL,
   `ubicacion` varchar(250) NOT NULL,
   PRIMARY KEY (`id`),
@@ -56,90 +56,174 @@ UNLOCK TABLES;
 /*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
 /*!50003 SET sql_mode              = 'NO_AUTO_VALUE_ON_ZERO' */ ;
 DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `tg_articulo_codificador` BEFORE INSERT ON `articulo` FOR EACH ROW BEGIN
-
-
-
-
-
-    DECLARE nuevo_id_nomenclador INT UNSIGNED;
-
-
-
-
-
-    SELECT id_ultimo_articulo + 1 INTO nuevo_id_nomenclador FROM articulo_codificador WHERE id_nomenclador = New.fk_nomenclador;
-
-
-
-
-
-    IF (nuevo_id_nomenclador IS NULL) THEN 
-
-
-
-
-
-    BEGIN
-
-
-
-
-
-	SET New.codigo = 1;
-
-
-
-
-
-        INSERT INTO articulo_codificador VALUES (NEW.fk_nomenclador, 1);
-
-
-
-
-
-    END;
-
-
-
-
-
-    ELSE
-
-
-
-
-
-    BEGIN
-
-
-
-
-
-        SET New.codigo = nuevo_id_nomenclador;
-
-
-
-
-
-        UPDATE articulo_codificador SET id_ultimo_articulo = nuevo_id_nomenclador WHERE id_nomenclador = NEW.fk_nomenclador;
-
-
-
-
-
-    END;
-
-
-
-
-
-    END IF;
-
-
-
-
-
+/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `tg_articulo_codificador` BEFORE INSERT ON `articulo` FOR EACH ROW BEGIN
+
+
+
+
+
+
+
+
+
+
+
+    DECLARE nuevo_id_nomenclador INT UNSIGNED;
+
+
+
+
+
+
+
+
+
+
+
+    SELECT id_ultimo_articulo + 1 INTO nuevo_id_nomenclador FROM articulo_codificador WHERE id_nomenclador = New.fk_nomenclador;
+
+
+
+
+
+
+
+
+
+
+
+    IF (nuevo_id_nomenclador IS NULL) THEN 
+
+
+
+
+
+
+
+
+
+
+
+    BEGIN
+
+
+
+
+
+
+
+
+
+
+
+	SET New.codigo = 1;
+
+
+
+
+
+
+
+
+
+
+
+        INSERT INTO articulo_codificador VALUES (NEW.fk_nomenclador, 1);
+
+
+
+
+
+
+
+
+
+
+
+    END;
+
+
+
+
+
+
+
+
+
+
+
+    ELSE
+
+
+
+
+
+
+
+
+
+
+
+    BEGIN
+
+
+
+
+
+
+
+
+
+
+
+        SET New.codigo = nuevo_id_nomenclador;
+
+
+
+
+
+
+
+
+
+
+
+        UPDATE articulo_codificador SET id_ultimo_articulo = nuevo_id_nomenclador WHERE id_nomenclador = NEW.fk_nomenclador;
+
+
+
+
+
+
+
+
+
+
+
+    END;
+
+
+
+
+
+
+
+
+
+
+
+    END IF;
+
+
+
+
+
+
+
+
+
+
+
 END */;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
