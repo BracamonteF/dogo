@@ -16,6 +16,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTabla = "movimiento";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimientoEntrada = "movimiento_entrada";
+        $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreViewEntrada = "vw_movimiento_entrada";
         $this->nombreAtributoId = "id";
@@ -44,23 +45,23 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-       
+
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function jsonEntradas($fechaDesde, $fechaHasta)
     {
         $Entradas = array();
-       $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
+        $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
         $MapperArtculos = new \Mappers\ArticuloMovimiento();
-        
+
         $i = 0;
         foreach ($EntradasPeriodo as $Entrada) {
 
             $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($Entrada["id"]);
 
             $j = 0;
-            foreach($ArticulosByMovimiento as $Articulo) {
+            foreach ($ArticulosByMovimiento as $Articulo) {
 
                 $Entrada["detalle"][$j]["descripcion"] = $Articulo["descripcion"];
                 $Entrada["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
@@ -68,13 +69,12 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 ++$j;
             }
-            
+
             $Entradas["data"][$i] = $Entrada;
             ++$i;
         }
 
         return $Entradas;
-
     }
 
     /**
@@ -169,6 +169,39 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return (bool) $this->resultset->num_rows;
+    }
+
+    function verificarAutorizacionIngreso($anio)
+    {
+        $this->bdconexion->autocommit(false);
+
+        try {
+            //Retorna ultima autorizacion de ingreso de año indicado
+            $this->query = "SELECT MAX(numero) As numero "
+                . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
+                . "WHERE Ai.anio = {$anio}";
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            $ultimaAutorizacionIngreso = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
+
+            //Inserta una nueva autorizacion de ingreso del año especificado 
+            //Reserva la numeracion para evitar la escritura concurrente en está tabla
+            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
+                . "VALUES (NULL, "
+                . $this->bdconexion->escape_string($anio) . ", "
+                . (int)($ultimaAutorizacionIngreso + 1) . ")";
+
+            $this->ejecutarQuery();
+
+            $nuevaAutorizacionIngreso = $this->bdconexion->insert_id;
+        } catch (\Exception $ex) {
+            $this->bdconexion->rollback();
+            throw $ex;
+        }
+
+        $this->bdconexion->commit();
+        $this->bdconexion->autocommit(true);
+        return $nuevaAutorizacionIngreso;
     }
 
     /**

@@ -14,7 +14,7 @@ class Entrada extends \Cruda\ModeloGenerico
      *
      * @var int
      */
-    protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion,
+    protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion, $numero,
         $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $derivado_total_comprobante;
 
     /**
@@ -244,4 +244,24 @@ class Entrada extends \Cruda\ModeloGenerico
         {
                 $this->derivado_total_comprobante = $derivado_total_comprobante;
         }
+
+    /**
+     * Get the value of numero
+     *
+     * @return  int
+     */ 
+    public function getNumero()
+    {
+        return $this->numero;
+    }
+
+    /**
+     * Set the value of numero
+     *
+     * @param  int  $numero
+     */ 
+    public function setNumero(int $numero)
+    {
+        $this->numero = $numero;
+    }
 }

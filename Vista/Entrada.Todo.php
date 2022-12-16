@@ -75,6 +75,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                     <thead>
                         <tr class="table-info">
                             <th class="exporta">Fecha Entrada</th>
+                            <th class="exporta">Autorizacion Ingreso</th>
                             <th class="exporta">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
@@ -85,6 +86,7 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                         <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
                             <tr>
                                 <td><?= DateHandler::convertYmdTOdmy($Item->getFecha_movimiento()) ?></td>
+                                <td><?= $Item->getNumero(); ?></td>
                                 <td><?= $Item->getProveedor(); ?></td>
                                 <td><?= $Item->getComprobante() ?></td>
                                 <td>$ <?= $Item->getTotal_comprobante(); ?></td>

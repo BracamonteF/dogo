@@ -31,10 +31,7 @@ CREATE TABLE `articulo` (
   `numerado` char(1) NOT NULL,
   `fecha_alta` date NOT NULL,
   `resumen` char(1) NOT NULL,
-  `ubicacion` varchar(250) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_ARTICULO_UNIDAD_MEDIDA` (`fk_unidad_medida`),
-  KEY `fk_NOMENCLADOR` (`fk_nomenclador`)
+  `ubicacion` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -57,173 +54,19 @@ UNLOCK TABLES;
 /*!50003 SET sql_mode              = 'NO_AUTO_VALUE_ON_ZERO' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `tg_articulo_codificador` BEFORE INSERT ON `articulo` FOR EACH ROW BEGIN
-
-
-
-
-
-
-
-
-
-
-
     DECLARE nuevo_id_nomenclador INT UNSIGNED;
-
-
-
-
-
-
-
-
-
-
-
     SELECT id_ultimo_articulo + 1 INTO nuevo_id_nomenclador FROM articulo_codificador WHERE id_nomenclador = New.fk_nomenclador;
-
-
-
-
-
-
-
-
-
-
-
     IF (nuevo_id_nomenclador IS NULL) THEN 
-
-
-
-
-
-
-
-
-
-
-
     BEGIN
-
-
-
-
-
-
-
-
-
-
-
 	SET New.codigo = 1;
-
-
-
-
-
-
-
-
-
-
-
         INSERT INTO articulo_codificador VALUES (NEW.fk_nomenclador, 1);
-
-
-
-
-
-
-
-
-
-
-
     END;
-
-
-
-
-
-
-
-
-
-
-
     ELSE
-
-
-
-
-
-
-
-
-
-
-
     BEGIN
-
-
-
-
-
-
-
-
-
-
-
         SET New.codigo = nuevo_id_nomenclador;
-
-
-
-
-
-
-
-
-
-
-
         UPDATE articulo_codificador SET id_ultimo_articulo = nuevo_id_nomenclador WHERE id_nomenclador = NEW.fk_nomenclador;
-
-
-
-
-
-
-
-
-
-
-
     END;
-
-
-
-
-
-
-
-
-
-
-
     END IF;
-
-
-
-
-
-
-
-
-
-
-
 END */;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -241,9 +84,7 @@ DROP TABLE IF EXISTS `articulo_barras`;
 CREATE TABLE `articulo_barras` (
   `id` int(11) NOT NULL,
   `fk_articulo` int(11) NOT NULL,
-  `numero` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_BARRAS_ARTICULO` (`fk_articulo`)
+  `numero` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -281,31 +122,6 @@ INSERT INTO `articulo_codificador` VALUES (256,12),(275,4),(292,17),(231,2),(296
 UNLOCK TABLES;
 
 --
--- Table structure for table `autorizacion_ingreso`
---
-
-DROP TABLE IF EXISTS `autorizacion_ingreso`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `autorizacion_ingreso` (
-  `id` int(11) NOT NULL,
-  `anio` int(11) NOT NULL,
-  `fk_proveedor` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_AUTORIZACION_INGRESO_PROVEEDOR` (`fk_proveedor`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `autorizacion_ingreso`
---
-
-LOCK TABLES `autorizacion_ingreso` WRITE;
-/*!40000 ALTER TABLE `autorizacion_ingreso` DISABLE KEYS */;
-/*!40000 ALTER TABLE `autorizacion_ingreso` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `destino`
 --
 
@@ -318,8 +134,7 @@ CREATE TABLE `destino` (
   `descripcion` varchar(250) DEFAULT NULL,
   `observaciones` text NOT NULL,
   `tipo` int(10) NOT NULL DEFAULT 1,
-  `fk_distrito` int(10) NOT NULL DEFAULT 1,
-  PRIMARY KEY (`id`)
+  `fk_distrito` int(10) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -499,6 +314,7 @@ LOCK TABLES `distrito_proveedor` WRITE;
 /*!40000 ALTER TABLE `distrito_proveedor` ENABLE KEYS */;
 UNLOCK TABLES;
 
+
 --
 -- Table structure for table `movimiento`
 --
@@ -554,6 +370,29 @@ INSERT INTO `movimiento_articulo` VALUES (24,28,4,1,1,68000.00,''),(25,29,1,3000
 UNLOCK TABLES;
 
 --
+-- Table structure for table `autorizacion_ingreso`
+--
+
+DROP TABLE IF EXISTS `autorizacion_ingreso`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `autorizacion_ingreso` (
+  `id` int(11) NOT NULL,
+  `anio` year NOT NULL,
+  `numero` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `autorizacion_ingreso`
+--
+
+LOCK TABLES `autorizacion_ingreso` WRITE;
+INSERT INTO `autorizacion_ingreso` VALUES (1,2022,1),(2,2022,2),(3,2022,2050),(4,2023,1);
+/*!40000 ALTER TABLE `autorizacion_ingreso` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `movimiento_entrada`
 --
 
@@ -566,6 +405,7 @@ CREATE TABLE `movimiento_entrada` (
   `fk_area_solicita` int(11) NOT NULL,
   `fk_distrito_recepcion` int(11) NOT NULL,
   `fk_proveedor` int(11) NOT NULL,
+  `fk_autorizacion_ingreso` int(11) NOT NULL,
   `numero_orden_compra` int(11) NOT NULL,
   `anio_orden_compra` year(4) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
@@ -578,7 +418,7 @@ CREATE TABLE `movimiento_entrada` (
 
 LOCK TABLES `movimiento_entrada` WRITE;
 /*!40000 ALTER TABLE `movimiento_entrada` DISABLE KEYS */;
-INSERT INTO `movimiento_entrada` VALUES (1,1,0,0,1,123,2022,12.50),(2,7,0,0,1,0,0000,NULL),(3,8,0,0,1,0,0000,400.00),(4,9,0,0,1,0,0000,75000.00),(5,10,0,0,1,0,0000,50.00),(6,11,0,0,1,0,0000,50.00),(7,12,0,0,1,0,0000,225.00),(8,13,0,0,1,0,0000,20.00),(9,14,0,0,1,0,0000,45.00),(10,15,0,0,1,0,0000,325.00),(11,16,0,0,1,0,0000,72.00),(12,17,0,0,1,0,0000,20.00),(13,18,0,0,1,0,0000,30.00),(14,19,0,0,1,0,0000,20.00),(15,20,0,0,1,0,0000,1.00),(16,21,0,0,1,0,0000,1.00),(17,22,0,0,1,0,0000,2.00),(18,23,0,0,1,0,0000,7600.00),(19,24,0,0,1,0,0000,4.00),(20,27,0,0,1,0,0000,1.00),(21,28,0,0,1,0,0000,75000.00),(22,29,0,0,1,0,0000,5700000.00),(23,30,0,0,1,0,0000,3600000.00);
+INSERT INTO `movimiento_entrada` VALUES (1,1,0,0,1,1,123,2022,12.50),(2,7,0,0,1,2,0,0000,NULL),(3,8,0,0,1,3,0,0000,400.00),(4,9,0,0,1,4,0,0000,75000.00);
 /*!40000 ALTER TABLE `movimiento_entrada` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -691,6 +531,251 @@ CREATE VIEW `vw_movimiento_articulo` AS select `art`.`id` AS `id`,`mova`.`fk_mov
 CREATE VIEW `vw_movimiento_entrada` AS select `mov`.`id` AS `id`,`mov`.`fecha_movimiento` AS `fecha_movimiento`,`mov`.`numero_comprobante` AS `numero_comprobante`,`move`.`derivado_total_comprobante` AS `derivado_total_comprobante`,`prov`.`razon_social` AS `razon_social`,`prov`.`cuit_cuil` AS `cuit_cuil`,`comp`.`descripcion` AS `tipo_comprobante` from (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`));
 
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `articulo`
+--
+ALTER TABLE `articulo`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_ARTICULO_UNIDAD_MEDIDA` (`fk_unidad_medida`),
+  ADD KEY `fk_NOMENCLADOR` (`fk_nomenclador`);
+
+--
+-- Indices de la tabla `articulo_barras`
+--
+ALTER TABLE `articulo_barras`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_BARRAS_ARTICULO` (`fk_articulo`);
+
+--
+-- Indices de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  ADD PRIMARY KEY (`id`);
+--
+-- Indices de la tabla `destino`
+--
+ALTER TABLE `destino`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `destino_agente`
+--
+ALTER TABLE `destino_agente`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_AGENTE_DESTINO` (`fk_destino`);
+
+--
+-- Indices de la tabla `destino_area`
+--
+ALTER TABLE `destino_area`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_DESTINO` (`fk_destino`);
+
+--
+-- Indices de la tabla `destino_distrito`
+--
+ALTER TABLE `destino_distrito`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_DISTRITO_DESTINO` (`fk_destino`);
+
+--
+-- Indices de la tabla `destino_movil`
+--
+ALTER TABLE `destino_movil`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_MOVIL_DESTINO` (`fk_destino`);
+
+--
+-- Indices de la tabla `destino_obra`
+--
+ALTER TABLE `destino_obra`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_OBRA_DESTINO` (`fk_destino`);
+
+--
+-- Indices de la tabla `distrito_articulo`
+--
+ALTER TABLE `distrito_articulo`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_DISTRITO_ARTICULO` (`fk_articulo`),
+  ADD KEY `fk_ARTICULO_DISTRITO` (`fk_distrito`);
+
+--
+-- Indices de la tabla `distrito_proveedor`
+--
+ALTER TABLE `distrito_proveedor`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_DISTRITO_PROVEEDOR` (`fk_proveedor`),
+  ADD KEY `fk_PROVEEDOR_DISTRITO` (`fk_distrito`);
+
+--
+-- Indices de la tabla `movimiento`
+--
+ALTER TABLE `movimiento`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_TIPO_COMPROBANTE` (`fk_tipo_comprobante`);
+
+--
+-- Indices de la tabla `movimiento_articulo`
+--
+ALTER TABLE `movimiento_articulo`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_MOVIMIENTO_ARTICULO` (`fk_articulo`),
+  ADD KEY `fk_ARTICULO_MOVIMIENTO` (`fk_movimiento`);
+
+--
+-- Indices de la tabla `movimiento_entrada`
+--
+ALTER TABLE `movimiento_entrada`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_ENTRADA_MOVIMIENTO` (`fk_movimiento`),
+  ADD KEY `fk_AREA_SOLICITA` (`fk_area_solicita`),
+  ADD KEY `fk_DISTRITO_RECEPCION` (`fk_distrito_recepcion`),
+  ADD KEY `fk_PROVEEDOR` (`fk_proveedor`),
+  ADD KEY  `fk_ENTRADA_AUTORIZACION_INGRESO` (`fk_autorizacion_ingreso`);
+
+--
+-- Indices de la tabla `movimiento_salida`
+--
+ALTER TABLE `movimiento_salida`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_SALIDA_DESTINO` (`fk_destino`),
+  ADD KEY `fk_SALIDA_MOVIMIENTO` (`fk_movimiento`);
+
+--
+-- Indices de la tabla `proveedor`
+--
+ALTER TABLE `proveedor`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `tipo_comprobante`
+--
+ALTER TABLE `tipo_comprobante`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `unidad_medida`
+--
+ALTER TABLE `unidad_medida`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `articulo`
+--
+ALTER TABLE `articulo`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=150;
+
+--
+-- AUTO_INCREMENT de la tabla `articulo_barras`
+--
+ALTER TABLE `articulo_barras`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `autorizacion_ingreso`
+--
+ALTER TABLE `autorizacion_ingreso`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino`
+--
+ALTER TABLE `destino`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino_agente`
+--
+ALTER TABLE `destino_agente`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino_area`
+--
+ALTER TABLE `destino_area`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino_distrito`
+--
+ALTER TABLE `destino_distrito`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino_movil`
+--
+ALTER TABLE `destino_movil`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `destino_obra`
+--
+ALTER TABLE `destino_obra`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `distrito_articulo`
+--
+ALTER TABLE `distrito_articulo`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- AUTO_INCREMENT de la tabla `distrito_proveedor`
+--
+ALTER TABLE `distrito_proveedor`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `movimiento`
+--
+ALTER TABLE `movimiento`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+
+--
+-- AUTO_INCREMENT de la tabla `movimiento_articulo`
+--
+ALTER TABLE `movimiento_articulo`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+
+--
+-- AUTO_INCREMENT de la tabla `movimiento_entrada`
+--
+ALTER TABLE `movimiento_entrada`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+
+--
+-- AUTO_INCREMENT de la tabla `movimiento_salida`
+--
+ALTER TABLE `movimiento_salida`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `proveedor`
+--
+ALTER TABLE `proveedor`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `tipo_comprobante`
+--
+ALTER TABLE `tipo_comprobante`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `unidad_medida`
+--
+ALTER TABLE `unidad_medida`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=177;
+COMMIT;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
