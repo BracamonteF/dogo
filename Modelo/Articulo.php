@@ -35,7 +35,6 @@ class Articulo extends \Cruda\ModeloGenerico {
      */
     protected $unidadMedida;
 
-    protected $codigo;
 
     /**
      *
