@@ -683,6 +683,13 @@ LOCK TABLES `unidad_medida` WRITE;
 INSERT INTO `unidad_medida` VALUES (137,'m3 - metros cúbicos'),(159,'m2 - metros cuadrados'),(160,'Km - kilometros'),(161,'L - litros'),(162,'m - metros'),(173,'U - Unidad'),(174,'kg - Kilogramos'),(175,'g - Gramos'),(176,'T/Tn - Toneladas');
 /*!40000 ALTER TABLE `unidad_medida` ENABLE KEYS */;
 UNLOCK TABLES;
+
+CREATE VIEW `vw_articulo_descripcion_completa` AS select `articulo`.`id` AS `id`,concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` from `articulo`;
+
+CREATE VIEW `vw_movimiento_articulo` AS select `art`.`id` AS `id`,`mova`.`fk_movimiento` AS `fk_movimiento`,concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`,`mova`.`fk_articulo` AS `fk_articulo`,`mova`.`cantidad` AS `cantidad`,`mova`.`precio_unitario` AS `precio_unitario` from (`movimiento_articulo` `mova` join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`));
+
+CREATE VIEW `vw_movimiento_entrada` AS select `mov`.`id` AS `id`,`mov`.`fecha_movimiento` AS `fecha_movimiento`,`mov`.`numero_comprobante` AS `numero_comprobante`,`move`.`derivado_total_comprobante` AS `derivado_total_comprobante`,`prov`.`razon_social` AS `razon_social`,`prov`.`cuit_cuil` AS `cuit_cuil`,`comp`.`descripcion` AS `tipo_comprobante` from (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`));
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
