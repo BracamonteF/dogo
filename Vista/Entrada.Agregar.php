@@ -6,7 +6,7 @@ $ArrayFindAll = $MapperProveedores->findAll();
 $ColeccionProveedores = new \Modelo\ProveedorColeccion($ArrayFindAll);
 
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
-$ArrayFindAll = $MapperTiposComprobante->findAll();
+$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_entrada = 1 ");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 ?>
 

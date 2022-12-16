@@ -4,7 +4,10 @@ function verificaDatosComprobante() {
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
     var var_numero_comprobante = $("#numero_comprobante").val();
 
-    if(!var_fk_proveedor || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) return null;
+    if(!var_fk_proveedor || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
+        $("#tablaArticulos").hide();
+        return null; 
+    }    
     
     var datosForm = {
         fk_proveedor: var_fk_proveedor,
