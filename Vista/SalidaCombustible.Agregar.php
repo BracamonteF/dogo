@@ -20,7 +20,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-
+    <script type="text/javascript" src="../gui/SalidaCombustible.VerificaComprobante.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Combustible</title>
 
 </head>
@@ -36,15 +36,15 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             </div>
             <div class="card-body">
                 <h5>Datos del Comprobante</h5>
-                <form action="Entrada.Agregar.Procesar.php" method="post">
+                <form action="SalidaCombustible.Agregar.Procesar.php" method="post">
 
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label for="combobox">Tipo de Salida</label>
                             <div class="ui-widget">
                                 <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="verificaDatosComprobante();">
-                                    <option value="cisterna">Cami&oacute;n Cisterna</option>
-                                    <option value="vale">Vale Combustible</option>
+                                    <option value="3">Vale Gas Oil</option>
+                                    <option value="1">Vale Nafta</option>
                                 </select>
                             </div>
                         </div>
@@ -88,13 +88,14 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                             </div>
                         </div>
                     </div>
+                    <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
 
                 </form>
             </div>
         </div>
     </div>
     <script>
-        $('#tablaArticulos').hide();
+        $('#btnConfirmar').hide();
     </script>
     <?php include_once "../gui/footer.php"; ?>
 
