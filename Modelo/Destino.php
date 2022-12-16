@@ -26,7 +26,7 @@ class Destino extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $tipo;
+    protected $tipo, $distrito;
 
     function __construct($arrayDatos) {
 
@@ -51,6 +51,16 @@ class Destino extends \Cruda\ModeloGenerico {
     public function getTipo()
     {
         return $this->tipo;
+    }
+
+    /**
+     * Get the value of distrito
+     *
+     * @return  int
+     */ 
+    public function getDistrito()
+    {
+        return $this->distrito;
     }
 
     /**
@@ -94,6 +104,17 @@ class Destino extends \Cruda\ModeloGenerico {
     public function setTipo(string $tipo)
     {
         $this->tipo = $tipo;
+    }
+
+     /**
+     * Set the value of distrito
+     *
+     * @param  int  $distrito
+     *
+     */ 
+    public function setDistrito(string $distrito)
+    {
+        $this->distrito = $distrito;
     }
 
     

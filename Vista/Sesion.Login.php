@@ -20,6 +20,7 @@ try {
 
     $_SESSION['nombre_usuario']  = $Usuario->getNombre_usuario();
     $_SESSION['nombre_completo'] = $Usuario->getNombre_completo();
+    $_SESSION['distrito'] = $Usuario->getDistrito();
     $_SESSION['permisos'] = $UsuarioPermisos;
     
     $loginOk = true;

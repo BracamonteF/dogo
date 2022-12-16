@@ -38,7 +38,8 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
                 . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
                 . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . "'" . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "', "
-                . (int)($Objeto->getTipo()) . ")";
+                . (int)($Objeto->getTipo()) . ", "
+                . (int)($Objeto->getDistrito()) . ")";
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
@@ -59,7 +60,8 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
             . "SET legajo = '{$this->bdconexion->escape_string($Objeto->getLegajo())}' , "
             . "descripcion = '{$this->bdconexion->escape_string($Objeto->getDescripcion())}', "
             . "observaciones = '{$this->bdconexion->escape_string($Objeto->getObservaciones())}', "
-            . "tipo = " . (int)($Objeto->getTipo()) 
+            . "tipo = " . (int)($Objeto->getTipo()). ", " 
+            . "fk_distrito = " . (int)($Objeto->getDistrito())
             . " WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
         try {

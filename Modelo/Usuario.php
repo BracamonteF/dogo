@@ -22,9 +22,14 @@ class Usuario extends \Cruda\ModeloGenerico
      */
     protected $mail, $nombre_completo, $nombre_usuario, $whatsapp, $password;
 
+    /**
+     *
+     * @var int
+     */
+    protected $distrito;
+
     function __construct($arrayDatos)
     {
-
         parent::mapeoAtributosArray($arrayDatos);
     }
 
@@ -46,6 +51,16 @@ class Usuario extends \Cruda\ModeloGenerico
     public function getWhatsapp()
     {
         return $this->whatsapp;
+    }
+
+    /**
+     * Get the value of distrito
+     *
+     * @return  int
+     */
+    public function getDistrito()
+    {
+        return $this->distrito;
     }
 
     /**
@@ -97,6 +112,16 @@ class Usuario extends \Cruda\ModeloGenerico
     public function setPassword(String $password)
     {
         $this->password = $password;
+    }
+
+    /**
+     * Set the value of distrito
+     *
+     * @param  int  $distrito
+     */
+    public function setDistrito(String $distrito)
+    {
+        $this->distrito = $distrito;
     }
 
 

@@ -116,8 +116,6 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
         return $this->precio_unitario;
     }
 
-    public function 
-
     /**
      * Set the value of precio_unitario
      *

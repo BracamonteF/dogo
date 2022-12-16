@@ -54,7 +54,8 @@ class Usuario extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "'" . $this->bdconexion->escape_string($Objeto->getMail()) . "', "
             . "'" . $this->bdconexion->escape_string($Objeto->getWhatsapp()) . "', "
             . "'" . \Cruda\Hash::creaHash($this->bdconexion->escape_string($Objeto->getPassword())) . "', "
-            . "'" . $this->bdconexion->escape_string($Objeto->getNombre_completo()) . "')";
+            . "'" . $this->bdconexion->escape_string($Objeto->getNombre_completo()) . "', "
+            . "'" . $this->bdconexion->escape_string($Objeto->getDistrito()) . "')";
 
         try {
             $this->ejecutarQuery();
@@ -97,7 +98,8 @@ class Usuario extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "SET nombre_usuario = '" . strtolower($this->bdconexion->escape_string($Objeto->getNombre_usuario())) . "', "
             . "mail = '" . $this->bdconexion->escape_string($Objeto->getMail()) . "', "
             . "whatsapp = '" . $this->bdconexion->escape_string($Objeto->getWhatsapp()) . "', "
-            . "nombre_completo = '" . $this->bdconexion->escape_string($Objeto->getNombre_completo()) . "' "
+            . "nombre_completo = '" . $this->bdconexion->escape_string($Objeto->getNombre_completo()) . "', "
+            . "distrito = '" . $this->bdconexion->escape_string($Objeto->getDistrito()) . "' "
             . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
         try {

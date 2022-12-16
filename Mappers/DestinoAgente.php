@@ -10,6 +10,7 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     function __construct() {
         $this->nombreTabla = "destino_agente";
+        $this->nombreTablaDestino = "destino";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -20,6 +21,20 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     public function findById($id) {
        return parent::findById($id);
+    }
+
+    function findByDistrito($fk_distrito)
+    {
+        $this->query = "SELECT Agt.*, Dest.* "
+            . "FROM {$this->nombreTabla} Agt, {$this->nombreTablaDestino} Dest "
+            . "WHERE Agt.fk_destino = Dest.id "
+            . "AND Dest.fk_distrito = {$fk_distrito} ";
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+        return (bool) $this->resultset->num_rows;
     }
 
     public function delete($idObjeto) {
