@@ -67,7 +67,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getFk_unidadMedida()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
-                . "CURDATE(), "
+                . "NULL, "
                 . (int)($Objeto->getResumen()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
 
