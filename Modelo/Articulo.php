@@ -37,6 +37,7 @@ class Articulo extends \Cruda\ModeloGenerico {
 
     protected $codigo;
 
+
     /**
      *
      * @var string
