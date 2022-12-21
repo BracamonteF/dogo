@@ -67,11 +67,10 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getFk_unidadMedida()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
-                . "NULL, "
+                . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
-
-            $this->ejecutarQuery();
+            
 
             $idArticuloCreado = $this->bdconexion->insert_id;
 
@@ -90,7 +89,6 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
-
             $this->bdconexion->rollback();
             throw $ex;
         }
@@ -112,6 +110,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "fk_unidad_medida = " . (int)($Objeto->getFk_unidadMedida()) . ", "
             . "descripcion = '" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
             . "numerado = " . (int)($Objeto->getNumerado()) . ", "
+            . "fecha_alta = " . "CURRENT_DATE(), "
             . "resumen = " . (int)($Objeto->getResumen()) . ", "
             . "ubicacion = '" . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "' "
             . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
