@@ -47,10 +47,16 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                                 <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a este enlace.</small>
                             </div>
                         </div>
-                        <div class="form-group col-md-4">
+                        <div class="form-group col-md-2">
                             <label for="combobox">Fecha de Ingreso</label>
                             <div class="ui-widget">
                                 <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>" />
+                            </div>
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label for="combobox">Autorizacion de Ingreso</label>
+                            <div class="ui-widget">
+                                <input type="text" name="autorizacion_ingreso" class="form-control" id="autorizacion_ingreso" value="" />
                             </div>
                         </div>
                     </div>
