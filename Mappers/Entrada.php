@@ -173,27 +173,30 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     function verificarAutorizacionIngreso($anio)
     {
+        //Transacción que permite guardar el siguiente númeo de autorización de ingreso
         $this->bdconexion->autocommit(false);
 
         try {
+            //Inserta una nueva autorizacion de ingreso si es la primera del año
+            //Si no, actualiza el contador en + 1
+            //Reserva la numeracion para evitar la escritura concurrente en está tabla
+            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
+                . "VALUES ( "
+                . $this->bdconexion->escape_string($anio) . ", "
+                . 1 . ") "
+                . "ON DUPLICATE KEY UPDATE "
+                . "numero = numero + 1" ;
+
+            $this->ejecutarQuery();
+
             //Retorna ultima autorizacion de ingreso de año indicado
-            $this->query = "SELECT MAX(numero) As numero "
+            $this->query = "SELECT numero "
                 . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
                 . "WHERE Ai.anio = {$anio}";
 
             $this->resultset = $this->bdconexion->query($this->query);
             $ultimaAutorizacionIngreso = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
 
-            //Inserta una nueva autorizacion de ingreso del año especificado 
-            //Reserva la numeracion para evitar la escritura concurrente en está tabla
-            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
-                . "VALUES (NULL, "
-                . $this->bdconexion->escape_string($anio) . ", "
-                . (int)($ultimaAutorizacionIngreso + 1) . ")";
-
-            $this->ejecutarQuery();
-
-            $nuevaAutorizacionIngreso = $this->bdconexion->insert_id;
         } catch (\Exception $ex) {
             $this->bdconexion->rollback();
             throw $ex;
@@ -201,7 +204,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-        return $nuevaAutorizacionIngreso;
+        return $ultimaAutorizacionIngreso;
     }
 
     /**

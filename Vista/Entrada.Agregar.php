@@ -8,6 +8,7 @@ $ColeccionProveedores = new \Modelo\ProveedorColeccion($ArrayFindAll);
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_entrada = 1 ");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
+
 ?>
 
 <html>
@@ -18,9 +19,10 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script>
+    <script type="text/javascript" src="../gui/Entrada.CargaAutorizacionIngreso.js"></script>
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
-    
+
 </head>
 
 <body>
@@ -50,13 +52,14 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-2">
                             <label for="combobox">Fecha de Ingreso</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>" />
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>"/>
                             </div>
                         </div>
                         <div class="form-group col-md-2">
                             <label for="combobox">Autorizacion de Ingreso</label>
                             <div class="ui-widget">
-                                <input type="text" name="autorizacion_ingreso" class="form-control" id="autorizacion_ingreso" value="" />
+                                <span id="autorizacion_ingreso" ame="autorizacion_ingreso" class="form-control"></span>
+                                <input type="hidden" name="autorizacion_ingreso_hidden" class="form-control" id="autorizacion_ingreso_hidden" />
                             </div>
                         </div>
                     </div>
@@ -87,7 +90,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                     <hr />
                     <div class="form-row" id="tablaArticulos">
                         <div class="form-group col">
-                            <label for="fk_articulo"><h5><b>2. Buscar Articulos</b></h5></label>
+                            <label for="fk_articulo">
+                                <h5><b>2. Buscar Articulos</b></h5>
+                            </label>
                             <div class="ui-widget">
                                 <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
                                 <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre o c&oacute;digo del Art&iacute;culo. Ejemplos: 256.1, Toyota 256, Toyota Filtro</small><br />
