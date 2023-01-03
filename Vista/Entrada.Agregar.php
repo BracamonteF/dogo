@@ -19,7 +19,6 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script>
-    <script type="text/javascript" src="../gui/Entrada.CargaAutorizacionIngreso.js"></script>
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
 
@@ -49,17 +48,10 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                                 <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a este enlace.</small>
                             </div>
                         </div>
-                        <div class="form-group col-md-2">
-                            <label for="combobox">Fecha de Ingreso</label>
+                        <div class="form-group col-md-4">
+                            <label for="echa_movimiento">Fecha de Ingreso</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>"/>
-                            </div>
-                        </div>
-                        <div class="form-group col-md-2">
-                            <label for="combobox">Autorizacion de Ingreso</label>
-                            <div class="ui-widget">
-                                <span id="autorizacion_ingreso" ame="autorizacion_ingreso" class="form-control"></span>
-                                <input type="hidden" name="autorizacion_ingreso_hidden" class="form-control" id="autorizacion_ingreso_hidden" />
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('Y-m-d', time()); ?>" />
                             </div>
                         </div>
                     </div>

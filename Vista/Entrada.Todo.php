@@ -9,9 +9,16 @@ $fechaDesdeYmd = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHand
 $fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_DMY);
 $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
 
-$Mapper = new \Mappers\Entrada();
-$ArrayFindAll = $Mapper->findEntradaPeriodo($fechaDesdeYmd, $fechaHastaYmd);
-$Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
+try {
+    $Mapper = new \Mappers\Entrada();
+    $ArrayFindAll = $Mapper->jsonEntradas($fechaDesdeYmd, $fechaHastaYmd);;
+
+    $fp = fopen('../docs/datos.json', 'w');
+    fwrite($fp, json_encode($ArrayFindAll, JSON_PRETTY_PRINT));
+    fclose($fp);
+} catch (Exception $e) {
+    die('Error : ' . $e->getMessage());
+}
 ?>
 
 <html>
@@ -66,70 +73,30 @@ $Coleccion = new \Modelo\EntradaColeccion($ArrayFindAll);
                 </form>
 
                 <script>
-                    var columnasSinSort = [0, 5];
+                    var columnasSinSort = [1, 7];
                 </script>
 
-                <script src="../gui/tablaSort.js"></script>
+                <?php include_once '../gui/tabla.php'; ?>
 
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm">
                     <thead>
                         <tr class="table-info">
+                            <th class="exporta">Index</th>
+                            <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
-                            <th class="exporta">Autorizacion Ingreso</th>
+                            <th class="exporta">Autorizaci&oacute;n Ingreso</th>
                             <th class="exporta">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
-                            <tr>
-                                <td><?= DateHandler::convertYmdTOdmy($Item->getFecha_movimiento()) ?></td>
-                                <td><?= $Item->getNumero(); ?></td>
-                                <td><?= $Item->getProveedor(); ?></td>
-                                <td><?= $Item->getComprobante() ?></td>
-                                <td>$ <?= $Item->getTotal_comprobante(); ?></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td colspan="4">
-                                    <?php
-                                    $MapperArtculos = new \Mappers\ArticuloMovimiento();
-                                    $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($Item->getId());
-
-                                    foreach ($ArticulosByMovimiento as $Articulo) {
-                                    ?>
-
-                                        <table style="width: 100%;">
-                                            <tr>
-                                                <td style="width: 600; border: none; background: #FFF;">
-                                                    <?php print_r($Articulo["descripcion"]); ?>
-                                                </td>
-                                                <td style="width: 80;border: none; background: #FFF;">
-                                                    <?php print_r($Articulo["cantidad"]); ?>
-                                                </td>
-                                                <td style="width: 100;border: none; background: #FFF; text-align: justified;">
-                                                    $ <?php print_r($Articulo["precio_unitario"]); ?>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    <?php
-
-                                    }
-                                    ?>
-
-                                </td>
-                            </tr>
-                        <?php
-                        } ?>
-
-                    </tbody>
                 </table>
 
             </div>
         </div>
-        <?php include_once "../gui/footer.php"; ?>
+    </div>
+    <?php include_once "../gui/footer.php"; ?>
 </body>
 
 </html>

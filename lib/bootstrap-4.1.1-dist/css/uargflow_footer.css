@@ -12,22 +12,12 @@ html {
 }
 body {
     /* Margin bottom by footer height */
-    margin-bottom: 60px;
+    position: relative;
+    padding-bottom: 5em;
+    min-height: 100vh;
 }
 .footer {
     position: absolute;
     bottom: 0;
     width: 100%;
-    /* Set the fixed height of the footer here */
-    height: 55px;
-    line-height: 50px; /* Vertically center the text there */
-    color: white;
-
-    padding: 0;
-    margin: 0;
-    border: 0;
-
-    text-align: center; 
-    background-color: #343a40 !important; 
-    border-top: 5px solid #17a2b8;            
 }

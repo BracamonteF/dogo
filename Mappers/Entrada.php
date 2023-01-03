@@ -87,6 +87,24 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->bdconexion->autocommit(false);
 
         try {
+            //INSERT tabla atorizacion_ingreso (contador)
+            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
+                . "VALUES ( "
+                . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+                . 1 . ") "
+                . "ON DUPLICATE KEY UPDATE "
+                . "numero = numero + 1";
+
+            $this->ejecutarQuery();
+
+            //Retorna ultima autorizacion de ingreso de año indicado
+            $this->query = "SELECT numero "
+                . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
+                . "WHERE Ai.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4)." ";
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
+
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
@@ -106,6 +124,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getFk_area_solicita()) . ", "
                 . (int)($Objeto->getfk_distrito_recepcion()) . ", "
                 . (int)($Objeto->getfk_proveedor()) . ", "
+                . $ultimaAutorizacionIngreso . ", "
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . (int)($Objeto->getAnio_orden_compra()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
@@ -149,7 +168,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-        return $idMovimientoCreado;
+        return $ultimaAutorizacionIngreso;
     }
 
     function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante)
@@ -169,42 +188,6 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return (bool) $this->resultset->num_rows;
-    }
-
-    function verificarAutorizacionIngreso($anio)
-    {
-        //Transacción que permite guardar el siguiente númeo de autorización de ingreso
-        $this->bdconexion->autocommit(false);
-
-        try {
-            //Inserta una nueva autorizacion de ingreso si es la primera del año
-            //Si no, actualiza el contador en + 1
-            //Reserva la numeracion para evitar la escritura concurrente en está tabla
-            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
-                . "VALUES ( "
-                . $this->bdconexion->escape_string($anio) . ", "
-                . 1 . ") "
-                . "ON DUPLICATE KEY UPDATE "
-                . "numero = numero + 1" ;
-
-            $this->ejecutarQuery();
-
-            //Retorna ultima autorizacion de ingreso de año indicado
-            $this->query = "SELECT numero "
-                . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
-                . "WHERE Ai.anio = {$anio}";
-
-            $this->resultset = $this->bdconexion->query($this->query);
-            $ultimaAutorizacionIngreso = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
-
-        } catch (\Exception $ex) {
-            $this->bdconexion->rollback();
-            throw $ex;
-        }
-
-        $this->bdconexion->commit();
-        $this->bdconexion->autocommit(true);
-        return $ultimaAutorizacionIngreso;
     }
 
     /**

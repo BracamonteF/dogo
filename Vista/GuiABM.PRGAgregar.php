@@ -39,17 +39,24 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 <?php
                 /* Escenario 2: Se cargó exitosamente. Se carga flag PRG_OK en sesion. */
                 if (is_int($_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG']) && $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] >= 0) {
+                    $autorizacionIngreso = $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'];
                     $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_OK;
+                    
                 ?>
 
                     <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
                     <p>Los datos fueron cargados correctamente.</p>
+                    <?php
+                    if ($_GET['modelo'] == 'Entrada') {
+                    ?>
+                        <p>
+                            <h3>Autorización de Ingreso: <?php echo $autorizacionIngreso ?></h3>
+                        </p>
 
                 <?php
-
-                } ?>
-
-
+                    }
+                }
+                ?>
 
                 <?php
                 /*  Escenario 3: Error capturado por excepción.  */

@@ -183,7 +183,7 @@
 
     $(document).ready(function() {
         var table = $('#csvtable').DataTable({
-            "pageLength": 1,
+            "pageLength": 10,
             "aaSorting": [],
             ajax: '../docs/datos.json',
             columns: [
@@ -205,6 +205,7 @@
                     defaultContent: '',
                 },
                 {   data: 'fecha_movimiento'   },
+                {   data: 'autorizacion_ingreso'   },
                 {   data: 'razon_social'   },
                 {   data: 'tipo_comprobante'   },
                 {   data: 'derivado_total_comprobante'   },

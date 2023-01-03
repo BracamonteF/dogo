@@ -488,21 +488,11 @@ CREATE TABLE `movimiento_entrada` (
   `fk_area_solicita` int(11) NOT NULL,
   `fk_distrito_recepcion` int(11) NOT NULL,
   `fk_proveedor` int(11) NOT NULL,
-  `fk_autorizacion_ingreso` int(11) NOT NULL,
+  `autorizacion_ingreso` int(11) NOT NULL,
   `numero_orden_compra` int(11) NOT NULL,
   `anio_orden_compra` year(4) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Volcado de datos para la tabla `movimiento_entrada`
---
-
-INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk_distrito_recepcion`, `fk_proveedor`, `fk_autorizacion_ingreso`, `numero_orden_compra`, `anio_orden_compra`, `derivado_total_comprobante`) VALUES
-(1, 1, 0, 0, 1, 1, 123, 2022, 12.50),
-(2, 7, 0, 0, 1, 2, 0, 0000, NULL),
-(3, 8, 0, 0, 1, 3, 0, 0000, 400.00),
-(4, 9, 0, 0, 1, 4, 0, 0000, 75000.00);
 
 -- --------------------------------------------------------
 
@@ -637,7 +627,7 @@ CREATE TABLE `vw_movimiento_entrada` (
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`  ;
 
 -- --------------------------------------------------------
 
@@ -655,7 +645,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_entrada`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`))  ;
 
 --
 -- Índices para tablas volcadas
@@ -762,8 +752,7 @@ ALTER TABLE `movimiento_entrada`
   ADD KEY `fk_ENTRADA_MOVIMIENTO` (`fk_movimiento`),
   ADD KEY `fk_AREA_SOLICITA` (`fk_area_solicita`),
   ADD KEY `fk_DISTRITO_RECEPCION` (`fk_distrito_recepcion`),
-  ADD KEY `fk_PROVEEDOR` (`fk_proveedor`),
-  ADD KEY `fk_ENTRADA_AUTORIZACION_INGRESO` (`fk_autorizacion_ingreso`);
+  ADD KEY `fk_PROVEEDOR` (`fk_proveedor`);
 
 --
 -- Indices de la tabla `movimiento_salida`
@@ -871,7 +860,7 @@ ALTER TABLE `movimiento_articulo`
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
