@@ -15,7 +15,7 @@ class Entrada extends \Cruda\ModeloGenerico
      * @var int
      */
     protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion, $numero,
-        $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $derivado_total_comprobante;
+        $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $derivado_total_comprobante, $autorizacion_ingreso;
 
     /**
      *
@@ -264,4 +264,20 @@ class Entrada extends \Cruda\ModeloGenerico
     {
         $this->numero = $numero;
     }
+
+        /**
+         * Get the value of autorizacion_ingreso
+         */ 
+        public function getAutorizacion_ingreso()
+        {
+                return $this->autorizacion_ingreso;
+        }
+
+        /**
+         * Set the value of autorizacion_ingreso
+         */ 
+        public function setAutorizacion_ingreso($autorizacion_ingreso)
+        {
+                $this->autorizacion_ingreso = $autorizacion_ingreso;
+        }
 }

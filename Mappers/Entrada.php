@@ -33,6 +33,22 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    //Busca por ID desde la vista de la BD
+    public function findEntradaById($id)
+    {
+        $this->query = "SELECT * "
+            . " FROM {$this->nombreViewEntrada} "
+            . " WHERE id = '{$id}' ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+    }
+
     public function findEntradaPeriodo($fechaDesde, $fechaHasta)
     {
         $this->query = "SELECT * "

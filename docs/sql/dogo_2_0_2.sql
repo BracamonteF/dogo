@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 22-12-2022 a las 09:45:03
+-- Tiempo de generación: 04-01-2023 a las 10:38:06
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 8.1.6
 
@@ -289,7 +289,8 @@ CREATE TABLE `autorizacion_ingreso` (
 --
 
 INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
-(2022, 9);
+(2022, 9),
+(2023, 12);
 
 -- --------------------------------------------------------
 
@@ -409,7 +410,28 @@ INSERT INTO `distrito_articulo` (`id`, `fk_distrito`, `fk_articulo`, `derivado_s
 (23, 0, 67, 10, 700.00, 7000.00),
 (24, 0, 4, 1, 68000.00, 68000.00),
 (25, 0, 1, 30000, 190.00, 5700000.00),
-(26, 0, 87, 30, 120000.00, 3600000.00);
+(26, 0, 87, 30, 120000.00, 3600000.00),
+(27, 0, 2, 50, 850.00, 42500.00),
+(28, 0, 37, 125, 7550.00, 943750.00),
+(29, 0, 15, 125, 521.00, 65125.00),
+(30, 0, 62, 56, 125.00, 7000.00),
+(31, 0, 25, 125, 126.00, 15750.00),
+(32, 0, 4, 5, 78500.00, 392500.00),
+(33, 0, 9, 15, 2560.00, 38400.00),
+(34, 0, 47, 52, 985.00, 51220.00),
+(35, 0, 76, 5, 895.00, 4475.00),
+(36, 0, 6, 1, 456.00, 456.00),
+(37, 0, 32, 5, 7850.00, 39250.00),
+(38, 0, 77, 1000, 350.00, 350000.00),
+(39, 0, 11, 50, 350.00, 17500.00),
+(40, 0, 74, 24, 2006.00, 48144.00),
+(41, 0, 56, 50, 1235.00, 61750.00),
+(42, 0, 16, 50, 3500.00, 175000.00),
+(43, 0, 27, 54, 456.00, 24624.00),
+(44, 0, 47, 4, 752.00, 3008.00),
+(45, 0, 112, 45, 128.00, 5760.00),
+(46, 0, 27, 5, 5.00, 25.00),
+(47, 0, 4, 8, 4156.00, 33248.00);
 
 -- --------------------------------------------------------
 
@@ -448,7 +470,19 @@ CREATE TABLE `movimiento` (
 INSERT INTO `movimiento` (`id`, `numero_comprobante`, `fk_tipo_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
 (28, 500003086, 2, '2022-12-01 03:00:00', '2022-12-01 03:00:00'),
 (29, 400004589, 2, '2022-09-01 03:00:00', '2022-12-01 03:00:00'),
-(30, 300008975, 2, '2022-11-05 03:00:00', '2022-12-01 03:00:00');
+(30, 300008975, 2, '2022-11-05 03:00:00', '2022-12-01 03:00:00'),
+(31, 1, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(32, 2, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(33, 3, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(34, 4, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(35, 5, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(36, 6, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(37, 7, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(38, 8, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(39, 9, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(40, 10, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(41, 11, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
+(42, 12, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -474,7 +508,28 @@ INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantid
 (24, 28, 4, 1, 1, 68000.00, ''),
 (25, 29, 1, 30000, 1, 190.00, ''),
 (26, 30, 87, 30, 1, 120000.00, ''),
-(27, 28, 1, 35, 1, 200.00, '');
+(27, 28, 1, 35, 1, 200.00, ''),
+(28, 31, 2, 50, 1, 850.00, ''),
+(29, 31, 37, 125, 1, 7550.00, ''),
+(30, 31, 15, 125, 1, 521.00, ''),
+(31, 32, 62, 56, 1, 125.00, ''),
+(32, 32, 25, 125, 1, 126.00, ''),
+(33, 33, 4, 5, 1, 78500.00, ''),
+(34, 33, 9, 15, 1, 2560.00, ''),
+(35, 33, 47, 52, 1, 985.00, ''),
+(36, 33, 76, 5, 1, 895.00, ''),
+(37, 34, 6, 1, 1, 456.00, ''),
+(38, 35, 32, 5, 1, 7850.00, ''),
+(39, 36, 77, 1000, 1, 350.00, ''),
+(40, 37, 11, 50, 1, 350.00, ''),
+(41, 38, 74, 24, 1, 2006.00, ''),
+(42, 39, 56, 50, 1, 1235.00, ''),
+(43, 40, 16, 50, 1, 3500.00, ''),
+(44, 41, 27, 54, 1, 456.00, ''),
+(45, 41, 47, 4, 1, 752.00, ''),
+(46, 41, 112, 45, 1, 128.00, ''),
+(47, 42, 27, 5, 1, 5.00, ''),
+(48, 42, 4, 8, 1, 4156.00, '');
 
 -- --------------------------------------------------------
 
@@ -493,6 +548,24 @@ CREATE TABLE `movimiento_entrada` (
   `anio_orden_compra` year(4) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `movimiento_entrada`
+--
+
+INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk_distrito_recepcion`, `fk_proveedor`, `autorizacion_ingreso`, `numero_orden_compra`, `anio_orden_compra`, `derivado_total_comprobante`) VALUES
+(1, 31, 0, 0, 1, 1, 0, 0000, 1051375.00),
+(2, 32, 0, 0, 1, 2, 0, 0000, 22750.00),
+(3, 33, 0, 0, 1, 3, 0, 0000, 486595.00),
+(4, 34, 0, 0, 1, 4, 0, 0000, 456.00),
+(5, 35, 0, 0, 1, 5, 0, 0000, 39250.00),
+(6, 36, 0, 0, 1, 6, 0, 0000, 350000.00),
+(7, 37, 0, 0, 1, 7, 0, 0000, 17500.00),
+(8, 38, 0, 0, 1, 8, 0, 0000, 48144.00),
+(9, 39, 0, 0, 1, 9, 0, 0000, 61750.00),
+(10, 40, 0, 0, 1, 10, 0, 0000, 175000.00),
+(11, 41, 0, 0, 1, 11, 0, 0000, 33392.00),
+(12, 42, 0, 0, 1, 12, 0, 0000, 33273.00);
 
 -- --------------------------------------------------------
 
@@ -615,6 +688,7 @@ CREATE TABLE `vw_movimiento_entrada` (
 ,`fecha_movimiento` timestamp
 ,`numero_comprobante` int(30)
 ,`derivado_total_comprobante` double(12,2)
+,`autorizacion_ingreso` int(11)
 ,`razon_social` varchar(250)
 ,`cuit_cuil` int(11)
 ,`tipo_comprobante` varchar(250)
@@ -627,7 +701,7 @@ CREATE TABLE `vw_movimiento_entrada` (
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`;
 
 -- --------------------------------------------------------
 
@@ -836,7 +910,7 @@ ALTER TABLE `destino_obra`
 -- AUTO_INCREMENT de la tabla `distrito_articulo`
 --
 ALTER TABLE `distrito_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
 
 --
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
@@ -848,19 +922,19 @@ ALTER TABLE `distrito_proveedor`
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
