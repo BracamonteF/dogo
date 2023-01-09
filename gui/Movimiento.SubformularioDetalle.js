@@ -50,7 +50,7 @@ $(document).ready(function () {
 
                     $("#tBody").append('<tr id=formRow_' + obj.id + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" /></td></tr>');
+                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
 
                     list.push(parseInt(obj.id));
 
@@ -82,7 +82,7 @@ $(function () {
 
             $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
             $("#btnSubmit").remove();
-            $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" /></td></tr>');
+            $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
 
             $("#cantidad_" + ui.item.id).focus();
 

@@ -19,7 +19,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                     <option value="<?= $Proveedor->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $Proveedor->getId())) echo "selected"; ?>><?= $Proveedor; ?></option>
                 <?php } ?>
             </select>
-            <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a este enlace.</small>
+            <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a <a href="Proveedor.Agregar.php" target="_blank">este enlace para agregarlo</a>.</small>
         </div>
     </div>
     <div class="form-group col-md-4">
@@ -62,7 +62,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <div class="ui-widget">
             <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
             <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre o c&oacute;digo del Art&iacute;culo. Ejemplos: 256.1, Toyota 256, Toyota Filtro</small><br />
-            <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el art&iacute;culo no se encuentra en el listado, ingrese a <a href="Articulo.Agregar.php" target="_blank">este enlace para agregar el art&iacute;culo</a>.</small>
+            <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el art&iacute;culo no se encuentra en el listado, ingrese a <a href="Articulo.Agregar.php" target="_blank">este enlace para agregarlo</a>.</small>
         </div>
     </div>
     <table class="table table-striped table-hover table-responsive table-sm btn-lg">

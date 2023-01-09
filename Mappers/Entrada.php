@@ -51,7 +51,8 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findEntradaPeriodo($fechaDesde, $fechaHasta)
     {
-        $this->query = "SELECT * "
+        $this->query = "SELECT id, CAST(fecha_movimiento AS VARCHAR(10)) as fecha_movimiento, "
+            . " numero_comprobante, derivado_total_comprobante, autorizacion_ingreso, razon_social, cuit_cuil, tipo_comprobante "
             . " FROM {$this->nombreViewEntrada} "
             . " WHERE fecha_movimiento >= '{$fechaDesde}' "
             . " AND fecha_movimiento <= '{$fechaHasta}' ";

@@ -172,20 +172,18 @@ function format(d) {
 
 $(document).ready(function () {
     $('#csvtable thead th').each(function () {
-        var title = $(this).text();
-        if(title != "" && title != "Opciones"){
-            $(this).html(title+' <input type="text" class="col-search-input" placeholder="Search ' + title + '" />');
-        }
-        if(title != "Opciones"){
-            $(this).html(title+' <input type="text" class="col-search-input" placeholder="Search ' + title + '" />');
-        }
-        });
+        let title = $(this).text();
+        if (title != "" && title != "Opciones" && title != "Index") {
 
+            $(this).html(title + ' <input type="text" class="col-search-input" placeholder="Buscar" />');
+
+        }
+    });
 
     var table = $('#csvtable').DataTable({
         "pageLength": 10,
         "aaSorting": [],
-        "serverSide": true,
+
         ajax: {
             type: 'POST',
             url: 'Movimiento.AjaxDatosSubfilas.php',
@@ -233,9 +231,7 @@ $(document).ready(function () {
             }
         },
         ],
-        order: [
-            [1, 'asc']
-        ],
+        
         columnDefs: [{
             //orderable: false
             orderable: false,
@@ -293,8 +289,20 @@ $(document).ready(function () {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }
     });
-    $('.dataTables_length').addClass('bs-select');
 
+    //Busqueda por columnas
+    table.columns().every(function () {
+        var table = this;
+
+        $('input', this.header()).on('keyup change', function () {
+
+            if (table.search() !== this.value) {
+                table.search(this.value).draw();
+            }
+        });
+    });
+
+    $('.dataTables_length').addClass('bs-select');
 
     // Add event listener for opening and closing details
     $('#csvtable tbody').on('click', 'td.dt-control', function () {
