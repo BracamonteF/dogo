@@ -3,7 +3,7 @@
 namespace Modelo;
 
 /**
- * Description of Contacto
+ * Description of DistritoProveedor
  *
  * @author usuario
  */

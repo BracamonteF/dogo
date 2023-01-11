@@ -91,7 +91,7 @@
                 </div>
             </li>
             <li class="navbar-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="../Vista/Informes.php">
                     <i class="bi bi-file-earmark-text"></i>
                     Reportes
                 </a>
