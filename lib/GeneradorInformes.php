@@ -17,21 +17,28 @@ class GeneradorInformes extends TCPDF
             </style>
             EOD;
 
-    static function generarInformeArticulosStock($distrito = null)
+    static function generarInformeStockArticulos($distrito = null, $articulos = null)
     {
 
         $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 
         /* CONDICIONALES DE ACUERDO A LOS DATOS POR LOS QUE SE FILTRA EL INFORME */
 
-        if (empty($distrito)) { // No se completó el distrito.
+        if (empty($distrito) && empty($articulos)) { // No se completó el distrito ni articulos.
 
-            $articulos = $MapperDistritoArticulo->findAll();
+            $articulosBuscados = $MapperDistritoArticulo->findAll();
             
-        } else { // Si se completó el distrito.
+        } else if (!empty($distrito) && empty($articulos)) { // Si se completó el distrito pero no articulos.
 
-            $articulos = $MapperDistritoArticulo->findAll();
+            $articulosBuscados = $MapperDistritoArticulo->findAll(); //BUSCAR POR ID DE DISTRITO TODOS LOS ARTICULOS-----
 
+        } else if (empty($distrito) && !empty($articulos)) { // Si se completó el articulos pero no distrito.
+            
+            $articulosBuscados = $MapperDistritoArticulo->articulosByID(null, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE TODOS LOS DISTRITOS-----
+           
+        } else {
+
+            $articulosBuscados = $MapperDistritoArticulo->articulosByID($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
         }
 
         $documentoPdf = new GeneradorInformes(PDF_PAGE_FORMAT, PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
@@ -68,22 +75,24 @@ class GeneradorInformes extends TCPDF
                     </thead>
                     <tbody>
                 EOD;
-        $i = 1;
-        foreach ($articulos as $articulo) {
-            if($i%2 == 0){
+                
+        $i = 0;
+        foreach ($articulosBuscados as $articuloBuscado) {
+            
+            if($i%2 != 0){
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">
-                    <td align="center">{$articulo['id']}</td>
-                    <td align="center">{$articulo['derivado_stock']}</td>
-                    <td align="center">{$articulo['derivado_precio']}</td>
+                    <td align="center">{$articuloBuscado['id']}</td>
+                    <td align="center">{$articuloBuscado['derivado_stock']}</td>
+                    <td align="center">{$articuloBuscado['derivado_precio']}</td>
                 </tr>
                 EOD;
             }else{
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr nobr="true">
-                    <td align="center">{$articulo['id']}</td>
-                    <td align="center">{$articulo['derivado_stock']}</td>
-                    <td align="center">{$articulo['derivado_precio']}</td>
+                    <td align="center">{$articuloBuscado['id']}</td>
+                    <td align="center">{$articuloBuscado['derivado_stock']}</td>
+                    <td align="center">{$articuloBuscado['derivado_precio']}</td>
                 </tr>
                 EOD;
             }
@@ -103,4 +112,6 @@ class GeneradorInformes extends TCPDF
 
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
+
+    
 }

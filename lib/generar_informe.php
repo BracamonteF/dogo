@@ -11,16 +11,23 @@ $tipoInforme = filter_input(INPUT_GET, "tipo", FILTER_SANITIZE_NUMBER_INT);
 
 switch ($tipoInforme) {
     case 1:
-        /* INFORME ARTICULOS CON STOCK */
-        if (isset($distrito) && !empty($distrito)) { // Se completó distrito.
-            GeneradorInformes::generarInformeArticulosStock($distrito);
-        } else {
-            GeneradorInformes::generarInformeArticulosStock();
+        $distrito = filter_input(INPUT_POST, "distrito", FILTER_SANITIZE_NUMBER_INT);
+        $articulos = $_POST["fk_articulo"];
+
+        /* INFORME STOCK ARTICULOS */
+        if (isset($distrito) && !empty($distrito)) { // Se completó distrito pero no articulos.
+            GeneradorInformes::generarInformeStockArticulos($distrito);
+        } else  if (isset($articulos) && !empty($articulos)) { // Se completó articulos pero no distrito.
+            GeneradorInformes::generarInformeStockArticulos(null, $articulos);
+        }else if ((!isset($articulos) && empty($articulos)) && (!isset($distrito) && empty($distrito))) { // NO se completó articulos ni distrito.
+            GeneradorInformes::generarInformeStockArticulos();
+        }else{
+            GeneradorInformes::generarInformeStockArticulos($distrito, $articulos);
         }
 
         break;
 
-    case 2:
+    case 3:
         /* OTRO INFORME CON PERIODO */
         $fechaInicial = filter_input(INPUT_POST, "FechaInicial", FILTER_SANITIZE_STRING);
         $fechaFinal = filter_input(INPUT_POST, "FechaFinal", FILTER_SANITIZE_STRING);

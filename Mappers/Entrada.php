@@ -164,7 +164,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
-                    . "VALUES (NULL, "
+                    . "VALUES ("
                     . (int)($Objeto->getFk_distrito()) . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "

@@ -29,11 +29,37 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
 
         $this->resultset = $this->bdconexion->query($this->query);
-        if(!$this->resultset){
-            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function articulosByID($distrito = null, $articulos = null)
+    {
+        $articulosEncontrados = array();
+
+        
+        foreach ($articulos as $articulo) {
+
+            if ($distrito == null) {
+                $articulosBuscados = $this->findAll(' WHERE fk_articulo = ' . $articulo . ' AND derivado_stock > 0');
+            }
+            if ($distrito != null) {
+                $articulosBuscados = $this->findAll(' WHERE fk_articulo = ' . $articulo . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
+            }
+            $i = 0;
+            foreach ($articulosBuscados as $ariculoBuscado) {
+
+                $articulosEncontrados[$i] = $ariculoBuscado;
+               ++$i;
+
+            }
+         
+        }
+ 
+        return $articulosEncontrados;
     }
 
     public function findById($id)
@@ -60,7 +86,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . $this->bdconexion->escape_string($Objeto->getFk_articulo()) . ", "
             . $this->bdconexion->escape_string($Objeto->getDerivado_stock()) . ", "
             . $this->bdconexion->escape_string($Objeto->getDerivado_precio()) . ", "
-            . $this->bdconexion->escape_string($Objeto->getDerivado_saldo()). ")";
+            . $this->bdconexion->escape_string($Objeto->getDerivado_saldo()) . ")";
 
         try {
             $this->ejecutarQuery();
