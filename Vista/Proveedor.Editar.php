@@ -6,7 +6,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\Proveedor();
 $ObjetoCreado = new \Modelo\Proveedor($Mapper->findById($_GET['id']));
 ?>
-<html>
+<html lang="es">
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>

@@ -2,7 +2,7 @@
 <?php \Cruda\SessionManager::checkPermisoRedirect(\Cruda\PermisosSistema::SUPER_ADMIN);?>
 
 
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

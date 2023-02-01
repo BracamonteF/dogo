@@ -2,7 +2,7 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 ?>
 
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

@@ -6,7 +6,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\TipoComprobante();
 $ObjetoCreado = new \Modelo\TipoComprobante($Mapper->findById($_GET['id']));
 ?>
-<html>
+<html lang="es">
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>

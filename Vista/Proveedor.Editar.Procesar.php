@@ -8,7 +8,7 @@ $ObjetoCreado = new \Modelo\Proveedor($_POST);
 $idObjetoEditado = $Mapper->update($ObjetoCreado);
 
 ?>
-<html>
+<html lang="es">
     <head>
         <?php include_once '../lib/includesCss.php'; ?>
         <?php include_once '../lib/includesJs.php'; ?>

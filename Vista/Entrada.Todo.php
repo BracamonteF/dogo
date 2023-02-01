@@ -11,7 +11,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
 ?>
 
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

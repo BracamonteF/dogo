@@ -101,7 +101,7 @@
         <ul class="navbar-nav ml-auto nav-flex-icons">
             <li class="nav-item dropdown avatar">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <img src="../gui/favicon.ico" class="rounded-circle z-depth-0" alt="avatar image" height="25">
+                    <img src="../gui/favicon.ico" class="rounded-circle z-depth-0" alt="Opciones de Usuario" height="25">
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">

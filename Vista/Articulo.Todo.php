@@ -7,7 +7,7 @@ $ArrayFindAll = $Mapper->findAll();
 $Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
 
 ?>
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

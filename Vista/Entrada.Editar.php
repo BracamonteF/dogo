@@ -15,7 +15,7 @@ foreach ($ArticulosByMovimiento as $Articulo) {
 $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
 
 ?>
-<html>
+<html lang="es">
 
 <head>
 

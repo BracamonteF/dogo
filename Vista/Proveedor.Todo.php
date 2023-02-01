@@ -6,7 +6,7 @@ $Mapper = new \Mappers\Proveedor();
 $ArrayFindAll = $Mapper->findAll();
 $Coleccion = new \Modelo\ProveedorColeccion($ArrayFindAll);
 ?>
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

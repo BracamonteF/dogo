@@ -27,7 +27,7 @@ SET time_zone = "+00:00";
 -- Estructura de tabla para la tabla `permiso`
 --
 
-CREATE TABLE `permiso` (
+CREATE TABLE IF NOT EXISTS `permiso` (
   `id` int(11) NOT NULL,
   `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
   `fk_sistema` int(11) NOT NULL

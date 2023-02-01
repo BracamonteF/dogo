@@ -5,7 +5,7 @@ $Mapper = new \Mappers\UnidadMedida();
 $ArrayFindAll = $Mapper->findAll();
 $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
 ?>
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

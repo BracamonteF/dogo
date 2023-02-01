@@ -41,7 +41,7 @@ $MapperUsuario->registrarLogin($_POST['nombre_usuario'], $_SESSION['login_status
 $location = $loginOk ? \Cruda\Constantes::URL_USUARIO : \Cruda\Constantes::URL_LOGIN . "?error=" . $ex->getMessage();
 header('Location: ' . $location);
 ?>
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

@@ -4,7 +4,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
 	<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">

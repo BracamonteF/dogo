@@ -13,7 +13,7 @@ $ColeccionInformes = [
 ];
 ?>
 
-<html>
+<html lang="es">
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>

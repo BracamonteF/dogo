@@ -2376,7 +2376,8 @@ fieldset:disabled a.btn {
 
 .btn-primary {
     color: #fff;
-    background-color: #007bff;
+    /*background-color: #007bff;*/
+    background-color: #0064cf;
     border-color: #007bff;
 }
 
