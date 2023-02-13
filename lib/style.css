@@ -41,6 +41,36 @@
 }
 .jumbo-tittle-card{
     padding-top: 0.9rem !important;
+    color: #212529;
+}
+.jumbo-tittle-card:hover{
+    color: #c4a302;
+    text-decoration: none;
+}
+.footer-text{
+    color: #FFD500;
+    text-decoration: none;
+    font-size: 1.1em;
+    text-align: center;
+}
+.footer-link:hover{
+    text-decoration: none;
+    color: #c4a302;
+}
+.jumbo-link:hover{
+    text-decoration: none;
+    color: #c4a302;
+
+}
+.btn-jumbo{
+    color: #FFD500;
+    fill: #FFD500;
+    font-size: 5em !important;
+}
+.btn-jumbo:hover{
+    color: #c4a302;
+    fill: #c4a302;
+    transform: scale(0.8);
 }
 .logo-santacruz{
     height: 100px;

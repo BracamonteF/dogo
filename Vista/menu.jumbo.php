@@ -15,44 +15,31 @@
 <div class="container-fluid bg-light card card-body">
     <div class="row text-center">
         <div class="col-lg-3 col-md-6 col-sm-12">
-            <div class="card casillero-boton">
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon shadow-lg bi bi-box-arrow-in-right text-white bg-warning rounded-circle border-secondary"> </i> </p>
-                <h2 class="jumbo-tittle-card">Registros de Entradas</h2>
+                <a class="jumbo-link" href="../Vista/Entrada.Agregar.php" role="button"><i class="jumbo-icon bi bi-box-arrow-in-right btn-jumbo"> </i> 
+                <h2 class="jumbo-tittle-card">Registros de Entradas</h2></a>
                 <p class="lead">Ingreso de Elementos<br />&Oacute;rdenes de Compra</p>
-                <p><a class="btn btn-primary btn-lg shadow-lg" href="../Vista/Entrada.Agregar.php" role="button"> <i class="bi bi-box-arrow-in-right"> </i> Registrar Entrada</a></p>
                 <br />
-            </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12">
-            <div class="card casillero-boton">
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon shadow-lg admin-bi bi bi-fuel-pump text-white bg-warning rounded-circle border-secondary"> </i> </p>
-                <h2 class="jumbo-tittle-card">Salida de Combustible</h2>
+                <a class="jumbo-link" href="../Vista/SalidaCombustible.Agregar.php" role="button"><i class="jumbo-icon admin-bi bi bi-fuel-pump btn-jumbo"> </i> 
+                <h2 class="jumbo-tittle-card">Salida de Combustible</h2></a>
                 <p class="lead">Vales de Gasoil<br />Cami&oacute;n Cisterna</p>
-                <p><a class="btn btn-primary btn-lg shadow-lg" href="../Vista/SalidaCombustible.Agregar.php" role="button"> <i class="bi bi-fuel-pump"> </i> Ir a Combustible</a></p>
                 <br />
-            </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12">
-            <div class="card casillero-boton">
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon shadow-lg admin-bi bi bi-arrow-left-right text-white bg-warning rounded-circle border-secondary"> </i> </p>
-                <h2 class="jumbo-tittle-card">Movimiento de Bienes</h2>
+                <a class="jumbo-link" href="../Vista/SalidaBienes.Agregar.php" role="button"><i class="jumbo-icon btn-jumbo admin-bi bi bi-arrow-left-right"> </i> 
+                <h2 class="jumbo-tittle-card">Movimiento de Bienes</h2></a>
                 <p class="lead">Entrega de Bienes<br />hacia otras Dependencias</p>
-                <p><a class="btn btn-primary btn-lg shadow-lg" href="../Vista/SalidaBienes.Agregar.php" role="button"> <i class="bi bi-arrow-left-right"> </i> Ir a Bienes</a></p>
                 <br />
-            </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12">
-            <div class="card casillero-boton">
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon shadow-lg admin-bi bi bi-tools text-white bg-warning rounded-circle border-secondary"> </i> </p>
-                <h2 class="jumbo-tittle-card">&Oacute;rdenes de <br /> Trabajo </h2>
+                <a class="jumbo-link" href="../Vista/Articulo.Todo.php" role="button"><i class="jumbo-icon admin-bi bi bi-tools btn-jumbo"></i>
+                <h2 class="jumbo-tittle-card" >&Oacute;rdenes de Trabajo </h2></a>
                 <p class="lead">Ordenes de trabajo<br />En construccion</p>
-                <p><a class="btn btn-primary btn-lg shadow-lg" href="../Vista/Articulo.Todo.php" role="button"> <i class="bi bi-tools"> </i> Ir a &Oacute;rdenes</a></p>
-                <br />
-            </div>
         </div>
     </div>
 </div>

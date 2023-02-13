@@ -2445,13 +2445,14 @@ fieldset:disabled a.btn {
 
 .btn-success {
     color: #fff;
-    background-color: #28a745;
+    /*background-color: #28a745;*/
+    background-color: #218639;
     border-color: #28a745;
 }
 
 .btn-success:hover {
     color: #fff;
-    background-color: #218838;
+    background-color: #2caf49;
     border-color: #1e7e34;
 }
 
@@ -2513,6 +2514,7 @@ fieldset:disabled a.btn {
 
 .btn-warning {
     color: #212529;
+    /*background-color: #ffc107;*/
     background-color: #ffc107;
     border-color: #ffc107;
 }
