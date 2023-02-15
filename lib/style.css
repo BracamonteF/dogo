@@ -75,11 +75,12 @@
 
 .prototipo-boton-enorme{
     color: #212529 !important;
-    background-color: #eec80b !important;
+    fill: #212529 !important;
+    background-color: #FFC107 !important;
 }
 
-.prototipo-boton-enorme:hover{
-    filter: brightness(110%);
+.prototipo-boton-enorme:hover, .prototipo-boton-enorme:focus{
+    filter: brightness(110%) !important;
     cursor: pointer;
 }
 .casillero-boton{

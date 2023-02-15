@@ -56,13 +56,15 @@
             </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12">
-            <div class="card casillero-boton bg-warning text-white prototipo-boton-enorme" onclick="window.location.assign('../Vista/Entrada.Agregar.php');">
+            <button class="card casillero-boton prototipo-boton-enorme text-white btn" onclick="window.location.assign('../Vista/Entrada.Agregar.php');">
+            <div>
                 <p>&nbsp;</p>
-                <p><i class="jumbo-icon admin-bi bi bi-tools btn-jumbo"> </i> </p>
+                <p><i class="jumbo-icon admin-bi bi bi-tools btn-jumbo" style="color: #212529 !important;"> </i> </p>
                 <h2 class="">&Oacute;rdenes de Trabajo </h2>
                 <p class="lead">Ordenes de trabajo<br />En construccion</p>
                 <br />
             </div>
+            </button>
         </div>
     </div>
 </div>
