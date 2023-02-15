@@ -45,7 +45,9 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface {
                 . (int)($Objeto->getIva()) . ", "
                 . "'{$this->bdconexion->escape_string($Objeto->getIibb())}', "
                 . "'{$this->bdconexion->escape_string($Objeto->getCbu())}', "
-                . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}')";
+                . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}', "
+                . $_SESSION['distrito'] . ");";
+                echo var_dump($this->query);
 
         try {
             $this->ejecutarQuery();

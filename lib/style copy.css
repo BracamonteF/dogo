@@ -1,0 +1,131 @@
+.img-fluid{
+    width: 3%;
+    height: 3%;
+}
+.jumbo-pic::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    background-image: url("img/Jumbo_bg.jpg");
+    background-size: cover;                      
+    background-repeat: no-repeat;
+    background-position: center center;
+    padding-top: 5%;
+    height: 35vh;
+    width: 100%;
+    filter: brightness(0.5);
+}
+.jumbo-pic{
+    background-color: #00000000;
+    text-align: center;
+    position: relative;
+    height: 35vh;
+    width: 100%;
+    padding-bottom: 5px;
+}
+.jumbotron-titulo{
+    font-weight: bold;
+    padding-top: 4%;
+    padding-bottom: 4%;
+    text-shadow: 0px 0px 11px rgb(0 0 0 / 30%);
+}
+.jumbotron-subtitulo{
+    padding-bottom: 4%;
+}
+
+.jumbo-icon{
+    font-size: 2rem !important; 
+    padding: 1.5rem !important;
+}
+.jumbo-tittle-card{
+    padding-top: 0.9rem !important;
+    color: #212529;
+}
+.jumbo-tittle-card:hover{
+    color: #c4a302;
+    text-decoration: none;
+}
+.footer-text{
+    color: #FFD500;
+    text-decoration: none;
+    font-size: 1.1em;
+    text-align: center;
+}
+.footer-link:hover{
+    text-decoration: none;
+    color: #c4a302;
+}
+.jumbo-link:hover{
+    text-decoration: none;
+    color: #c4a302;
+
+}
+.btn-jumbo{
+    color: #FFD500;
+    fill: #FFD500;
+    font-size: 5em !important;
+}
+.btn-jumbo:hover{
+    color: #c4a302;
+    fill: #c4a302;
+    transform: scale(0.8);
+}
+.logo-santacruz{
+    height: 100px;
+    width: 100px;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+.logo-vialidad{
+    height: 100px;
+    width: 100px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+.nav-item:hover{
+    cursor: pointer;
+    user-select: none;
+}
+.body{
+    position: relative;
+    padding-bottom: 3em;
+    min-height: 100vh;
+}
+
+@media (max-width: 992px) {
+    .logo-santacruz{
+        height: 75px;
+        width: 75px;
+        position: absolute;
+        bottom: 5px;
+        left: 5px;
+    }
+    .logo-vialidad{
+        height: 75px;
+        width: 75px;
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-santacruz{
+        height: 50px;
+        width: 50px;
+        position: absolute;
+        bottom: 5px;
+        left: 5px;
+    }
+    .logo-vialidad{
+        height: 50px;
+        width: 50px;
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+    }
+}

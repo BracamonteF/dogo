@@ -13,7 +13,7 @@ class Articulo extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_nomenclador, $fk_unidad_medida;
+    protected $fk_nomenclador, $fk_unidad_medida, $distrito;
 
 
     /**
@@ -78,6 +78,16 @@ class Articulo extends \Cruda\ModeloGenerico {
     public function getFechaAlta()
     {
         return $this->fechaAlta;
+    }
+
+    /**
+     * Get the value of fechaAlta
+     *
+     * @return  int
+     */ 
+    public function getDistrito()
+    {
+        return $this->distrito;
     }
 
     /**
@@ -208,18 +218,29 @@ class Articulo extends \Cruda\ModeloGenerico {
     }
 
     /**
-     * Set the value of fk_unidadMedida
+     * Set the value of fk_nomenclador
      *
-     * @param  int  $fk_unidadMedida
+     * @param  int  $distrito
      *
      */ 
-    public function setFk_unidadMedida(int $fk_unidadMedida)
+    public function setDistrito(int $distrito)
     {
-        $this->fk_unidadMedida = $fk_unidadMedida;
+        $this->distrito = $distrito;
+    }
+
+    /**
+     * Set the value of fk_unidadMedida
+     *
+     * @param  int  $fk_unidad_medida
+     *
+     */ 
+    public function setFk_unidadMedida(int $fk_unidad_medida)
+    {
+        $this->fk_unidad_medida = $fk_unidad_medida;
     }
 
     public function __toString()
     {
-        return $this->fk_nomenclador . "." . $this->codigo . " - " . $this->getDescripcion();
+        return $this->fk_nomenclador . " - " . $this->getDescripcion();
     }
 }

@@ -14,7 +14,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     function __construct()
     {
         $this->nombreTabla = "articulo";
-        $this->view = "vw_articulo_descripcion_completa";
+        //$this->view = "vw_articulo_descripcion_completa";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -24,7 +24,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findAll($filtrosBusqueda);
     }
 
-    public function findBusqueda($filtrosBusqueda)
+    /*public function findBusqueda($filtrosBusqueda)
     {
 
         $filtroSplit = explode(" ", $filtrosBusqueda);
@@ -42,7 +42,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
-    }
+    }*/
 
     public function findById($id)
     {
@@ -69,14 +69,18 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getNumerado()) . ", "
                 . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
-                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
+                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "', "
+                . $_SESSION['distrito'] . ")";
             
 
             $idArticuloCreado = $this->bdconexion->insert_id;
 
             /**
-             * @todo [26/09/22] validar campo de formulario en blanco 
+             * @todo [26/09/22] validar campo de formulario en blanco
+             * @todo [15/02/23] tratar códigos de barra, código comentado porque impedía la inserción
              */
+            
+             /*
             if ((bool)$codigoBarra == null) {
                 $this->bdconexion->commit();
                 return $idArticuloCreado;
@@ -86,6 +90,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $idArticuloCreado . ", "
                 . "'" . $this->bdconexion->escape_string($codigoBarra) . "')";
+            */
 
             $this->ejecutarQuery();
         } catch (\Exception $ex) {

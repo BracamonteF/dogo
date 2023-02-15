@@ -36,8 +36,12 @@
 }
 
 .jumbo-icon{
-    font-size: 2rem !important; 
-    padding: 1.5rem !important;
+    font-size: 5rem !important; 
+    /*padding: 1.5rem !important;*/
+}
+.jumbo-icon-container{
+    margin-top: 10%;
+    margin-bottom: 10%;
 }
 .jumbo-tittle-card{
     padding-top: 0.9rem !important;
@@ -55,23 +59,43 @@
 }
 .footer-link:hover{
     text-decoration: none;
-    color: #c4a302;
 }
 .jumbo-link:hover{
     text-decoration: none;
     color: #c4a302;
-
+}
+.jumbo-link{
+    color: #F8F9FA;
 }
 .btn-jumbo{
-    color: #FFD500;
-    fill: #FFD500;
+    color: #F8F9FA;
+    fill: #F8F9FA;
     font-size: 5em !important;
 }
-.btn-jumbo:hover{
+.casillero-boton{
+    /*padding: 1.5em .5em .5em;*/
+    border-radius: 2em;
+    text-align: center;
+    box-shadow: 0 5px 10px rgba(0,0,0,.2);
+}
+.casillero-header{
+    border-top-right-radius: 2em !important;
+    border-top-left-radius: 2em !important;
+
+}
+.casillero-footer{
+    border-bottom-right-radius: 2em !important;
+    border-bottom-left-radius: 2em !important;
+
+}
+.container-boton{
+    padding-bottom: 5%;
+}
+/*.btn-jumbo:hover{
     color: #c4a302;
     fill: #c4a302;
     transform: scale(0.8);
-}
+}*/
 .logo-santacruz{
     height: 100px;
     width: 100px;

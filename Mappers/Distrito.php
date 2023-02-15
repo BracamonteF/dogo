@@ -11,7 +11,7 @@ class Permiso extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     function __construct()
     {
-        $this->nombreTabla = \Cruda\BDConfig::SCHEMA_USUARIOS . ".distritos";
+        $this->nombreTabla = \Cruda\BDConfig::SCHEMA_DISTRITOS;
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
