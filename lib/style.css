@@ -72,6 +72,16 @@
     fill: #F8F9FA;
     font-size: 5em !important;
 }
+
+.prototipo-boton-enorme{
+    color: #212529 !important;
+    background-color: #eec80b !important;
+}
+
+.prototipo-boton-enorme:hover{
+    filter: brightness(110%);
+    cursor: pointer;
+}
 .casillero-boton{
     /*padding: 1.5em .5em .5em;*/
     border-radius: 2em;

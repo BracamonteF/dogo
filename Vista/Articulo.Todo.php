@@ -3,8 +3,8 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Articulo();
-$ArrayFindAll = $Mapper->findAll();
-$Coleccion = new \Modelo\ArticuloColeccion($ArrayFindAll);
+$Array = $Mapper->findByDistrito();
+$Coleccion = new \Modelo\ArticuloColeccion($Array);
 
 ?>
 <html lang="es">

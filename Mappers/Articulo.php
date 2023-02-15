@@ -146,4 +146,16 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $MapperUnidadMedida = new \Mappers\UnidadMedida();
         return $MapperUnidadMedida->findById($idUnidadMedida);
     }
+
+    public function findByDistrito() {
+
+        $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE distrito = " . $_SESSION['distrito'];
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
 }
