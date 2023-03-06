@@ -29,6 +29,7 @@ class Constantes {
     const HOMEURL = "http://localhost/agvp_dogo/Vista/";
     const HOMEAUTH = "http://localhost/agvp_dogo";
     const HOMEADMIN = "http://localhost/agvp_dogo";
+    const INTRANETURL = "http://localhost/intranet";
     
     const BD_SCHEMA = "dogo";
     const BD_USERS = "dogo";

@@ -45,8 +45,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface {
                 . (int)($Objeto->getIva()) . ", "
                 . "'{$this->bdconexion->escape_string($Objeto->getIibb())}', "
                 . "'{$this->bdconexion->escape_string($Objeto->getCbu())}', "
-                . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}', "
-                . $_SESSION['distrito'] . ");";
+                . "'{$this->bdconexion->escape_string($Objeto->getBeneficiario())}'); ";
 
         try {
             $this->ejecutarQuery();
@@ -85,7 +84,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface {
 
     public function findByDistrito() {
 
-        $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE distrito = " . $_SESSION['distrito'];
+        $this->query = "SELECT proveedor.* FROM proveedor, distrito_proveedor WHERE distrito_proveedor.fk_proveedor = proveedor.id AND distrito_proveedor.fk_distrito = ". $_SESSION['distrito'];
 
         $this->resultset = $this->bdconexion->query($this->query);
         if(!$this->resultset){

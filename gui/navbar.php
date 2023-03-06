@@ -2,6 +2,7 @@
 <?php
 /**
  * @see https://getbootstrap.com/docs/4.0/components/navbar/
+ * 
  */
 ?>
 <style>
@@ -25,8 +26,8 @@
         <ul class="navbar-nav mr-auto">
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="oi oi-cog"> </i>
-                    Movimientos
+                    <i class="oi oi-bolt"> </i>
+                    Acciones Rápidas
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
@@ -34,6 +35,17 @@
                     <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
                     <a class="dropdown-item" href="../Vista/SalidaBienes.Agregar.php"><i class="bi bi-arrow-left-right"></i> Bienes</a>
                     <a class="dropdown-item" href="#"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="bi bi-arrow-left-right"> </i>
+                    Movimientos
+                    <i class="fa fa-caret-down"></i>
+                </a>
+                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                    <a class="dropdown-item" href="../Vista/Entrada.Todo.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
+                    <a class="dropdown-item" href="../Vista/Salidas.Todo.php"><i class="bi bi-box-arrow-in-left"></i></i> Salidas</a>
                 </div>
             </li>
             <li class="nav-item dropdown">
@@ -105,8 +117,11 @@
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-menu-right dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="#" title="<?= $_SESSION['nombre_completo'] ?>"><i class="bi bi-person"> </i> <?= $_SESSION['nombre_usuario'] ?> </a>
-                    <a class="dropdown-item" href="#"><i class="bi bi-geo-alt"> </i> Sede Central </a>
+                    <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar/"><i class="bi bi-geo-alt"> </i> Portal AGVP </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar:2096/" ><i class="bi bi-envelope-at"> </i> Webmail </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="http://localhost/intranet"><i class="bi bi-check-square"> </i> Intranet </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="#"><i class="bi bi-person"></i> Mis Datos</a>
                     <div class="dropdown-divider"></div>
