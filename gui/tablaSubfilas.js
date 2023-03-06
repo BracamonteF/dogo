@@ -227,7 +227,7 @@ $(document).ready(function () {
         {
             data: 'id',
             render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning" href="Entrada.Editar.php?id=' + value["id"] + '" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'
+                return '<td><a name="" id="" class="btn btn-outline-warning" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'
             }
         },
         ],

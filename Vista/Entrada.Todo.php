@@ -16,7 +16,6 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/tablaSubfilas.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Entradas</title>
 </head>
@@ -74,7 +73,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Index</th>
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
-                            <th >Autorizaci&oacute;n Ingreso</th>
+                            <th>Autorizaci&oacute;n Ingreso</th>
                             <th class="exporta">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
@@ -83,6 +82,32 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </thead>
                 </table>
 
+                <!-- Modal -->
+                <div class="modal fade" id="modalClave" aria-hidden="true" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger">
+                                <h5 class="modal-title" style="color: aliceblue;">Requiere autorización</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form action="#" id="modalForm" method="post">
+                                    <input type="hidden" name="idEntrada" id="idEntrada" class="form-control">
+                                    <div>
+                                        <label for="clave" class="form-label">Clave Administrador</label>
+                                        <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
+                                    </div>
+                                    <span id="invalido" style="color:brown; font-size:small;"></span>
+                                </form>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -90,3 +115,40 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 </body>
 
 </html>
+
+<script>
+    $('#modalForm').submit(function(event) {
+        event.preventDefault();
+        verificarClave();
+    });
+
+    function verificarClave() {
+
+        let clave = $("#clave").val();
+
+        $.ajax({
+            type: 'POST',
+            url: 'Movimiento.VerificarClave.php',
+            data: {
+                administrador: clave
+            },
+            dataType: 'json',
+            success: function(data) {
+                if (data['data']['clave'] == "valida") {
+                    window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
+                } else {
+                    document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
+                }
+            }
+        });
+    }
+
+    function enviaID(id) {
+        $('#idEntrada').val(id);
+
+        $('#modalClave').on('shown.bs.modal', function() {
+            $('#clave').trigger('focus')
+        })
+
+    }
+</script>

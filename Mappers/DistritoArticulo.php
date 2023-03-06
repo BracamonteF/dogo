@@ -40,7 +40,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
         $articulosEncontrados = array();
 
-        
+
         foreach ($articulos as $articulo) {
 
             if ($distrito == null) {
@@ -53,12 +53,10 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             foreach ($articulosBuscados as $ariculoBuscado) {
 
                 $articulosEncontrados[$i] = $ariculoBuscado;
-               ++$i;
-
+                ++$i;
             }
-         
         }
- 
+
         return $articulosEncontrados;
     }
 
@@ -67,9 +65,18 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
-    public function delete($idObjeto)
+    public function deleteArticulo($idObjeto)
     {
-        return parent::delete($idObjeto);
+        $this->query = "DELETE FROM {$this->nombreTabla} "
+                . "WHERE {$this->nombreAtributoId} = '{$idObjeto}'";
+               
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return true;
     }
 
     /**
@@ -97,7 +104,5 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->bdconexion->insert_id;
     }
 
-    public function update($Objeto)
-    {;
-    }
+   
 }

@@ -7,7 +7,8 @@ if (count($_POST) > 0) {
     $ObjetoCreado = new \Modelo\Entrada($_POST);
 
     // Obtiene los articulos del movimiento del POST
-    
+    var_dump($_POST['fk_articulo']);
+    die;
     foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
 
         $Articulos[] = new \Modelo\ArticuloMovimiento(array("fk_articulo" => $_POST["fk_articulo"][$fkA], 

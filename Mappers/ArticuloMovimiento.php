@@ -41,11 +41,6 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
         return parent::findById($id);
     }
 
-    public function delete($idObjeto)
-    {
-        return parent::delete($idObjeto);
-    }
-
     /**
      * 
      * @param \Modelo\ArticuloMovimiento $Objeto

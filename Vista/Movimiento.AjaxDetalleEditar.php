@@ -10,8 +10,10 @@ $Entrada= Array();
 
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
-
-        $Entrada['data'][$j]["id"] = $Articulo['id'];
+        
+        $Entrada['data'][$j]["idMovimiento"] = $_POST['id'];
+        $Entrada['data'][$j]["distrito"] = $_SESSION['distrito'];
+        $Entrada['data'][$j]["idArticulo"] = $Articulo['id'];
         $Entrada['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Entrada['data'][$j]["cantidad"] = $Articulo['cantidad'];
         $Entrada['data'][$j]["precio_unitario"] = $Articulo['precio_unitario'];
