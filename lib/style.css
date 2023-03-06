@@ -77,17 +77,32 @@
     color: #212529 !important;
     fill: #212529 !important;
     background-color: #FFC107 !important;
+    border-color: #fcce47 !important;
 }
 
 .prototipo-boton-enorme:hover, .prototipo-boton-enorme:focus{
+    outline: 0cm;
     filter: brightness(110%) !important;
+    /* Neon: se queda por si es útil (es poco probable)
+    box-shadow: 0 0 5px #FFC107, 0 0 25px #FFC107, 0 0 50px #FFC107, 0 0 200px #FFC107;
+    */
     cursor: pointer;
+}
+.jumbo-button-container{
+    flex-wrap: wrap;
+    align-content: center;
+    text-align: center;
 }
 .casillero-boton{
     /*padding: 1.5em .5em .5em;*/
+    margin-right: none !important; 
     border-radius: 2em;
     text-align: center;
     box-shadow: 0 5px 10px rgba(0,0,0,.2);
+    height: 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    align-content: center;
 }
 .casillero-header{
     border-top-right-radius: 2em !important;
@@ -162,5 +177,9 @@
         position: absolute;
         bottom: 5px;
         right: 5px;
+    }
+
+    .jumbo-button-container{
+        padding-bottom: 20px;
     }
 }
