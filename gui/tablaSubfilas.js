@@ -187,7 +187,7 @@ $(document).ready(function () {
         ajax: {
             type: 'POST',
             url: 'Movimiento.AjaxDatosSubfilas.php',
-            data: 'data',
+            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value},
             dataSrc: function (data) {
                 return data.data;
             }
