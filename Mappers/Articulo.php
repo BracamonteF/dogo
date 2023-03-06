@@ -69,9 +69,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getNumerado()) . ", "
                 . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
-                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "', "
-                . $_SESSION['distrito'] . ")";
-            
+                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";            
 
             $idArticuloCreado = $this->bdconexion->insert_id;
 
@@ -149,7 +147,9 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findByDistrito() {
 
-        $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE distrito = " . $_SESSION['distrito'];
+        $this->query = "SELECT articulo.* FROM articulo, distrito_articulo WHERE distrito_articulo.fk_articulo = articulo.id AND distrito_articulo.fk_distrito = ". $_SESSION['distrito'];
+
+        //$this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE distrito = " . $_SESSION['distrito'];
 
         $this->resultset = $this->bdconexion->query($this->query);
         if(!$this->resultset){
