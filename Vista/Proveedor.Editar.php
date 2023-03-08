@@ -5,6 +5,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Proveedor();
 $ObjetoCreado = new \Modelo\Proveedor($Mapper->findById($_GET['id']));
+$MapperDistritoProveedor = new \Mappers\DistritoProveedor();
+$ObjetoDistritoProveedor = new \Modelo\DistritoProveedor($MapperDistritoProveedor->findByProveedor($ObjetoCreado->getId()));
 ?>
 <html lang="es">
     <head>

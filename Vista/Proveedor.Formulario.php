@@ -12,6 +12,7 @@
         <input type="text" name="razon_social" class="form-control" id="razon_social" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getRazonSocial()) : null; ?>" required>
     </div>
 </div>
+
 <div class="form-row">
     <div class="form-group col-md-6">
         <label for="iibb">Ingresos Brutos</label>
@@ -22,10 +23,12 @@
         <input type="text" name="cbu" class="form-control" id="cbu" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getCbu()) : null; ?>" required>
     </div>
 </div>
+
 <div class="form-group">
     <label for="beneficiario">Beneficiario</label>
     <input type="text" name="beneficiario" class="form-control" id="beneficiario" aria-describedby="emailHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getBeneficiario()) : null; ?>" required>
 </div>
+
 <div class="form-group">
     <div class="form-control" style="border: 0cm;">
         <input type="checkbox" name="categoria" id="categoria" <?php if (isset($ObjetoCreado)) echo $ObjetoCreado->getCategoria() ? "checked" : "" ?>>
@@ -42,6 +45,28 @@
     <div class="form-control" style="border: 0cm; padding-top: 0cm;">
         <input type="checkbox" name="iva" id="iva" <?php if (isset($ObjetoCreado)) echo ($ObjetoCreado->getIva()) ? "checked" : "" ?>>
         <label for="iva">IVA</label>
+    </div>
+</div>
+
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="localidad">Localidad</label>
+        <input type="text" name="localidad" class="form-control" id="localidad" aria-describedby="emailHelp" value="<?= isset($ObjetoDistritoProveedor) ? htmlspecialchars($ObjetoDistritoProveedor->getLocalidad()) : null; ?>" required>
+    </div>
+    <div class="form-group col-md-6">
+        <label for="domicilio">Domicilio</label>
+        <input type="text" name="domicilio" class="form-control" id="domicilio" aria-describedby="emailHelp" value="<?= isset($ObjetoDistritoProveedor) ? htmlspecialchars($ObjetoDistritoProveedor->getDomicilio()) : null; ?>" required>
+    </div>
+</div>
+
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="email">Correo electr&oacute;nico</label>
+        <input type="text" name="email" class="form-control" id="email" aria-describedby="emailHelp" value="<?= isset($ObjetoDistritoProveedor) ? htmlspecialchars($ObjetoDistritoProveedor->getEmail()) : null; ?>" required>
+    </div>
+    <div class="form-group col-md-6">
+        <label for="telefono">Tel&eacute;fono</label>
+        <input type="number" name="telefono" class="form-control" id="telefono" aria-describedby="emailHelp" value="<?= isset($ObjetoDistritoProveedor) ? htmlspecialchars($ObjetoDistritoProveedor->getTelefono()) : null; ?>" required>
     </div>
 </div>
 

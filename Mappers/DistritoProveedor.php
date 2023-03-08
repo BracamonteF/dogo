@@ -36,7 +36,7 @@ class DistritoProveedor extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, '" 
                 . $this->bdconexion->escape_string($Objeto->getProveedor()) 
-                . $this->bdconexion->escape_string($Objeto->getDistrito()) 
+                . $_SESSION["distrito"] 
                 . $this->bdconexion->escape_string($Objeto->getDomicilio())
                 . $this->bdconexion->escape_string($Objeto->getLocalidad()) 
                 . $this->bdconexion->escape_string($Objeto->getTelefono()) 
@@ -55,5 +55,17 @@ class DistritoProveedor extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         ;
     }
 
+    public function findByProveedor($id){   
+        $this->query = "SELECT * FROM " .
+        $this->nombreTabla .
+        " WHERE fk_proveedor = " . $id;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_assoc();
+    }
 }
 

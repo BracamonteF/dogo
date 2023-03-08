@@ -62,18 +62,41 @@ $Coleccion = new \Modelo\ProveedorColeccion($Array);
                                 <td><?= $Item->getCbu(); ?></td>
                                 <td style="display: none;"><?= $Item->getBeneficiario(); ?></td>
                                 <td>
-                                    <a name="" id="" class="btn btn-outline-primary" href="Proveedor.Ver.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-magnifying-glass"> </i> Ver</a>
-                                    <a name="" id="" class="btn btn-outline-warning" href="Proveedor.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
-                                    <a name="" id="" class="btn btn-outline-danger" href="Proveedor.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#exampleModalCenter" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);"><i class="oi oi-circle-x">
-                                        </i>
-                                        Eliminar</a>
+                                    <a name="" id="" class="btn btn-outline-primary" href="#" role="button">
+                                    <i class="oi oi-magnifying-glass"> </i> Ver</a>
+                                    
+                                    <a name="" id="" class="btn btn-outline-warning" href="Proveedor.Editar.php?id=<?= $Item->getId(); ?>" role="button">
+                                    <i class="oi oi-pencil"> </i> Editar</a>
+                                    
+                                    <a name="" id="" class="btn btn-outline-danger" href="Proveedor.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#ModalConfirmacionEliminar" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);">
+                                    <i class="oi oi-circle-x"></i> Eliminar</a>
                                 </td>
                             </tr>
                         <?php
                         } ?>
 
-                        <!-- Modal -->
-                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                        <!-- Modal Ver 
+                        <div class="modal fade" id="ModalVer" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLongTitle">Informaci&oacute;n</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <?php  ?>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+
+                        <!-- Modal Eliminar -->
+                        <div class="modal fade" id="ModalConfirmacionEliminar" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">

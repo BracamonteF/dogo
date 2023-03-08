@@ -13,13 +13,13 @@ class DistritoProveedor extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    private $proveedor, $distrito, $telefono;
+    protected $proveedor, $distrito, $telefono;
 
     /**
      *
      * @var string
      */
-    private $domicilio, $localidad, $email;
+    protected $domicilio, $localidad, $email;
 
     function __construct($arrayDatos) {
 

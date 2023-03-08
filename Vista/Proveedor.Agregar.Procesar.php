@@ -5,14 +5,14 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (count($_POST) > 0) {
+    $_POST["fk_proveedor"] = 1;
+    $ObjetoProveedor = new \Modelo\Proveedor($_POST);
+    $MapperProveedor = new \Mappers\Proveedor();
+    $ObjetoProveedorDistrito = new \Modelo\DistritoProveedor($_POST);
     
-    $ObjetoCreado = new \Modelo\Proveedor($_POST);
-    $Mapper = new \Mappers\Proveedor();
-    
-
     try {
        
-        $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);
+        $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $MapperProveedor->insertCombo($ObjetoProveedor, $ObjetoProveedorDistrito);
         
     }
     catch (\Exception $th) {

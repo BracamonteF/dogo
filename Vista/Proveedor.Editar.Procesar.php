@@ -5,7 +5,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Proveedor(); 
 $ObjetoCreado = new \Modelo\Proveedor($_POST); 
-$idObjetoEditado = $Mapper->update($ObjetoCreado);
+$OjetoDistritoProveedor = new \Modelo\DistritoProveedor($_POST);
+$idObjetoEditado = $Mapper->updateCombo($ObjetoCreado, $OjetoDistritoProveedor);
 
 ?>
 <html lang="es">
@@ -42,6 +43,9 @@ $idObjetoEditado = $Mapper->update($ObjetoCreado);
                 </div>
             </div>   
             <div class="row">&nbsp;</div>
+            <?php echo $_SESSION["wea"]; ?>
+            <?php echo $_SESSION["wea2"]; ?>
+            <?php echo $_SESSION["wea0"]; ?>
 
         </div>
         <?php include_once "../gui/footer.php"; ?>
