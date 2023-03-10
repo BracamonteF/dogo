@@ -152,4 +152,14 @@ class BDMapper implements \Cruda\MapperInterface {
         ;
     }
 
+    /**
+     * 
+     * @param bool $condicion
+     * 
+     */
+    public function booleandToString($condicion){
+        if($condicion)
+            return "Sí";
+        return "No";
+    }
 }

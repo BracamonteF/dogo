@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 15-02-2023 a las 17:23:52
+-- Tiempo de generación: 10-03-2023 a las 14:09:10
 -- Versión del servidor: 10.4.25-MariaDB
 -- Versión de PHP: 8.1.10
 
@@ -36,166 +36,163 @@ CREATE TABLE `articulo` (
   `numerado` char(1) NOT NULL,
   `fecha_alta` date NOT NULL,
   `resumen` char(1) NOT NULL,
-  `ubicacion` varchar(250) NOT NULL,
-  `distrito` int(3) NOT NULL DEFAULT 0
+  `ubicacion` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `articulo`
 --
 
-INSERT INTO `articulo` (`id`, `fk_nomenclador`, `codigo`, `fk_unidad_medida`, `descripcion`, `numerado`, `fecha_alta`, `resumen`, `ubicacion`, `distrito`) VALUES
-(1, 256, 1, 161, 'GASOIL', '0', '2022-10-26', '0', '', 1),
-(2, 256, 2, 161, 'ACEITE 927 DIESEL', '0', '2022-11-01', '0', '', 1),
-(3, 275, 1, 173, 'DISCO DE CORTE MEDIDAS VS AMOLADORA', '0', '2022-11-01', '0', '', 1),
-(4, 256, 3, 161, 'KIT DE FILTRO TOYOTA 2.8', '0', '2022-11-01', '0', '', 1),
-(5, 292, 1, 173, 'RESALTADOR', '0', '2022-11-01', '0', '', 1),
-(6, 256, 4, 161, 'ACEITE HIDROMOVIL 17 ATF', '0', '2022-11-01', '0', '', 1),
-(7, 231, 1, 0, 'RESMA DE PAPEL OFICIO', '0', '2022-11-01', '0', '', 1),
-(8, 296, 1, 161, 'ANTICONGELANTE PARA AGUA', '0', '2022-11-02', '0', '', 1),
-(9, 234, 1, 173, 'PAPEL HIGIENICO INDUSTRIAL', '0', '2022-11-02', '0', '', 1),
-(10, 291, 1, 173, 'BOLSAS DE RESIDUOS 95X 110-LIMPIEZA', '0', '2022-11-02', '0', '', 1),
-(11, 296, 2, 173, 'CINTA AISLADORA ', '0', '2022-11-02', '0', '', 1),
-(12, 324, 1, 173, 'ALQUILER EQ.FOTOCOPIADOR', '0', '2022-11-02', '0', '', 1),
-(13, 252, 1, 161, 'ALCOHOL EN GEL X 1 LITRO', '0', '2022-11-02', '0', '', 1),
-(14, 296, 3, 173, 'PINCELES MV', '0', '2022-11-02', '0', '', 1),
-(15, 291, 2, 161, 'LAVANDINA', '0', '2022-11-02', '0', '', 1),
-(16, 231, 2, 0, 'RESMA PAPEL A4', '0', '2022-11-02', '0', '', 1),
-(17, 291, 3, 173, 'TRAPO REJILLA', '0', '2022-11-02', '0', '', 1),
-(18, 252, 2, 173, 'ALCOHOL X 500CC', '0', '2022-11-02', '0', '', 1),
-(19, 313, 1, 173, 'GAS X 45 KILOS', '0', '2022-11-02', '0', '', 1),
-(20, 291, 4, 173, 'TRAPO DE PISO', '0', '2022-11-02', '0', '', 1),
-(21, 291, 5, 173, 'PAPEL EN ROLLO P/COCINA ', '0', '2022-11-02', '0', '', 1),
-(22, 275, 2, 173, 'RODILLO MV', '0', '2022-11-02', '0', '', 1),
-(23, 291, 6, 173, 'DETERGENTE', '0', '2022-11-02', '0', '', 1),
-(24, 296, 4, 173, 'GUANTES DE VAQUETA ', '0', '2022-11-02', '0', '', 1),
-(25, 296, 5, 173, 'TERMINAL P/CABLE OJAL VS', '0', '2022-11-02', '0', '', 1),
-(26, 296, 6, 174, 'TORNILLO PTA AGUJA M.VS', '0', '2022-11-02', '0', '', 1),
-(27, 256, 5, 161, 'LIQUIDO PARA FRENO', '0', '2022-11-02', '0', '', 1),
-(28, 291, 7, 173, 'LIQUIDO LIMPIADOR CREMOSO PROCENEX/CIF', '0', '2022-11-02', '0', '', 1),
-(29, 296, 7, 173, 'LIJA M.VS', '0', '2022-11-02', '0', '', 1),
-(30, 291, 8, 173, 'PINOLUX O SIMILAR X 900 ML', '0', '2022-11-02', '0', '', 1),
-(31, 292, 2, 173, 'BOLIGRAFOS', '0', '2022-11-08', '0', '', 1),
-(32, 296, 8, 173, 'FILTRO COMBUSTIBLE-MC28-MARENGO', '0', '2022-11-08', '0', '', 1),
-(33, 296, 9, 173, 'FUSIBLES VARIOS', '0', '2022-11-08', '0', '', 1),
-(34, 255, 1, 161, 'ESMALTE SINTETICO COLORES VS', '0', '2022-11-08', '0', '', 1),
-(35, 433, 1, 173, 'BARBIJOS', '0', '2022-11-08', '0', '', 1),
-(36, 256, 6, 161, 'ACEITE 4T/10W40 SEMISINT.M.HONDA', '0', '2022-11-08', '0', '', 1),
-(37, 222, 1, 173, 'CHALECO REFLECTIVO', '0', '2022-11-08', '0', '', 1),
-(38, 296, 10, 173, 'PRECINTOS PLASTICOS', '0', '2022-11-08', '0', '', 1),
-(39, 296, 11, 173, 'CANDADOS MEDIDAS VS', '0', '2022-11-08', '0', '', 1),
-(40, 244, 1, 173, 'CUBIERTAS 295/R22.5 S/T', '0', '2022-11-08', '0', '', 1),
-(41, 292, 3, 173, 'CINTA DE EMBALAR', '0', '2022-11-08', '0', '', 1),
-(42, 296, 12, 173, 'LAMPARA 12V H4', '0', '2022-11-08', '0', '', 1),
-(43, 292, 4, 173, 'FOLIOS PLASTICOS', '0', '2022-11-08', '0', '', 1),
-(44, 296, 13, 174, 'ALAMBRE DE ATAR VS', '0', '2022-11-08', '0', '', 1),
-(45, 291, 9, 173, 'DESODORANTE DE AMBIENTE', '0', '2022-11-08', '0', '', 1),
-(46, 292, 5, 173, 'CINTA ENMASCARAR', '0', '2022-11-08', '0', '', 1),
-(47, 256, 7, 174, 'GRASA DE LITIO 62 EP', '0', '2022-11-08', '0', '', 1),
-(48, 222, 2, 173, 'MAMELUCO DE TRABAJO M/VS', '0', '2022-11-08', '0', '', 1),
-(49, 296, 14, 174, 'ELECTRODO 6013 DE 2.5MM', '0', '2022-11-08', '0', '', 1),
-(50, 296, 15, 174, 'TORNILLO T1/T2-MECHA VS', '0', '2022-11-08', '0', '', 1),
-(51, 255, 2, 161, 'PINTURA BLANCA (LATEX)', '0', '2022-11-08', '0', '', 1),
-(52, 296, 16, 173, 'KIT DE FILTRO TOYOTA 3.0', '0', '2022-11-08', '0', '', 1),
-(53, 296, 17, 173, 'BULON COMPLETO', '0', '2022-11-08', '0', '', 1),
-(54, 296, 18, 173, 'PANEL LED ', '0', '2022-11-09', '0', '', 1),
-(55, 291, 10, 173, 'ESPONJA PLASTICA', '0', '2022-11-09', '0', '', 1),
-(56, 251, 1, 161, 'UREA', '0', '2022-11-09', '0', '', 1),
-(57, 256, 8, 173, 'AFLOJATODO AEROSOL', '0', '2022-11-09', '0', '', 1),
-(58, 255, 3, 161, 'THINNER ', '0', '2022-11-09', '0', '', 1),
-(59, 296, 19, 173, 'CUCHILLAS BLACK CAT BLADES ', '0', '2022-11-09', '0', '', 1),
-(60, 291, 11, 173, 'PAPEL HIGIENICO ', '0', '2022-11-09', '0', '', 1),
-(61, 256, 9, 161, 'ACEITE HIDROMOVIL 80W90 DIFERENCIAL', '0', '2022-11-09', '0', '', 1),
-(62, 256, 10, 173, 'ESPONJA DE ACERO', '0', '2022-11-09', '0', '', 1),
-(63, 436, 1, 173, 'PC-COMPLETA', '0', '2022-11-09', '0', '', 1),
-(64, 296, 20, 173, 'TARUGOS FICHER MED.VARIAS', '0', '2022-11-09', '0', '', 1),
-(65, 291, 12, 173, 'TRAPO FRANELA', '0', '2022-11-09', '0', '', 1),
-(66, 296, 21, 173, 'BATERIA 12 X 180', '0', '2022-11-09', '0', '', 1),
-(67, 296, 22, 173, 'LAMPARA 12 Y 24 VOL H1/H3/H2/H7 AL', '0', '2022-11-09', '0', '', 1),
-(68, 296, 23, 173, 'CRUCETA DE CARDAN', '0', '2022-11-09', '0', '', 1),
-(69, 296, 24, 173, 'ABRAZADERA MEDIDAS VS', '0', '2022-11-09', '0', '', 1),
-(70, 222, 3, 173, 'GUANTES DE ALGODON MOTEADO (HILO)', '0', '2022-11-09', '0', '', 1),
-(71, 296, 25, 173, 'INYECTOR TOYOTA 3.0', '0', '2022-11-09', '0', '', 1),
-(72, 291, 13, 173, 'BOLSAS DE RESIDUOS', '0', '2022-11-09', '0', '', 1),
-(73, 291, 14, 174, 'TRAPO USOS VARIOS', '0', '2022-11-09', '0', '', 1),
-(74, 296, 26, 173, 'ESCOBILLA LIMPIA PARABRISA', '0', '2022-11-09', '0', '', 1),
-(75, 291, 15, 161, 'LIMPIA VIDRIOS', '0', '2022-11-09', '0', '', 1),
-(76, 296, 27, 161, 'LIMPIA INYECTOR', '0', '2022-11-09', '0', '', 1),
-(77, 296, 28, 173, 'TORNILLO AUTOPERFORANTE', '0', '2022-11-09', '0', '', 1),
-(78, 255, 4, 173, 'AEROSOL COLORES VS', '0', '2022-11-09', '0', '', 1),
-(79, 296, 29, 173, 'CERRADURA P/PUERTA TRABEX', '0', '2022-11-11', '0', '', 1),
-(80, 296, 30, 173, 'TEFLON 1/2 -3/4', '0', '2022-11-11', '0', '', 1),
-(81, 291, 16, 173, 'JABON TOCADOR', '0', '2022-11-11', '0', '', 1),
-(82, 222, 4, 173, 'GUANTES PAMPERO', '0', '2022-11-11', '0', '', 1),
-(83, 291, 17, 173, 'JABON EN POLVO', '0', '2022-11-11', '0', '', 1),
-(84, 291, 18, 173, 'JABON DE PAN', '0', '2022-11-11', '0', '', 1),
-(85, 291, 19, 173, 'LUSTRAMUEBLE', '0', '2022-11-11', '0', '', 1),
-(86, 291, 20, 173, 'VIRULANA', '0', '2022-11-11', '0', '', 1),
-(87, 244, 2, 173, 'CUBIERTAS 265/65/17', '0', '2022-11-11', '0', '', 1),
-(88, 265, 1, 173, 'CEMENTO X 50 K', '0', '2022-11-11', '0', '', 1),
-(89, 296, 31, 173, 'BORNE POSITIVO P/BATERIA', '0', '2022-11-11', '0', '', 1),
-(90, 296, 32, 173, 'MECHA DE ACERO RAPIDO', '0', '2022-11-11', '0', '', 1),
-(91, 291, 21, 173, 'BOLSAS RESIDUO X TAMBOR', '0', '2022-11-11', '0', '', 1),
-(92, 44, 1, 173, 'ANTIPARRA TRANSPARENTE', '0', '2022-11-11', '0', '', 1),
-(93, 292, 6, 173, 'LAPIZ CORRECTOR', '0', '2022-11-11', '0', '', 1),
-(94, 291, 22, 173, 'LIMPIA HORNO', '0', '2022-11-11', '0', '', 1),
-(95, 296, 33, 174, 'ELECTRODO 7015 3MM CONARCO', '0', '2022-11-11', '0', '', 1),
-(96, 292, 7, 173, 'TACOS ADHESIVOS', '0', '2022-11-11', '0', '', 1),
-(97, 296, 34, 173, 'BATERIA 12 X 90 ', '0', '2022-11-11', '0', '', 1),
-(98, 296, 35, 173, 'BORNE NEGATIVO P/BATERIA', '0', '2022-11-11', '0', '', 1),
-(99, 296, 36, 173, 'JGO. PASTILLA FRENO TOYOTA', '0', '2022-11-11', '0', '', 1),
-(100, 296, 37, 173, 'FICHA HEMBRA/MACHO', '0', '2022-11-11', '0', '', 1),
-(101, 296, 38, 173, 'LAMPARA LED M/VS', '0', '2022-11-11', '0', '', 1),
-(102, 256, 11, 161, 'ACEITE 75W90-SINTETICO-', '0', '2022-11-11', '0', '', 1),
-(103, 252, 3, 161, 'ALCOHOL FINO (ETILICO) X 1LTS', '0', '2022-11-11', '0', '', 1),
-(104, 293, 1, 173, 'REFLECTORES VARIOS', '0', '2022-11-11', '0', '', 1),
-(105, 292, 8, 173, 'SELLO OFICINA', '0', '2022-11-11', '0', '', 1),
-(106, 292, 9, 173, 'MARCADORES (RESALTADORES)', '0', '2022-11-11', '0', '', 1),
-(107, 258, 1, 173, 'CONO PLASTICO DE SEÑALIZACION', '0', '2022-11-11', '0', '', 1),
-(108, 256, 12, 161, 'NAFTA SUPER', '0', '2022-11-11', '0', '', 1),
-(109, 292, 10, 173, 'CAJA DE ARCHIVO', '0', '2022-11-11', '0', '', 1),
-(110, 275, 3, 173, 'SUJETACARGA-ESLINGA', '0', '2022-11-11', '0', '', 1),
-(111, 292, 11, 173, 'CORRECTOR CINTA', '0', '2022-11-11', '0', '', 1),
-(112, 291, 23, 173, 'REPASADOR', '0', '2022-11-11', '0', '', 1),
-(113, 44, 2, 173, 'BORCEGUI TRABAJO VS', '0', '2022-11-11', '0', '', 1),
-(114, 244, 3, 173, 'CUBIERTA 295/80/R22.5 C/TACO', '0', '2022-11-11', '0', '', 1),
-(115, 292, 12, 173, 'SELLOS VS', '0', '2022-11-11', '0', '', 1),
-(116, 222, 5, 173, 'MAMELUCO TRABAJO GRAFA VS', '0', '2022-11-11', '0', '', 1),
-(117, 296, 39, 173, 'FASTIX TRANSPARENTE', '0', '2022-11-11', '0', '', 1),
-(118, 258, 2, 173, 'CAÑO DE P.V.C. MEDIDAS VARIAS', '0', '2022-11-11', '0', '', 1),
-(119, 255, 5, 161, 'ESMALTE SINT.BLANCO INT/EXT', '0', '2022-11-11', '0', '', 1),
-(120, 296, 40, 173, 'BUJES DE ARRANQUE', '0', '2022-11-11', '0', '', 1),
-(121, 292, 13, 173, 'GUANTES DE SOLDADOR', '0', '2022-11-11', '0', '', 1),
-(122, 296, 41, 173, 'TUERCA 1/4', '0', '2022-11-11', '0', '', 1),
-(123, 293, 2, 162, 'CABLE UNIPOLAR M.VS', '0', '2022-11-11', '0', '', 1),
-(124, 291, 24, 173, 'JABON LIQUIDO P/MANOS', '0', '2022-11-11', '0', '', 1),
-(125, 292, 14, 173, 'BROCHE P/ABROCHADORA', '0', '2022-11-11', '0', '', 1),
-(126, 44, 3, 173, 'BOTINES DE SEGURIDAD', '0', '2022-11-11', '0', '', 1),
-(127, 293, 3, 162, 'CABLE BAJO GOMA M.VS', '0', '2022-11-11', '0', '', 1),
-(128, 293, 4, 173, 'TUBO LED 220 M.VS', '0', '2022-11-11', '0', '', 1),
-(129, 292, 15, 173, 'CARPETA C/ ELASTICO', '0', '2022-11-11', '0', '', 1),
-(130, 296, 42, 174, 'TORNILLO DE MADERA', '0', '2022-11-11', '0', '', 1),
-(131, 265, 2, 0, 'CAL X 25 KG', '0', '2022-11-11', '0', '', 1),
-(132, 292, 16, 173, 'SOBRES BOLSAS M.VS', '0', '2022-11-11', '0', '', 1),
-(133, 296, 43, 173, 'BATERIA 12 X 70/75 AMPER', '0', '2022-11-11', '0', '', 1),
-(134, 296, 44, 173, 'DISCO SENSITIVA', '0', '2022-11-11', '0', '', 1),
-(135, 275, 4, 173, 'PALA', '0', '2022-11-11', '0', '', 1),
-(136, 296, 45, 173, 'FILTRO DE COMBUSTIBLE RANGER ', '0', '2022-11-14', '0', '', 1),
-(137, 296, 46, 173, 'FILTRO DE COMBUSTIBLE MERCEDEZ BENZ', '0', '2022-11-14', '0', '', 1),
-(138, 296, 47, 173, 'FILTRO DE ACEITE RANGER', '0', '2022-11-14', '0', '', 1),
-(139, 296, 48, 173, 'CENTRO DE CARDAN TOYOTA', '0', '2022-11-14', '0', '', 1),
-(140, 296, 49, 173, 'FILTRO DE AIRE RANGER', '0', '2022-11-14', '0', '', 1),
-(141, 296, 50, 173, 'FAROS TRASEROS TOYOTA', '0', '2022-11-14', '0', '', 1),
-(142, 44, 4, 173, 'ZAPATILLAS FUNCIONAL', '0', '2022-11-14', '0', '', 1),
-(143, 296, 51, 173, 'REMACHES POP', '0', '2022-11-14', '0', '', 1),
-(144, 279, 1, 173, 'CAÑO ESTRUCTURAL M.VS', '0', '2022-11-14', '0', '', 1),
-(145, 44, 5, 173, 'PROTECTOR AUDITIVO', '0', '2022-11-14', '0', '', 1),
-(146, 296, 52, 174, 'ELECTRODO 6013 DE 2 MM', '0', '2022-11-14', '0', '', 1),
-(147, 292, 17, 173, 'BROCHE CLIPS', '0', '2022-11-14', '0', '', 1),
-(148, 291, 25, 173, 'ESCOBILLONES BARRENDEROS', '0', '2022-11-14', '0', '', 1),
-(149, 296, 53, 173, 'LAMPARA 12 VOL P/CABINA SIN CULOTE', '0', '2022-11-14', '0', '', 1),
-(150, 44, 6, 159, 'dsada', '0', '2023-02-15', '0', 'dsa', 2),
-(151, 45, 1, 137, 'aaaa', '0', '2023-02-15', '0', 'dsa', 2);
+INSERT INTO `articulo` (`id`, `fk_nomenclador`, `codigo`, `fk_unidad_medida`, `descripcion`, `numerado`, `fecha_alta`, `resumen`, `ubicacion`) VALUES
+(1, 256, 1, 161, 'GASOIL', '0', '2023-03-08', '0', ''),
+(2, 256, 2, 161, 'ACEITE 927 DIESEL', '0', '2022-11-01', '0', ''),
+(3, 275, 1, 173, 'DISCO DE CORTE MEDIDAS VS AMOLADORA', '0', '2022-11-01', '0', ''),
+(4, 256, 3, 161, 'KIT DE FILTRO TOYOTA 2.8', '0', '2022-11-01', '0', ''),
+(5, 292, 1, 173, 'RESALTADOR', '0', '2022-11-01', '0', ''),
+(6, 256, 4, 161, 'ACEITE HIDROMOVIL 17 ATF', '0', '2022-11-01', '0', ''),
+(7, 231, 1, 0, 'RESMA DE PAPEL OFICIO', '0', '2022-11-01', '0', ''),
+(8, 296, 1, 161, 'ANTICONGELANTE PARA AGUA', '0', '2022-11-02', '0', ''),
+(9, 234, 1, 173, 'PAPEL HIGIENICO INDUSTRIAL', '0', '2022-11-02', '0', ''),
+(10, 291, 1, 173, 'BOLSAS DE RESIDUOS 95X 110-LIMPIEZA', '0', '2022-11-02', '0', ''),
+(11, 296, 2, 173, 'CINTA AISLADORA ', '0', '2022-11-02', '0', ''),
+(12, 324, 1, 173, 'ALQUILER EQ.FOTOCOPIADOR', '0', '2022-11-02', '0', ''),
+(13, 252, 1, 161, 'ALCOHOL EN GEL X 1 LITRO', '0', '2022-11-02', '0', ''),
+(14, 296, 3, 173, 'PINCELES MV', '0', '2022-11-02', '0', ''),
+(15, 291, 2, 161, 'LAVANDINA', '0', '2022-11-02', '0', ''),
+(16, 231, 2, 0, 'RESMA PAPEL A4', '0', '2022-11-02', '0', ''),
+(17, 291, 3, 173, 'TRAPO REJILLA', '0', '2022-11-02', '0', ''),
+(18, 252, 2, 173, 'ALCOHOL X 500CC', '0', '2022-11-02', '0', ''),
+(19, 313, 1, 173, 'GAS X 45 KILOS', '0', '2022-11-02', '0', ''),
+(20, 291, 4, 173, 'TRAPO DE PISO', '0', '2022-11-02', '0', ''),
+(21, 291, 5, 173, 'PAPEL EN ROLLO P/COCINA ', '0', '2022-11-02', '0', ''),
+(22, 275, 2, 173, 'RODILLO MV', '0', '2022-11-02', '0', ''),
+(23, 291, 6, 173, 'DETERGENTE', '0', '2022-11-02', '0', ''),
+(24, 296, 4, 173, 'GUANTES DE VAQUETA ', '0', '2022-11-02', '0', ''),
+(25, 296, 5, 173, 'TERMINAL P/CABLE OJAL VS', '0', '2022-11-02', '0', ''),
+(26, 296, 6, 174, 'TORNILLO PTA AGUJA M.VS', '0', '2022-11-02', '0', ''),
+(27, 256, 5, 161, 'LIQUIDO PARA FRENO', '0', '2022-11-02', '0', ''),
+(28, 291, 7, 173, 'LIQUIDO LIMPIADOR CREMOSO PROCENEX/CIF', '0', '2022-11-02', '0', ''),
+(29, 296, 7, 173, 'LIJA M.VS', '0', '2022-11-02', '0', ''),
+(30, 291, 8, 173, 'PINOLUX O SIMILAR X 900 ML', '0', '2022-11-02', '0', ''),
+(31, 292, 2, 173, 'BOLIGRAFOS', '0', '2022-11-08', '0', ''),
+(32, 296, 8, 173, 'FILTRO COMBUSTIBLE-MC28-MARENGO', '0', '2022-11-08', '0', ''),
+(33, 296, 9, 173, 'FUSIBLES VARIOS', '0', '2022-11-08', '0', ''),
+(34, 255, 1, 161, 'ESMALTE SINTETICO COLORES VS', '0', '2022-11-08', '0', ''),
+(35, 433, 1, 173, 'BARBIJOS', '0', '2022-11-08', '0', ''),
+(36, 256, 6, 161, 'ACEITE 4T/10W40 SEMISINT.M.HONDA', '0', '2022-11-08', '0', ''),
+(37, 222, 1, 173, 'CHALECO REFLECTIVO', '0', '2022-11-08', '0', ''),
+(38, 296, 10, 173, 'PRECINTOS PLASTICOS', '0', '2022-11-08', '0', ''),
+(39, 296, 11, 173, 'CANDADOS MEDIDAS VS', '0', '2022-11-08', '0', ''),
+(40, 244, 1, 173, 'CUBIERTAS 295/R22.5 S/T', '0', '2022-11-08', '0', ''),
+(41, 292, 3, 173, 'CINTA DE EMBALAR', '0', '2022-11-08', '0', ''),
+(42, 296, 12, 173, 'LAMPARA 12V H4', '0', '2022-11-08', '0', ''),
+(43, 292, 4, 173, 'FOLIOS PLASTICOS', '0', '2022-11-08', '0', ''),
+(44, 296, 13, 174, 'ALAMBRE DE ATAR VS', '0', '2022-11-08', '0', ''),
+(45, 291, 9, 173, 'DESODORANTE DE AMBIENTE', '0', '2022-11-08', '0', ''),
+(46, 292, 5, 173, 'CINTA ENMASCARAR', '0', '2022-11-08', '0', ''),
+(47, 256, 7, 174, 'GRASA DE LITIO 62 EP', '0', '2022-11-08', '0', ''),
+(48, 222, 2, 173, 'MAMELUCO DE TRABAJO M/VS', '0', '2022-11-08', '0', ''),
+(49, 296, 14, 174, 'ELECTRODO 6013 DE 2.5MM', '0', '2022-11-08', '0', ''),
+(50, 296, 15, 174, 'TORNILLO T1/T2-MECHA VS', '0', '2022-11-08', '0', ''),
+(51, 255, 2, 161, 'PINTURA BLANCA (LATEX)', '0', '2022-11-08', '0', ''),
+(52, 296, 16, 173, 'KIT DE FILTRO TOYOTA 3.0', '0', '2022-11-08', '0', ''),
+(53, 296, 17, 173, 'BULON COMPLETO', '0', '2022-11-08', '0', ''),
+(54, 296, 18, 173, 'PANEL LED ', '0', '2022-11-09', '0', ''),
+(55, 291, 10, 173, 'ESPONJA PLASTICA', '0', '2022-11-09', '0', ''),
+(56, 251, 1, 161, 'UREA', '0', '2022-11-09', '0', ''),
+(57, 256, 8, 173, 'AFLOJATODO AEROSOL', '0', '2022-11-09', '0', ''),
+(58, 255, 3, 161, 'THINNER ', '0', '2022-11-09', '0', ''),
+(59, 296, 19, 173, 'CUCHILLAS BLACK CAT BLADES ', '0', '2022-11-09', '0', ''),
+(60, 291, 11, 173, 'PAPEL HIGIENICO ', '0', '2022-11-09', '0', ''),
+(61, 256, 9, 161, 'ACEITE HIDROMOVIL 80W90 DIFERENCIAL', '0', '2022-11-09', '0', ''),
+(62, 256, 10, 173, 'ESPONJA DE ACERO', '0', '2022-11-09', '0', ''),
+(63, 436, 1, 173, 'PC-COMPLETA', '0', '2022-11-09', '0', ''),
+(64, 296, 20, 173, 'TARUGOS FICHER MED.VARIAS', '0', '2022-11-09', '0', ''),
+(65, 291, 12, 173, 'TRAPO FRANELA', '0', '2022-11-09', '0', ''),
+(66, 296, 21, 173, 'BATERIA 12 X 180', '0', '2022-11-09', '0', ''),
+(67, 296, 22, 173, 'LAMPARA 12 Y 24 VOL H1/H3/H2/H7 AL', '0', '2022-11-09', '0', ''),
+(68, 296, 23, 173, 'CRUCETA DE CARDAN', '0', '2022-11-09', '0', ''),
+(69, 296, 24, 173, 'ABRAZADERA MEDIDAS VS', '0', '2022-11-09', '0', ''),
+(70, 222, 3, 173, 'GUANTES DE ALGODON MOTEADO (HILO)', '0', '2022-11-09', '0', ''),
+(71, 296, 25, 173, 'INYECTOR TOYOTA 3.0', '0', '2022-11-09', '0', ''),
+(72, 291, 13, 173, 'BOLSAS DE RESIDUOS', '0', '2022-11-09', '0', ''),
+(73, 291, 14, 174, 'TRAPO USOS VARIOS', '0', '2022-11-09', '0', ''),
+(74, 296, 26, 173, 'ESCOBILLA LIMPIA PARABRISA', '0', '2022-11-09', '0', ''),
+(75, 291, 15, 161, 'LIMPIA VIDRIOS', '0', '2022-11-09', '0', ''),
+(76, 296, 27, 161, 'LIMPIA INYECTOR', '0', '2022-11-09', '0', ''),
+(77, 296, 28, 173, 'TORNILLO AUTOPERFORANTE', '0', '2022-11-09', '0', ''),
+(78, 255, 4, 173, 'AEROSOL COLORES VS', '0', '2022-11-09', '0', ''),
+(79, 296, 29, 173, 'CERRADURA P/PUERTA TRABEX', '0', '2022-11-11', '0', ''),
+(80, 296, 30, 173, 'TEFLON 1/2 -3/4', '0', '2022-11-11', '0', ''),
+(81, 291, 16, 173, 'JABON TOCADOR', '0', '2022-11-11', '0', ''),
+(82, 222, 4, 173, 'GUANTES PAMPERO', '0', '2022-11-11', '0', ''),
+(83, 291, 17, 173, 'JABON EN POLVO', '0', '2022-11-11', '0', ''),
+(84, 291, 18, 173, 'JABON DE PAN', '0', '2022-11-11', '0', ''),
+(85, 291, 19, 173, 'LUSTRAMUEBLE', '0', '2022-11-11', '0', ''),
+(86, 291, 20, 173, 'VIRULANA', '0', '2022-11-11', '0', ''),
+(87, 244, 2, 173, 'CUBIERTAS 265/65/17', '0', '2022-11-11', '0', ''),
+(88, 265, 1, 173, 'CEMENTO X 50 K', '0', '2022-11-11', '0', ''),
+(89, 296, 31, 173, 'BORNE POSITIVO P/BATERIA', '0', '2022-11-11', '0', ''),
+(90, 296, 32, 173, 'MECHA DE ACERO RAPIDO', '0', '2022-11-11', '0', ''),
+(91, 291, 21, 173, 'BOLSAS RESIDUO X TAMBOR', '0', '2022-11-11', '0', ''),
+(92, 44, 1, 173, 'ANTIPARRA TRANSPARENTE', '0', '2022-11-11', '0', ''),
+(93, 292, 6, 173, 'LAPIZ CORRECTOR', '0', '2022-11-11', '0', ''),
+(94, 291, 22, 173, 'LIMPIA HORNO', '0', '2022-11-11', '0', ''),
+(95, 296, 33, 174, 'ELECTRODO 7015 3MM CONARCO', '0', '2022-11-11', '0', ''),
+(96, 292, 7, 173, 'TACOS ADHESIVOS', '0', '2022-11-11', '0', ''),
+(97, 296, 34, 173, 'BATERIA 12 X 90 ', '0', '2022-11-11', '0', ''),
+(98, 296, 35, 173, 'BORNE NEGATIVO P/BATERIA', '0', '2022-11-11', '0', ''),
+(99, 296, 36, 173, 'JGO. PASTILLA FRENO TOYOTA', '0', '2022-11-11', '0', ''),
+(100, 296, 37, 173, 'FICHA HEMBRA/MACHO', '0', '2022-11-11', '0', ''),
+(101, 296, 38, 173, 'LAMPARA LED M/VS', '0', '2022-11-11', '0', ''),
+(102, 256, 11, 161, 'ACEITE 75W90-SINTETICO-', '0', '2022-11-11', '0', ''),
+(103, 252, 3, 161, 'ALCOHOL FINO (ETILICO) X 1LTS', '0', '2022-11-11', '0', ''),
+(104, 293, 1, 173, 'REFLECTORES VARIOS', '0', '2022-11-11', '0', ''),
+(105, 292, 8, 173, 'SELLO OFICINA', '0', '2022-11-11', '0', ''),
+(106, 292, 9, 173, 'MARCADORES (RESALTADORES)', '0', '2022-11-11', '0', ''),
+(107, 258, 1, 173, 'CONO PLASTICO DE SEÑALIZACION', '0', '2022-11-11', '0', ''),
+(108, 256, 12, 161, 'NAFTA SUPER', '0', '2022-11-11', '0', ''),
+(109, 292, 10, 173, 'CAJA DE ARCHIVO', '0', '2022-11-11', '0', ''),
+(110, 275, 3, 173, 'SUJETACARGA-ESLINGA', '0', '2022-11-11', '0', ''),
+(111, 292, 11, 173, 'CORRECTOR CINTA', '0', '2022-11-11', '0', ''),
+(112, 291, 23, 173, 'REPASADOR', '0', '2022-11-11', '0', ''),
+(113, 44, 2, 173, 'BORCEGUI TRABAJO VS', '0', '2022-11-11', '0', ''),
+(114, 244, 3, 173, 'CUBIERTA 295/80/R22.5 C/TACO', '0', '2022-11-11', '0', ''),
+(115, 292, 12, 173, 'SELLOS VS', '0', '2022-11-11', '0', ''),
+(116, 222, 5, 173, 'MAMELUCO TRABAJO GRAFA VS', '0', '2022-11-11', '0', ''),
+(117, 296, 39, 173, 'FASTIX TRANSPARENTE', '0', '2022-11-11', '0', ''),
+(118, 258, 2, 173, 'CAÑO DE P.V.C. MEDIDAS VARIAS', '0', '2022-11-11', '0', ''),
+(119, 255, 5, 161, 'ESMALTE SINT.BLANCO INT/EXT', '0', '2022-11-11', '0', ''),
+(120, 296, 40, 173, 'BUJES DE ARRANQUE', '0', '2022-11-11', '0', ''),
+(121, 292, 13, 173, 'GUANTES DE SOLDADOR', '0', '2022-11-11', '0', ''),
+(122, 296, 41, 173, 'TUERCA 1/4', '0', '2022-11-11', '0', ''),
+(123, 293, 2, 162, 'CABLE UNIPOLAR M.VS', '0', '2022-11-11', '0', ''),
+(124, 291, 24, 173, 'JABON LIQUIDO P/MANOS', '0', '2022-11-11', '0', ''),
+(125, 292, 14, 173, 'BROCHE P/ABROCHADORA', '0', '2022-11-11', '0', ''),
+(126, 44, 3, 173, 'BOTINES DE SEGURIDAD', '0', '2022-11-11', '0', ''),
+(127, 293, 3, 162, 'CABLE BAJO GOMA M.VS', '0', '2022-11-11', '0', ''),
+(128, 293, 4, 173, 'TUBO LED 220 M.VS', '0', '2022-11-11', '0', ''),
+(129, 292, 15, 173, 'CARPETA C/ ELASTICO', '0', '2022-11-11', '0', ''),
+(130, 296, 42, 174, 'TORNILLO DE MADERA', '0', '2022-11-11', '0', ''),
+(131, 265, 2, 0, 'CAL X 25 KG', '0', '2022-11-11', '0', ''),
+(132, 292, 16, 173, 'SOBRES BOLSAS M.VS', '0', '2022-11-11', '0', ''),
+(133, 296, 43, 173, 'BATERIA 12 X 70/75 AMPER', '0', '2022-11-11', '0', ''),
+(134, 296, 44, 173, 'DISCO SENSITIVA', '0', '2022-11-11', '0', ''),
+(135, 275, 4, 173, 'PALA', '0', '2022-11-11', '0', ''),
+(136, 296, 45, 173, 'FILTRO DE COMBUSTIBLE RANGER ', '0', '2022-11-14', '0', ''),
+(137, 296, 46, 173, 'FILTRO DE COMBUSTIBLE MERCEDEZ BENZ', '0', '2022-11-14', '0', ''),
+(138, 296, 47, 173, 'FILTRO DE ACEITE RANGER', '0', '2022-11-14', '0', ''),
+(139, 296, 48, 173, 'CENTRO DE CARDAN TOYOTA', '0', '2022-11-14', '0', ''),
+(140, 296, 49, 173, 'FILTRO DE AIRE RANGER', '0', '2022-11-14', '0', ''),
+(141, 296, 50, 173, 'FAROS TRASEROS TOYOTA', '0', '2022-11-14', '0', ''),
+(142, 44, 4, 173, 'ZAPATILLAS FUNCIONAL', '0', '2022-11-14', '0', ''),
+(143, 296, 51, 173, 'REMACHES POP', '0', '2022-11-14', '0', ''),
+(144, 279, 1, 173, 'CAÑO ESTRUCTURAL M.VS', '0', '2022-11-14', '0', ''),
+(145, 44, 5, 173, 'PROTECTOR AUDITIVO', '0', '2022-11-14', '0', ''),
+(146, 296, 52, 174, 'ELECTRODO 6013 DE 2 MM', '0', '2022-11-14', '0', ''),
+(147, 292, 17, 173, 'BROCHE CLIPS', '0', '2022-11-14', '0', ''),
+(148, 291, 25, 173, 'ESCOBILLONES BARRENDEROS', '0', '2022-11-14', '0', ''),
+(149, 296, 53, 173, 'LAMPARA 12 VOL P/CABINA SIN CULOTE', '0', '2022-11-14', '0', '');
 
 --
 -- Disparadores `articulo`
@@ -279,7 +276,8 @@ INSERT INTO `articulo_codificador` (`id_nomenclador`, `id_ultimo_articulo`) VALU
 (293, 4),
 (258, 2),
 (279, 1),
-(45, 1);
+(45, 1),
+(211, 1);
 
 -- --------------------------------------------------------
 
@@ -393,8 +391,8 @@ CREATE TABLE `distrito_articulo` (
 --
 
 INSERT INTO `distrito_articulo` (`id`, `fk_distrito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`) VALUES
-(1, 0, 1, 1, 50.00, 50.00),
-(2, 0, 4, 2, 100.00, 200.00),
+(1, 1, 1, 1, 50.00, 50.00),
+(2, 1, 4, 2, 100.00, 200.00),
 (3, 0, 4, 1, 50.00, 50.00),
 (4, 0, 1, 1, 350.00, 350.00),
 (5, 0, 67, 10, 700.00, 7000.00),
@@ -454,8 +452,17 @@ CREATE TABLE `distrito_proveedor` (
   `domicilio` varchar(250) NOT NULL,
   `localidad` varchar(250) NOT NULL,
   `telefono` int(11) NOT NULL,
-  `e-mail` varchar(250) NOT NULL
+  `email` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `distrito_proveedor`
+--
+
+INSERT INTO `distrito_proveedor` (`id`, `fk_proveedor`, `fk_distrito`, `domicilio`, `localidad`, `telefono`, `email`) VALUES
+(1, 1, 1, 'dasdasd', 'dsadasd', 3343434, 'dasdsa'),
+(5, 7, 1, 'R 4242', 'vacio', 2364978, 'asd@gmail.com'),
+(6, 8, 1, 'sdfsdf', 'fsdfsdf', 34343, 'fdsfdsf');
 
 -- --------------------------------------------------------
 
@@ -602,18 +609,18 @@ CREATE TABLE `proveedor` (
   `convenio` int(11) NOT NULL,
   `iva` int(11) NOT NULL,
   `iibb` varchar(45) NOT NULL,
-  `cbu` int(11) NOT NULL,
-  `beneficiario` varchar(250) NOT NULL,
-  `distrito` int(3) NOT NULL DEFAULT 0
+  `cbu` varchar(50) NOT NULL,
+  `beneficiario` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `proveedor`
 --
 
-INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`, `distrito`) VALUES
-(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', 0, 'Bahia Blanca', 1),
-(2, 232323, 'ddsadsa', 1, 1, 1, 1, '23232332', 0, 'sad', 2);
+INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`) VALUES
+(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', '0', 'Bahia Blanca'),
+(7, 434343, 'GG. INC.a', 1, 0, 1, 1, '1', 'F.GG.A', 'Yo'),
+(8, 343443, 'fdsfdsf', 0, 0, 0, 1, 'sfsdf', 'dsfdsf', 'dsfdsfsd');
 
 -- --------------------------------------------------------
 
@@ -872,7 +879,7 @@ ALTER TABLE `unidad_medida`
 -- AUTO_INCREMENT de la tabla `articulo`
 --
 ALTER TABLE `articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=152;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
 
 --
 -- AUTO_INCREMENT de la tabla `articulo_barras`
@@ -926,7 +933,7 @@ ALTER TABLE `distrito_articulo`
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
 --
 ALTER TABLE `distrito_proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento`
@@ -956,7 +963,7 @@ ALTER TABLE `movimiento_salida`
 -- AUTO_INCREMENT de la tabla `proveedor`
 --
 ALTER TABLE `proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
