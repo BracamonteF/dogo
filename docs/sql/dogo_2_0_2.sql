@@ -718,7 +718,7 @@ CREATE TABLE `vw_movimiento_entrada` (
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`;
 
 -- --------------------------------------------------------
 

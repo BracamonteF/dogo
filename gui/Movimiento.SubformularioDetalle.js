@@ -1,11 +1,10 @@
 var list = new Array;
 
 function calculaTotal(id) {
-
-    var cantidadFloat = $('#cantidad_' + id).val().replaceAll(',', '.');
+    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
     $('#cantidad_' + id).val(cantidadFloat);
 
-    var precioUnitarioFloat = $('#preciounitario_' + id).val().replaceAll(',', '.');
+    var precioUnitarioFloat = $('#preciounitario_' + id).val()?.replaceAll(',', '.');
     $('#preciounitario_' + id).val(precioUnitarioFloat);
 
     $('#total_' + id).val(parseFloat(cantidadFloat * precioUnitarioFloat).toFixed(2));
@@ -71,8 +70,8 @@ $(document).ready(function () {
                 $.each(data.data, function (idx, obj) {
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
-                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" readonly onkeyup="calculaTotal()"; /></td>';
-                    linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" readonly onkeyup="calculaTotal()"; /></td>';
+                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="calculaTotal('+ obj.idArticulo +')"; /></td>';
+                    linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal('+ obj.idArticulo +')"; /></td>';
                     linea += '<td><input type="numeric" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
                     linea += '<a href="#" onclick=removerLineaEditar(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';

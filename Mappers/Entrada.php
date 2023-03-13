@@ -167,6 +167,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 $this->ejecutarQuery();
 
+
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                     . "VALUES ("
@@ -248,12 +249,12 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         try {
             $editado = true;
-/*
+                    
             //UPDATE tabla movimiento (supertipo)
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
                 . "fk_tipo_comprobante = " . (int)($Objeto->getFk_tipo_comprobante()) . ", "
-                . "fecha_movimiento = '" . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "' "
+                . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
             $this->ejecutarQuery();
@@ -268,17 +269,16 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "fk_proveedor = " . (int)($Objeto->getfk_proveedor()) . ", "
                 . "numero_orden_compra = " . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . "anio_orden_compra = " . (int)($Objeto->getAnio_orden_compra()) . ", "
-                . "derivado_total_comprobante = '" . (float)($Objeto->getTotal_comprobante()) . " "
+                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoEntrada}";
 
-            $this->ejecutarQuery();*/
-
+            $this->ejecutarQuery();
 
             foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
 
                 //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A EDITAR
                 $this->query = "SELECT * "
-                    . "FROM {$this->nombreTablaMovimientoArticulo} MA "
+                    . "FROM {$this->nombreTablaMovimientoArticulo} AS MA "
                     . "WHERE MA.fk_movimiento = " . $Objeto->getId();
 
                 $this->resultset = $this->bdconexion->query($this->query);
@@ -286,96 +286,99 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 //FLAG QUE DEFINE SI EL ARTICULO DEL MOVIMIENTO EDITADO ES NUEVO O EXISTENTE
                 $nuevo = true;
-               
+
+                $precio_supremo = 0;
+
+                //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
+                    $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
+                        . "INNER JOIN movimiento_entrada ON movimiento_entrada.fk_movimiento = movimiento.id "
+                        . "INNER JOIN movimiento_articulo ON movimiento_entrada.fk_movimiento = movimiento_articulo.fk_movimiento "
+                        . "WHERE movimiento_entrada.fk_distrito_recepcion = {$_SESSION['distrito']} AND movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
+
+                    $this->resultset = $this->bdconexion->query($this->query);
+                    $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
+
                 foreach ($articulosExistentes as $articuloExistente) {
 
-                    if ($articuloNuevo['fk_articulo'] == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
+                    if ($Objeto->getFecha_movimiento() < $fechaUltimaEntrada) {
+                        $precio_supremo = $articuloExistente['precio_unitario'];
+                    } else {
+                        $precio_supremo = $articuloNuevo->getPrecio_unitario();
+                    }
 
-                        if ($articuloNuevo['cantidad'] < $articuloExistente['cantidad']) {
+                    if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
-                            //VERIFICAR STOCK 
-                            $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} DA "
-                                . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['id'];
+                        //VERIFICAR STOCK 
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                            . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
 
-                            $this->resultset = $this->bdconexion->query($this->query);
-                            $stockArticulo = $this->resultset->fetch_all(MYSQLI_ASSOC);
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockArticulo = (int) $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["stock"];
 
-                            if ($stockArticulo >= $articuloNuevo['cantidad']) {
-                                //HACER UPDATE DEL ARTICULO (NO HAY STOCK NEGATIVO)
-                                $this->query = "UPDATE {$this->nombreTablaMovimientoArticulo} SET "
+                        $diferencia = $articuloExistente['cantidad'] - $articuloNuevo->getCantidad();
 
-                                    . "fk_unidad_medida = " . (int)($Objeto->getFk_area_solicita()) . ", "
-                                    . "descripcion = '" . (int)($Objeto->getfk_distrito_recepcion()) . ", "
-                                    . "numerado = " . (int)($Objeto->getfk_proveedor()) . ", "
-                                    . "fecha_alta = " . (int)($Objeto->getNumero_orden_compra()) . ", "
-                                    . "resumen = " . (int)($Objeto->getAnio_orden_compra()) . ", "
-                                    . "ubicacion = '" . (float)($Objeto->getTotal_comprobante()) . " "
-                                    . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
-                            } else {
-                                //ENVIAR MENSAJE DE STOCK INSUFICIENTE (HAY STOCK NEGATIVO)
-                            }
-                        } else if ($articuloNuevo['cantidad'] > $articuloExistente['cantidad']) {
+                        if ($stockArticulo - $diferencia >= 0) { //HAY STOCK PARA DECREMENTAR
 
-                            //COLOCAR TRANSACCION______________________>>>>> CON TRY CATCH
-
-                            //HACER UPDATE DE MOVIMIENTO_ARTICULO 
+                            //HACER UPDATE DEL ARTICULO (NO HAY STOCK NEGATIVO)
                             $this->query = "UPDATE {$this->nombreTablaMovimientoArticulo} SET "
+                                . "cantidad = " . (int)($articuloNuevo->getCantidad()) . ", "
+                                . "estado = " . (int)($articuloNuevo->getEstado()) . ", "
+                                . "precio_unitario = " . (float)($articuloNuevo->getPrecio_unitario()) . " "
+                                . "WHERE fk_movimiento = {$Objeto->getId()} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
-                                . "fk_unidad_medida = " . (int)($Objeto->getFk_area_solicita()) . ", "
-                                . "descripcion = '" . (int)($Objeto->getfk_distrito_recepcion()) . ", "
-                                . "numerado = " . (int)($Objeto->getfk_proveedor()) . ", "
-                                . "fecha_alta = " . (int)($Objeto->getNumero_orden_compra()) . ", "
-                                . "resumen = " . (int)($Objeto->getAnio_orden_compra()) . ", "
-                                . "ubicacion = '" . (float)($Objeto->getTotal_comprobante()) . " "
-                                . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+                            $this->ejecutarQuery();
 
-                            //HACER UPDATE DISTRITO_ARTICULO (Incrementar stock disponible)
+                            //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
                             $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                                . "derivado_stock = " . (int)($stockArticulo - $diferencia) . ", "
+                                . "derivado_precio = " . (float)($precio_supremo * ($stockArticulo - $diferencia)) . ", "
+                                . "derivado_saldo = " . (float)($Objeto->getfk_proveedor()) . " "
+                                . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
-                                . "fk_unidad_medida = " . (int)($Objeto->getFk_area_solicita()) . ", "
-                                . "descripcion = '" . (int)($Objeto->getfk_distrito_recepcion()) . ", "
-                                . "numerado = " . (int)($Objeto->getfk_proveedor()) . ", "
-                                . "fecha_alta = " . (int)($Objeto->getNumero_orden_compra()) . ", "
-                                . "resumen = " . (int)($Objeto->getAnio_orden_compra()) . ", "
-                                . "ubicacion = '" . (float)($Objeto->getTotal_comprobante()) . " "
-                                . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+                            $this->ejecutarQuery();
+                        } else {
+
+                            //ALMACENAR EL NOMBRE Y CODIGO DE LOS ARTICULOS QUE NO TIENEN STOCK INSERTANDO EN UN ARRAY LUEGO
+                            //ENVIAR MENSAJE DE STOCK INSUFICIENTE (HAY STOCK NEGATIVO) ENVIANDO ARRAY DE ARTICULOS PARA MOSTRAR EN MENSAJE
+                            
                         }
-
                         $nuevo = false;
                     }
                 }
-
                 if ($nuevo) {
-                    //COLOCAR TRANSACCION______________________>>>>> CON TRY CATCH
 
                     //HACER INSERT DE MOVIMIENTO_ARTICULO 
                     $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
                         . "VALUES (NULL, "
                         . (int)($Objeto->getId()) . ", "
-                        . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                        . (int)($articulo_movimiento->getCantidad()) . ", "
-                        . (int)($articulo_movimiento->getEstado()) . ", "
-                        . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
-                        . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
+                        . (int)($articuloNuevo->getFk_articulo()) . ", "
+                        . (int)($articuloNuevo->getCantidad()) . ", "
+                        . (int)($articuloNuevo->getEstado()) . ", "
+                        . (float)($articuloNuevo->getPrecio_unitario()) . ", '"
+                        . $this->bdconexion->escape_string($articuloNuevo->getDescripcion()) . "')";
 
                     $this->ejecutarQuery();
 
-                    //HACER INSERT DE DISTRITO_ARTICULO UPDATE SI YA EXISTE
+                    //INSERT tabla distrito_articulo
                     $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                         . "VALUES ("
                         . (int)($Objeto->getFk_distrito()) . ", "
-                        . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                        . (int)($articulo_movimiento->getCantidad()) . ", "
-                        . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
-                        . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ") ";
-
+                        . (int)($articuloNuevo->getFk_articulo()) . ", "
+                        . (int)($articuloNuevo->getCantidad()) . ", "
+                        . (int)($articuloNuevo->getPrecio_unitario()) . ", "
+                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ") "
+                        . "ON DUPLICATE KEY UPDATE "
+                        . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
+                        . "derivado_precio = {$precio_supremo}, "
+                        . "derivado_saldo = derivado_stock * {$precio_supremo}";
+                        
                     $this->ejecutarQuery();
                 }
             }
         } catch (\Exception $ex) {
             $editado = false;
             $this->bdconexion->rollback();
-            throw $ex;
+            throw var_dump($ex);
         } finally {
             $this->bdconexion->commit();
             $this->bdconexion->autocommit(true);

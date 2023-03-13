@@ -316,4 +316,6 @@ class Usuario extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $idLoginUsuarioCreado;;
     }
+
+ 
 }
