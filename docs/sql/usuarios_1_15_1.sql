@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-12-2022 a las 09:22:41
+-- Tiempo de generación: 13-03-2023 a las 09:23:07
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 8.1.6
 
@@ -24,10 +24,30 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `clave_edision`
+--
+
+CREATE TABLE `clave_edision` (
+  `fk_sistema` int(11) NOT NULL,
+  `fk_usuario` int(11) NOT NULL,
+  `clave` varchar(500) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Volcado de datos para la tabla `clave_edision`
+--
+
+INSERT INTO `clave_edision` (`fk_sistema`, `fk_usuario`, `clave`) VALUES
+(1, 4, '123456'),
+(1, 8, '1234');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `permiso`
 --
 
-CREATE TABLE IF NOT EXISTS `permiso` (
+CREATE TABLE `permiso` (
   `id` int(11) NOT NULL,
   `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
   `fk_sistema` int(11) NOT NULL
@@ -157,11 +177,19 @@ CREATE TABLE `usuario_rol` (
 
 INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
 (4, 1, '2022-11-17 15:51:19'),
+(4, 2, '2022-12-14 17:37:33'),
+(4, 5, '2022-12-14 17:36:38'),
 (8, 2, '2022-11-18 16:47:40');
 
 --
 -- Índices para tablas volcadas
 --
+
+--
+-- Indices de la tabla `clave_edision`
+--
+ALTER TABLE `clave_edision`
+  ADD PRIMARY KEY (`fk_sistema`,`fk_usuario`);
 
 --
 -- Indices de la tabla `permiso`
