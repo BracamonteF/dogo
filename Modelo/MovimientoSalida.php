@@ -8,6 +8,12 @@ namespace Modelo;
  * @author usuario
  */
 class MovimientoSalida extends \Modelo\Movimiento {
+    
+    /**
+     *
+     * @var ArticuloMovimiento[]
+     */
+    protected $articulos_movimiento;
 
     /**
      *
@@ -60,6 +66,16 @@ class MovimientoSalida extends \Modelo\Movimiento {
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
+    }
+
+    /**
+     * Get the value of articulos_movimiento
+     *
+     * @return  ArticuloMovimiento[]
+     */ 
+    public function getArticulos_movimiento()
+    {
+        return $this->articulos_movimiento;
     }
     
 }

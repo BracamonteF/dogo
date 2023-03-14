@@ -11,6 +11,5 @@ class ArticuloColeccion extends \Cruda\ColeccionGenerica {
     */
     public function getColeccion() {
     	return parent::getColeccion();
-    }
-    
+    }   
 }
