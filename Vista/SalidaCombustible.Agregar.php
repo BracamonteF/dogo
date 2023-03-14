@@ -20,6 +20,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
+    <script type="text/javascript" src="../gui/SalidaCombustible.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/SalidaCombustible.VerificaComprobante.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Combustible</title>
 
@@ -31,7 +32,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="bi bi-fuel-pump"> </i> Salir Combustible
+                    <i class="bi bi-fuel-pump"> </i> Salida Combustible
                 </h5>
             </div>
             <div class="card-body">
@@ -66,7 +67,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <div class="form-group col-md-6">
                             <label for="fk_solicitante">Solicitante</label>
                             <div class="ui-widget">
-                                <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" required />
+                                <input id="fk_solicitante" name="fk_solicitante" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" required />
                                 <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre del Agente o del &Aacute;rea., Ej.: Jos&eacute; P&eacute;rez o Ingenier&iacute;a Vial.</small><br />
                                 <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el agente / &aacute;rea no se encuentra en el listado, contacte la Direcci&oacute;n de Inform&aacute;tica.</small>
                             </div>

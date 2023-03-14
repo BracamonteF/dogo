@@ -6,21 +6,29 @@ namespace Mappers;
  * Mapper de la clase DestinoAgente
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
+class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
+{
 
-    function __construct() {
+    var $view;
+    var $nombreTablaDestino;
+
+    function __construct()
+    {
         $this->nombreTabla = "destino_agente";
+        $this->view = "vw_agente_descripcion_completa";
         $this->nombreTablaDestino = "destino";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
 
-    public function findAll($filtrosBusqueda = null) {
-       return parent::findAll($filtrosBusqueda);
+    public function findAll($filtrosBusqueda = null)
+    {
+        return parent::findAll($filtrosBusqueda);
     }
 
-    public function findById($id) {
-       return parent::findById($id);
+    public function findById($id)
+    {
+        return parent::findById($id);
     }
 
     function findByDistrito($fk_distrito)
@@ -37,8 +45,29 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
         return (bool) $this->resultset->num_rows;
     }
 
-    public function delete($idObjeto) {
-       return parent::delete($idObjeto);
+    public function delete($idObjeto)
+    {
+        return parent::delete($idObjeto);
+    }
+
+    public function findBusqueda($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        $this->query = "SELECT * " .
+            " FROM {$this->view} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     /**
@@ -46,13 +75,14 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
      * @param \Modelo\DestinoAgente $Objeto
      * @return Int 
      */
-    public function insert($Objeto) {
-        
+    public function insert($Objeto)
+    {
+
         $this->query = "INSERT INTO {$this->nombreTabla} "
-                . "VALUES (NULL, '" 
-                . $this->bdconexion->escape_string($Objeto->getDestino())
-                . $this->bdconexion->escape_string($Objeto->getNombre())
-                . $this->bdconexion->escape_string($Objeto->getDocumento()) . "')";
+            . "VALUES (NULL, '"
+            . $this->bdconexion->escape_string($Objeto->getDestino())
+            . $this->bdconexion->escape_string($Objeto->getNombre())
+            . $this->bdconexion->escape_string($Objeto->getDocumento()) . "')";
 
         try {
             $this->ejecutarQuery();
@@ -63,9 +93,7 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface {
         return $this->bdconexion->insert_id;
     }
 
-    public function update($Objeto) {
-        ;
+    public function update($Objeto)
+    {;
     }
-
 }
-
