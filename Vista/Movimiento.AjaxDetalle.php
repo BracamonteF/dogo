@@ -8,6 +8,7 @@ $salida = array();
 foreach($ArrayFindAll as $Articulo) {
     $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"]);
 }
+
 echo json_encode($salida);
 
 ?>

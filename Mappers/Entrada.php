@@ -126,7 +126,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $this->resultset = $this->bdconexion->query($this->query);
             $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
-
+           
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
@@ -152,7 +152,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
 
             $this->ejecutarQuery();
-
+ 
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
 
                 //INSERT tabla movimiento_articulo
@@ -180,8 +180,9 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
                     . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
                     . "derivado_saldo = derivado_stock * derivado_precio";
-
+ 
                 $this->ejecutarQuery();
+              
             }
         } catch (\Exception $ex) {
 
