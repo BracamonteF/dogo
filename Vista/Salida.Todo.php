@@ -16,7 +16,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <script type="text/javascript" src="../gui/tablaSubfilas.js"></script>
+    <script type="text/javascript" src="../gui/tablaSubfilasSalida.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salidas</title>
 </head>
 
@@ -33,7 +33,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         <div class="card ">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="oi oi-list"> </i> Panel de Control - Entradas
+                    <i class="oi oi-list"> </i> Panel de Control - Salidas
                 </h5>
             </div>
             <div class="card-body">
@@ -72,10 +72,10 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                         <tr class="table-info">
                             <th class="exporta">Index</th>
                             <th style="width: 3%"></th>
-                            <th class="exporta">Fecha Entrada</th>
-                            <th>Autorizaci&oacute;n Ingreso</th>
-                            <th class="exporta">Proveedor</th>
-                            <th class="exporta">Comprobante</th>
+                            <th class="exporta">Fecha Salida</th>
+                            <th class="exporta">Destinatario</th>
+                            <th class="exporta">Tipo Comprobante</th>
+                            <th class="exporta">Nº Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
                             <th>Opciones</th>
                         </tr>

@@ -45,7 +45,7 @@
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
                     <a class="dropdown-item" href="../Vista/Entrada.Todo.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
-                    <a class="dropdown-item" href="../Vista/Salidas.Todo.php"><i class="bi bi-box-arrow-in-left"></i></i> Salidas</a>
+                    <a class="dropdown-item" href="../Vista/Salida.Todo.php"><i class="bi bi-box-arrow-in-left"></i></i> Salidas</a>
                 </div>
             </li>
             <li class="nav-item dropdown">
