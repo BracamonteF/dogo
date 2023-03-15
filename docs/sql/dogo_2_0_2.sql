@@ -306,10 +306,10 @@ INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
 
 CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
+  `tipo` enum('agente','area','distrito','movil','obra') NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
   `observaciones` text NOT NULL,
-  `tipo` int(10) NOT NULL DEFAULT 1,
   `fk_distrito` int(10) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -317,10 +317,16 @@ CREATE TABLE `destino` (
 -- Volcado de datos para la tabla `destino`
 --
 
-INSERT INTO `destino` (`id`, `legajo`, `descripcion`, `observaciones`, `tipo`, `fk_distrito`) VALUES
-(1, '123456', NULL, '', 1, 1),
-(2, '654321', NULL, '', 1, 1),
-(3, '456789', NULL, '', 1, 1);
+INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `fk_distrito`) VALUES
+(1, 'agente', '123456', NULL, '', 1),
+(2, 'agente', '654321', NULL, '', 1),
+(3, 'agente', '456789', NULL, '', 1),
+(4, 'agente', '987654', NULL, '', 2),
+(5, 'distrito', NULL, 'Distrito Río Gallegos', '', 1),
+(6, 'distrito', NULL, 'Distrito El Calafate', '', 2),
+(7, 'area', NULL, 'Dirección Informática', '', 1),
+(8, 'area', NULL, 'Dirección Relaciones Laborales', '', 1),
+(9, 'area', NULL, 'Dirección Relaciones Laborales', '', 2);
 
 -- --------------------------------------------------------
 
@@ -340,31 +346,10 @@ CREATE TABLE `destino_agente` (
 --
 
 INSERT INTO `destino_agente` (`id`, `fk_destino`, `nombre`, `documento`) VALUES
-(1, 1, 'Valentin Victor Hugo', 33023485),
-(2, 2, 'Facundo Bracamonte', 45000000),
-(3, 3, 'Perez Victor ', 48000000);
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `destino_area`
---
-
-CREATE TABLE `destino_area` (
-  `id` int(11) NOT NULL,
-  `fk_destino` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `destino_distrito`
---
-
-CREATE TABLE `destino_distrito` (
-  `id` int(11) NOT NULL,
-  `fk_destino` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+(1, 1, 'Valentin Victor', 33023485),
+(2, 2, 'Bracamonte Facundo', 45000000),
+(3, 3, 'Perez Victor', 48000000),
+(4, 4, 'Segovia Ruperta', 1000000);
 
 -- --------------------------------------------------------
 
@@ -376,17 +361,6 @@ CREATE TABLE `destino_movil` (
   `id` int(11) NOT NULL,
   `fk_destino` int(11) NOT NULL,
   `dominio` varchar(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `destino_obra`
---
-
-CREATE TABLE `destino_obra` (
-  `id` int(11) NOT NULL,
-  `fk_destino` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
@@ -675,6 +649,43 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 CREATE TABLE `vw_agente_descripcion_completa` (
 `id` int(11)
 ,`descripcioncompleta` varchar(264)
+,`distrito` int(10)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_movil_descripcion_completa`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_movil_descripcion_completa` (
+`id` int(11)
+,`descripcioncompleta` varchar(264)
+,`distrito` int(10)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_area_distrito_descripcion_completa`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_area_descripcion_completa` (
+`id` int(11)
+,`descripcioncompleta` varchar(264)
+,`distrito` int(10)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_area_distrito_descripcion_completa`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_distrito_descripcion_completa` (
+`id` int(11)
+,`descripcioncompleta` varchar(264)
+,`distrito` int(10)
 );
 
 -- --------------------------------------------------------
@@ -743,7 +754,34 @@ CREATE TABLE `vw_movimiento_salida` (
 --
 DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat(`destino_agente`.`documento`,' - ',`destino_agente`.`nombre`) AS `descripcioncompleta` FROM `destino_agente``destino_agente`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat(`destino`.`legajo`,' - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento` , ']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_agente` INNER JOIN `destino` ON `destino_agente`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'agente' ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_movil_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_movil_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat(`destino`.`legajo`,' - ','[Dominio: ',`destino_movil`.`dominio` , ']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_movil` INNER JOIN `destino` ON `destino_movil`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'movil' ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_area_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_area_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, `destino`.`descripcion` AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'area'  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_area_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_distrito_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, `destino`.`descripcion` AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'distrito'  ;
 
 -- --------------------------------------------------------
 
@@ -752,7 +790,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo``articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`  ;
 
 -- --------------------------------------------------------
 
@@ -820,32 +858,11 @@ ALTER TABLE `destino_agente`
   ADD KEY `fk_AGENTE_DESTINO` (`fk_destino`);
 
 --
--- Indices de la tabla `destino_area`
---
-ALTER TABLE `destino_area`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_distrito`
---
-ALTER TABLE `destino_distrito`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_DISTRITO_DESTINO` (`fk_destino`);
-
---
 -- Indices de la tabla `destino_movil`
 --
 ALTER TABLE `destino_movil`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_MOVIL_DESTINO` (`fk_destino`);
-
---
--- Indices de la tabla `destino_obra`
---
-ALTER TABLE `destino_obra`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_OBRA_DESTINO` (`fk_destino`);
 
 --
 -- Indices de la tabla `distrito_articulo`
@@ -943,27 +960,9 @@ ALTER TABLE `destino_agente`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT de la tabla `destino_area`
---
-ALTER TABLE `destino_area`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_distrito`
---
-ALTER TABLE `destino_distrito`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT de la tabla `destino_movil`
 --
 ALTER TABLE `destino_movil`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT de la tabla `destino_obra`
---
-ALTER TABLE `destino_obra`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --

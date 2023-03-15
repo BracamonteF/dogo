@@ -164,7 +164,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "SELECT Mov.*, Sal.* "
-            . "FROM {$this->nombreTablaMovimientoSalida} Mov, {$this->nombreTabla} Sal "
+            . "FROM {$this->nombreTablaMovimientoSalida} Sal, {$this->nombreTabla} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";

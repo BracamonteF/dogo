@@ -6,23 +6,33 @@ namespace Mappers;
  * Mapper de la clase Permiso
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
+class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
+{
 
-    function __construct() {
+    var $viewDistritos;
+    var $viewAreas;
+
+    function __construct()
+    {
         $this->nombreTabla = "destino";
+        $this->viewAreas = "vw_area_descripcion_completa";
+        $this->viewDistritos = "vw_distrito_descripcion_completa";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
 
-    public function findAll($filtrosBusqueda = null) {
+    public function findAll($filtrosBusqueda = null)
+    {
         return parent::findAll($filtrosBusqueda);
     }
 
-    public function findById($id) {
+    public function findById($id)
+    {
         return parent::findById($id);
     }
 
-    public function delete($idObjeto) {
+    public function delete($idObjeto)
+    {
         return parent::delete($idObjeto);
     }
 
@@ -31,15 +41,16 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
      * @param \Modelo\Destino $Objeto
      * @return Int 
      */
-    public function insert($Objeto) {
-        
+    public function insert($Objeto)
+    {
+
         $this->query = "INSERT INTO {$this->nombreTabla} "
-                . "VALUES (NULL, " 
-                . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
-                . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
-                . "'" . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "', "
-                . (int)($Objeto->getTipo()) . ", "
-                . (int)($Objeto->getDistrito()) . ")";
+            . "VALUES (NULL, "
+            . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
+            . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
+            . "'" . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "', "
+            . (int)($Objeto->getTipo()) . ", "
+            . (int)($Objeto->getDistrito()) . ")";
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
@@ -55,12 +66,13 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
      * @return bool 
      */
 
-    public function update($Objeto) {
+    public function update($Objeto)
+    {
         $this->query = "UPDATE {$this->nombreTabla} "
             . "SET legajo = '{$this->bdconexion->escape_string($Objeto->getLegajo())}' , "
             . "descripcion = '{$this->bdconexion->escape_string($Objeto->getDescripcion())}', "
             . "observaciones = '{$this->bdconexion->escape_string($Objeto->getObservaciones())}', "
-            . "tipo = " . (int)($Objeto->getTipo()). ", " 
+            . "tipo = " . (int)($Objeto->getTipo()) . ", "
             . "fk_distrito = " . (int)($Objeto->getDistrito())
             . " WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -73,4 +85,45 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface {
         return true;
     }
 
+    public function findDescripcionCompletaAreas($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+
+        $this->query = "SELECT * " .
+            " FROM {$this->viewAreas} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function findDescripcionCompletaDistritos($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        $this->query = "SELECT * " .
+            " FROM {$this->viewDistritos} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
 }
