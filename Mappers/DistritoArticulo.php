@@ -88,7 +88,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "INSERT INTO {$this->nombreTabla} "
-            . "VALUES (NULL, "
+            . "VALUES ( "
             . $this->bdconexion->escape_string($Objeto->getFk_distrito()) . ", "
             . $this->bdconexion->escape_string($Objeto->getFk_articulo()) . ", "
             . $this->bdconexion->escape_string($Objeto->getDerivado_stock()) . ", "

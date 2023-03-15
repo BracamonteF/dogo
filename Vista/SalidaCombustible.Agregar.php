@@ -4,6 +4,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 // @todo 11/12/2022 Hacer los 2 Combobox a continuación. No usar AJAX, en principio no es data que deban manejar desde depósito.
 // @todo 11/12/2022 Hacer buscador de Destinos SEGÚN DISTRITO. 
 // @todo 11/12/2022 Hacer buscador de Solicitantes que incluya agentes / áreas según distrito, y otros Distritos.
+
+//FALTATESSSSSS------------------------------------//////
+
 // @todo 11/12/2022 Revisar cuales son los tipos de Comprobantes de Salida (qué documentos usan, Cisterna, Vale) de Combustible, crearlos en el ABM y recuperar valores de la BD Manualmente para el SELECT.
 // -- NO MODIFICAR ABM TIPOS DE COMPROBANTE POR EL MOMENTO. A FUTURO SE PUEDE INCLUIR TIPO ADICIONAL (Entrada, Salida, E/S, Combustible) y modificar el ABM. NO ES PRIORITARIO.
 // @todo 11/12/2022 Verificar si el comprobante ya ha sido cargado para evitar errores de tipeo. Para ello:
@@ -20,7 +23,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/SalidaCombustible.SubformularioDetalle.js"></script>
+    <script type="text/javascript" src="../gui/SalidaCombustible.FiltrarSolicitante.js"></script>
+    <script type="text/javascript" src="../gui/SalidaCombustible.FiltrarMovilDestino.js"></script>
     <script type="text/javascript" src="../gui/SalidaCombustible.VerificaComprobante.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Combustible</title>
 
@@ -75,7 +79,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <div class="form-group col-md-4">
                             <label for="fk_destino">M&oacute;vil de Destino</label>
                             <div class="ui-widget">
-                                <input id="fk_articulo" name="fk_articulo" class="form-control" ondblclick="this.value=''" aria-describedby="fk_articuloHelp" required />
+                                <input id="fk_destino" name="fk_destino" class="form-control" ondblclick="this.value=''" aria-describedby="fk_articuloHelp" required />
                                 <small aria-label="fk_articuloHelp">
                                     <i class="bi bi-info text-primary"> </i>Ingrese el legajo del m&oacute;vil.<br />
                                     <i class="bi bi-exclamation-diamond text-warning"> </i>Si el legajo no se encuentra en el listado, contacte la Direcci&oacute;n de Inform&aacute;tica.
