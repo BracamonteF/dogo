@@ -7,8 +7,9 @@ namespace Modelo;
  *
  * @author usuario
  */
-class MovimientoSalida extends \Modelo\Movimiento {
-    
+class MovimientoSalida extends \Modelo\Movimiento
+{
+
     /**
      *
      * @var ArticuloMovimiento[]
@@ -21,16 +22,17 @@ class MovimientoSalida extends \Modelo\Movimiento {
      */
     private $movimiento, $destino;
 
-    function __construct($arrayDatos) {
+    function __construct($arrayDatos)
+    {
 
         parent::mapeoAtributosArray($arrayDatos);
     }
-    
+
     /**
      * Get the value of movimiento
      *
      * @return  int
-     */ 
+     */
     public function getMovimiento()
     {
         return $this->movimiento;
@@ -40,7 +42,7 @@ class MovimientoSalida extends \Modelo\Movimiento {
      * Get the value of destino
      *
      * @return  int
-     */ 
+     */
     public function getDestino()
     {
         return $this->destino;
@@ -51,7 +53,7 @@ class MovimientoSalida extends \Modelo\Movimiento {
      *
      * @param  int  $movimiento
      *
-     */ 
+     */
     public function setMovimiento(int $movimiento)
     {
         $this->movimiento = $movimiento;
@@ -62,7 +64,7 @@ class MovimientoSalida extends \Modelo\Movimiento {
      *
      * @param  int  $destino
      *
-     */ 
+     */
     public function setDestino(int $destino)
     {
         $this->destino = $destino;
@@ -72,10 +74,21 @@ class MovimientoSalida extends \Modelo\Movimiento {
      * Get the value of articulos_movimiento
      *
      * @return  ArticuloMovimiento[]
-     */ 
+     */
     public function getArticulos_movimiento()
     {
         return $this->articulos_movimiento;
     }
-    
+
+    /**
+     * Set the value of articulos_movimiento
+     *
+     * @param  array  $articulos_movimiento
+     */
+    public function setArticulos_movimiento($articulos_movimiento)
+    {
+        foreach ($articulos_movimiento as $articulo_movimiento) {
+            $this->articulos_movimiento[] = new \Modelo\ArticuloMovimiento($articulo_movimiento);
+        }
+    }
 }

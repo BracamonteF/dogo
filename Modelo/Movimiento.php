@@ -90,7 +90,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      *
      * @return  int
      */
-    public function getNumeroComprobante()
+    public function getNumero_comprobante()
     {
         return $this->numero_comprobante;
     }
@@ -101,7 +101,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      * @param  int  $fechaRegistro
      *
      */
-    public function setNumeroComprobante($numero_comprobante)
+    public function setNumero_comprobante($numero_comprobante)
     {
         $this->numero_comprobante = $numero_comprobante;
     }

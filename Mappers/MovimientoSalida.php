@@ -47,7 +47,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @return Int 
      */
     public function insert($Objeto)
-    {
+    {   
 
         $this->bdconexion->autocommit(false);
 
@@ -55,12 +55,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
-                . (int)($Objeto->getNumeroComprobante()) . ", "
+                . (int)($Objeto->getNumero_Comprobante()) . ", "
                 . (int)($Objeto->getTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
-
-            $this->ejecutarQuery();
+                echo $this->query;
+                echo "\n -------------------------------- \n";
+                $this->ejecutarQuery();
 
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
@@ -68,12 +69,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTablaMovimientoSalida} "
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
-                . $this->bdconexion->escape_string($Objeto->getDestino()) . ")";
-
+                . 1 . ", "
+                . "NULL)";
+                //. $this->bdconexion->escape_string($Objeto->getDestino()) . ")";
+                
             $this->ejecutarQuery();
-
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
-
+                
                 //INSERT tabla movimiento_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
                     . "VALUES (NULL, "
@@ -83,7 +85,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . (int)($articulo_movimiento->getEstado()) . ", "
                     . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
-
                 $this->ejecutarQuery();
 
 
