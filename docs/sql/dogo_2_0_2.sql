@@ -322,11 +322,14 @@ INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `
 (2, 'agente', '654321', NULL, '', 1),
 (3, 'agente', '456789', NULL, '', 1),
 (4, 'agente', '987654', NULL, '', 2),
-(5, 'distrito', NULL, 'Distrito Río Gallegos', '', 1),
-(6, 'distrito', NULL, 'Distrito El Calafate', '', 2),
+(5, 'distrito', NULL, 'Río Gallegos', '', 1),
+(6, 'distrito', NULL, 'El Calafate', '', 2),
 (7, 'area', NULL, 'Dirección Informática', '', 1),
 (8, 'area', NULL, 'Dirección Relaciones Laborales', '', 1),
-(9, 'area', NULL, 'Dirección Relaciones Laborales', '', 2);
+(9, 'area', NULL, 'Dirección Relaciones Laborales', '', 2),
+(10, 'obra', NULL, 'Enripiado RPNº9 - Tramo Emp RNNº3/Emp RNNº40', '', 1),
+(11, 'obra', NULL, 'Limpieza de alcantarillas RPNº5', '', 1),
+(12, 'obra', NULL, 'Pintura Horizontal RPNº41', '', 2);
 
 -- --------------------------------------------------------
 
@@ -667,7 +670,19 @@ CREATE TABLE `vw_movil_descripcion_completa` (
 -- --------------------------------------------------------
 
 --
--- Estructura Stand-in para la vista `vw_area_distrito_descripcion_completa`
+-- Estructura Stand-in para la vista `vw_obra_descripcion_completa`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_obra_descripcion_completa` (
+`id` int(11)
+,`descripcioncompleta` varchar(264)
+,`distrito` int(10)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura Stand-in para la vista `vw_area_descripcion_completa`
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_area_descripcion_completa` (
@@ -679,7 +694,7 @@ CREATE TABLE `vw_area_descripcion_completa` (
 -- --------------------------------------------------------
 
 --
--- Estructura Stand-in para la vista `vw_area_distrito_descripcion_completa`
+-- Estructura Stand-in para la vista `vw_distrito_descripcion_completa`
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_distrito_descripcion_completa` (
@@ -754,7 +769,7 @@ CREATE TABLE `vw_movimiento_salida` (
 --
 DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat(`destino`.`legajo`,' - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento` , ']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_agente` INNER JOIN `destino` ON `destino_agente`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'agente' ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento` , ']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_agente` INNER JOIN `destino` ON `destino_agente`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'agente' ;
 
 -- --------------------------------------------------------
 
@@ -763,7 +778,16 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movil_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat(`destino`.`legajo`,' - ','[Dominio: ',`destino_movil`.`dominio` , ']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_movil` INNER JOIN `destino` ON `destino_movil`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'movil' ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat('MOVIL - ','[Legajo: ', `destino`.`legajo`,' - Dominio: ',`destino_movil`.`dominio`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino_movil` INNER JOIN `destino` ON `destino_movil`.`fk_destino` = `destino`.`id` WHERE `destino`.`tipo` = 'movil' ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_obra_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra' ;
 
 -- --------------------------------------------------------
 
@@ -772,16 +796,16 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_area_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, `destino`.`descripcion` AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'area'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('AREA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'area'  ;
 
 -- --------------------------------------------------------
 
 --
--- Estructura para la vista `vw_area_descripcion_completa`
+-- Estructura para la vista `vw_distrito_descripcion_completa`
 --
 DROP TABLE IF EXISTS `vw_distrito_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, `destino`.`descripcion` AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'distrito'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('DISTRITO - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'distrito'  ;
 
 -- --------------------------------------------------------
 

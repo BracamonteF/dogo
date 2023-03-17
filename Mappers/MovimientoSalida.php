@@ -161,6 +161,53 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $Salidas;
     }
 
+    public function salidasByDestinatario($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null){
+        /* CONDICIONALES DE ACUERDO A LOS DATOS POR LOS QUE SE FILTRA EL INFORME */
+        if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completaron ambas fechas pero no distrito.
+            if ($fechaInicial > $fechaActual) {
+                 //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
+            } else if ($fechaInicial >= $fechaFinal || $fechaFinal > $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial);
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, $fechaFinal);
+            }
+        } else if (isset($fechaInicial) && !empty($fechaInicial)) { // Solo se completó la fecha inicial.
+            if ($fechaInicial > $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial);
+            }
+        } else if (isset($fechaFinal) && !empty($fechaFinal)) { // Sólo se completó la fecha final.
+            if ($fechaInicial >= $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal);
+            }
+        } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal)) && (isset($distrito) && !empty($distrito))) { // Se completaron ambas fechas y distrito.
+            if ($fechaInicial > $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
+            } else if ($fechaInicial >= $fechaFinal || $fechaFinal > $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $distrito);
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, $fechaFinal, $distrito);
+            }
+        } else if (isset($fechaInicial) && !empty($fechaInicial) && (isset($distrito) && !empty($distrito))) { // Solo se completó la fecha inicial y distrito.
+            if ($fechaInicial > $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $distrito);
+            }
+        } else if (isset($fechaFinal) && !empty($fechaFinal) && (isset($distrito) && !empty($distrito))) { // Sólo se completó la fecha final y distrito.
+            if ($fechaInicial >= $fechaActual) {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
+            } else {
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $distrito);
+            }
+        } else { // No se completó ninguna de las dos fechas ni distrito.
+            //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
+        }
+    }
+
     function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)
     {
 
