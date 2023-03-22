@@ -11,12 +11,14 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     var $viewDistritos;
     var $viewAreas;
+    var $viewObras;
 
     function __construct()
     {
         $this->nombreTabla = "destino";
         $this->viewAreas = "vw_area_descripcion_completa";
         $this->viewDistritos = "vw_distrito_descripcion_completa";
+        $this->viewObras = "vw_obra_descripcion_completa";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -29,6 +31,19 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findById($id)
     {
         return parent::findById($id);
+    }
+
+    public function findDistritoById($id)
+    {
+        $this->query = "SELECT * " .
+            " FROM {$this->nombreTabla} WHERE tipo = 'distrito' AND fk_distrito = " . $id;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function delete($idObjeto)
@@ -83,6 +98,28 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return true;
+    }
+
+    public function findDescripcionCompletaObras($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+
+        $this->query = "SELECT * " .
+            " FROM {$this->viewObras} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function findDescripcionCompletaAreas($filtrosBusqueda)

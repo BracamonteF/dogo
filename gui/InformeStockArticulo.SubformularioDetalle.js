@@ -23,11 +23,8 @@ $(function () {
             linea += '</td>';
 
             $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
-           // $("#btnSubmit").remove();
-           //$("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
-           
             list.push(parseInt(ui.item.id));
-
+            this.blur();           
         }
     });
 });

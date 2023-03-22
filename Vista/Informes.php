@@ -1,6 +1,8 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
+use \Cruda\DateHandler as DateHandler;
+
 $ColeccionInformes = [
     [
         "id" => 1,
@@ -8,9 +10,17 @@ $ColeccionInformes = [
     ],
     [
         "id" => 2,
-        "nombre" => "Otro informe"
+        "nombre" => "Salidas a destinos por periodo"
     ]
+
 ];
+
+$fechaDesdeDmy = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHandler::getFechaMesVencido(DateHandler::FORMATO_DMY);
+$fechaDesdeYmd = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHandler::getFechaMesVencido(DateHandler::FORMATO_YMD);
+
+$fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_DMY);
+$fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
+
 ?>
 
 <html lang="es">
@@ -20,6 +30,7 @@ $ColeccionInformes = [
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/InformeStockArticulo.SubformularioDetalle.js"></script>
+    <script type="text/javascript" src="../gui/InformeSalidaDestino.SubformularioDetalle.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Informes</title>
 </head>
 
@@ -35,20 +46,21 @@ $ColeccionInformes = [
             </div>
             <div class="card-body">
                 <form action="../lib/generar_informe.php?tipo=1" id="Informes" method="POST">
-                <div class="form-row">
-                    <div class="form-group col">
-                        <label for="combobox">
-                            <h5><b>Seleccione el informe</b></h5>
-                        </label>
-                        <div class="ui-widget">
-                            <select id="informes" name="informes" class="form-control" aria-describedby="emailHelp" required onchange="cambiarAction(this.value);">
-                                <?php foreach ($ColeccionInformes as $Informe) { ?>
-                                    <option value="../lib/generar_informe.php?tipo=<?= $Informe['id']; ?>"><?= $Informe['nombre']; ?></option>
-                                <?php } ?>
-                            </select>
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label for="combobox">
+                                <h5><b>Seleccione el informe</b></h5>
+                            </label>
+                            <div class="ui-widget">
+                                <select id="informes" name="informes" class="form-control" aria-describedby="emailHelp" required onchange="cambiarAction(this.value);">
+                                    <?php foreach ($ColeccionInformes as $Informe) { ?>
+                                        <option value="../lib/generar_informe.php?tipo=<?= $Informe['id']; ?>"><?= $Informe['nombre']; ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    <hr>
 
                     <!-- INICIO FORMULARIO STOCK POR ARTICULOS SELECCIONADOS -->
                     <div class="form-row" id="tablaStockArticulos">
@@ -77,7 +89,49 @@ $ColeccionInformes = [
                     </div>
                     <!-- FIN FORMULARIO STOCK POR ARTICULOS SELECCIONADOS -->
 
-                    <input type="submit" class="btn btn-success" value="Generar"/>
+                    <!-- INICIO FORMULARIO SALIDAS POR DESTINO -->
+                    <div class="form-row" id="tablaSalidaDestinos">
+                        <div class="form-group col">
+                            <h5><b>Seleccionar Periodo</b></h5>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="fecha_desde">Desde</label>
+                                    <input type="date" name="fecha_desde" class="form-control" aria-describedby="emailHelp" value="<?= $fechaDesdeYmd; ?>">
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="fecha_hasta">Hasta</label>
+                                    <input type="date" name="fecha_hasta" class="form-control" aria-describedby="emailHelp" value="<?= $fechaHastaYmd; ?>">
+                                </div>
+                            </div>
+                            <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Puede definir un intervalo, el informe incluirá únicamente <b>salidas</b> efectuadas dentro de este. Tenga en cuenta que, <b>puede definir solo una de las dos fechas</b> (“desde” o “hasta”).</small><br />
+
+                            <hr>
+
+                            <label for="fk_destinos">
+                                <h5><b>Seleccionar Destinos</b></h5>
+                            </label>
+                            <div class="ui-widget">
+                                <input id="fk_destinos" name="fk_destinos" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
+                                <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el [nombre / documento / dominio / legajo] del Destino. Ejemplos: Perez josé, VP-PT437, Rio Gallegos</small><br />
+                            </div>
+                            <table class="table table-striped table-hover table-responsive table-sm btn-lg">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5">Destinos seleccionados para el informe</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="col-md-12">Destino</th>
+                                        <th style="width: 10%; text-align: center;">Opciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tBodySD">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- FIN FORMULARIO SALIDAS POR DESTINO -->
+
+                    <input id="submit" type="submit" class="btn btn-success" value="Generar" />
                 </form>
             </div>
             <div class="card-footer">
@@ -90,6 +144,10 @@ $ColeccionInformes = [
 </body>
 
 <script>
+    $(document).ready(function() {
+        //Oculta los componentes de los informes al inicio
+        $("#tablaSalidaDestinos").hide();
+    });
 
     function cambiarAction(val) {
         //Obtiene el id del informe seleccionado
@@ -97,6 +155,7 @@ $ColeccionInformes = [
 
         //Oculta los componentes de los informes no seleccionados
         $('#tablaStockArticulos').hide();
+        $("#tablaSalidaDestinos").hide();
 
         //Modifica el action del formulario segun informe correspondiente
         $("#Informes").attr("action", val);
@@ -104,6 +163,9 @@ $ColeccionInformes = [
         //Muestra los componentes del informe seleccionado
         if (id == 1) {
             $("#tablaStockArticulos").show();
+        }
+        if (id == 2) {
+            $("#tablaSalidaDestinos").show();
         }
     }
 </script>
