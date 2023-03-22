@@ -20,7 +20,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    private $movimiento, $destino;
+    protected $movimiento, $fk_destino, $derivado_total_comprobante;
 
     function __construct($arrayDatos)
     {
@@ -45,7 +45,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      */
     public function getDestino()
     {
-        return $this->destino;
+        return $this->fk_destino;
     }
 
     /**
@@ -67,7 +67,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      */
     public function setDestino(int $destino)
     {
-        $this->destino = $destino;
+        $this->fk_destino = $destino;
     }
 
     /**
@@ -90,5 +90,20 @@ class MovimientoSalida extends \Modelo\Movimiento
         foreach ($articulos_movimiento as $articulo_movimiento) {
             $this->articulos_movimiento[] = new \Modelo\ArticuloMovimiento($articulo_movimiento);
         }
+    }
+    /**
+     * Get the value of derivado_total_comprobante
+     */
+    public function getTotal_comprobante()
+    {
+        return $this->derivado_total_comprobante;
+    }
+
+    /**
+     * Set the value of derivado_total_comprobante
+     */
+    public function setTotal_comprobante($derivado_total_comprobante)
+    {
+        $this->derivado_total_comprobante = $derivado_total_comprobante;
     }
 }

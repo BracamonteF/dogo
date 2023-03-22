@@ -10,11 +10,14 @@ use Cruda\BDConexion;
  */
 class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
+    var $view;
+    var $nombreTablaDistritoArtuclo;
 
     function __construct()
     {
         $this->nombreTabla = "articulo";
         $this->view = "vw_articulo_descripcion_completa";
+        $this->nombreTablaDistritoArtuclo = "distrito_articulo";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }

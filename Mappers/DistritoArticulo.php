@@ -103,6 +103,22 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->bdconexion->insert_id;
     }
+    function findArticuloDistrito($fk_distrito, $fk_articulo) {
+
+        $this->query = "SELECT * FROM ".
+        $this->nombreTabla .
+        " WHERE fk_articulo = " .
+        $fk_articulo .
+        " AND fk_distrito = ". 
+        $fk_distrito;
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_assoc();
+    }
 
    
 }

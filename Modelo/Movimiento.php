@@ -14,7 +14,13 @@ class Movimiento extends \Cruda\ModeloGenerico
      *
      * @var int
      */
-    private $tipoComprobante, $fechaMovimiento, $fechaRegistro, $numero_comprobante;
+    protected $fk_tipo_comprobante, $fechaRegistro, $numero_comprobante;
+
+    /**
+     *
+     * @var string
+     */
+    protected $fecha_movimiento;
 
     function __construct($arrayDatos)
     {
@@ -29,7 +35,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      */
     public function getTipoComprobante()
     {
-        return $this->tipoComprobante;
+        return $this->fk_tipo_comprobante;
     }
 
     /**
@@ -39,7 +45,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      */
     public function getFechaMovimiento()
     {
-        return $this->fechaMovimiento;
+        return $this->fecha_movimiento;
     }
 
     /**
@@ -60,7 +66,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      */
     public function setTipoComprobante(int $tipoComprobante)
     {
-        $this->tipoComprobante = $tipoComprobante;
+        $this->fk_tipo_comprobante = $tipoComprobante;
     }
 
     /**
@@ -71,7 +77,7 @@ class Movimiento extends \Cruda\ModeloGenerico
      */
     public function setFechaMovimiento(int $fechaMovimiento)
     {
-        $this->fechaMovimiento = $fechaMovimiento;
+        $this->fecha_movimiento = $fechaMovimiento;
     }
 
     /**

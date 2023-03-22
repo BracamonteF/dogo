@@ -43,6 +43,7 @@
                 <th class="col-md-6">Articulo</th>
                 <th>Cantidad</th>
                 <th>Precio Unitario</th>
+                <th>stock</th>
                 <th>total</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
             </tr>

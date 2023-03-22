@@ -47,7 +47,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @return Int 
      */
     public function insert($Objeto)
-    {   
+    {
 
         $this->bdconexion->autocommit(false);
 
@@ -55,27 +55,37 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
-                . (int)($Objeto->getNumero_Comprobante()) . ", "
-                . (int)($Objeto->getTipoComprobante()) . ", "
+                . $Objeto->getNumero_Comprobante() . ", "
+                . (int)(0) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
-                echo $this->query;
-                echo "\n -------------------------------- \n";
-                $this->ejecutarQuery();
 
+            $this->ejecutarQuery();
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
             //INSERT tabla movimiento salida
             $this->query = "INSERT INTO {$this->nombreTablaMovimientoSalida} "
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
-                . 1 . ", "
-                . "NULL)";
-                //. $this->bdconexion->escape_string($Objeto->getDestino()) . ")";
-                
+                . (int)($Objeto->getDestino()) . ", "
+                . (int)($Objeto->getTotal_comprobante()) . ")";
+
             $this->ejecutarQuery();
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
                 
+                //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
+                $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
+                    . "INNER JOIN movimiento_salida ON movimiento_salida.fk_movimiento = movimiento.id "
+                    . "INNER JOIN movimiento_articulo ON movimiento_salida.fk_movimiento = movimiento_articulo.fk_movimiento "
+                    . "WHERE movimiento_articulo.fk_articulo = {$articulo_movimiento->getFk_articulo()}";
+
+                $this->resultset = $this->bdconexion->query($this->query);
+                $fechaUltimaSalida = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
+                
+                $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+                $DistritoArticulo = new \Modelo\DistritoArticulo($MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
+
+                $precio_definitivo = ($Objeto->getFechaMovimiento() < $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DistritoArticulo->getDerivado_precio();
                 //INSERT tabla movimiento_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
                     . "VALUES (NULL, "
@@ -86,19 +96,18 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
                 $this->ejecutarQuery();
-
-
+                
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                     . "VALUES ("
                     . $_SESSION['distrito'] . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "
-                    . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
+                    . (int)($precio_definitivo) . ", "
                     . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ") "
                     . "ON DUPLICATE KEY UPDATE "
-                    . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
-                    . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
+                    . "derivado_stock = derivado_stock - {$articulo_movimiento->getCantidad()}, "
+                    . "derivado_precio = {$precio_definitivo}, "
                     . "derivado_saldo = derivado_stock * derivado_precio";
 
                 $this->ejecutarQuery();
@@ -106,6 +115,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         } catch (\Exception $ex) {
             $this->bdconexion->rollback();
             throw $ex;
+            echo $ex;
         }
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
@@ -178,7 +188,4 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return (bool) $this->resultset->num_rows;
     }
-
-
-
 }

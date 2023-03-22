@@ -19,7 +19,7 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      *
      * @var double
      */
-    private $derivado_precio, $derivado_saldo;
+    protected $derivado_precio, $derivado_saldo;
 
     function __construct($arrayDatos) {
 

@@ -8,8 +8,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
-    <script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script>
+    <script type="text/javascript" src="../gui/MovimientoSalida.SubformularioDetalle.js"></script>
+    <!--<script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script> -->
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
 
@@ -38,9 +38,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             </div>
         </div>
     </div>
-    <script>
+    <!--<script>
         $('#tablaArticulos').hide();
-    </script>
+    </script>-->
     <?php include_once "../gui/footer.php"; ?>
 
 </body>

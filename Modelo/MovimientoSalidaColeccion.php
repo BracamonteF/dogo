@@ -1,6 +1,6 @@
 <?php 
 namespace Modelo;
-class MovimientoSalida extends \Cruda\ColeccionGenerica {
+class MovimientoSalidaColeccion extends \Cruda\ColeccionGenerica {
     
     public function __construct($array) {
         parent::__construct($array, MovimientoSalida::class);
