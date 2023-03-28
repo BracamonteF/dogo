@@ -13,6 +13,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     var $nombreTablaMovimientoSalida;
     var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
+    var $nombreViewSalida;
 
     function __construct()
     {
@@ -21,6 +22,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTablaMovimientoSalida = "movimiento_salida";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
+        $this->nombreViewSalida = "vw_movimiento_salida";
         $this->nombreAtributoId = "id";
 
         parent::__construct();
@@ -134,7 +136,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
         $this->query = "SELECT id, CAST(fecha_movimiento AS VARCHAR(10)) as fecha_movimiento, "
             . " numero_comprobante, derivado_total_comprobante, tipo_comprobante "
-            . " FROM {$this->nombreTablaMovimientoSalida} "
+            . " FROM {$this->nombreViewSalida} "
             . " WHERE fecha_movimiento >= '{$fechaDesde}' "
             . " AND fecha_movimiento <= '{$fechaHasta}' ";
 
@@ -228,7 +230,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
             
             
-        }
+        
             if ($distrito == null) {
                 $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
             }
