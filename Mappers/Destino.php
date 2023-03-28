@@ -33,6 +33,23 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    public function findIdDestinoByDistrito(){
+
+        $this->query = "SELECT id FROM {$this->nombreTabla} ";
+        if($_SESSION['distrito'] != 8){
+            $this->query = $this->query . " WHERE fk_distrito = '{$_SESSION["distrito"]}' ";
+        }
+        
+    $this->resultset = $this->bdconexion->query($this->query);
+
+    if (!$this->resultset) {
+        throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+    }
+
+    return $this->resultset->fetch_all(MYSQLI_ASSOC);
+
+    }
+
     public function findDistritoById($id)
     {
         $this->query = "SELECT * " .
@@ -109,7 +126,9 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
 
-        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }
 
         $this->query = "SELECT * " .
             " FROM {$this->viewObras} " . $condicionWhere;
@@ -131,7 +150,9 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
 
-        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }
 
         $this->query = "SELECT * " .
             " FROM {$this->viewAreas} " . $condicionWhere;

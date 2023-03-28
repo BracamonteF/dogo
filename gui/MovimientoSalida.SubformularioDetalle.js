@@ -28,7 +28,9 @@ function verificaStockTodos(id) {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        if ($("#stock_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
+        console.log(element);
+        console.log($("#stock_" + element).val());
+        if ($("#stock_" + element).val() < $('#cantidad_' + element).val()) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }

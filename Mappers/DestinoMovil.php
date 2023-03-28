@@ -68,9 +68,9 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
         for ($x = 1; $x < sizeof($filtroSplit); $x++) {
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
-
-        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
-
+        if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }
         $this->query = "SELECT * " .
             " FROM {$this->view} " . $condicionWhere;
 

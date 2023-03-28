@@ -10,7 +10,7 @@ if (!isset($_GET["tipo"])) {
 $tipoInforme = filter_input(INPUT_GET, "tipo", FILTER_SANITIZE_NUMBER_INT);
 
 switch ($tipoInforme) {
-    case 1:
+    case 1: //ARTOCULOS CON STOCK
 
         $distrito = $_SESSION["distrito"];
         $articulos = $_POST["fk_articulo"];
@@ -19,13 +19,12 @@ switch ($tipoInforme) {
 
         break;
 
-    case 2:
+    case 2: //SALIDAS POR DESTINO (PERIODO)
 
-        /* OTRO INFORME CON PERIODO */
         $fechaInicial = filter_input(INPUT_POST, "fecha_desde", FILTER_SANITIZE_STRING);
         $fechaFinal = filter_input(INPUT_POST, "fecha_hasta", FILTER_SANITIZE_STRING);
         $distrito = $_SESSION["distrito"];
-        $destinos = $_POST["fk_articulo"];
+        $destinos = $_POST["fk_destinos"];
         $fechaActual = date("Y-m-d");
 
         GeneradorInformes::generarInformeSalidaDestinos($fechaActual, $fechaInicial, $fechaFinal, $distrito, $destinos);
