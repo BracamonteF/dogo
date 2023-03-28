@@ -1,21 +1,57 @@
+<?php
+include_once __DIR__ . '/../Cruda/Core.Init.php';
+
+$MapperAgentes = new \Mappers\DestinoAgente();
+$MapperMoviles = new \Mappers\DestinoMovil();
+$MapperDestinos = new \Mappers\Destino();
+
+$ArrayFindAllAgentes = $MapperAgentes->findBusqueda("");
+$ArrayFindAllMoviles = $MapperMoviles->findDescripcionCompletaMoviles("");
+$ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
+$ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
+$ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
+
+$salida = array();
+
+foreach($ArrayFindAllDistritos as $Distrito) {
+    $salida[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
+}
+foreach($ArrayFindAllAreas as $Area) {
+    $salida[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
+}
+foreach($ArrayFindAllAgentes as $Agente) {
+    $salida[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
+}
+foreach($ArrayFindAllMoviles as $Movil) {
+    $salida[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
+}
+foreach($ArrayFindAllObras as $Obra) {
+    $salida[] =  array("id" => $Obra["id"], "label" => $Obra["descripcioncompleta"]);
+}
+
+?>
 <div class="form-row">
     <div class="form-group col-md-3">
         <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>
         <input id="numero_comprobante" type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />
-        <p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
-    </div>
-    <div class="form-group col-md-6">
-        <label for="combobox">Solicitante / Destinatario </label>
-        <div class="ui-widget">
-            <select id="combobox" name="fk_destino" class="form-control" aria-describedby="fkDestinoHelp" required onchange="verificaDatosComprobante();">
-                <option value="3">Direcci&oacute;n de Inform&aacute;tica</option>
-                <option value="1">Distrito Deseado</option>
-                <option value="2">Distrito El Calafate</option>
-            </select>
-            <!--<small aria-label="fkDestinoHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el Destinatario no se encuentra en el cuadro, contacte la Direcci&oacute;n de Inform&aacute;tica.</small>
-            <p class="alert alert-danger">TODO 1: (<b>Este To-Do queda SIN EFECTO caso haya numeros de Solicitud repetidos - en ese caso solo habr&iacute;a que cargar colecci&oacute;n de Solicitantes posibles.</b>). Debe recuperar el Destinatario de la Solicitud, o una colecci&oacute;n de posibles Destinatarios (&Aacute;REAS? AGENTES?). Igual que lo anterior, solo debe ser un SELECT caso la solicitud sea nueva en el sistema. De ya haber sido cargada antes, no debería modificarse el Destinatario. </p>
+        <!--<p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
 -->
-        </div>
+    </div>
+    <div class="form-group col-md-3">
+        <label for="combobox">Solicitante</label>
+        <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
+            <?php foreach ($salida as $solicitante) { ?>
+                <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
+            <?php } ?>
+        </select>
+    </div>
+    <div class="form-group col-md-3">
+    <label for="combobox2">Destinatario</label>
+        <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
+            <?php foreach ($salida as $destinatario) { ?>
+                <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
+            <?php } ?>
+        </select>
     </div>
     <div class="form-group col-md-3">
         <label for="combobox">Fecha de la Solicitud</label>
@@ -26,7 +62,8 @@
 </div>
 
 <h5>Articulos</h5>
-<p class="alert alert-danger">Ac&aacute; se puede hacer algo bien grosso: Si la Solicitud de Elementos fue cargada en el Ingreso de los Elementos, se pueden cargar los Art&iacute;culos que fueron ingresados y que a&uacute;n no hayan sido entregados, o se puede filtrar la colecci&oacute;n del Combo. Distintas posibilidades.</p>
+<!--<p class="alert alert-danger">Ac&aacute; se puede hacer algo bien grosso: Si la Solicitud de Elementos fue cargada en el Ingreso de los Elementos, se pueden cargar los Art&iacute;culos que fueron ingresados y que a&uacute;n no hayan sido entregados, o se puede filtrar la colecci&oacute;n del Combo. Distintas posibilidades.</p>
+-->
 <div class="form-row">
 
     <div class="form-group col">

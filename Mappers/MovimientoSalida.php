@@ -67,6 +67,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTablaMovimientoSalida} "
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
+                . (int)($Objeto->getFkSolicitante()) . ", "
                 . (int)($Objeto->getDestino()) . ", "
                 . (int)($Objeto->getTotal_comprobante()) . ")";
 
@@ -85,7 +86,10 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
                 $DistritoArticulo = new \Modelo\DistritoArticulo($MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
 
-                $precio_definitivo = ($Objeto->getFechaMovimiento() < $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DistritoArticulo->getDerivado_precio();
+                $precio_definitivo = ($Objeto->getFechaMovimiento() >= $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DistritoArticulo->getDerivado_precio();
+                echo $Objeto->getFechaMovimiento() . "   ---   ";
+                echo $fechaUltimaSalida . "   ---   ";
+                echo $precio_definitivo;
                 //INSERT tabla movimiento_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
                     . "VALUES (NULL, "

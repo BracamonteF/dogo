@@ -20,12 +20,36 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    protected $movimiento, $fk_destino, $derivado_total_comprobante;
+    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante;
 
     function __construct($arrayDatos)
     {
 
         parent::mapeoAtributosArray($arrayDatos);
+    }
+
+    /**
+     * Get the value of fk_solicitante
+     *
+     * @return int
+     */
+    public function getFkSolicitante()
+    {
+        return $this->fk_solicitante;
+    }
+
+    /**
+     * Set the value of fk_solicitante
+     *
+     * @param int $fk_solicitante
+     *
+     * @return self
+     */
+    public function setFkSolicitante($fk_solicitante)
+    {
+        $this->fk_solicitante = $fk_solicitante;
+
+        return $this;
     }
 
     /**

@@ -13,7 +13,8 @@ function verificaStockFila(id) {
 
     $('#stock_' + id).removeClass('is-invalid');
     $('#cantidad_' + id).removeClass('is-invalid');
-    if (cantidadFloat > cantidadStock) {
+    if (cantidadFloat*1 > cantidadStock*1) {
+        console.log(cantidadFloat + " > " + cantidadStock);
         $('#stock_' + id).addClass('is-invalid');
         $('#cantidad_' + id).addClass('is-invalid');
     }
@@ -27,9 +28,7 @@ function verificaStockTodos(id) {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        console.log(element);
-        console.log($("#stock_" + element).val());
-        if ($("#stock_" + element).val() < $('#cantidad_' + element).val()) {
+        if ($("#stock_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }

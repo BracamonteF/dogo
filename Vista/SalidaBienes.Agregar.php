@@ -9,6 +9,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/MovimientoSalida.SubformularioDetalle.js"></script>
+    <!--<script type="text/javascript" src="../gui/MovimientoSalida.FiltrarDestino.js"></script>-->
     <!--<script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script> -->
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
@@ -25,12 +26,12 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 </h5>
             </div>
             <div class="card-body">
-                <p class="alert alert-danger">
+                <!--<p class="alert alert-danger">
                     <b> -- IMPORTANTE, MUY IMPORTANTE : -- </b><br />
                     Se parte de la idea de que NO HAY n&uacute;meros de Solicitud iguales hechas por diferentes &aacute;reas. <br />
                     Es FUNDAMENTAL corroborar esto con Valeria CUANTO ANTES. <br />
                     Si hay distintas solicitudes con el mismo n&uacute;mero, para el To-Do CERO se debe chequear por la combinaci&oacute;n / clave UNIQUE (Ej.: anio + num + solicitante).
-                </p>
+                </p>-->
                 <h5>Informaci&oacute;n sobre la Solicitud</h5>
                 <form action="SalidaBienes.Agregar.Procesar.php" method="post">
                 <?php include_once 'SalidaBienes.Formulario.php'; ?>
