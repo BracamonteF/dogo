@@ -53,13 +53,18 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findBusqueda($filtrosBusqueda)
     {
 
+
+
         $filtroSplit = explode(" ", $filtrosBusqueda);
         $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
         for ($x = 1; $x < sizeof($filtroSplit); $x++) {
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
-        $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
 
+        if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }
+        
         $this->query = "SELECT * " .
             " FROM {$this->view} " . $condicionWhere;
 

@@ -72,7 +72,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $this->ejecutarQuery();
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
-                
+
                 //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
                 $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
                     . "INNER JOIN movimiento_salida ON movimiento_salida.fk_movimiento = movimiento.id "
@@ -81,7 +81,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 $this->resultset = $this->bdconexion->query($this->query);
                 $fechaUltimaSalida = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
-                
+
                 $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
                 $DistritoArticulo = new \Modelo\DistritoArticulo($MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
 
@@ -96,7 +96,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
                 $this->ejecutarQuery();
-                
+
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                     . "VALUES ("
@@ -171,51 +171,73 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $Salidas;
     }
 
-    public function salidasByDestinatario($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null){
-        /* CONDICIONALES DE ACUERDO A LOS DATOS POR LOS QUE SE FILTRA EL INFORME */
-        if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completaron ambas fechas pero no distrito.
-            if ($fechaInicial > $fechaActual) {
-                 //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
-            } else if ($fechaInicial >= $fechaFinal || $fechaFinal > $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial);
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, $fechaFinal);
+    public function salidasByDestinatario($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
+    {
+
+        $destinosEncontrados = array();
+        $destinosBD = array();
+        $destinosAInformar = array();
+
+        if (isset($destinos) && !empty($destinos)) {
+           
+            $DestinosAInformar = $destinos;
+             
+        } else {
+
+            $MapperDestinos = new \Mappers\Destino();
+
+            $destinosTodos = $MapperDestinos->findIdDestinoByDistrito();
+
+            foreach ($destinosTodos as $destinoTodo) {
+
+                $destinosBD[] =  $destinoTodo["id"];
+                
             }
-        } else if (isset($fechaInicial) && !empty($fechaInicial)) { // Solo se completó la fecha inicial.
-            if ($fechaInicial > $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial);
-            }
-        } else if (isset($fechaFinal) && !empty($fechaFinal)) { // Sólo se completó la fecha final.
-            if ($fechaInicial >= $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal);
-            }
-        } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal)) && (isset($distrito) && !empty($distrito))) { // Se completaron ambas fechas y distrito.
-            if ($fechaInicial > $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
-            } else if ($fechaInicial >= $fechaFinal || $fechaFinal > $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $distrito);
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, $fechaFinal, $distrito);
-            }
-        } else if (isset($fechaInicial) && !empty($fechaInicial) && (isset($distrito) && !empty($distrito))) { // Solo se completó la fecha inicial y distrito.
-            if ($fechaInicial > $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $distrito);
-            }
-        } else if (isset($fechaFinal) && !empty($fechaFinal) && (isset($distrito) && !empty($distrito))) { // Sólo se completó la fecha final y distrito.
-            if ($fechaInicial >= $fechaActual) {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, $distrito);
-            } else {
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $distrito);
-            }
-        } else { // No se completó ninguna de las dos fechas ni distrito.
-            //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME();
+
+            $destinosAInformar = $destinosBD;
+
         }
+
+        if($distrito != 8){
+            if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó ambas fechas.
+                if ($fechaInicial > $fechaActual || $fechaInicial > $fechaFinal) {
+                    //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
+                } else {
+                    foreach ($destinosAInformar as $destinoAInformar) {
+                        $salidasDestinos = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
+                    }
+                }
+            } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (!isset($fechaFinal) && empty($fechaFinal))) { // Se completó la fecha inicial .
+                if ($fechaInicial > $fechaActual) {
+                    //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL
+                } else {
+                    //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $destinos);
+                }
+            } else if ((!isset($fechaInicial) && empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó la fecha final .
+               //VERIFICAR SI SERESTRINGE QUE NO SEA MENOR A UNA FECHA DADA
+               //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $destinos);
+            } else { // No se completó ninguna de las dos fechas.
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, null);
+            }
+        }else{
+
+        }
+            
+            
+        }
+            if ($distrito == null) {
+                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
+            }
+            if ($distrito != null) {
+                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
+            }
+
+            $articulosEncontrados[] = $articuloBuscado;
+        
+
+        return $articulosEncontrados;
+        /* CONDICIONALES DE ACUERDO A LOS DATOS POR LOS QUE SE FILTRA EL INFORME */
+
     }
 
     function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)

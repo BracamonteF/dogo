@@ -29,7 +29,7 @@ function verificaStockTodos(id) {
     list.forEach(element => {
         console.log(element);
         console.log($("#stock_" + element).val());
-        if ($("#stock_" + element).val() < $('#cantidad_' + element).val()) {
+        if ($("#stock_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }

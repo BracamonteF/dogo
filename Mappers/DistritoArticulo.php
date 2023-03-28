@@ -44,13 +44,12 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $articulosBD = array();
         $articulosAInformar = array();
 
-        if ($articulos != "") {
+        if (isset($articulos) && !empty($articulos)) {
             $articulosAInformar = $articulos;
         } else {
 
             $articulosTodos = $this->findAll();
-var_dump($articulosTodos);
-die;
+
             foreach ($articulosTodos as $articuloTodo) {
 
                 $articulosBD[] =  $articuloTodo["fk_articulo"];
@@ -119,22 +118,5 @@ die;
         return $this->bdconexion->insert_id;
     }
     
-    function findArticuloDistrito($fk_distrito, $fk_articulo) {
-
-        $this->query = "SELECT * FROM ".
-        $this->nombreTabla .
-        " WHERE fk_articulo = " .
-        $fk_articulo .
-        " AND fk_distrito = ". 
-        $fk_distrito;
-        $this->resultset = $this->bdconexion->query($this->query);
-
-        if(!$this->resultset){
-            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
-        }
-
-        return $this->resultset->fetch_assoc();
-    }
-
    
 }
