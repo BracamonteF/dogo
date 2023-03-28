@@ -33,7 +33,7 @@ foreach($ArrayFindAllObras as $Obra) {
 <div class="form-row">
     <div class="form-group col-md-3">
         <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>
-        <input id="numero_comprobante" type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" />
+        <input id="numero_comprobante" type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" />
         <!--<p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
 -->
     </div>
@@ -56,7 +56,7 @@ foreach($ArrayFindAllObras as $Obra) {
     <div class="form-group col-md-3">
         <label for="combobox">Fecha de la Solicitud</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
         </div>
     </div>
 </div>
