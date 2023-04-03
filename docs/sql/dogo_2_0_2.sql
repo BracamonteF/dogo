@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-03-2023 a las 14:01:16
--- Versión del servidor: 10.4.25-MariaDB
--- Versión de PHP: 8.1.10
+-- Tiempo de generación: 03-04-2023 a las 12:10:39
+-- Versión del servidor: 10.4.24-MariaDB
+-- Versión de PHP: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -296,7 +296,7 @@ CREATE TABLE `autorizacion_ingreso` (
 
 INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
 (2022, 9),
-(2023, 13);
+(2023, 14);
 
 -- --------------------------------------------------------
 
@@ -388,7 +388,7 @@ INSERT INTO `distrito_articulo` (`fk_distrito`, `fk_articulo`, `derivado_stock`,
 (0, 1, 30000, 190.00, 5700000.00),
 (0, 2, 51, 150.00, 7650.00),
 (0, 3, 1, 1.00, 1.00),
-(0, 4, 5, 4.00, 20.00),
+(0, 4, 10, 56.00, 560.00),
 (0, 6, 1, 456.00, 456.00),
 (0, 9, 15, 2560.00, 38400.00),
 (0, 11, 50, 350.00, 17500.00),
@@ -454,7 +454,7 @@ CREATE TABLE `movimiento` (
 -- Volcado de datos para la tabla `movimiento`
 --
 
-INSERT INTO `movimiento` (`id`,`fk_distrito`, `numero_comprobante`, `fk_tipo_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
+INSERT INTO `movimiento` (`id`, `fk_distrito`, `numero_comprobante`, `fk_tipo_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
 (28, 1, 500003086, 2, '2022-12-01 03:00:00', '2022-12-01 03:00:00'),
 (29, 1, 400004589, 2, '2022-09-01 03:00:00', '2022-12-01 03:00:00'),
 (30, 1, 300008975, 2, '2022-11-05 03:00:00', '2022-12-01 03:00:00'),
@@ -470,7 +470,11 @@ INSERT INTO `movimiento` (`id`,`fk_distrito`, `numero_comprobante`, `fk_tipo_com
 (40, 2, 10, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
 (41, 2, 11, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
 (42, 2, 12, 2, '2023-01-03 03:00:00', '2023-01-03 03:00:00'),
-(53, 2, 65, 2, '2023-03-14 03:00:00', '2023-03-14 03:00:00');
+(53, 2, 65, 2, '2023-03-14 03:00:00', '2023-03-14 03:00:00'),
+(54, 1, 1234, 2, '2023-03-31 13:29:38', '2023-03-31 13:29:38'),
+(55, 2, 564, 2, '2023-03-31 13:30:07', '2023-03-31 13:30:07'),
+(56, 1, 69, 2, '2023-03-31 13:30:24', '2023-03-31 13:30:24'),
+(74, 1, 100, 2, '2023-04-03 03:00:00', '2023-04-03 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -528,7 +532,9 @@ INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantid
 (64, 61, 25, 1, 1, 4000.00, ''),
 (65, 62, 25, 1, 1, 5000.00, ''),
 (66, 63, 25, 1, 1, 5000.00, ''),
-(67, 64, 25, 1, 1, 5000.00, '');
+(67, 64, 25, 1, 1, 5000.00, ''),
+(68, 54, 2, 200, 1, 10.00, ''),
+(69, 74, 4, 5, 1, 56.00, '');
 
 -- --------------------------------------------------------
 
@@ -564,7 +570,8 @@ INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk
 (10, 40, 0, 1, 10, 0, 0000, 175000.00),
 (11, 41, 0, 1, 11, 0, 0000, 33392.00),
 (12, 42, 0, 1, 12, 0, 0000, 33273.00),
-(22, 53, 0, 1, 13, 0, 0000, 150.00);
+(22, 53, 0, 1, 13, 0, 0000, 150.00),
+(24, 74, 0, 1, 14, 0, 0000, 280.00);
 
 -- --------------------------------------------------------
 
@@ -586,8 +593,8 @@ CREATE TABLE `movimiento_salida` (
 
 INSERT INTO `movimiento_salida` (`id`, `fk_movimiento`, `fk_solicitante`, `fk_destino`, `derivado_total_comprobante`) VALUES
 (1, 54, 0, 3, 24.00),
-(2, 55, 0, 0, 4500.00),
-(3, 56, 0, 0, 3000.00),
+(2, 55, 0, 4, 4500.00),
+(3, 56, 0, 1, 3000.00),
 (4, 57, 0, 0, 4000.00),
 (5, 58, 3, 0, 4000.00),
 (6, 59, 1, 6, 5000.00),
@@ -775,7 +782,7 @@ CREATE TABLE `vw_movimiento_salida` (
 ,`tipo_comprobante` varchar(250)
 ,`distrito` int(11)
 ,`derivado_total_comprobante` double(12,2)
-,`destino` varchar(250)
+,`destino` int(11)
 );
 
 -- --------------------------------------------------------
@@ -793,19 +800,11 @@ CREATE TABLE `vw_obra_descripcion_completa` (
 -- --------------------------------------------------------
 
 --
--- Estructura para la vista `vw_obra_descripcion_completa`
---
-DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra';
--- --------------------------------------------------------
-
---
 -- Estructura para la vista `vw_agente_descripcion_completa`
 --
 DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on(`destino_agente`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'agente';
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on(`destino_agente`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'agente'  ;
 
 -- --------------------------------------------------------
 
@@ -869,6 +868,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `comp`.`descripcion` AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino` FROM (((`movimiento` `mov` join `movimiento_salida` `movs` on(`mov`.`id` = `movs`.`fk_movimiento`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `destino` `des` on(`movs`.`fk_destino` = `des`.`id`))  ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_obra_descripcion_completa`
+--
+DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra'  ;
 
 --
 -- Índices para tablas volcadas
@@ -936,8 +944,7 @@ ALTER TABLE `distrito_proveedor`
 --
 ALTER TABLE `movimiento`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_TIPO_COMPROBANTE` (`fk_tipo_comprobante`),
-  ADD KEY `fk_DISTRITO` (`fk_distrito`);
+  ADD KEY `fk_TIPO_COMPROBANTE` (`fk_tipo_comprobante`);
 
 --
 -- Indices de la tabla `movimiento_articulo`
@@ -1026,19 +1033,19 @@ ALTER TABLE `distrito_proveedor`
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
