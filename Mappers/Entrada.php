@@ -60,7 +60,8 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . " numero_comprobante, derivado_total_comprobante, autorizacion_ingreso, razon_social, cuit_cuil, tipo_comprobante "
             . " FROM {$this->nombreViewEntrada} "
             . " WHERE fecha_movimiento >= '{$fechaDesde}' "
-            . " AND fecha_movimiento <= '{$fechaHasta}' ";
+            . " AND fecha_movimiento <= '{$fechaHasta}' "
+            . " AND distrito = '{$_SESSION['distrito']}' ";
 
         $this->resultset = $this->bdconexion->query($this->query);
 
