@@ -106,7 +106,8 @@ class GeneradorInformes extends TCPDF
 
     static function generarInformeSalidaDestinos($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
     {
-
+        $MapperDestino = new \Mappers\Destino();
+        $NombreDistrito = $MapperDestino->findDistritoById($distrito);
         $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
 
         $articulosBuscados = $MapperMovimientoSalida->salidasByDestinatario($fechaActual, $fechaInicial, $fechaFinal, $distrito, $destinos);
@@ -134,13 +135,14 @@ class GeneradorInformes extends TCPDF
         /* SECCIÓN DEL INFORME: TABLA */
 
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> </p>
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> {$NombreDistrito[0]["descripcion"]}</p>
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
-                            <th align="center"><b>Artículo</b></th>
-                            <th align="center"><b>Stock</b></th>
-                            <th align="center"><b>Unidad de Medida</b></th>
+                            <th align="center"><b>Salida</b></th>
+                            <th align="center"><b>Fecha</b></th>
+                            <th align="center"><b>Nº comprobante</b></th>
+                            <th align="center"><b>Total</b></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -152,17 +154,19 @@ class GeneradorInformes extends TCPDF
             if($i%2 != 0){
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">
-                    <td align="center">{$articuloBuscado['id']}</td>
-                    <td align="center">{$articuloBuscado['derivado_stock']}</td>
-                    <td align="center">{$articuloBuscado['derivado_precio']}</td>
+                    <td align="center">{$articuloBuscado[0]['id']}</td>
+                    <td align="center">{$articuloBuscado[0]['fecha_movimiento']}</td>
+                    <td align="center">{$articuloBuscado[0]['numero_comprobante']}</td>
+                    <td align="center">{$articuloBuscado[0]['derivado_total_comprobante']}</td>
                 </tr>
                 EOD;
             }else{
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr nobr="true">
-                    <td align="center">{$articuloBuscado['id']}</td>
-                    <td align="center">{$articuloBuscado['derivado_stock']}</td>
-                    <td align="center">{$articuloBuscado['derivado_precio']}</td>
+                    <td align="center">{$articuloBuscado[0]['id']}</td>
+                    <td align="center">{$articuloBuscado[0]['fecha_movimiento']}</td>
+                    <td align="center">{$articuloBuscado[0]['numero_comprobante']}</td>
+                    <td align="center">{$articuloBuscado[0]['derivado_total_comprobante']}</td>
                 </tr>
                 EOD;
             }

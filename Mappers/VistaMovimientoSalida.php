@@ -1,0 +1,104 @@
+<?php
+
+namespace Mappers;
+
+/**
+ * Mapper de la clase VistaMovimientoSalida
+ * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
+ */
+class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
+{
+
+    function __construct()
+    {
+        $this->nombreTabla = "vw_movimiento_salida";
+        $this->nombreAtributoId = "id";
+
+        parent::__construct();
+    }
+
+    public function findAll($filtrosBusqueda = null)
+    {
+        return parent::findAll($filtrosBusqueda);
+    }
+
+    public function jsonSalidas($destinosAInformar, $distrito)
+    {
+        $salidasDestino = array();
+        $articulosSalida = array();
+        $MapperArticulos = new \Mappers\ArticuloMovimiento();
+        $i = 0;
+        foreach ($destinosAInformar as $destinoAInformar) {
+            $this->query = "SELECT * FROM " . $this->nombreTabla . ' WHERE destino = ' . $destinoAInformar . ' AND distrito = ' . $distrito;
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            if (!$this->resultset) {
+                throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+            }
+            $salidasDestino = $this->resultset->fetch_all(MYSQLI_ASSOC);
+
+            if (isset($salidasDestino) && !empty($salidasDestino)) {
+
+                $Salida["destino"] = $salidasDestino[0]["destino"];
+                $j = 0;
+                foreach ($salidasDestino as $salidaDestino) {
+                    if ($Salida["destino"] == $salidaDestino["destino"]) {
+                        $Movimientos[$j]["id"] = $salidaDestino["id"];
+                        $Movimientos[$j]["numero_comprobante"] = $salidaDestino["numero_comprobante"];
+                        $Movimientos[$j]["tipo_comprobante"] = $salidaDestino["tipo_comprobante"];
+                        $Movimientos[$j]["total_comprobante"] = $salidaDestino["derivado_total_comprobante"];
+                        $j++;
+
+                        $ArticulosMovimiento = $MapperArticulos->findByIdMovimiento($salidaDestino["id"]);
+
+                        foreach ($ArticulosMovimiento as $ArticuloSalida) {
+                            $Articulos[$j]["descripcion"] = $ArticuloSalida["descripcion"];
+                            $Articulos[$j]["cantidad"] = $ArticuloSalida["cantidad"];
+                            $Articulos[$j]["precio_unitario"] = $ArticuloSalida["precio_unitario"];
+                        }
+                        $MovimientosArticulos[] = $Movimientos + $Articulos;
+                    }
+                }
+                $Salidas[] = $Salida + $MovimientosArticulos;
+                $i++;
+            }
+        }
+
+        var_dump($Salidas);
+        die;
+        //$Salidas[];
+        $Entradas = array();
+        /* $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
+        $MapperArticulos = new \Mappers\ArticuloMovimiento();
+
+        $i = 0;
+        foreach ($EntradasPeriodo as $Entrada) {
+
+            $ArticulosByMovimiento = $MapperArticulos->findByIdMovimiento($Entrada["id"]);
+
+            $j = 0;
+            foreach ($ArticulosByMovimiento as $Articulo) {
+
+                $Entrada["detalle"][$j]["descripcion"] = $Articulo["descripcion"];
+                $Entrada["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
+                $Entrada["detalle"][$j]["precio_unitario"] = $Articulo["precio_unitario"];
+
+                ++$j;
+            }
+
+            $Entradas["data"][$i] = $Entrada;
+            ++$i;
+        }*/
+
+
+
+
+
+        return; //$salidas;
+    }
+
+    public function findById($id)
+    {
+        return parent::findById($id);
+    }
+}

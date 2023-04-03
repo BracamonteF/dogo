@@ -14,12 +14,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewSalida;
+    var $nombreTablaMovimiento;
 
     function __construct()
     {
-        $this->nombreTabla = "movimiento";
+        $this->nombreTabla = "movimiento_salida";
+        $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
-        $this->nombreTablaMovimientoSalida = "movimiento_salida";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreViewSalida = "vw_movimiento_salida";
@@ -55,7 +56,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         try {
             //INSERT tabla movimiento (supertipo)
-            $this->query = "INSERT INTO {$this->nombreTabla} "
+            $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $Objeto->getNumero_Comprobante() . ", "
                 . (int)(0) . ", "
@@ -128,7 +129,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->bdconexion->insert_id;
     }
 
-        /**
+    /**
      * 
      * @param \Modelo\MovimientoSalida $Objeto
      * @return Int 
@@ -140,9 +141,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         try {
             $editado = true;
-                    
+
             //UPDATE tabla movimiento (supertipo)
-            $this->query = "UPDATE {$this->nombreTabla} SET "
+            $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
                 . "fk_tipo_comprobante = " . (int)(0) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
@@ -180,12 +181,12 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
                 $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
-                . "INNER JOIN movimiento_salida ON movimiento_salida.fk_movimiento = movimiento.id "
-                . "INNER JOIN movimiento_articulo ON movimiento_salida.fk_movimiento = movimiento_articulo.fk_movimiento "
-                . "WHERE movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
+                    . "INNER JOIN movimiento_salida ON movimiento_salida.fk_movimiento = movimiento.id "
+                    . "INNER JOIN movimiento_articulo ON movimiento_salida.fk_movimiento = movimiento_articulo.fk_movimiento "
+                    . "WHERE movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
-                    $this->resultset = $this->bdconexion->query($this->query);
-                    $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
+                $this->resultset = $this->bdconexion->query($this->query);
+                $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
 
                 foreach ($articulosExistentes as $articuloExistente) {
 
@@ -229,7 +230,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                             //ALMACENAR EL NOMBRE Y CODIGO DE LOS ARTICULOS QUE NO TIENEN STOCK INSERTANDO EN UN ARRAY LUEGO
                             //ENVIAR MENSAJE DE STOCK INSUFICIENTE (HAY STOCK NEGATIVO) ENVIANDO ARRAY DE ARTICULOS PARA MOSTRAR EN MENSAJE
-                            
+
                         }
                         $nuevo = false;
                     }
@@ -260,7 +261,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
                         . "derivado_precio = {$precio_supremo}, "
                         . "derivado_saldo = derivado_stock * {$precio_supremo}";
-                        
+
                     $this->ejecutarQuery();
                 }
             }
@@ -324,14 +325,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function salidasByDestinatario($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
     {
 
-        $destinosEncontrados = array();
+        $salidasEncontradas = array();
         $destinosBD = array();
         $destinosAInformar = array();
 
         if (isset($destinos) && !empty($destinos)) {
-           
+
             $DestinosAInformar = $destinos;
-             
         } else {
 
             $MapperDestinos = new \Mappers\Destino();
@@ -341,21 +341,19 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             foreach ($destinosTodos as $destinoTodo) {
 
                 $destinosBD[] =  $destinoTodo["id"];
-                
             }
 
             $destinosAInformar = $destinosBD;
-
         }
 
-        if($distrito != 8){
+        if ($distrito != 8) {
             if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó ambas fechas.
                 if ($fechaInicial > $fechaActual || $fechaInicial > $fechaFinal) {
                     //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
                 } else {
-                    foreach ($destinosAInformar as $destinoAInformar) {
-                        $salidasDestinos = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
-                    }
+                    $MapperVistaMovimientoSalida = new \Mappers\VistaMovimientoSalida();
+                    
+                        $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito);
                 }
             } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (!isset($fechaFinal) && empty($fechaFinal))) { // Se completó la fecha inicial .
                 if ($fechaInicial > $fechaActual) {
@@ -364,37 +362,23 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $destinos);
                 }
             } else if ((!isset($fechaInicial) && empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó la fecha final .
-               //VERIFICAR SI SERESTRINGE QUE NO SEA MENOR A UNA FECHA DADA
-               //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $destinos);
+                //VERIFICAR SI SERESTRINGE QUE NO SEA MENOR A UNA FECHA DADA
+                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $destinos);
             } else { // No se completó ninguna de las dos fechas.
                 //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, null);
             }
-        }else{
+        } else {
 
         }
-            
-            
-        
-            if ($distrito == null) {
-                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
-            }
-            if ($distrito != null) {
-                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
-            }
 
-            $articulosEncontrados[] = $articuloBuscado;
-        
-
-        return $articulosEncontrados;
-        /* CONDICIONALES DE ACUERDO A LOS DATOS POR LOS QUE SE FILTRA EL INFORME */
-
+        return $salidasEncontradas;
     }
 
     function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)
     {
 
         $this->query = "SELECT Mov.*, Sal.* "
-            . "FROM {$this->nombreTablaMovimientoSalida} Sal, {$this->nombreTabla} Mov "
+            . "FROM {$this->nombreTablaMovimientoSalida} Sal, {$this->nombreTablaMovimiento} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
