@@ -60,7 +60,8 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . " numero_comprobante, derivado_total_comprobante, autorizacion_ingreso, razon_social, cuit_cuil, tipo_comprobante "
             . " FROM {$this->nombreViewEntrada} "
             . " WHERE fecha_movimiento >= '{$fechaDesde}' "
-            . " AND fecha_movimiento <= '{$fechaHasta}' ";
+            . " AND fecha_movimiento <= '{$fechaHasta}' "
+            . " AND distrito = '{$_SESSION['distrito']}' ";
 
         $this->resultset = $this->bdconexion->query($this->query);
 
@@ -130,6 +131,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
+                . 1 . ", "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
@@ -144,7 +146,6 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
                 . (int)($Objeto->getFk_area_solicita()) . ", "
-                . (int)($Objeto->getfk_distrito_recepcion()) . ", "
                 . (int)($Objeto->getfk_proveedor()) . ", "
                 . $ultimaAutorizacionIngreso . ", "
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
@@ -152,7 +153,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
 
             $this->ejecutarQuery();
- 
+
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
 
                 //INSERT tabla movimiento_articulo
