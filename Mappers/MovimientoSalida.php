@@ -58,6 +58,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
+                . $_SESSION['distrito'] . ", "
                 . $Objeto->getNumero_Comprobante() . ", "
                 . (int)(0) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
