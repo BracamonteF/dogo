@@ -27,11 +27,14 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         $salidasDestino = array();
         $articulosSalida = array();
         $MapperArticulos = new \Mappers\ArticuloMovimiento();
+
         $i = 0;
         foreach ($destinosAInformar as $destinoAInformar) {
+
             $this->query = "SELECT * FROM " . $this->nombreTabla . ' WHERE destino = ' . $destinoAInformar . ' AND distrito = ' . $distrito;
 
             $this->resultset = $this->bdconexion->query($this->query);
+            
             if (!$this->resultset) {
                 throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
             }
@@ -64,8 +67,7 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
             }
         }
 
-        var_dump($Salidas);
-        die;
+   
         //$Salidas[];
         $Entradas = array();
         /* $EntradasPeriodo = $this->findEntradaPeriodo($fechaDesde, $fechaHasta);
@@ -91,10 +93,7 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         }*/
 
 
-
-
-
-        return; //$salidas;
+        return $Salidas;
     }
 
     public function findById($id)
