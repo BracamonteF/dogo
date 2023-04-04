@@ -365,8 +365,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
                 } else {
                     $MapperVistaMovimientoSalida = new \Mappers\VistaMovimientoSalida();
-                    
-                        $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito);
+                    $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito);
                 }
             } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (!isset($fechaFinal) && empty($fechaFinal))) { // Se completó la fecha inicial .
                 if ($fechaInicial > $fechaActual) {
@@ -381,10 +380,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, null);
             }
         } else {
-
         }
 
-        return $salidasEncontradas;
+        return $salidasDestinos;
     }
 
     function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)

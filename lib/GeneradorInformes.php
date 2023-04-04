@@ -50,43 +50,43 @@ class GeneradorInformes extends TCPDF
 
         /* SECCIÓN DEL INFORME: TABLA */
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> {$NombreDistrito[0]["descripcion"]} </p>
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]} </p>
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
-                            <th align="center"><b>Artículo</b></th>
-                            <th align="center"><b>Stock</b></th>
-                            <th align="center"><b>Unidad de Medida</b></th>
+                            <th align="center" style="width:300px"><b>Artículo</b></th>
+                            <th align="center" style="width:120px"><b>Stock</b></th>
+                            <th align="center" style="width:120px"><b>Unidad de Medida</b></th>
                         </tr>
                     </thead>
                     <tbody>
                 EOD;
                 
         $i = 0;
-          var_dump($articulosBuscados);
-            die;   
+       
         foreach ($articulosBuscados as $articuloBuscado) {
-    
+
             if($i%2 != 0){
+
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">
-                    <td align="center">{$articuloBuscado[$i][0]['fk_articulo']}</td>
-                    <td align="center">{$articuloBuscado[$i][0]['derivado_stock']}</td>
-                    <td align="center">{$articuloBuscado[$i][0]['derivado_precio']}</td>
+                    <td align="justify" style="width:300px">{$articuloBuscado["descripcioncompleta"]}</td>
+                    <td align="center" style="width:120px">{$articuloBuscado['derivado_stock']}</td>
+                    <td align="center" style="width:120px">{$articuloBuscado['unidad_medida']}</td>
                 </tr>
                 EOD;
+
             }else{
                 
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr nobr="true">
-                    <td align="center">{$articuloBuscado[$i][0]['fk_articulo']}</td>
-                    <td align="center">{$articuloBuscado[$i][0]['derivado_stock']}</td>
-                    <td align="center">{$articuloBuscado[$i][0]['derivado_precio']}</td>
+                    <td align="justify" style="width:300px">{$articuloBuscado["descripcioncompleta"]}</td>
+                    <td align="center" style="width:120px">{$articuloBuscado['derivado_stock']}</td>
+                    <td align="center" style="width:120px">{$articuloBuscado['unidad_medida']}</td>
                 </tr>
                 EOD;
            
             }
-            
             
             $i++;
         }
@@ -133,10 +133,15 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->writeHTML(GeneradorInformes::$cabecera);
 
         /* SECCIÓN DEL INFORME: TABLA */
-
+       
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> {$NombreDistrito[0]["descripcion"]}</p>
-                <table cellpadding="5">
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p>
+                EOD;
+                
+        $i = 0;
+        foreach ($articulosBuscados as $articuloBuscado) {
+            $cuerpoHtmlDocumento .= <<<EOD
+            <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
                             <th align="center"><b>Salida</b></th>
@@ -146,11 +151,7 @@ class GeneradorInformes extends TCPDF
                         </tr>
                     </thead>
                     <tbody>
-                EOD;
-                
-        $i = 0;
-        foreach ($articulosBuscados as $articuloBuscado) {
-            
+            EOD;
             if($i%2 != 0){
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">

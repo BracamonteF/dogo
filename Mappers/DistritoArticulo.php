@@ -27,7 +27,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findAll($filtrosBusqueda = null)
     {
 
-        return parent::findAll($filtrosBusqueda = null);
+        return parent::findAll($filtrosBusqueda);
         /*$this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
 
         $this->resultset = $this->bdconexion->query($this->query);
@@ -36,6 +36,59 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);*/
+    }
+
+    public function findArticulos($filtrosBusqueda = null)
+    {
+
+        $this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        $fila = mysqli_num_rows($this->resultset);
+
+        if ($fila != 0) {
+
+            $articuloBuscado = $this->resultset->fetch_all(MYSQLI_ASSOC);
+            $this->query = "SELECT descripcioncompleta FROM vw_articulo_descripcion_completa WHERE id = " . $articuloBuscado[0]["fk_articulo"];
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            if (!$this->resultset) {
+                throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+            }
+            $descripcion = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["descripcioncompleta"];
+            
+            $articuloBuscado[0]["descripcioncompleta"] = $descripcion;
+
+            $this->query = "SELECT unidad_medida.descripcion AS descripcion FROM unidad_medida JOIN articulo ON unidad_medida.id = articulo.fk_unidad_medida WHERE articulo.id = " . $articuloBuscado[0]["fk_articulo"];
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            if (!$this->resultset) {
+                throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+            }
+            $unidad = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["descripcion"];
+            
+            $articuloBuscado[0]["unidad_medida"] = $unidad;
+
+            return $articuloBuscado[0];
+        } else {
+            return false;
+        }
+    }
+
+    public function findAllFKArticulos()
+    {
+        $this->query = "SELECT DISTINCT fk_articulo FROM " . $this->nombreTabla;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function stockArticulos($distrito = null, $articulos = null)
@@ -48,12 +101,11 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $articulosAInformar = $articulos;
         } else {
 
-            $articulosTodos = $this->findAll();
+            $articulosTodos = $this->findAllFKArticulos();
 
             foreach ($articulosTodos as $articuloTodo) {
 
                 $articulosBD[] =  $articuloTodo["fk_articulo"];
-                
             }
 
             $articulosAInformar = $articulosBD;
@@ -62,13 +114,14 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         foreach ($articulosAInformar as $articuloAInformar) {
 
             if ($distrito == null) {
-                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
+                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
             }
             if ($distrito != null) {
-                $articuloBuscado = $this->findAll(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
+                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
             }
-
-            $articulosEncontrados[] = $articuloBuscado;
+            if ($articuloBuscado != false) {
+                $articulosEncontrados[] = $articuloBuscado;
+            }
         }
 
         return $articulosEncontrados;
@@ -118,22 +171,21 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->bdconexion->insert_id;
     }
 
-    function findArticuloDistrito($fk_distrito, $fk_articulo) {
+    function findArticuloDistrito($fk_distrito, $fk_articulo)
+    {
 
-        $this->query = "SELECT * FROM ".
-        $this->nombreTabla .
-        " WHERE fk_articulo = " .
-        $fk_articulo .
-        " AND fk_distrito = ". 
-        $fk_distrito;
+        $this->query = "SELECT * FROM " .
+            $this->nombreTabla .
+            " WHERE fk_articulo = " .
+            $fk_articulo .
+            " AND fk_distrito = " .
+            $fk_distrito;
         $this->resultset = $this->bdconexion->query($this->query);
 
-        if(!$this->resultset){
-            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
 
         return $this->resultset->fetch_assoc();
     }
-    
-   
 }

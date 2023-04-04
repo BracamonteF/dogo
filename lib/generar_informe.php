@@ -10,7 +10,7 @@ if (!isset($_GET["tipo"])) {
 $tipoInforme = filter_input(INPUT_GET, "tipo", FILTER_SANITIZE_NUMBER_INT);
 
 switch ($tipoInforme) {
-    case 1: //ARTOCULOS CON STOCK
+    case 1: //ARTICULOS CON STOCK
 
         $distrito = $_SESSION["distrito"];
         $articulos = $_POST["fk_articulo"];
