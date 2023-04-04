@@ -50,7 +50,7 @@ class GeneradorInformes extends TCPDF
 
         /* SECCIÓN DEL INFORME: TABLA */
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> {$NombreDistrito[0]["descripcion"]} </p>
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]} </p>
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
@@ -135,7 +135,7 @@ class GeneradorInformes extends TCPDF
         /* SECCIÓN DEL INFORME: TABLA */
        
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Lugar:</b> {$NombreDistrito[0]["descripcion"]}</p>
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p>
                 EOD;
                 
         $i = 0;
