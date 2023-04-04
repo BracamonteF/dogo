@@ -94,7 +94,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </div>
                             <div class="modal-body">
                                 <form action="#" id="modalForm" method="post">
-                                    <input type="hidden" name="idEntrada" id="idEntrada" class="form-control">
+                                    <input type="hidden" name="idSalida" id="idSalida" class="form-control">
                                     <div>
                                         <label for="clave" class="form-label">Clave Administrador</label>
                                         <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
@@ -135,7 +135,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-                    window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
+                    window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
                 } else {
                     document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
                 }
@@ -144,7 +144,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     }
 
     function enviaID(id) {
-        $('#idEntrada').val(id);
+        $('#idSalida').val(id);
 
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus')

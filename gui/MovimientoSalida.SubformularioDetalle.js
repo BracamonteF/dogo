@@ -1,8 +1,8 @@
 var list = new Array;
 
-function modificaCantidad(id){
+function modificaCantidad(id) {
     verificaStockFila(id);
-    verificaStockTodos(id);
+    verificaStockTodos();
     calculaTotal(id);
 }
 
@@ -13,14 +13,14 @@ function verificaStockFila(id) {
 
     $('#stock_' + id).removeClass('is-invalid');
     $('#cantidad_' + id).removeClass('is-invalid');
-    if (cantidadFloat*1 > cantidadStock*1) {
+    if (cantidadFloat * 1 > cantidadStock * 1) {
         console.log(cantidadFloat + " > " + cantidadStock);
         $('#stock_' + id).addClass('is-invalid');
         $('#cantidad_' + id).addClass('is-invalid');
     }
 }
 
-function verificaStockTodos(id) {
+function verificaStockTodos() {
     var submitBtn = document.getElementById("guardar");
     var errorStocks = document.getElementById("error_stock");
 
@@ -35,6 +35,15 @@ function verificaStockTodos(id) {
             errorStocks.style.display = "inline";
         }
     });
+}
+
+function verificarVacío() {
+    var submitBtn = document.getElementById("guardar");
+    var errorVacio = document.getElementById("error_vacio");
+    if (list.length === 0) {
+        submitBtn.disabled = true;
+        errorVacio.style.display = "inline";
+    }
 }
 
 function calculaTotal(id) {
@@ -78,7 +87,7 @@ function removerLineaEditar(id, movimiento, distrito, stock) {
 
         }
     });
-
+    verificarVacío();
 }
 
 function removerLinea(id) {
@@ -92,6 +101,8 @@ function removerLinea(id) {
     totalComprobante = 0;
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
+    console.log(list);
+    verificarVacío();
 
 }
 
@@ -100,7 +111,7 @@ $(document).ready(function () {
     if (id) {
         $.ajax({
             type: 'POST',
-            url: 'MovimientoSalida.AjaxDetalleEditar.php',
+            url: 'Movimiento.AjaxDetalleEditar.php',
             data: { id: id },
             dataType: 'json',
             success: function (data) {
@@ -116,8 +127,12 @@ $(document).ready(function () {
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+                    $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
+                    $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
+                    var errorVacio = document.getElementById("error_vacio");
+                    errorVacio.style.display = "none";
                     list.push(parseInt(obj.idArticulo));
 
                 });
@@ -151,8 +166,11 @@ $(function () {
             $("#btnSubmit").remove();
             $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
             $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
+            $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
             $("#cantidad_" + ui.item.id).focus();
 
+            var errorVacio = document.getElementById("error_vacio");
+            errorVacio.style.display = "none";
             list.push(parseInt(ui.item.id));
 
         }

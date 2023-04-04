@@ -15,6 +15,15 @@ function calculaTotal(id) {
 
 }
 
+function verificarVacío() {
+    var submitBtn = document.getElementById("guardar");
+    var errorVacio = document.getElementById("error_vacio");
+    if (list.length === 0) {
+        submitBtn.disabled = true;
+        errorVacio.style.display = "inline";
+    }
+}
+
 function removerLineaEditar(id, movimiento, distrito, stock) {
     $.ajax({
         type: 'POST',
@@ -41,7 +50,7 @@ function removerLineaEditar(id, movimiento, distrito, stock) {
 
         }
     });
-
+    verificarVacío();
 }
 
 function removerLinea(id) {
@@ -55,6 +64,7 @@ function removerLinea(id) {
     totalComprobante = 0;
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
+    verificarVacío();
 
 }
 
@@ -79,8 +89,11 @@ $(document).ready(function () {
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
-
+                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+                    $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
+                    
+                    var errorVacio = document.getElementById("error_vacio");
+                    errorVacio.style.display = "none";
                     list.push(parseInt(obj.idArticulo));
 
                 });
@@ -111,10 +124,12 @@ $(function () {
 
             $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
             $("#btnSubmit").remove();
-            $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+            $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+            $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
             $("#cantidad_" + ui.item.id).focus();
-
+            var errorVacio = document.getElementById("error_vacio");
+            errorVacio.style.display = "none";
             list.push(parseInt(ui.item.id));
 
         }

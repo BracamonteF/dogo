@@ -39,6 +39,18 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    public function findMovimientoById($id)
+    {
+        $this->query = "SELECT * FROM " . $this->nombreTablaMovimiento . " WHERE " . $this->nombreAtributoId . "=" . $id;
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_assoc();
+    }
+
     public function delete($idObjeto)
     {
         return parent::delete($idObjeto);
@@ -146,7 +158,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //UPDATE tabla movimiento (supertipo)
             $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
-                . "fk_tipo_comprobante = " . (int)(0) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -154,7 +165,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             //UPDATE tabla movimiento_salida (subtipo)
 
-            $MapperMovimientoSalida = new \Mappers\MovimientoEntrada();
+            $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
             $IdMovimientoSalida = $MapperMovimientoSalida->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
 
             $this->query = "UPDATE {$this->nombreTablaMovimientoSalida} SET "
