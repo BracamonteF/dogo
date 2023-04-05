@@ -61,12 +61,12 @@ class GeneradorInformes extends TCPDF
                     </thead>
                     <tbody>
                 EOD;
-                
+
         $i = 0;
-       
+
         foreach ($articulosBuscados as $articuloBuscado) {
 
-            if($i%2 != 0){
+            if ($i % 2 != 0) {
 
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">
@@ -75,9 +75,8 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:120px">{$articuloBuscado['unidad_medida']}</td>
                 </tr>
                 EOD;
+            } else {
 
-            }else{
-                
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr nobr="true">
                     <td align="justify" style="width:300px">{$articuloBuscado["descripcioncompleta"]}</td>
@@ -85,9 +84,8 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:120px">{$articuloBuscado['unidad_medida']}</td>
                 </tr>
                 EOD;
-           
             }
-            
+
             $i++;
         }
 
@@ -110,7 +108,7 @@ class GeneradorInformes extends TCPDF
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
         $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
 
-        $articulosBuscados = $MapperMovimientoSalida->salidasByDestinatario($fechaActual, $fechaInicial, $fechaFinal, $distrito, $destinos);
+        $destinatarios = $MapperMovimientoSalida->salidasByDestinatario($fechaActual, $fechaInicial, $fechaFinal, $distrito, $destinos);
 
         $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
@@ -133,15 +131,10 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->writeHTML(GeneradorInformes::$cabecera);
 
         /* SECCIÓN DEL INFORME: TABLA */
-       
+
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p>
-                EOD;
-                
-        $i = 0;
-        foreach ($articulosBuscados as $articuloBuscado) {
-            $cuerpoHtmlDocumento .= <<<EOD
-            <table cellpadding="5">
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
+                <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
                             <th align="center"><b>Salida</b></th>
@@ -151,27 +144,49 @@ class GeneradorInformes extends TCPDF
                         </tr>
                     </thead>
                     <tbody>
+                EOD;
+
+        $i = 0;
+        foreach ($destinatarios as $destinatario) {
+
+            $cuerpoHtmlDocumento .= <<<EOD
+                        <tr bgcolor="#F7DF08" nobr="true">
+                            <td align="center"  colspan="4">{$destinatario['destino']}</td>
+                        </tr>
             EOD;
-            if($i%2 != 0){
+            foreach ($destinatario["movimiento"] as $movimiento) { 
+        
+            if ($i % 2 != 0) {
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr bgcolor="#F7F6EF" nobr="true">
-                    <td align="center">{$articuloBuscado[0]['id']}</td>
-                    <td align="center">{$articuloBuscado[0]['fecha_movimiento']}</td>
-                    <td align="center">{$articuloBuscado[0]['numero_comprobante']}</td>
-                    <td align="center">{$articuloBuscado[0]['derivado_total_comprobante']}</td>
+                    <td align="center">{$movimiento['id']}</td>
+                    <td align="center">{$movimiento['numero_comprobante']}</td>
+                    <td align="center">{$movimiento["tipo_comprobante"]}</td>
+                    <td align="center">{$movimiento["total_comprobante"]}</td>
                 </tr>
                 EOD;
-            }else{
+            } else {
                 $cuerpoHtmlDocumento .= <<<EOD
                 <tr nobr="true">
-                    <td align="center">{$articuloBuscado[0]['id']}</td>
-                    <td align="center">{$articuloBuscado[0]['fecha_movimiento']}</td>
-                    <td align="center">{$articuloBuscado[0]['numero_comprobante']}</td>
-                    <td align="center">{$articuloBuscado[0]['derivado_total_comprobante']}</td>
+                    <td align="center">{$movimiento['id']}</td>
+                    <td align="center">{$movimiento["numero_comprobante"]}</td>
+                    <td align="center">{$movimiento["tipo_comprobante"]}</td>
+                    <td align="center">{$movimiento["total_comprobante"]}</td>
                 </tr>
                 EOD;
             }
-            
+
+            foreach ($movimiento["articulos"] as $articulo) {
+                $cuerpoHtmlDocumento .= <<<EOD
+                <tr nobr="true">
+                    <td align="center">{$articulo['id']}</td>
+                    <td align="center">{$articulo["numero_comprobante"]}</td>
+                    <td align="center">{$articulo["tipo_comprobante"]}</td>
+                </tr>
+                EOD;
+            }
+        }
+
             $i++;
         }
 
@@ -187,6 +202,4 @@ class GeneradorInformes extends TCPDF
 
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-    
 }
