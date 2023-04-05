@@ -46,23 +46,23 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
                 $j = 0;
                 foreach ($salidasDestino as $salidaDestino) {
                     if ($Salida["destino"] == $salidaDestino["destino"]) {
-                        $Movimientos[$j]["id"] = $salidaDestino["id"];
-                        $Movimientos[$j]["numero_comprobante"] = $salidaDestino["numero_comprobante"];
-                        $Movimientos[$j]["tipo_comprobante"] = $salidaDestino["tipo_comprobante"];
-                        $Movimientos[$j]["total_comprobante"] = $salidaDestino["derivado_total_comprobante"];
-                        $j++;
+                        $Movimientos["movimiento"][$j]["id"] = $salidaDestino["id"];
+                        $Movimientos["movimiento"][$j]["numero_comprobante"] = $salidaDestino["numero_comprobante"];
+                        $Movimientos["movimiento"][$j]["tipo_comprobante"] = $salidaDestino["tipo_comprobante"];
+                        $Movimientos["movimiento"][$j]["total_comprobante"] = $salidaDestino["derivado_total_comprobante"];
+                        
 
                         $ArticulosMovimiento = $MapperArticulos->findByIdMovimiento($salidaDestino["id"]);
 
                         foreach ($ArticulosMovimiento as $ArticuloSalida) {
-                            $Articulos[$j]["descripcion"] = $ArticuloSalida["descripcion"];
-                            $Articulos[$j]["cantidad"] = $ArticuloSalida["cantidad"];
-                            $Articulos[$j]["precio_unitario"] = $ArticuloSalida["precio_unitario"];
+                            $Movimientos["movimiento"][$j]["articulos"][$j]["descripcion"] = $ArticuloSalida["descripcion"];
+                            $Movimientos["movimiento"][$j]["articulos"][$j]["cantidad"] = $ArticuloSalida["cantidad"];
+                            $Movimientos["movimiento"][$j]["articulos"][$j]["precio_unitario"] = $ArticuloSalida["precio_unitario"];
                         }
-                        $MovimientosArticulos[] = $Movimientos + $Articulos;
+                        $j++;
                     }
                 }
-                $Salidas[] = $Salida + $MovimientosArticulos;
+                $Salidas[] = $Salida + $Movimientos;
                 $i++;
             }
         }

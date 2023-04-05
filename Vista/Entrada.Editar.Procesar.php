@@ -22,7 +22,7 @@ if (count($_POST) > 0) {
     
     $ObjetoCreado->setArticulos_movimiento($Articulos);
 
-    $Mapper = new \Mappers\Entrada();
+    $Mapper = new \Mappers\MovimientoEntrada();
 
     $idObjetoEditado = $Mapper->update($ObjetoCreado);
     

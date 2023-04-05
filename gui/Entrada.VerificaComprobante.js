@@ -15,7 +15,6 @@ function verificaDatosComprobante() {
         numero_comprobante: var_numero_comprobante 
     };
 
-
     $.ajax({
             method: "POST",
             url: "Entrada.VerificaComprobante.php",
