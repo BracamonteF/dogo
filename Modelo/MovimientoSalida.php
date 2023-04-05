@@ -10,6 +10,7 @@ namespace Modelo;
 class MovimientoSalida extends \Modelo\Movimiento
 {
 
+
     /**
      *
      * @var ArticuloMovimiento[]
@@ -21,6 +22,12 @@ class MovimientoSalida extends \Modelo\Movimiento
      * @var int
      */
     protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante;
+
+    /**
+     *
+     * @var string
+     */
+    protected $fecha_movimiento;
 
     function __construct($arrayDatos)
     {
@@ -71,6 +78,17 @@ class MovimientoSalida extends \Modelo\Movimiento
     {
         return $this->fk_destino;
     }
+
+    /**
+     * Get the value of fecha_movimiento
+     *
+     * @return  string
+     */
+    public function getFecha_movimiento()
+    {
+        return $this->fecha_movimiento;
+    }
+
 
     /**
      * Set the value of movimiento

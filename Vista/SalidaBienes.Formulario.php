@@ -30,6 +30,8 @@ foreach($ArrayFindAllObras as $Obra) {
 }
 
 ?>
+<input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
+
 <div class="form-row">
     <div class="form-group col-md-3">
         <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>

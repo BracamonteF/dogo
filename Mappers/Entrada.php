@@ -203,7 +203,6 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
      */
     public function update($Objeto)
     {
-
         $this->bdconexion->autocommit(false);
 
         try {

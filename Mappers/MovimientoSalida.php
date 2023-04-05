@@ -187,26 +187,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $articulosExistentes = $this->resultset->fetch_all(MYSQLI_ASSOC);
 
                 //FLAG QUE DEFINE SI EL ARTICULO DEL MOVIMIENTO EDITADO ES NUEVO O EXISTENTE
-                $nuevo = true;
-
-                $precio_supremo = 0;
-
-                //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
-                $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
-                    . "INNER JOIN movimiento_salida ON movimiento_salida.fk_movimiento = movimiento.id "
-                    . "INNER JOIN movimiento_articulo ON movimiento_salida.fk_movimiento = movimiento_articulo.fk_movimiento "
-                    . "WHERE movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
-
-                $this->resultset = $this->bdconexion->query($this->query);
-                $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
+                $nuevo = true;             
 
                 foreach ($articulosExistentes as $articuloExistente) {
-
-                    if ($Objeto->getFechaMovimiento() < $fechaUltimaEntrada) {
-                        $precio_supremo = $articuloExistente['precio_unitario'];
-                    } else {
-                        $precio_supremo = $articuloNuevo->getPrecio_unitario();
-                    }
 
                     if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
@@ -233,8 +216,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
                             $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo + $diferencia) . ", "
-                                . "derivado_precio = " . (float)($precio_supremo) . ", "
-                                . "derivado_saldo = " . (float)($precio_supremo * ($stockArticulo + $diferencia)) . " "
+                                . "derivado_saldo = derivado_precio * " . ($stockArticulo + $diferencia) . " "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
                             $this->ejecutarQuery();
@@ -271,12 +253,54 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ") "
                         . "ON DUPLICATE KEY UPDATE "
                         . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
-                        . "derivado_precio = {$precio_supremo}, "
-                        . "derivado_saldo = derivado_stock * {$precio_supremo}";
+                        . "derivado_saldo = derivado_stock * derivado_precio";
 
                     $this->ejecutarQuery();
                 }
             }
+
+            //RECORRIDO PARA VERIFICAR ELIMINADOS
+            foreach ($articulosExistentes as $articuloExistente) {
+                $borrado = true;
+                foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
+                    if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) {
+                        $borrado = false;
+                    }
+                }
+                if ($borrado) {
+
+                    try {
+                        //VERIFICA que el stock sea suficiente para no generar negativo al decrementar
+                        $this->query = "SELECT * FROM distrito_articulo "
+                            . "WHERE distrito_articulo.fk_articulo = " . $articuloExistente['fk_articulo'] . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'] . " AND distrito_articulo.derivado_stock >= " . $articuloExistente['cantidad'];
+
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockExistente = $this->resultset->fetch_assoc();
+
+                        if ($stockExistente) {
+                            //DELET tabla movimiento_articulo 
+                            $this->query = "DELETE FROM movimiento_articulo "
+                                . "WHERE fk_movimiento = {$articuloExistente['fk_movimiento']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+
+                            $this->ejecutarQuery();
+
+                            //UPDATE tabla distrito_articulo (modifica stock)
+                            $this->query = "UPDATE distrito_articulo SET "
+                                . "derivado_stock = " . $stockExistente['derivado_stock'] - $articuloExistente['cantidad'] . " "
+                                . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+
+                            $this->ejecutarQuery();
+                        } 
+
+                    } catch (\Exception $ex) {
+                        $eliminado = "error BD";
+                        $this->bdconexion->rollback();
+                        throw $ex;
+                    }
+
+                }
+            }
+
         } catch (\Exception $ex) {
             $editado = false;
             $this->bdconexion->rollback();
