@@ -18,7 +18,7 @@ if (count($_POST) > 0) {
     $ObjetoCreado->setArticulos_movimiento($Articulos);
 
   
-    $Mapper = new \Mappers\Entrada();
+    $Mapper = new \Mappers\MovimientoEntrada();
 
     try {
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);

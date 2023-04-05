@@ -2,7 +2,7 @@
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
-$Mapper = new \Mappers\Entrada();
+$Mapper = new \Mappers\MovimientoEntrada();
 $ObjetoCreado = new \Modelo\Entrada($Mapper->findEntradaById($_GET['id']));
 
 $MapperArtculos = new \Mappers\ArticuloMovimiento();

@@ -4,7 +4,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (isset($_POST)) {
 
-    $Mapper = new \Mappers\Entrada();
+    $Mapper = new \Mappers\MovimientoEntrada();
 
     try {
 
