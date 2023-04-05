@@ -25,33 +25,8 @@ function verificarVacío() {
 }
 
 function removerLineaEditar(id, movimiento, distrito, stock) {
-    alert(list.length);
     if (list.length > 1) {
-        $.ajax({
-            type: 'POST',
-            url: 'Movimiento.AjaxDetalleEliminarArticulo.php',
-            data: { id: id, movimiento: movimiento, distrito: distrito, stock: stock },
-            dataType: 'json',
-            success: function (data) {
-                if (data['data']['eliminado'] == "eliminado") {
-
-                    $("#formRow_" + data['data']['id']).remove();
-                    const index = list.indexOf(parseInt(data['data']['id']));
-                    if (index > -1) {
-                        list.splice(index, 1);
-                    }
-
-                    totalComprobante = 0;
-                    list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
-                    $("#totalComp").val(totalComprobante);
-
-
-                } else if (data['data']['eliminado'] == "sin stock") {
-                    alert("NO HAY STOCK SUFICIENTE PARA DESCONTAR");
-                }
-
-            }
-        });
+         removerLinea(id);                
     } else {
         var errorVacio = document.getElementById("error_vacio");
         errorVacio.style.display = "inline";

@@ -127,7 +127,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $this->resultset = $this->bdconexion->query($this->query);
             $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
-           
+
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
@@ -181,9 +181,8 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
                     . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
                     . "derivado_saldo = derivado_stock * derivado_precio";
- 
+
                 $this->ejecutarQuery();
-              
             }
         } catch (\Exception $ex) {
 
@@ -194,48 +193,6 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
         return $ultimaAutorizacionIngreso;
-    }
-
-    public function deleteArticulo($idMovimiento, $idArticulo, $distrito, $stock)
-    {
-        $this->bdconexion->autocommit(false);
-        $eliminado = "";
-
-        try {
-            //VERIFICA que e stock sea suficiente para no generar negativo al decrementar
-            $this->query = "SELECT * FROM distrito_articulo "
-                . "WHERE distrito_articulo.fk_articulo = " . $idArticulo . " AND distrito_articulo.fk_distrito = " . $distrito . " AND distrito_articulo.derivado_stock >= " . $stock;
-
-            $this->resultset = $this->bdconexion->query($this->query);
-            $stockExistente = $this->resultset->fetch_assoc();
-
-            if ($stockExistente) {
-                //DELET tabla movimiento_articulo 
-                $this->query = "DELETE FROM movimiento_articulo "
-                    . "WHERE fk_movimiento = {$idMovimiento} AND fk_articulo = {$idArticulo}";
-
-                $this->ejecutarQuery();
-
-                //UPDATE tabla distrito_articulo (modifica stock)
-                $this->query = "UPDATE distrito_articulo SET "
-                    . "derivado_stock = " . $stockExistente['derivado_stock'] - $stock . " "
-                    . "WHERE fk_distrito = {$distrito} AND fk_articulo = {$idArticulo}";
-
-                $this->ejecutarQuery();
-
-                $eliminado = "eliminado";
-            } else {
-                $eliminado = "sin stock";
-            }
-        } catch (\Exception $ex) {
-            $eliminado = "error BD";
-            $this->bdconexion->rollback();
-            throw $ex;
-        }
-
-        $this->bdconexion->commit();
-        $this->bdconexion->autocommit(true);
-        return $eliminado;
     }
 
     /**
@@ -251,7 +208,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         try {
             $editado = true;
-                    
+
             //UPDATE tabla movimiento (supertipo)
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
@@ -276,6 +233,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $this->ejecutarQuery();
 
+            //RECORRIDO PARA VERIFICAR INSERTADOS y EDITADOS
             foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
 
                 //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A EDITAR
@@ -292,13 +250,13 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $precio_supremo = 0;
 
                 //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
-                    $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
-                        . "INNER JOIN movimiento_entrada ON movimiento_entrada.fk_movimiento = movimiento.id "
-                        . "INNER JOIN movimiento_articulo ON movimiento_entrada.fk_movimiento = movimiento_articulo.fk_movimiento "
-                        . "WHERE movimiento_entrada.fk_distrito_recepcion = {$_SESSION['distrito']} AND movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
+                $this->query = "SELECT MAX(fecha_movimiento) AS fecha  FROM movimiento "
+                    . "INNER JOIN movimiento_entrada ON movimiento_entrada.fk_movimiento = movimiento.id "
+                    . "INNER JOIN movimiento_articulo ON movimiento_entrada.fk_movimiento = movimiento_articulo.fk_movimiento "
+                    . "WHERE movimiento.fk_distrito = {$_SESSION['distrito']} AND movimiento_articulo.fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
-                    $this->resultset = $this->bdconexion->query($this->query);
-                    $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
+                $this->resultset = $this->bdconexion->query($this->query);
+                $fechaUltimaEntrada = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
 
                 foreach ($articulosExistentes as $articuloExistente) {
 
@@ -342,7 +300,7 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                             //ALMACENAR EL NOMBRE Y CODIGO DE LOS ARTICULOS QUE NO TIENEN STOCK INSERTANDO EN UN ARRAY LUEGO
                             //ENVIAR MENSAJE DE STOCK INSUFICIENTE (HAY STOCK NEGATIVO) ENVIANDO ARRAY DE ARTICULOS PARA MOSTRAR EN MENSAJE
-                            
+
                         }
                         $nuevo = false;
                     }
@@ -373,8 +331,50 @@ class Entrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
                         . "derivado_precio = {$precio_supremo}, "
                         . "derivado_saldo = derivado_stock * {$precio_supremo}";
-                        
+
                     $this->ejecutarQuery();
+                }
+            }
+
+            //RECORRIDO PARA VERIFICAR ELIMINADOS
+            foreach ($articulosExistentes as $articuloExistente) {
+                $borrado = true;
+                foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
+                    if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) {
+                        $borrado = false;
+                    }
+                }
+                if ($borrado) {
+
+                    try {
+                        //VERIFICA que el stock sea suficiente para no generar negativo al decrementar
+                        $this->query = "SELECT * FROM distrito_articulo "
+                            . "WHERE distrito_articulo.fk_articulo = " . $articuloExistente['fk_articulo'] . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'] . " AND distrito_articulo.derivado_stock >= " . $articuloExistente['cantidad'];
+
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockExistente = $this->resultset->fetch_assoc();
+
+                        if ($stockExistente) {
+                            //DELET tabla movimiento_articulo 
+                            $this->query = "DELETE FROM movimiento_articulo "
+                                . "WHERE fk_movimiento = {$articuloExistente['fk_movimiento']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+
+                            $this->ejecutarQuery();
+
+                            //UPDATE tabla distrito_articulo (modifica stock)
+                            $this->query = "UPDATE distrito_articulo SET "
+                                . "derivado_stock = " . $stockExistente['derivado_stock'] - $articuloExistente['cantidad'] . " "
+                                . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+
+                            $this->ejecutarQuery();
+                        } 
+
+                    } catch (\Exception $ex) {
+                        $eliminado = "error BD";
+                        $this->bdconexion->rollback();
+                        throw $ex;
+                    }
+
                 }
             }
         } catch (\Exception $ex) {
