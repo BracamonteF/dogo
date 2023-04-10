@@ -11,16 +11,16 @@ use Cruda\BDConexion;
 class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
     var $nombreTablaMovimientoArticulo;
-    var $nombreTablaMovimientoEntrada;
+    var $nombreTablaMovimiento;
     var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewEntrada;
 
     function __construct()
     {
-        $this->nombreTabla = "movimiento";
+        $this->nombreTabla = "movimiento_entrada";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
-        $this->nombreTablaMovimientoEntrada = "movimiento_entrada";
+        $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreViewEntrada = "vw_movimiento_entrada";
@@ -129,7 +129,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
 
             //INSERT tabla movimiento (supertipo)
-            $this->query = "INSERT INTO {$this->nombreTabla} "
+            $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . 1 . ", "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
@@ -142,7 +142,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
             //INSERT tabla movimiento_entrada (subtipo)
-            $this->query = "INSERT INTO {$this->nombreTablaMovimientoEntrada} "
+            $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
                 . (int)($Objeto->getFk_area_solicita()) . ", "
@@ -210,7 +210,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $editado = true;
 
             //UPDATE tabla movimiento (supertipo)
-            $this->query = "UPDATE {$this->nombreTabla} SET "
+            $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
                 . "fk_tipo_comprobante = " . (int)($Objeto->getFk_tipo_comprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "' "
@@ -224,7 +224,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
             $IdMovimientoEntrada = $MapperMovimientoEntrada->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
 
-            $this->query = "UPDATE {$this->nombreTablaMovimientoEntrada} SET "
+            $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "fk_proveedor = " . (int)($Objeto->getfk_proveedor()) . ", "
                 . "numero_orden_compra = " . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . "anio_orden_compra = " . (int)($Objeto->getAnio_orden_compra()) . ", "
@@ -392,7 +392,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     {
 
         $this->query = "SELECT Mov.*, Ent.* "
-            . "FROM {$this->nombreTabla} Mov, {$this->nombreTablaMovimientoEntrada} Ent "
+            . "FROM {$this->nombreTablaMovimiento} Mov, {$this->nombreTabla} Ent "
             . "WHERE Mov.id = Ent.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Ent.fk_proveedor = {$fk_proveedor} "

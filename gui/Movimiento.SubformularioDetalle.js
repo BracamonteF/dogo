@@ -15,6 +15,46 @@ function calculaTotal(id) {
 
 }
 
+
+function modificaCantidad(id) {
+    verificaStockFila(id);
+    verificaStockTodos();
+    calculaTotal(id);
+}
+
+function verificaStockFila(id) {
+    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
+    $('#cantidad_' + id).val(cantidadFloat);
+    var cantidadStock = $('#stock_' + id).val();
+    var cantidadOriginal = $('#cantidad_original_'+id).val();
+
+    $('#stock_' + id).removeClass('is-invalid');
+    $('#cantidad_' + id).removeClass('is-invalid');
+   
+    if (((cantidadOriginal *1) - (cantidadFloat * 1)) > cantidadStock * 1) {
+        console.log(cantidadFloat + " > " + cantidadStock);
+        $('#stock_' + id).addClass('is-invalid');
+        $('#cantidad_' + id).addClass('is-invalid');
+    }
+}
+
+function verificaStockTodos() {
+    var submitBtn = document.getElementById("guardar");
+    var errorStocks = document.getElementById("error_stock");
+
+    errorStocks.style.display = "none";
+    submitBtn.disabled = false;
+
+    list.forEach(element => {
+        console.log(element);
+        console.log($("#stock_" + element).val());
+        if ($("#stock_" + element).val() < ($('#cantidad_original_' + element).val()-$('#cantidad_' + element).val())) {
+            submitBtn.disabled = true;
+            errorStocks.style.display = "inline";
+        }
+    });
+}
+
 function verificarVacío() {
     var submitBtn = document.getElementById("guardar");
     var errorVacio = document.getElementById("error_vacio");
@@ -26,7 +66,7 @@ function verificarVacío() {
 
 function removerLineaEditar(id, movimiento, distrito, stock) {
     if (list.length > 1) {
-         removerLinea(id);                
+        removerLinea(id);
     } else {
         var errorVacio = document.getElementById("error_vacio");
         errorVacio.style.display = "inline";
@@ -36,7 +76,7 @@ function removerLineaEditar(id, movimiento, distrito, stock) {
 }
 
 function removerLinea(id) {
-    
+
     $("#formRow_" + id).remove();
     const index = list.indexOf(parseInt(id));
     if (index > -1) {
@@ -62,7 +102,9 @@ $(document).ready(function () {
                 $.each(data.data, function (idx, obj) {
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
-                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<input type="hidden" id="cantidad_original_' + obj.idArticulo + '" value="' + obj.cantidad + '" />';
+                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><input type="numeric" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input type="numeric" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
@@ -72,6 +114,7 @@ $(document).ready(function () {
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
                     $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+                    $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe existir por lo menos un artículo</span>');
 
                     var errorVacio = document.getElementById("error_vacio");
@@ -98,6 +141,7 @@ $(function () {
             linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
             linea += ui.item.label + '</td>';
             linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+            linea += '<td><input type="numeric" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
             linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
             linea += '<td><input type="numeric" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
             linea += '<td style="text-align: center;">';
@@ -107,7 +151,7 @@ $(function () {
             $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
             $("#btnSubmit").remove();
             $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
-            $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe existir por lo menos un artículo</span>');
+            $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
             $("#cantidad_" + ui.item.id).focus();
             var errorVacio = document.getElementById("error_vacio");
