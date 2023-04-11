@@ -10,7 +10,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     var $nombreTablaMovimientoArticulo;
-    var $nombreTablaMovimientoSalida;
     var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewSalida;
@@ -80,7 +79,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
             //INSERT tabla movimiento salida
-            $this->query = "INSERT INTO {$this->nombreTablaMovimientoSalida} "
+            $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
                 . (int)($Objeto->getFkSolicitante()) . ", "
@@ -168,7 +167,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
             $IdMovimientoSalida = $MapperMovimientoSalida->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
 
-            $this->query = "UPDATE {$this->nombreTablaMovimientoSalida} SET "
+            $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "fk_solicitante = " . (int)($Objeto->getFkSolicitante()) . ", "
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
                 . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
@@ -412,7 +411,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "SELECT Mov.*, Sal.* "
-            . "FROM {$this->nombreTablaMovimientoSalida} Sal, {$this->nombreTablaMovimiento} Mov "
+            . "FROM {$this->nombreTabla} Sal, {$this->nombreTablaMovimiento} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";

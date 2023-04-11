@@ -14,7 +14,7 @@ function verificaStockFila(id) {
     $('#stock_' + id).removeClass('is-invalid');
     $('#cantidad_' + id).removeClass('is-invalid');
     if (cantidadFloat * 1 > cantidadStock * 1) {
-        console.log(cantidadFloat + " > " + cantidadStock);
+        //console.log(cantidadFloat + " > " + cantidadStock);
         $('#stock_' + id).addClass('is-invalid');
         $('#cantidad_' + id).addClass('is-invalid');
     }
@@ -28,7 +28,6 @@ function verificaStockTodos() {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        console.log(element);
         console.log($("#stock_" + element).val());
         if ($("#stock_" + element).val() < $('#cantidad_' + element).val()) {
             submitBtn.disabled = true;
@@ -101,7 +100,7 @@ function removerLinea(id) {
     totalComprobante = 0;
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
-    console.log(list);
+    //console.log(list);
     verificarVacío();
 
 }
@@ -111,7 +110,7 @@ $(document).ready(function () {
     if (id) {
         $.ajax({
             type: 'POST',
-            url: 'Movimiento.AjaxDetalleEditar.php',
+            url: 'MovimientoSalida.AjaxDetalleEditar.php',
             data: { id: id },
             dataType: 'json',
             success: function (data) {
@@ -120,9 +119,10 @@ $(document).ready(function () {
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><input type="numeric" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="numeric" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
-                    linea += '<a href="#" onclick=removerLineaEditar(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
+                    linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
@@ -154,8 +154,8 @@ $(function () {
             var linea = '<td>';
             linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
             linea += ui.item.label + '</td>';
-            linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="modificaCantidad(' + ui.item.id + ')"; /></td>';
-            linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+            linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
+            linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onfocusout="calculaTotal(' + ui.item.id + ')"; /></td>';
             linea += '<td><input type="numeric" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
             linea += '<td><input type="numeric" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
             linea += '<td style="text-align: center;">';
