@@ -184,4 +184,20 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
+
+    public function findAllDescripcionCompleta()
+    {
+
+        $this->query = "SELECT {$this->nombreTabla}.id AS id, {$this->nombreTabla}.tipo AS tipo, {$this->nombreTabla}.legajo AS legajo, {$this->nombreTabla}.descripcion AS descripcion, {$this->nombreTabla}.fk_distrito AS distrito, da.nombre AS nombre, dm.dominio AS dominio " .
+            " FROM {$this->nombreTabla} LEFT JOIN destino_agente AS da ON {$this->nombreTabla}.id = da.fk_destino " .
+            "LEFT JOIN destino_movil AS dm ON {$this->nombreTabla}.id = dm.fk_destino
+            ORDER BY {$this->nombreTabla}.tipo";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
 }

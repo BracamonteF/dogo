@@ -361,7 +361,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function salidasByDestinatario($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
     {
 
-        $salidasEncontradas = array();
         $destinosBD = array();
         $destinosAInformar = array();
 

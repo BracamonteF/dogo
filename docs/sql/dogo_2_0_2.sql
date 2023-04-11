@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 03-04-2023 a las 12:10:39
+-- Tiempo de generación: 11-04-2023 a las 09:53:49
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 8.1.6
 
@@ -296,7 +296,7 @@ CREATE TABLE `autorizacion_ingreso` (
 
 INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
 (2022, 9),
-(2023, 14);
+(2023, 26);
 
 -- --------------------------------------------------------
 
@@ -306,7 +306,7 @@ INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
 
 CREATE TABLE `destino` (
   `id` int(11) NOT NULL,
-  `tipo` enum('agente','area','distrito','movil','obra') NOT NULL,
+  `tipo` enum('AGENTE','AREA','DISTRITO','MOVIL','OBRA') NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
   `observaciones` text NOT NULL,
@@ -318,18 +318,20 @@ CREATE TABLE `destino` (
 --
 
 INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `fk_distrito`) VALUES
-(1, 'agente', '123456', NULL, '', 1),
-(2, 'agente', '654321', NULL, '', 1),
-(3, 'agente', '456789', NULL, '', 1),
-(4, 'agente', '987654', NULL, '', 2),
-(5, 'distrito', NULL, 'Río Gallegos', '', 1),
-(6, 'distrito', NULL, 'El Calafate', '', 2),
-(7, 'area', NULL, 'Dirección Informática', '', 1),
-(8, 'area', NULL, 'Dirección Relaciones Laborales', '', 1),
-(9, 'area', NULL, 'Dirección Relaciones Laborales', '', 2),
-(10, 'obra', NULL, 'Enripiado RPNº9 - Tramo Emp RNNº3/Emp RNNº40', '', 1),
-(11, 'obra', NULL, 'Limpieza de alcantarillas RPNº5', '', 1),
-(12, 'obra', NULL, 'Pintura Horizontal RPNº41', '', 2);
+(1, 'AGENTE', '123456', NULL, '', 1),
+(2, 'AGENTE', '654321', NULL, '', 1),
+(3, 'AGENTE', '456789', NULL, '', 1),
+(4, 'AGENTE', '987654', NULL, '', 2),
+(5, 'DISTRITO', NULL, 'Río Gallegos', '', 1),
+(6, 'DISTRITO', NULL, 'El Calafate', '', 2),
+(7, 'AREA', NULL, 'Dirección Informática', '', 1),
+(8, 'AREA', NULL, 'Dirección Relaciones Laborales', '', 1),
+(9, 'AREA', NULL, 'Dirección Relaciones Laborales', '', 2),
+(10, 'OBRA', NULL, 'Enripiado RPNº9 - Tramo Emp RNNº3/Emp RNNº40', '', 1),
+(11, 'OBRA', NULL, 'Limpieza de alcantarillas RPNº5', '', 1),
+(12, 'OBRA', NULL, 'Pintura Horizontal RPNº41', '', 2),
+(13, 'MOVIL', 'VP-PT437', NULL, '', 1),
+(14, 'MOVIL', 'VP-PR500', NULL, '', 1);
 
 -- --------------------------------------------------------
 
@@ -366,6 +368,14 @@ CREATE TABLE `destino_movil` (
   `dominio` varchar(10) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+--
+-- Volcado de datos para la tabla `destino_movil`
+--
+
+INSERT INTO `destino_movil` (`id`, `fk_destino`, `dominio`) VALUES
+(1, 13, 'HGO548'),
+(2, 14, 'XFR862');
+
 -- --------------------------------------------------------
 
 --
@@ -385,11 +395,10 @@ CREATE TABLE `distrito_articulo` (
 --
 
 INSERT INTO `distrito_articulo` (`fk_distrito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`) VALUES
-(0, 1, 30000, 190.00, 5700000.00),
-(0, 2, 51, 150.00, 7650.00),
+(0, 1, 4, 100.00, 3000600.00),
+(0, 2, 15, 100.00, 1500.00),
 (0, 3, 1, 1.00, 1.00),
 (0, 4, 10, 56.00, 560.00),
-(0, 6, 1, 456.00, 456.00),
 (0, 9, 15, 2560.00, 38400.00),
 (0, 11, 50, 350.00, 17500.00),
 (0, 15, 125, 521.00, 65125.00),
@@ -403,12 +412,15 @@ INSERT INTO `distrito_articulo` (`fk_distrito`, `fk_articulo`, `derivado_stock`,
 (0, 67, 10, 700.00, 7000.00),
 (0, 74, 24, 2006.00, 48144.00),
 (0, 76, 5, 895.00, 4475.00),
-(0, 77, 1000, 350.00, 350000.00),
-(0, 87, 30, 120000.00, 3600000.00),
-(0, 112, 45, 128.00, 5760.00),
-(1, 1, 0, 50.00, 0.00),
+(1, 1, 2, 112.00, 1.00),
+(1, 2, 0, 0.00, 1.00),
 (1, 4, 2, 100.00, 200.00),
-(1, 25, 78, 5000.00, 390000.00);
+(1, 6, 0, 456.00, 456.00),
+(1, 25, 78, 5000.00, 390000.00),
+(1, 47, 5, 456.00, 2280.00),
+(1, 77, 0, 350.00, 350000.00),
+(1, 87, 30, 120000.00, 3600000.00),
+(1, 112, 45, 128.00, 5760.00);
 
 -- --------------------------------------------------------
 
@@ -474,7 +486,21 @@ INSERT INTO `movimiento` (`id`, `fk_distrito`, `numero_comprobante`, `fk_tipo_co
 (54, 1, 1234, 2, '2023-03-31 13:29:38', '2023-03-31 13:29:38'),
 (55, 2, 564, 2, '2023-03-31 13:30:07', '2023-03-31 13:30:07'),
 (56, 1, 69, 2, '2023-03-31 13:30:24', '2023-03-31 13:30:24'),
-(74, 1, 100, 2, '2023-04-03 03:00:00', '2023-04-03 03:00:00');
+(63, 1, 1212, 2, '2023-04-01 16:58:01', '2023-04-10 16:58:49'),
+(64, 1, 1515, 2, '2023-04-01 16:58:01', '2023-04-10 16:58:49'),
+(74, 1, 100, 2, '2023-04-03 03:00:00', '2023-04-03 03:00:00'),
+(75, 1, 101, 2, '2023-04-03 03:00:00', '2023-04-03 03:00:00'),
+(76, 1, 150, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(77, 1, 155, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(78, 1, 160, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(79, 1, 170, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(80, 1, 175, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(81, 1, 185, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(82, 1, 191, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(83, 1, 195, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(84, 1, 197, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(85, 1, 198, 2, '2023-04-04 03:00:00', '2023-04-04 03:00:00'),
+(86, 1, 120, 2, '2023-04-10 03:00:00', '2023-04-10 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -510,9 +536,7 @@ INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantid
 (34, 33, 9, 15, 1, 2560.00, ''),
 (35, 33, 47, 52, 1, 985.00, ''),
 (36, 33, 76, 5, 1, 895.00, ''),
-(37, 34, 6, 1, 1, 456.00, ''),
 (38, 35, 32, 5, 1, 7850.00, ''),
-(39, 36, 77, 1000, 1, 350.00, ''),
 (40, 37, 11, 50, 1, 350.00, ''),
 (41, 38, 74, 24, 1, 2006.00, ''),
 (42, 39, 56, 50, 1, 1235.00, ''),
@@ -534,7 +558,12 @@ INSERT INTO `movimiento_articulo` (`id`, `fk_movimiento`, `fk_articulo`, `cantid
 (66, 63, 25, 1, 1, 5000.00, ''),
 (67, 64, 25, 1, 1, 5000.00, ''),
 (68, 54, 2, 200, 1, 10.00, ''),
-(69, 74, 4, 5, 1, 56.00, '');
+(78, 84, 1, 15, 1, 50.00, ''),
+(80, 79, 2, 4, 1, 100.00, ''),
+(82, 79, 1, 4, 1, 56.00, ''),
+(83, 86, 47, 5, 1, 456.00, ''),
+(84, 56, 1, 30, 1, 50.50, ''),
+(85, 56, 11, 5, 1, 1005.56, '');
 
 -- --------------------------------------------------------
 
@@ -561,9 +590,9 @@ INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk
 (1, 31, 0, 1, 1, 0, 0000, 1051375.00),
 (2, 32, 0, 1, 2, 0, 0000, 22750.00),
 (3, 33, 0, 1, 3, 0, 0000, 486595.00),
-(4, 34, 0, 1, 4, 0, 0000, 456.00),
+(4, 34, 0, 1, 4, 0, 0000, 0.00),
 (5, 35, 0, 1, 5, 0, 0000, 39250.00),
-(6, 36, 0, 1, 6, 0, 0000, 350000.00),
+(6, 36, 0, 1, 6, 0, 0000, 0.00),
 (7, 37, 0, 1, 7, 0, 0000, 17500.00),
 (8, 38, 0, 1, 8, 0, 0000, 48144.00),
 (9, 39, 0, 1, 9, 0, 0000, 61750.00),
@@ -571,7 +600,19 @@ INSERT INTO `movimiento_entrada` (`id`, `fk_movimiento`, `fk_area_solicita`, `fk
 (11, 41, 0, 1, 11, 0, 0000, 33392.00),
 (12, 42, 0, 1, 12, 0, 0000, 33273.00),
 (22, 53, 0, 1, 13, 0, 0000, 150.00),
-(24, 74, 0, 1, 14, 0, 0000, 280.00);
+(24, 74, 0, 1, 14, 0, 0000, 0.00),
+(25, 75, 0, 1, 15, 0, 0000, 0.00),
+(26, 76, 0, 1, 16, 0, 0000, 5000.00),
+(27, 77, 0, 1, 17, 0, 0000, 54000.00),
+(28, 78, 0, 1, 18, 0, 0000, 500.00),
+(29, 79, 0, 1, 19, 0, 0000, 624.00),
+(30, 80, 0, 1, 20, 0, 0000, 0.00),
+(31, 81, 0, 1, 21, 0, 0000, 2250.00),
+(32, 82, 0, 1, 22, 0, 0000, 0.00),
+(33, 83, 0, 1, 23, 0, 0000, 9880.00),
+(34, 84, 0, 1, 24, 0, 0000, 750.00),
+(35, 85, 0, 1, 25, 0, 0000, 50000.00),
+(36, 86, 0, 1, 26, 0, 0000, 2280.00);
 
 -- --------------------------------------------------------
 
@@ -804,7 +845,7 @@ CREATE TABLE `vw_obra_descripcion_completa` (
 --
 DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on(`destino_agente`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'agente'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on(`destino_agente`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'agente';
 
 -- --------------------------------------------------------
 
@@ -876,7 +917,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra';
 
 --
 -- Índices para tablas volcadas
@@ -1009,7 +1050,7 @@ ALTER TABLE `articulo_barras`
 -- AUTO_INCREMENT de la tabla `destino`
 --
 ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_agente`
@@ -1021,7 +1062,7 @@ ALTER TABLE `destino_agente`
 -- AUTO_INCREMENT de la tabla `destino_movil`
 --
 ALTER TABLE `destino_movil`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
@@ -1033,19 +1074,19 @@ ALTER TABLE `distrito_proveedor`
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=87;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=86;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
