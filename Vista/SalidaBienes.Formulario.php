@@ -28,18 +28,21 @@ foreach($ArrayFindAllMoviles as $Movil) {
 foreach($ArrayFindAllObras as $Obra) {
     $salida[] =  array("id" => $Obra["id"], "label" => $Obra["descripcioncompleta"]);
 }
+$MapperTiposComprobante = new \Mappers\TipoComprobante();
+$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1 ");
+$ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 
 <div class="form-row">
-    <div class="form-group col-md-3">
+    <div class="form-group col-md-4">
         <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>
         <input id="numero_comprobante" type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" />
         <!--<p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
 -->
     </div>
-    <div class="form-group col-md-3">
+    <div class="form-group col-md-4">
         <label for="combobox">Solicitante</label>
         <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
             <?php foreach ($salida as $solicitante) { ?>
@@ -47,7 +50,7 @@ foreach($ArrayFindAllObras as $Obra) {
             <?php } ?>
         </select>
     </div>
-    <div class="form-group col-md-3">
+    <div class="form-group col-md-4">
     <label for="combobox2">Destinatario</label>
         <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
             <?php foreach ($salida as $destinatario) { ?>
@@ -55,7 +58,20 @@ foreach($ArrayFindAllObras as $Obra) {
             <?php } ?>
         </select>
     </div>
-    <div class="form-group col-md-3">
+</div>
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="combobox">Tipo de Comprobante</label>
+        <div class="ui-widget">
+            <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="verificaDatosComprobante();">
+                <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
+                    <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFkTipoComprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group col-md-6">
         <label for="combobox">Fecha de la Solicitud</label>
         <div class="ui-widget">
             <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />

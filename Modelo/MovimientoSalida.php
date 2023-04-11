@@ -21,7 +21,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante;
+    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante;
 
     /**
      *
@@ -35,6 +35,29 @@ class MovimientoSalida extends \Modelo\Movimiento
         parent::mapeoAtributosArray($arrayDatos);
     }
 
+    /**
+     * Get the value of fk_tipo_comprobante
+     *
+     * @return int
+     */
+    public function getFkTipoComprobante()
+    {
+        return $this->fk_tipo_comprobante;
+    }
+
+    /**
+     * Set the value of fk_tipo_comprobante
+     *
+     * @param int $fk_tipo_comprobante
+     * @return self
+     */
+    public function setFkTipoComprobante($fk_tipo_comprobante)
+    {
+        $this->fk_tipo_comprobante = $fk_tipo_comprobante;
+
+        return $this;
+    }
+    
     /**
      * Get the value of fk_solicitante
      *

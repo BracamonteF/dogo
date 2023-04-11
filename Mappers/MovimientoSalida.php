@@ -71,7 +71,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", "
                 . $Objeto->getNumero_Comprobante() . ", "
-                . (int)(0) . ", "
+                . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 
@@ -157,6 +157,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //UPDATE tabla movimiento (supertipo)
             $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
+                . "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -303,7 +304,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         } catch (\Exception $ex) {
             $editado = false;
             $this->bdconexion->rollback();
-            throw var_dump($ex);
         } finally {
             $this->bdconexion->commit();
             $this->bdconexion->autocommit(true);
