@@ -79,7 +79,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                                     <option value="2">Vale Nafta</option>
                                 </select>
                                 <input type="hidden" id="fk_tipo_comprobante" name="fk_tipo_comprobante" value="4">
-                                <input type="hidden" id="fk_articulo" name="fk_articulo" value="1">                       
+                                <input type="hidden" id="fk_articulo" name="fk_articulo" value="1">
                             </div>
                         </div>
 
@@ -114,16 +114,15 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                             </select>
                         </div>
                         <div class="form-group col-md-2">
-                        <label for="cantidad">Cantidad de Litros</label>
-                        <div class="ui-widget">
-                            <input id="cantidad" name="cantidad" type="number" class="form-control" onfocus="this.value=''" required />
+                            <label for="cantidad">Cantidad de Litros</label>
+                            <div class="ui-widget">
+                                <input id="cantidad" name="cantidad" type="number" class="form-control" onfocus="this.value=''" required />
+                            </div>
                         </div>
                     </div>
-                    </div>
-                    
+                    <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
+                </form>
             </div>
-            <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
-            </form>
         </div>
     </div>
     </div>

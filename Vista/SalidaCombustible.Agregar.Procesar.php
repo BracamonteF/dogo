@@ -4,10 +4,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (count($_POST) > 0) {
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
-    
+    $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $_POST["fk_articulo"]))
         $precio = $DistritoArticulo["derivado_precio"];
-
+    
     $Articulos[] = new \Modelo\ArticuloMovimiento(array(
         "fk_articulo" => $_POST["fk_articulo"],
         "cantidad" => $_POST["cantidad"],
@@ -15,10 +15,13 @@ if (count($_POST) > 0) {
         "precio_unitario" => $precio
     ));
 
+    $total = $_POST["cantidad"] * $precio;
+
+    $ObjetoCreado->setTotal_comprobante($total);
     $ObjetoCreado->setArticulos_movimiento($Articulos);
+    
     $Mapper = new \Mappers\MovimientoSalida();
-    echo var_dump($ObjetoCreado);
-    /*try {
+    try {
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);
     } catch (\Exception $th) {
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_ERROR;
@@ -27,6 +30,5 @@ if (count($_POST) > 0) {
 
     header("HTTP/1.1 303 See Other");
     header("Location: " . \Cruda\Constantes::APPURL . "/Vista/GuiABM.PRGAgregar.php?modelo=Salida");
-    */die();
-
+    die();
 }

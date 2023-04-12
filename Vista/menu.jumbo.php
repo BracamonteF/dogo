@@ -53,7 +53,7 @@
         </div>
         
         <div class="col-lg-3 col-md-6 col-sm-12 col-xs-12 jumbo-button-container">
-            <button class="casillero-boton prototipo-boton-enorme" onclick="window.location.assign('../Vista/Entrada.Agregar.php');">
+            <button class="casillero-boton prototipo-boton-enorme" onclick="window.location.assign('../Vista/OrdenDeTrabajo.Agregar.php');">
             <div>
                 <p>&nbsp;</p>
                 <p><i class="jumbo-icon admin-bi bi bi-tools btn-jumbo" style="color: #212529 !important;"> </i> </p>
