@@ -34,7 +34,7 @@
                 <p>&nbsp;</p>
                 <p><i class="jumbo-icon admin-bi bi bi-fuel-pump btn-jumbo" style="color: #212529 !important;"> </i> </p>
                 <h2 class="">Salida de <br /> Combustible</h2>
-                <p class="lead">Vales de Gasoil<br />Cami&oacute;n Cisterna</p>
+                <p class="lead">Vales de Gasoil<br />Vales de nafta</p>
                 <br />
             </div>
             </button>
@@ -46,7 +46,7 @@
                 <p>&nbsp;</p>
                 <p><i class="jumbo-icon admin-bi bi bi-arrow-left-right btn-jumbo" style="color: #212529 !important;"> </i> </p>
                 <h2 class="">Movimiento de <br /> Bienes</h2>
-                <p class="lead">Entrega de Bienes<br />hacia otras Dependencias</p>
+                <p class="lead">Solicitudes de elementos<br />Salidas</p>
                 <br />
             </div>
             </button>
@@ -58,7 +58,7 @@
                 <p>&nbsp;</p>
                 <p><i class="jumbo-icon admin-bi bi bi-tools btn-jumbo" style="color: #212529 !important;"> </i> </p>
                 <h2 class="">&Oacute;rdenes de <br /> Trabajo</h2>
-                <p class="lead">Ordenes de trabajo<br />En construccion</p>
+                <p class="lead">Ordenes de trabajo<br />Talleres y obras</p>
                 <br />
             </div>
             </button>

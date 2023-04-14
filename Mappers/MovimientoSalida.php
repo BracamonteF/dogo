@@ -407,13 +407,15 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $salidasDestinos;
     }
 
-    function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)
+    function verificarComprobante($numero_comprobante, $anio,  $fk_tipo_comprobante)
     {
 
         $this->query = "SELECT Mov.*, Sal.* "
             . "FROM {$this->nombreTabla} Sal, {$this->nombreTablaMovimiento} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
+            . "AND YEAR(Mov.fecha_movimiento) = {$anio} " 
+            . "AND Mov.fk_distrito = {$_SESSION["distrito"]} " 
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
 
         try {

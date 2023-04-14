@@ -1,28 +1,34 @@
 function verificaDatosComprobante() {
 
+    var fecha = new Date($("#fecha_movimiento").val());
+    var anio = fecha.getFullYear();
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
     var var_numero_comprobante = $("#numero_comprobante").val();
 
-    if (!var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
+    if(!anio || (var_numero_comprobante === '')) {
         $("#btnConfirmar").hide();
         return null;
-    }
-
+    }    
+    
     var datosForm = {
+        anio: anio,
         fk_tipo_comprobante: var_fk_tipo_comprobante,
-        numero_comprobante: var_numero_comprobante
+        numero_comprobante: var_numero_comprobante 
     };
-
 
     $.ajax({
         method: "POST",
-        url: "SalidaCombustible.VerificaComprobante.php",
+        url: "Salida.VerificaComprobante.php",
         data: datosForm
     }).done(function (result) {
+
         $("#btnConfirmar").hide();
+        $('#error_comprobante').show();
 
         if (result == "NoEncontrado") {
             $("#btnConfirmar").show();
+            $('#error_comprobante').hide();
+
         }
         if (result == "Excepcion") {
             alert("Error: Ocurrio un error al comprobar el número de comprobante.");

@@ -51,7 +51,6 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/SalidaCombustible.js"></script>
     <script type="text/javascript" src="../gui/SalidaCombustible.VerificaComprobante.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Combustible</title>
 
@@ -74,12 +73,11 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-4">
                             <label for="combobox">Tipo de Salida</label>
                             <div class="ui-widget">
-                                <select id="tipo_vale" name="tipo_vale" class="form-control" aria-describedby="emailHelp" required onchange="cambiarVale();">
+                                <select id="fk_articulo" name="fk_articulo" class="form-control" aria-describedby="emailHelp" required>
                                     <option value="1">Vale Gas Oil</option>
-                                    <option value="2">Vale Nafta</option>
+                                    <option value="108">Vale Nafta</option>
                                 </select>
-                                <input type="hidden" id="fk_tipo_comprobante" name="fk_tipo_comprobante" value="4">
-                                <input type="hidden" id="fk_articulo" name="fk_articulo" value="1">
+                                <input type="hidden" id="fk_tipo_comprobante" name="fk_tipo_comprobante" value="1312">
                             </div>
                         </div>
 
@@ -91,8 +89,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-4">
                             <label for="combobox">Fecha de Salida</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>" />
-                            </div>
+                            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />                            </div>
                         </div>
                     </div>
 
@@ -120,6 +117,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                             </div>
                         </div>
                     </div>
+                    <span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
                     <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
                 </form>
             </div>
@@ -128,6 +126,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     </div>
     <script>
         $('#btnConfirmar').hide();
+        $('#error_comprobante').hide();
     </script>
     <?php include_once "../gui/footer.php"; ?>
 
