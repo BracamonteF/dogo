@@ -32,7 +32,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $filtroSplit = explode(" ", $filtrosBusqueda);
         $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
-        for($x = 1; $x < sizeof($filtroSplit); $x++) {
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
 
@@ -72,7 +72,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getNumerado()) . ", "
                 . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
-                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";            
+                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
 
             $idArticuloCreado = $this->bdconexion->insert_id;
 
@@ -80,8 +80,8 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
              * @todo [26/09/22] validar campo de formulario en blanco
              * @todo [15/02/23] tratar códigos de barra, código comentado porque impedía la inserción
              */
-            
-             /*
+
+            /*
             if ((bool)$codigoBarra == null) {
                 $this->bdconexion->commit();
                 return $idArticuloCreado;
@@ -148,15 +148,30 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $MapperUnidadMedida->findById($idUnidadMedida);
     }
 
-    public function findByDistrito() {
+    public function findByDistrito()
+    {
 
-        $this->query = "SELECT articulo.* FROM articulo, distrito_articulo WHERE distrito_articulo.fk_articulo = articulo.id AND distrito_articulo.fk_distrito = ". $_SESSION['distrito'];
+        $this->query = "SELECT articulo.* FROM articulo, distrito_articulo WHERE distrito_articulo.fk_articulo = articulo.id AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'];
 
         //$this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE distrito = " . $_SESSION['distrito'];
 
         $this->resultset = $this->bdconexion->query($this->query);
-        if(!$this->resultset){
-            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function findDescripcionCompleta($id)
+    {
+
+        $this->query = "SELECT * " .
+            " FROM {$this->view} WHERE id = " . $id;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);

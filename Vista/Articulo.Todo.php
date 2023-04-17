@@ -12,18 +12,10 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Articulos</title>
 </head>
 
 <body>
-    <script>
-        var idObjeto = 0;
-
-        function cambiaHrefBottonEliminar(idObjetoAEliminar) {
-            $("#enlaceEliminar").attr("href", "Articulo.Eliminar.php?id=" + idObjetoAEliminar);
-        }
-    </script>
     <?php include_once '../gui/navbar.php'; ?>
     <div class="container-fluid">
         <div class="card ">
@@ -49,7 +41,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
                             <th class="exporta">Nomenclador</th>
                             <th class="exporta">Descripci&oacute;n</th>
                             <th class="exporta">Unidad</th>
-                            <th >Opciones</th>
+                            <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -63,7 +55,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
                             $Item->setCuenta($CuentaInstanciada);
                             */
                             $Item->setNomenclador(new \Modelo\Nomenclador($Mapper->findNomencladorById($Item->getFk_nomenclador())));
-                            if($Item->getFk_unidadMedida())
+                            if ($Item->getFk_unidadMedida())
                                 $Item->setUnidadMedida(new \Modelo\UnidadMedida($Mapper->findUnidadMedidaById($Item->getFk_unidadMedida())));
                             ?>
                             <tr>
@@ -78,6 +70,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
                                 </td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-warning" href="Articulo.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
+                                    <a name="" id="generar_barcode_<?= $Item->getId(); ?>" class="btn btn-outline-success" href="#" data-toggle="modal" data-target="#modalCodigo" role="button" onclick="codigo(<?= $Item->getId(); ?>)"><i class="bi bi-upc"> </i> Código</a>
                                 </td>
                             </tr>
                         <?php
@@ -85,6 +78,28 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
 
                     </tbody>
                 </table>
+            </div>
+            <!-- Modal -->
+            <div class="modal fade" id="modalCodigo" aria-hidden="true" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-secondary">
+                            <h5 class="modal-title" style="color: aliceblue;">Código de Barras</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body" id="modal_body">
+
+                            <form action="#" id="modalForm" method="post">
+                                <img id="img_print" src="" />
+                            </form>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                            <input type="button" id="printButton" class="btn btn-success" value="imprimir" />
+
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="card-footer">
                 <p>Opciones</p>
@@ -100,3 +115,42 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
 </body>
 
 </html>
+<script type="text/javascript">
+    $('#printButton').on('click', function() {
+        if ($('.modal').is(':visible')) {
+            $('body').css({
+                'visibility': 'hidden',
+                'background': 'none'
+            });
+            $('#modalForm').css('visibility', 'visible');
+            window.print();
+            $('body').css('visibility', 'visible');
+        } else {
+            window.print();
+        }
+    });
+
+    function codigo(id) {
+        var data = {
+            id_articulo: id
+        };
+
+        $.ajax({
+            method: "POST",
+            url: "Articulo.DescripcionCompleta.php",
+            data: data
+        }).done(function(result) {
+            articulo = $.parseJSON(result);
+        alert(articulo["label"]);
+            $('#img_print').attr("src", "../lib/php-barcode-master\\barcode.php?text=256.2 - ACEITE 927 DIESEL&size=150&codetype=Code39&print=true");
+
+            $.post("guardarImagen.php", {
+                filepath: "../lib/img/codigos_generados/" + articulo["label"] + ".png",
+                text: articulo["label"]
+            });
+
+        }).fail(function() {
+            alert("error");
+        });
+    };
+</script>

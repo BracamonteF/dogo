@@ -366,7 +366,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         if (isset($destinos) && !empty($destinos)) {
 
-            $DestinosAInformar = $destinos;
+            $destinosAInformar = $destinos;
         } else {
 
             $MapperDestinos = new \Mappers\Destino();
@@ -382,28 +382,14 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         if ($distrito != 8) {
-            if ((isset($fechaInicial) && !empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó ambas fechas.
-                if ($fechaInicial > $fechaActual || $fechaInicial > $fechaFinal) {
+           
+                if ($fechaInicial > $fechaActual ) {
                     //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
                 } else {
                     $MapperVistaMovimientoSalida = new \Mappers\VistaMovimientoSalida();
-                    $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito);
+                    $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito, $fechaInicial, $fechaFinal);
                 }
-            } else if ((isset($fechaInicial) && !empty($fechaInicial)) && (!isset($fechaFinal) && empty($fechaFinal))) { // Se completó la fecha inicial .
-                if ($fechaInicial > $fechaActual) {
-                    //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL
-                } else {
-                    //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME($fechaInicial, null, $destinos);
-                }
-            } else if ((!isset($fechaInicial) && empty($fechaInicial)) && (isset($fechaFinal) && !empty($fechaFinal))) { // Se completó la fecha final .
-                //VERIFICAR SI SERESTRINGE QUE NO SEA MENOR A UNA FECHA DADA
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, $fechaFinal, $destinos);
-            } else { // No se completó ninguna de las dos fechas.
-                //GeneradorInformes::EL METODO QUE CORRESPONDA AL INFORME(null, null, null);
-            }
-        } else {
-        }
-
+        }        
         return $salidasDestinos;
     }
 

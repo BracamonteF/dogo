@@ -134,14 +134,14 @@ class GeneradorInformes extends TCPDF
 
         //EVALUA LAS FECHAS QUE COMPRENDEN EL PERIODO
         if (!isset($fechaInicial) || empty($fechaInicial)) {
-            $desde = "Primera";
+            $desde = "01/01/2023";
         } else {
             $date = date_create($fechaInicial);
             $desde = date_format($date, 'd/m/Y');
         }
 
         if (!isset($fechaFinal) || empty($fechaFinal)) {
-            $hasta = "Última";
+            $hasta = date('d/m/Y');
         } else {
             $date = date_create($fechaFinal);
             $hasta = date_format($date, 'd/m/Y');
@@ -149,7 +149,7 @@ class GeneradorInformes extends TCPDF
 
         /* SECCIÓN DEL INFORME: TABLA */
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Periodo:</b> desde - {$desde} hasta - {$hasta} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
+                <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Periodo:</b> desde  {$desde} - hasta  {$hasta} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
