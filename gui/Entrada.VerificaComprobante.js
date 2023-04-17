@@ -21,9 +21,12 @@ function verificaDatosComprobante() {
             data: datosForm
         }).done(function(result) {
             $("#tablaArticulos").hide();
-            
+            $('#error_comprobante').show();
+
             if (result == "NoEncontrado") {
                 $("#tablaArticulos").show();
+                $('#error_comprobante').hide();
+
             }
             if (result == "Excepcion") {
                 alert("Error: Ocurrio un error al comprobar el número de comprobante.");

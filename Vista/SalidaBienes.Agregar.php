@@ -9,6 +9,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/MovimientoSalida.SubformularioDetalle.js"></script>
+    <script type="text/javascript" src="../gui/Salida.VerificarComprobante.js"></script>
+
     <!--<script type="text/javascript" src="../gui/MovimientoSalida.FiltrarDestino.js"></script>-->
     <!--<script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script> -->
 
@@ -39,9 +41,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             </div>
         </div>
     </div>
-    <!--<script>
+    <script>
         $('#tablaArticulos').hide();
-    </script>-->
+        $('#error_comprobante').hide();
+    </script>
     <?php include_once "../gui/footer.php"; ?>
 
 </body>

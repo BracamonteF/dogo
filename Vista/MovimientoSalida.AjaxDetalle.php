@@ -7,13 +7,14 @@ $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 
 
 $salida = array();
-foreach($ArrayFindAll as $Articulo) {
+foreach ($ArrayFindAll as $Articulo) {
     $stock = 0;
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"]))
+    $precio = 0;
+    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         $stock = $DistritoArticulo["derivado_stock"];
-    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock);
+        $precio = $DistritoArticulo["derivado_precio"];
+    }
+    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "precio" => $precio);
 }
 
 echo json_encode($salida);
-
-?>

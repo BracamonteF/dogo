@@ -53,6 +53,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     </div>
 </div>
 
+<span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
 <hr />
 <div class="form-row" id="tablaArticulos">
     <div class="form-group col">

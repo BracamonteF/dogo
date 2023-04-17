@@ -8,12 +8,12 @@ if (isset($_POST)) {
 
     try {
 
-        echo $Mapper->verificarComprobante($_POST['numero_comprobante'], $_POST['fk_tipo_comprobante']) ? "Encontrado" : "NoEncontrado";
+        if (!$Mapper->verificarComprobante($_POST['numero_comprobante'], $_POST['anio'], $_POST['fk_tipo_comprobante'])) 
+            echo "NoEncontrado";
         
     } catch (\Exception $th) {
 
        echo "Excepcion";
 
     }
-
 }

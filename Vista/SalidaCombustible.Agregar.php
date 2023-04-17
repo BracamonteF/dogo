@@ -14,7 +14,35 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 // -- Mantener el botón Submit desactivado caso la verificación falle, y mostrar un alert danger caso sea un comprobante inválido.
 // -- CORROBORAR claves UNIQUE. Ej.: la numeración es única independiente del año o del distrito?
 // 
+$MapperAgentes = new \Mappers\DestinoAgente();
+$MapperMoviles = new \Mappers\DestinoMovil();
+$MapperDestinos = new \Mappers\Destino();
 
+$ArrayFindAllAgentes = $MapperAgentes->findBusqueda("");
+$ArrayFindAllMoviles = $MapperMoviles->findDescripcionCompletaMoviles("");
+$ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
+$ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
+$ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
+
+$solicitantes = array();
+$moviles = array();
+
+foreach ($ArrayFindAllDistritos as $Distrito) {
+    $solicitantes[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
+}
+foreach ($ArrayFindAllAreas as $Area) {
+    $solicitantes[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
+}
+foreach ($ArrayFindAllAgentes as $Agente) {
+    $solicitantes[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
+}
+foreach ($ArrayFindAllMoviles as $Movil) {
+    $moviles[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
+}
+
+$MapperTiposComprobante = new \Mappers\TipoComprobante();
+$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1 ");
+$ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 ?>
 
 <html lang="es">
@@ -23,8 +51,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
-    <script type="text/javascript" src="../gui/SalidaCombustible.FiltrarSolicitante.js"></script>
-    <script type="text/javascript" src="../gui/SalidaCombustible.FiltrarMovilDestino.js"></script>
     <script type="text/javascript" src="../gui/SalidaCombustible.VerificaComprobante.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Combustible</title>
 
@@ -47,10 +73,11 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <div class="form-group col-md-4">
                             <label for="combobox">Tipo de Salida</label>
                             <div class="ui-widget">
-                                <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="verificaDatosComprobante();">
-                                    <option value="3">Vale Gas Oil</option>
-                                    <option value="1">Vale Nafta</option>
+                                <select id="fk_articulo" name="fk_articulo" class="form-control" aria-describedby="emailHelp" required>
+                                    <option value="1">Vale Gas Oil</option>
+                                    <option value="108">Vale Nafta</option>
                                 </select>
+                                <input type="hidden" id="fk_tipo_comprobante" name="fk_tipo_comprobante" value="1312">
                             </div>
                         </div>
 
@@ -62,29 +89,26 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <div class="form-group col-md-4">
                             <label for="combobox">Fecha de Salida</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= date('d/m/Y', time()); ?>" />
-                            </div>
+                            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />                            </div>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group col-md-6">
-                            <label for="fk_solicitante">Solicitante</label>
-                            <div class="ui-widget">
-                                <input id="fk_solicitante" name="fk_solicitante" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" required />
-                                <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre del Agente o del &Aacute;rea., Ej.: Jos&eacute; P&eacute;rez o Ingenier&iacute;a Vial.</small><br />
-                                <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el agente / &aacute;rea no se encuentra en el listado, contacte la Direcci&oacute;n de Inform&aacute;tica.</small>
-                            </div>
+                            <label for="combobox">Solicitante</label>
+                            <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
+                                <?php foreach ($solicitantes as $solicitante) { ?>
+                                    <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
+                                <?php } ?>
+                            </select>
                         </div>
                         <div class="form-group col-md-4">
                             <label for="fk_destino">M&oacute;vil de Destino</label>
-                            <div class="ui-widget">
-                                <input id="fk_destino" name="fk_destino" class="form-control" ondblclick="this.value=''" aria-describedby="fk_articuloHelp" required />
-                                <small aria-label="fk_articuloHelp">
-                                    <i class="bi bi-info text-primary"> </i>Ingrese el legajo del m&oacute;vil.<br />
-                                    <i class="bi bi-exclamation-diamond text-warning"> </i>Si el legajo no se encuentra en el listado, contacte la Direcci&oacute;n de Inform&aacute;tica.
-                                </small>
-                            </div>
+                            <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
+                                <?php foreach ($moviles as $destinatario) { ?>
+                                    <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
+                                <?php } ?>
+                            </select>
                         </div>
                         <div class="form-group col-md-2">
                             <label for="cantidad">Cantidad de Litros</label>
@@ -93,14 +117,16 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                             </div>
                         </div>
                     </div>
+                    <span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
                     <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
-
                 </form>
             </div>
         </div>
     </div>
+    </div>
     <script>
         $('#btnConfirmar').hide();
+        $('#error_comprobante').hide();
     </script>
     <?php include_once "../gui/footer.php"; ?>
 

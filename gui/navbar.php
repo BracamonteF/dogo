@@ -34,7 +34,7 @@
                     <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
                     <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
                     <a class="dropdown-item" href="../Vista/SalidaBienes.Agregar.php"><i class="bi bi-arrow-left-right"></i> Bienes</a>
-                    <a class="dropdown-item" href="#"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
+                    <a class="dropdown-item" href="../Vista/OrdenDeTrabajo.Agregar.php"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
                 </div>
             </li>
             <li class="nav-item dropdown">

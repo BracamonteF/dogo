@@ -6,6 +6,41 @@ function modificaCantidad(id) {
     calculaTotal(id);
 }
 
+function modificaCantidadEditar(id) {
+    verificaStockFilaModificar(id);
+    verificaStockTodosModifcar();
+    calculaTotal(id);
+}
+
+function verificaStockFilaModificar(id) {
+    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
+    $('#cantidad_' + id).val(cantidadFloat);
+    var cantidadStock = $('#stock_real_' + id).val();
+    console.log(cantidadStock);
+    $('#stock_' + id).removeClass('is-invalid');
+    $('#cantidad_' + id).removeClass('is-invalid');
+    if (cantidadFloat * 1 > cantidadStock * 1) {
+        $('#stock_' + id).addClass('is-invalid');
+        $('#cantidad_' + id).addClass('is-invalid');
+    }
+}
+
+function verificaStockTodosModifcar() {
+    var submitBtn = document.getElementById("guardar");
+    var errorStocks = document.getElementById("error_stock");
+
+    errorStocks.style.display = "none";
+    submitBtn.disabled = false;
+
+    list.forEach(element => {
+        if ($("#stock_real_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
+            submitBtn.disabled = true;
+            errorStocks.style.display = "inline";
+        }
+    });
+}
+
+
 function verificaStockFila(id) {
     var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
     $('#cantidad_' + id).val(cantidadFloat);
@@ -14,7 +49,6 @@ function verificaStockFila(id) {
     $('#stock_' + id).removeClass('is-invalid');
     $('#cantidad_' + id).removeClass('is-invalid');
     if (cantidadFloat * 1 > cantidadStock * 1) {
-        //console.log(cantidadFloat + " > " + cantidadStock);
         $('#stock_' + id).addClass('is-invalid');
         $('#cantidad_' + id).addClass('is-invalid');
     }
@@ -28,7 +62,6 @@ function verificaStockTodos() {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        console.log($("#stock_" + element).val());
         if ($("#stock_" + element).val() < $('#cantidad_' + element).val()) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
@@ -100,7 +133,6 @@ function removerLinea(id) {
     totalComprobante = 0;
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
-    //console.log(list);
     verificarVacío();
 
 }
@@ -117,10 +149,11 @@ $(document).ready(function () {
                 $.each(data.data, function (idx, obj) {
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
-                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
-                    linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><input type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td><input type="numeric" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="numeric" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
+                    linea += '<td><input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock*1 + obj.cantidad*1) + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
                     linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
                     linea += '</td>';
@@ -149,13 +182,19 @@ $(function () {
     $("#fk_articulo").autocomplete({
         source: "MovimientoSalida.AjaxDetalle.php",
         minLength: 1,
+        response: function(event, ui) {
+            var input = document.getElementById("fk_articulo");
+            if (ui.content.length === 1){
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
+            }           
+        },
         select: function (event, ui) {
-
             var linea = '<td>';
             linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
             linea += ui.item.label + '</td>';
             linea += '<td><input required type="numeric" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
-            linea += '<td><input required type="numeric" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onfocusout="calculaTotal(' + ui.item.id + ')"; /></td>';
+            linea += '<td><input type="numeric" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" value="' + ui.item.precio + '" readonly /></td>';
             linea += '<td><input type="numeric" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
             linea += '<td><input type="numeric" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
             linea += '<td style="text-align: center;">';

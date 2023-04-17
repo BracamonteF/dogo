@@ -71,7 +71,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", "
                 . $Objeto->getNumero_Comprobante() . ", "
-                . (int)(0) . ", "
+                . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 
@@ -157,6 +157,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             //UPDATE tabla movimiento (supertipo)
             $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
+                . "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -303,7 +304,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         } catch (\Exception $ex) {
             $editado = false;
             $this->bdconexion->rollback();
-            throw var_dump($ex);
         } finally {
             $this->bdconexion->commit();
             $this->bdconexion->autocommit(true);
@@ -393,13 +393,15 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $salidasDestinos;
     }
 
-    function verificarComprobante($numero_comprobante, $fk_tipo_comprobante)
+    function verificarComprobante($numero_comprobante, $anio,  $fk_tipo_comprobante)
     {
 
         $this->query = "SELECT Mov.*, Sal.* "
             . "FROM {$this->nombreTabla} Sal, {$this->nombreTablaMovimiento} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
+            . "AND YEAR(Mov.fecha_movimiento) = {$anio} " 
+            . "AND Mov.fk_distrito = {$_SESSION["distrito"]} " 
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
 
         try {
