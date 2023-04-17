@@ -18,9 +18,9 @@ setlocale(LC_TIME, 'es_AR.utf8');
     const WEBROOT = "/var/www/html/agvp_dogo";
     const APPDIR = "agvp_dogo";
         
-    const SERVER = "http://localhost";
-    const APPURL = "http://localhost/agvp_dogo";
-    const URL_LOGIN = "http://localhost/agvp_dogo/Vista/index.php";
-    const URL_USUARIO = "http://localhost/agvp_dogo/Vista/menu.php";
+    const SERVER = "http://192.168.0.23";
+    const APPURL = "http://192.168.0.23/agvp_dogo";
+    const URL_LOGIN = "http://192.168.0.23/agvp_dogo/Vista/index.php";
+    const URL_USUARIO = "http://192.168.0.23/agvp_dogo/Vista/menu.php";
 
 }
