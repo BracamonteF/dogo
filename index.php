@@ -1,4 +1,4 @@
 <?php
-include_once './Cruda/Constantes.Class.php';
+include_once './Cruda/Constantes.php';
 header("Location: " . Cruda\Constantes::URL_USUARIO);
 ?>

@@ -302,7 +302,7 @@ class Usuario extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->query = "INSERT INTO " . \Cruda\BDConfig::SCHEMA_LOGS . ".usuario_login "
             . "VALUES (NULL, "
             . "'" . $this->bdconexion->escape_string($nombreUsuario) . "', "
-            . "NULL, "
+            . "CURDATE(), "
             . "'" . \Cruda\IpAddress::get_client_ip() . "', "
             . "'" . $loginStatus . "' )";
 
