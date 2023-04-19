@@ -25,14 +25,14 @@ class SessionManager implements \SessionHandlerInterface
         // Change the session name 
         session_name($session_name);
 
-        if (!(session_status() === PHP_SESSION_ACTIVE)) {
-            // Now we cat start the session
-            session_start();
-        }
+        // Now we cat start the session
+        session_start();
 
         // This line regenerates the session and delete the old one. 
         // It also generates a new encryption key in the database. 
         session_regenerate_id(true);
+
+        $_SESSION['nombre_completo'] = "Hola";
     }
 
 
