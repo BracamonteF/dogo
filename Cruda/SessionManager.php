@@ -93,9 +93,8 @@ class SessionManager implements \SessionHandlerInterface
     static function checkUsuario()
     {
         if (!isset($_SESSION['nombre_usuario']))
-            header('Location: ' . "http://192.168.0.23/agvp_dogo/Vista/Test.php");
+            echo "<script>console.log('no sesion')</script>";
         //header('Location: ' . Constantes::URL_LOGIN);
-
     }
 
     static function checkUsuarioPreLogin()

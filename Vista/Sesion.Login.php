@@ -4,11 +4,12 @@ include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';
 ?>
 <?php 
 
-header('Location: ' . "http://192.168.0.23/agvp_dogo/Vista/Test.php");
-//if(!isset($_POST)) {
-    //header('Location: ' . \Cruda\Constantes::URL_LOGIN);
-//}
-
+if(!isset($_POST)) {
+    echo "<script>console.log('nooo')</script>";
+    header('Location: ' . \Cruda\Constantes::URL_LOGIN);
+}
+$asd = var_dump($_POST);
+echo "<script>console.log('" . $asd . "')</script>";
 $MapperUsuario = new \Mappers\Usuario();
 try {
 
