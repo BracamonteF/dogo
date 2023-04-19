@@ -4,9 +4,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';
 ?>
 <?php 
 
-if(!isset($_POST)) {
-    header('Location: ' . \Cruda\Constantes::URL_LOGIN);
-}
+header('Location: ' . "http://192.168.0.23/agvp_dogo/Vista/Test.php");
+//if(!isset($_POST)) {
+    //header('Location: ' . \Cruda\Constantes::URL_LOGIN);
+//}
 
 $MapperUsuario = new \Mappers\Usuario();
 try {
