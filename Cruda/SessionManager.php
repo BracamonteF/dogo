@@ -11,12 +11,6 @@ class SessionManager implements \SessionHandlerInterface
 
     static function start_session($session_name, $secure)
     {
-        
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            // Cerrar la sesión existente
-            session_unset(); // Limpiar todas las variables de sesión
-            session_destroy(); // Destruir la sesión;
-        }
         // Make sure the session cookie is not accessible via javascript.
         $httponly = false;
 
@@ -30,9 +24,12 @@ class SessionManager implements \SessionHandlerInterface
 
         // Change the session name 
         session_name($session_name);
-        
-        // Now we cat start the session
-        session_start();
+
+        if (!(session_status() === PHP_SESSION_ACTIVE)) {
+            // Now we cat start the session
+            session_start();
+        }
+
         // This line regenerates the session and delete the old one. 
         // It also generates a new encryption key in the database. 
         session_regenerate_id(true);
