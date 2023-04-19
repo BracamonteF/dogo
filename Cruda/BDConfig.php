@@ -3,7 +3,7 @@
 namespace Cruda;
 
 class BDConfig {
-    const HOST = "localhost";
+    const HOST = "192.168.0.23";
     const USUARIO = "agvp";
     const PASS = "agvp";
 

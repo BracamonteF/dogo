@@ -1,5 +1,4 @@
 <?php 
-session_destroy();
 include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';  
 \Cruda\SessionManager::checkUsuarioPreLogin();
 ?>
