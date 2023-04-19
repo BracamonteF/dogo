@@ -12,7 +12,7 @@ class SessionManager implements \SessionHandlerInterface
     static function start_session($session_name, $secure)
     {
         // Make sure the session cookie is not accessible via javascript.
-        $httponly = true;
+        $httponly = false;
 
         // Force the session to only use cookies, not URL variables.
         ini_set('session.use_only_cookies', 1);
