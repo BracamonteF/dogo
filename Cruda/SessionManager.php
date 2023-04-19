@@ -32,7 +32,6 @@ class SessionManager implements \SessionHandlerInterface
         // It also generates a new encryption key in the database. 
         session_regenerate_id(true);
 
-        $_SESSION['nombre_completo'] = "Hola";
     }
 
 
