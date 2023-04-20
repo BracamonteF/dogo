@@ -33,7 +33,7 @@ function verificaStockTodosModifcar() {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        if ($("#stock_real_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
+        if ($("#stock_real_" + element).val() * 1 < $('#cantidad_' + element).val() * 1) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }
@@ -178,7 +178,7 @@ $(document).ready(function () {
                     linea += '<td><input type="numeric" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td><input type="numeric" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="numeric" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock*1 + obj.cantidad*1) + '" readonly /></td>';
+                    linea += '<td><input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock * 1 + obj.cantidad * 1) + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
                     linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
                     linea += '</td>';
@@ -207,15 +207,11 @@ $(function () {
     $("#fk_articulo").autocomplete({
         source: "MovimientoSalida.AjaxDetalle.php",
         minLength: 1,
-        response: function(event, ui) {
-            var input = document.getElementById("fk_articulo");
-            if (ui.content.length === 1) {
-                input.value = ui.content[0].label;
-                $("#fk_articulo").trigger("select", [ui.content[0]]);
-                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
-                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
-            }
-        },        
+        response: function (event, ui) {
+            if (ui.content.length === 1)
+                agregarLinea(ui.content[0]);
+
+        },
         select: function (event, ui) {
             agregarLinea(ui);
         }
