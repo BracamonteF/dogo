@@ -14,8 +14,6 @@ class SessionManager implements \SessionHandlerInterface
         if (session_status() != PHP_SESSION_ACTIVE) {
             // Make sure the session cookie is not accessible via javascript.
             $httponly = false;
-        // Make sure the session cookie is not accessible via javascript.
-        $httponly = false;
 
             // Force the session to only use cookies, not URL variables.
             ini_set('session.use_only_cookies', 1);
