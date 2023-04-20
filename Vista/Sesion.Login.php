@@ -1,15 +1,13 @@
 <?php 
 include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';  
 \Cruda\SessionManager::checkUsuarioPreLogin();
-?>
-<?php 
+
 
 if(!isset($_POST)) {
-    echo "<script>console.log('nooo')</script>";
+    
     header('Location: ' . \Cruda\Constantes::URL_LOGIN);
 }
-$asd = var_dump($_POST);
-echo "<script>console.log('" . $asd . "')</script>";
+
 $MapperUsuario = new \Mappers\Usuario();
 try {
 

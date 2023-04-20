@@ -11,26 +11,22 @@ class SessionManager implements \SessionHandlerInterface
 
     static function start_session($session_name, $secure)
     {
-        
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            // Cerrar la sesión existente
-            session_unset(); // Limpiar todas las variables de sesión
-            session_destroy(); // Destruir la sesión;
+        if (session_status() != PHP_SESSION_ACTIVE) {
+            // Make sure the session cookie is not accessible via javascript.
+            $httponly = false;
+
+            // Force the session to only use cookies, not URL variables.
+            ini_set('session.use_only_cookies', 1);
+
+            // Get session cookie parameters 
+            $cookieParams = session_get_cookie_params();
+            // Set the parameters
+            session_set_cookie_params($cookieParams["lifetime"], $cookieParams["path"], $cookieParams["domain"], $secure, $httponly);
+
+            // Change the session name 
+            session_name($session_name);
         }
-        // Make sure the session cookie is not accessible via javascript.
-        $httponly = false;
 
-        // Force the session to only use cookies, not URL variables.
-        ini_set('session.use_only_cookies', 1);
-
-        // Get session cookie parameters 
-        $cookieParams = session_get_cookie_params();
-        // Set the parameters
-        session_set_cookie_params($cookieParams["lifetime"], $cookieParams["path"], $cookieParams["domain"], $secure, $httponly);
-
-        // Change the session name 
-        session_name($session_name);
-        
         // Now we cat start the session
         session_start();
         // This line regenerates the session and delete the old one. 
@@ -99,14 +95,15 @@ class SessionManager implements \SessionHandlerInterface
     static function checkUsuario()
     {
         if (!isset($_SESSION['nombre_usuario']))
-            echo "<script>console.log('no sesion')</script>";
+            echo "<script>console.log(var_dump($_SESSION))</script>";
         //header('Location: ' . Constantes::URL_LOGIN);
     }
 
     static function checkUsuarioPreLogin()
     {
         if (isset($_SESSION['nombre_usuario']))
-            header('Location: ' . Constantes::URL_USUARIO);
+            echo "<script>console.log('USARIO SI')</script>";
+        header('Location: ' . Constantes::URL_USUARIO);
     }
 
     static function checkPermiso($idPermiso_)
