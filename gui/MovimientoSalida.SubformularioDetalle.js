@@ -187,6 +187,8 @@ $(function () {
             if (ui.content.length === 1) {
                 input.value = ui.content[0].label;
                 $("#fk_articulo").trigger("select", [ui.content[0]]);
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
             }
         },        
         select: function (event, ui) {
