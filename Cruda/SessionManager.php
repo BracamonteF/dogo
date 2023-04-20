@@ -26,14 +26,14 @@ class SessionManager implements \SessionHandlerInterface
             // Change the session name 
             session_name($session_name);
         }
-
+        
         // Now we cat start the session
         session_start();
 
         // This line regenerates the session and delete the old one. 
         // It also generates a new encryption key in the database. 
         session_regenerate_id(true);
-
+      
     }
 
 
@@ -105,7 +105,7 @@ class SessionManager implements \SessionHandlerInterface
     {
         if (isset($_SESSION['nombre_usuario']))
             echo "<script>console.log('USARIO SI')</script>";
-        header('Location: ' . Constantes::URL_USUARIO);
+       // header('Location: ' . Constantes::URL_USUARIO);
     }
 
     static function checkPermiso($idPermiso_)

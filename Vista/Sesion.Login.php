@@ -1,16 +1,10 @@
 <?php 
-
-if (session_status() === PHP_SESSION_ACTIVE) {
-    // Cerrar la sesión existente
-    session_unset(); // Limpiar todas las variables de sesión
-    session_destroy(); // Destruir la sesión;
-}
 include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';  
 \Cruda\SessionManager::checkUsuarioPreLogin();
 
 
 if(!isset($_POST)) {
-    
+   
     header('Location: ' . \Cruda\Constantes::URL_LOGIN);
 }
 
