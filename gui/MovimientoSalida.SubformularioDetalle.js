@@ -184,11 +184,12 @@ $(function () {
         minLength: 1,
         response: function(event, ui) {
             var input = document.getElementById("fk_articulo");
-            if (ui.content.length === 1){
-                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
-                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
-            }           
-        },
+            if (ui.content.length === 1) {
+                input.value = ui.content[0].label;
+                $("#fk_articulo").autocomplete("close");
+                $("#fk_articulo").trigger("select", [ui.content[0]]);
+            }
+        },        
         select: function (event, ui) {
             var linea = '<td>';
             linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
