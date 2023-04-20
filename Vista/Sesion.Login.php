@@ -1,4 +1,10 @@
 <?php 
+
+if (session_status() === PHP_SESSION_ACTIVE) {
+    // Cerrar la sesión existente
+    session_unset(); // Limpiar todas las variables de sesión
+    session_destroy(); // Destruir la sesión;
+}
 include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';  
 \Cruda\SessionManager::checkUsuarioPreLogin();
 
@@ -22,12 +28,12 @@ try {
     $_SESSION['nombre_completo'] = $Usuario->getNombre_completo();
     $_SESSION['distrito'] = $Usuario->getDistrito();
     $_SESSION['permisos'] = $UsuarioPermisos;
-    
+    echo "<script>console.log('" . $_SESSION['nombre_completo'] . "')</script>";
     $loginOk = true;
     $_SESSION['login_status'] = \Cruda\Login::LOGIN_OK;
     
 } catch (\Exception $ex) {
-
+    echo "<script>console.log('" . $ex . "')</script>";
     $loginOk = false;
     if (isset($Usuario))
         $_SESSION['login_status'] = \Cruda\Login::LOGIN_ERROR_PASS;

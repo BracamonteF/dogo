@@ -14,6 +14,8 @@ class SessionManager implements \SessionHandlerInterface
         if (session_status() != PHP_SESSION_ACTIVE) {
             // Make sure the session cookie is not accessible via javascript.
             $httponly = false;
+        // Make sure the session cookie is not accessible via javascript.
+        $httponly = false;
 
             // Force the session to only use cookies, not URL variables.
             ini_set('session.use_only_cookies', 1);
@@ -29,9 +31,11 @@ class SessionManager implements \SessionHandlerInterface
 
         // Now we cat start the session
         session_start();
+
         // This line regenerates the session and delete the old one. 
         // It also generates a new encryption key in the database. 
         session_regenerate_id(true);
+
     }
 
 
