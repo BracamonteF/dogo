@@ -83,7 +83,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
                         <div class="form-group col-md-4">
                             <label for="numero_comprobante">N&uacute;mero del Comprobante</label>
-                            <input id="numero_comprobante" type="text" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" onchange="verificaDatosComprobante();" />
+                            <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" onchange="verificaDatosComprobante();" />
                         </div>
 
                         <div class="form-group col-md-4">
