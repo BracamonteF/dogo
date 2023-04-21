@@ -208,11 +208,18 @@ $(function () {
         source: "MovimientoSalida.AjaxDetalle.php",
         minLength: 1,
         response: function (event, ui) {
-            if (ui.content.length === 1) {
-                $("#fk_articulo").trigger("select", [ui.content[0]]);
-                agregarLinea(ui.content[0]);
-            }
+
+            var input = document.getElementById("fk_articulo");
+            new Promise(function (resolve, reject) {
+                if (ui.content.length === 1) {
+                    resolve();
+                }
+            }).then(function (valor) {
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
+                input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
+            })
         },
+
         select: function (event, ui) {
             agregarLinea(ui);
         }

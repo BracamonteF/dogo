@@ -135,13 +135,17 @@ $(function () {
     $("#fk_articulo").autocomplete({
         source: "Movimiento.AjaxDetalle.php",
         minLength: 1,
-        response: function(event, ui) {
-            var input = document.getElementById("fk_articulo");
+        response: function (event, ui) {
 
-            if (ui.content.length === 1){
+            var input = document.getElementById("fk_articulo");
+            new Promise(function (resolve, reject) {
+                if (ui.content.length === 1) {
+                    resolve();
+                }
+            }).then(function (valor) {
                 input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));
                 input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
-            }          
+            })
         },
         select: function (event, ui) {
 
