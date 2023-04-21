@@ -209,11 +209,11 @@ $(function () {
         minLength: 1,
         open: function () {
             // Reiniciar el valor de la entrada
-            input.value = "";
+            this.element[0].value = "";
         },
         response: function (event, ui) {
             if (ui.content.length === 1) {
-                input.value = ui.content[0].label;
+                this.element[0].value = ui.content[0].label;
                 $("#fk_articulo").autocomplete("close");
                 $("#fk_articulo").trigger("select", [ui.content[0]]);
                 agregarLinea(ui.content[0]);
