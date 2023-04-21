@@ -1,15 +1,27 @@
-.img-fluid{
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]::-moz-number-spin-box {
+    -moz-appearance: none;
+    margin: 0;
+}
+
+.img-fluid {
     width: 3%;
     height: 3%;
 }
-.jumbo-pic::before{
+
+.jumbo-pic::before {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
     z-index: -1;
     background-image: url("img/Jumbo_bg.jpg");
-    background-size: cover;                      
+    background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
     padding-top: 5%;
@@ -17,7 +29,8 @@
     width: 100%;
     filter: brightness(0.5);
 }
-.jumbo-pic{
+
+.jumbo-pic {
     background-color: #00000000;
     text-align: center;
     position: relative;
@@ -25,62 +38,73 @@
     width: 100%;
     padding-bottom: 5px;
 }
-.jumbotron-titulo{
+
+.jumbotron-titulo {
     font-weight: bold;
     padding-top: 4%;
     padding-bottom: 4%;
     text-shadow: 0px 0px 11px rgb(0 0 0 / 30%);
 }
-.jumbotron-subtitulo{
+
+.jumbotron-subtitulo {
     padding-bottom: 4%;
 }
 
-.jumbo-icon{
-    font-size: 5rem !important; 
+.jumbo-icon {
+    font-size: 5rem !important;
     /*padding: 1.5rem !important;*/
 }
-.jumbo-icon-container{
+
+.jumbo-icon-container {
     margin-top: 10%;
     margin-bottom: 10%;
 }
-.jumbo-tittle-card{
+
+.jumbo-tittle-card {
     padding-top: 0.9rem !important;
     color: #212529;
 }
-.jumbo-tittle-card:hover{
+
+.jumbo-tittle-card:hover {
     color: #c4a302;
     text-decoration: none;
 }
-.footer-text{
+
+.footer-text {
     color: #FFD500;
     text-decoration: none;
     font-size: 1.1em;
     text-align: center;
 }
-.footer-link:hover{
+
+.footer-link:hover {
     text-decoration: none;
 }
-.jumbo-link:hover{
+
+.jumbo-link:hover {
     text-decoration: none;
     color: #c4a302;
 }
-.jumbo-link{
+
+.jumbo-link {
     color: #F8F9FA;
 }
-.btn-jumbo{
+
+.btn-jumbo {
     color: #F8F9FA;
     fill: #F8F9FA;
     font-size: 5em !important;
 }
 
-.prototipo-boton-enorme{
+.prototipo-boton-enorme {
     color: #212529 !important;
     fill: #212529 !important;
     background-color: #FFC107 !important;
     border-color: #fcce47 !important;
 }
 
-.prototipo-boton-enorme:hover, .prototipo-boton-enorme:focus{
+.prototipo-boton-enorme:hover,
+.prototipo-boton-enorme:focus {
     outline: 0cm;
     filter: brightness(110%) !important;
     /* Neon: se queda por si es útil (es poco probable)
@@ -88,33 +112,38 @@
     */
     cursor: pointer;
 }
-.jumbo-button-container{
+
+.jumbo-button-container {
     flex-wrap: wrap;
     align-content: center;
     text-align: center;
 }
-.casillero-boton{
+
+.casillero-boton {
     /*padding: 1.5em .5em .5em;*/
-    margin-right: none !important; 
+    margin-right: none !important;
     border-radius: 2em;
     text-align: center;
-    box-shadow: 0 5px 10px rgba(0,0,0,.2);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .2);
     height: 100%;
     width: 100%;
     flex-wrap: wrap;
     align-content: center;
 }
-.casillero-header{
+
+.casillero-header {
     border-top-right-radius: 2em !important;
     border-top-left-radius: 2em !important;
 
 }
-.casillero-footer{
+
+.casillero-footer {
     border-bottom-right-radius: 2em !important;
     border-bottom-left-radius: 2em !important;
 
 }
-.container-boton{
+
+.container-boton {
     padding-bottom: 5%;
 }
 
@@ -124,39 +153,43 @@
     fill: #c4a302;
     transform: scale(0.8);
 }*/
-.logo-santacruz{
+.logo-santacruz {
     height: 100px;
     width: 100px;
     position: absolute;
     bottom: 20px;
     left: 20px;
 }
-.logo-vialidad{
+
+.logo-vialidad {
     height: 100px;
     width: 100px;
     position: absolute;
     bottom: 20px;
     right: 20px;
 }
-.nav-item:hover{
+
+.nav-item:hover {
     cursor: pointer;
     user-select: none;
 }
-.body{
+
+.body {
     position: relative;
     padding-bottom: 3em;
     min-height: 100vh;
 }
 
 @media (max-width: 992px) {
-    .logo-santacruz{
+    .logo-santacruz {
         height: 75px;
         width: 75px;
         position: absolute;
         bottom: 5px;
         left: 5px;
     }
-    .logo-vialidad{
+
+    .logo-vialidad {
         height: 75px;
         width: 75px;
         position: absolute;
@@ -166,14 +199,15 @@
 }
 
 @media (max-width: 768px) {
-    .logo-santacruz{
+    .logo-santacruz {
         height: 50px;
         width: 50px;
         position: absolute;
         bottom: 5px;
         left: 5px;
     }
-    .logo-vialidad{
+
+    .logo-vialidad {
         height: 50px;
         width: 50px;
         position: absolute;
@@ -181,7 +215,7 @@
         right: 5px;
     }
 
-    .jumbo-button-container{
+    .jumbo-button-container {
         padding-bottom: 20px;
     }
 }
