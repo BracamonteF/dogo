@@ -209,13 +209,16 @@ $(function () {
         minLength: 1,
         response: function (event, ui) {
             if (ui.content.length === 1) {
-                input.value = ui.content[0].label;
-                $("#fk_articulo").autocomplete("close");
-                $("#fk_articulo").trigger("select", [ui.content[0]]);
-                agregarLinea(ui.content[0]);
+                const promise = new Promise((resolve) => {
+                    input.value = ui.content[0].label;
+                    $("#fk_articulo").autocomplete("close");
+                    $("#fk_articulo").trigger("select", [ui.content[0]]);
+                    resolve(ui.content[0]);
+                });
+                promise.then((uiContent) => {
+                    agregarLinea(uiContent);
+                });
             }
-
-
         },
         select: function (event, ui) {
             agregarLinea(ui);
