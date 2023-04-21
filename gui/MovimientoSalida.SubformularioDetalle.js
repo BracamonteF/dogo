@@ -207,18 +207,17 @@ $(function () {
     $("#fk_articulo").autocomplete({
         source: "MovimientoSalida.AjaxDetalle.php",
         minLength: 1,
+        open: function () {
+            // Reiniciar el valor de la entrada
+            input.value = "";
+        },
         response: function (event, ui) {
-            const promise = new Promise((resolve) => {
-                if (ui.content.length === 1)
-                    resolve(ui.content[0]);
-            });
-            promise.then((uiContent) => {
-                input.value = uiContent.label;
+            if (ui.content.length === 1) {
+                input.value = ui.content[0].label;
                 $("#fk_articulo").autocomplete("close");
-                $("#fk_articulo").trigger("select", [uiContent]);
-                agregarLinea(uiContent);
-            });
-
+                $("#fk_articulo").trigger("select", [ui.content[0]]);
+                agregarLinea(ui.content[0]);
+            }
         },
         select: function (event, ui) {
             agregarLinea(ui);
