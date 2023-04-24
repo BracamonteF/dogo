@@ -14,6 +14,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 // -- Mantener el botón Submit desactivado caso la verificación falle, y mostrar un alert danger caso sea un comprobante inválido.
 // -- CORROBORAR claves UNIQUE. Ej.: la numeración es única independiente del año o del distrito?
 // 
+
+$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 $MapperAgentes = new \Mappers\DestinoAgente();
 $MapperMoviles = new \Mappers\DestinoMovil();
 $MapperDestinos = new \Mappers\Destino();
@@ -43,6 +45,10 @@ foreach ($ArrayFindAllMoviles as $Movil) {
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1 ");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
+
+$Gasoil = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
+$Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
+
 ?>
 
 <html lang="es">
@@ -68,12 +74,14 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
             <div class="card-body">
                 <h5>Datos del Comprobante</h5>
                 <form action="SalidaCombustible.Agregar.Procesar.php" method="post">
+                    <input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
+                    <input type="hidden" id="stock_nafta" name="stock_nafta" value="<?= $Nafta['derivado_stock']; ?>">
 
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label for="combobox">Tipo de Salida</label>
                             <div class="ui-widget">
-                                <select id="fk_articulo" name="fk_articulo" class="form-control" aria-describedby="emailHelp" required>
+                                <select id="fk_articulo" name="fk_articulo" class="form-control" onchange="cambioDeVale(event);" aria-describedby="emailHelp" required>
                                     <option value="1">Vale Gas Oil</option>
                                     <option value="108">Vale Nafta</option>
                                 </select>
@@ -89,12 +97,13 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         <div class="form-group col-md-4">
                             <label for="combobox">Fecha de Salida</label>
                             <div class="ui-widget">
-                            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />                            </div>
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-row">
-                        <div class="form-group col-md-6">
+                        <div class="form-group col-md-4">
                             <label for="combobox">Solicitante</label>
                             <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
                                 <?php foreach ($solicitantes as $solicitante) { ?>
@@ -116,6 +125,12 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                                 <input id="cantidad" name="cantidad" type="number" class="form-control" onfocus="this.value=''" required />
                             </div>
                         </div>
+                        <div class="form-group col-md-2">
+                            <label for="stock">Litros disponibles</label>
+                            <div class="ui-widget">
+                                <input id="stock" name="stock" type="number" class="form-control" readonly />
+                            </div>
+                        </div>
                     </div>
                     <span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
                     <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
@@ -125,8 +140,21 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     </div>
     </div>
     <script>
+        var stock = document.getElementById('stock_gasoil').value;
+        if (document.getElementById('fk_articulo').value === "108")
+            stock = document.getElementById('stock_nafta').value;
+        $("#stock").val(stock);
         $('#btnConfirmar').hide();
         $('#error_comprobante').hide();
+
+        function cambioDeVale(event) {
+            console.log("dsadas");
+            const selectedOption = event.target.value;
+            var stock = document.getElementById('stock_gasoil').value;
+            if (selectedOption === "108")
+                stock = document.getElementById('stock_nafta').value;
+            $("#stock").val(stock);
+        }
     </script>
     <?php include_once "../gui/footer.php"; ?>
 

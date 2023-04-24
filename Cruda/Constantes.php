@@ -17,10 +17,12 @@ setlocale(LC_TIME, 'es_AR.utf8');
     
     const WEBROOT = "/var/www/html/agvp_dogo";
     const APPDIR = "agvp_dogo";
-        
-    const SERVER = "http://192.168.0.23";
-    const APPURL = "http://192.168.0.23/agvp_dogo";
-    const URL_LOGIN = "http://192.168.0.23/agvp_dogo/Vista/index.php";
-    const URL_USUARIO = "http://192.168.0.23/agvp_dogo/Vista/menu.php";
+    const REMOTESERVERIP = "192.168.0.23";
+    const LOCALSERVERIP = "localhost";
+    const IP = Constantes::LOCALSERVERIP;  
+    const SERVER = "http://" . Constantes::IP;
+    const APPURL = "http://" . Constantes::IP . "/agvp_dogo";
+    const URL_LOGIN = "http://" . Constantes::IP . "/agvp_dogo/Vista/index.php";
+    const URL_USUARIO = "http://" . Constantes::IP . "/agvp_dogo/Vista/menu.php";
 
 }
