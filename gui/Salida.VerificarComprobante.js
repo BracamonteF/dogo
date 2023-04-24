@@ -25,7 +25,9 @@ function verificaDatosComprobante() {
             $("#tablaArticulos").hide();
             $('#error_comprobante').show();
             if (result == "NoEncontrado") {
+                alert("ENTRANDO");
                 $("#tablaArticulos").show();
+               // $("#fk_articulo").focus();
                 $('#error_comprobante').hide();
             }
             if (result == "Excepcion") {

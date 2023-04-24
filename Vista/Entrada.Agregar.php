@@ -31,7 +31,6 @@
     <script>
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
-
     </script>
     <?php include_once "../gui/footer.php"; ?>
 
