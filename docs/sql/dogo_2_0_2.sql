@@ -219,25 +219,46 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `articulo_barras`
+-- Estructura de tabla para la tabla `marca`
 --
 
-CREATE TABLE `articulo_barras` (
+CREATE TABLE `marca` (
   `id` int(11) NOT NULL,
-  `fk_articulo` int(11) NOT NULL,
-  `numero` int(11) NOT NULL
+  `descripcion` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- --------------------------------------------------------
+
 --
--- Volcado de datos para la tabla `articulo_barras`
+-- Estructura de tabla para la tabla `marca_articulo`
 --
 
-INSERT INTO `articulo_barras` (`id`, `fk_articulo`, `numero`) VALUES
-(1, 5, 2147483647),
-(2, 0, 3),
-(3, 0, 55555555),
-(4, 0, 444),
-(5, 0, 22);
+CREATE TABLE `marca_articulo` (
+  `fk_marca` int(11) NOT NULL,
+  `fk_articulo` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `modelo`
+--
+
+CREATE TABLE `modelo` (
+  `id` int(11) NOT NULL,
+  `descripcion` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `modelo_marca`
+--
+
+CREATE TABLE `modelo_marca` (
+  `fk_modelo` int(11) NOT NULL,
+  `fk_marca` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- --------------------------------------------------------
 
@@ -886,7 +907,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `articulo`.`id` AS `id`, concat(`articulo`.`fk_nomenclador`,'.',`articulo`.`codigo`,' - ',`articulo`.`descripcion`) AS `descripcioncompleta` FROM `articulo`  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' : ',`mod`.`descripcion`) AS `descripcioncompleta` FROM ((((`articulo` `art` join `marca_articulo` `mar_art` on(`art`.`id` = `mar_art`.`fk_articulo`))join `marca` `mar` on(`mar`.`id` = `mar_art`.`fk_marca`))join `modelo_marca` `mod_mar` on(`mar`.`id` = `mod_mar`.`fk_marca`))join `modelo` `mod` on(`mod`.`id` = `mod_mar`.`fk_modelo`))  ;
 
 -- --------------------------------------------------------
 
@@ -955,11 +976,32 @@ ALTER TABLE `articulo`
   ADD KEY `fk_NOMENCLADOR` (`fk_nomenclador`);
 
 --
--- Indices de la tabla `articulo_barras`
+-- Indices de la tabla `marca`
 --
-ALTER TABLE `articulo_barras`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_BARRAS_ARTICULO` (`fk_articulo`);
+ALTER TABLE `marca`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `marca_articulo`
+--
+ALTER TABLE `marca_articulo`
+  ADD PRIMARY KEY (`fk_marca`,`fk_articulo`),
+  ADD KEY `fk_MARCA_ARTICULO` (`fk_articulo`),
+  ADD KEY `fk_ARTICULO_MARCA` (`fk_marca`);
+
+--
+-- Indices de la tabla `modelo_marca`
+--
+ALTER TABLE `modelo_marca`
+  ADD PRIMARY KEY (`fk_modelo`,`fk_marca`),
+  ADD KEY `fk_MODELO_MARCA` (`fk_modelo`),
+  ADD KEY `fk_MARCA_MODELO` (`fk_marca`);
+
+--
+-- Indices de la tabla `modelo`
+--
+ALTER TABLE `modelo`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indices de la tabla `autorizacion_ingreso`
@@ -1062,12 +1104,6 @@ ALTER TABLE `unidad_medida`
 --
 ALTER TABLE `articulo`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=153;
-
---
--- AUTO_INCREMENT de la tabla `articulo_barras`
---
-ALTER TABLE `articulo_barras`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `destino`
