@@ -38,6 +38,37 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         return parent::findById($id);
     }
 
+    public function findMovimientoById($id)
+    {
+        $this->query = "SELECT * "
+            . " FROM {$this->nombreTablaMovimiento} "
+            . " WHERE id = '{$id}' ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+    }
+
+    public function findMvimientoEntradaById($id)
+    {
+        $this->query = "SELECT * "
+            . " FROM {$this->nombreTabla} "
+            . " WHERE fk_movimiento  = '{$id}' ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+    }
+    
+
     //Busca por ID desde la vista de la BD
     public function findEntradaById($id)
     {
@@ -388,7 +419,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         }
     }
 
-    function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante)
+    function verificarComprobante($numero_comprobante, $fk_proveedor, $fk_tipo_comprobante, $anio)
     {
 
         $this->query = "SELECT Mov.*, Ent.* "
@@ -396,6 +427,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             . "WHERE Mov.id = Ent.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Ent.fk_proveedor = {$fk_proveedor} "
+            . "AND YEAR(Mov.fecha_movimiento) = {$anio} " 
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
 
         try {

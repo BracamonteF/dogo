@@ -3,7 +3,10 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\MovimientoEntrada();
-$ObjetoCreado = new \Modelo\Entrada($Mapper->findEntradaById($_GET['id']));
+$mov = $Mapper->findMovimientoById($_GET['id']);
+$entrada = $Mapper->findMvimientoEntradaById($_GET['id']);
+$elementosDeObjetoCreado = array_merge($entrada, $mov);
+$ObjetoCreado = new \Modelo\Entrada($elementosDeObjetoCreado);
 
 $MapperArtculos = new \Mappers\ArticuloMovimiento();
 $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_GET['id']);
@@ -13,7 +16,6 @@ foreach ($ArticulosByMovimiento as $Articulo) {
     $ArticulosMovimiento[] = new \Modelo\ArticuloMovimiento($Articulo);
 }
 $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
-
 ?>
 <html lang="es">
 
@@ -22,6 +24,7 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
     <script type="text/javascript" src="../gui/Movimiento.SubformularioDetalle.js"></script>
+    <script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script>
     <?php include_once '../lib/includeComboboxJQueryUI.php'; ?>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Entrada</title>
 
@@ -41,6 +44,11 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
                 <div class="card-body">
                     <h5><b>1. Datos del Comprobante</b></h5>
                     <form action="Entrada.Editar.Procesar.php" method="post">
+                        <input type="hidden" name="fecha_creada" class="form-control" id="fecha_creada" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
+                        <input type="hidden" name="proveedor_creado" class="form-control" id="proveedor_creado" value="<?= $ObjetoCreado->getFk_proveedor(); ?>" />
+                        <input type="hidden" name="comprobante_creado" class="form-control" id="comprobante_creado" value="<?= htmlspecialchars($ObjetoCreado->getNumero_comprobante()); ?>" />
+                        <input type="hidden" name="tipo_creado" class="form-control" id="tipo_creado" value="<?= $ObjetoCreado->getFk_tipo_comprobante(); ?>" />
+
                         <?php include_once 'Entrada.Formulario.php'; ?>
                     </form>
 
@@ -48,6 +56,35 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
             </div>
         </div>
     </div>
+    <script>
+        $('#tablaArticulos').show();
+        $('#error_comprobante').hide();
+
+        function comprobarComprobante() {
+            var fk_proveedor = $("#combobox").val();
+            var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
+            var numero_comprobante = $("#numero_comprobante").val();
+            var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
+
+            var fk_proveedor_creado = $("#proveedor_creado").val();
+            var fk_tipo_comprobante_creado = $("#tipo_creado").val();
+            var numero_comprobante_creado = $("#comprobante_creado").val();
+            var fecha_creada = new Date($("#fecha_creada").val()).getFullYear();
+
+            var provedores_igaules = (fk_proveedor == fk_proveedor_creado);
+            var tipos_igaules = (fk_tipo_comprobante == fk_tipo_comprobante_creado);
+            var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
+            var fechas_igaules = (fecha == fecha_creada);
+
+            if (!(provedores_igaules && tipos_igaules && numeros_igaules && fechas_igaules))
+                verificaDatosComprobante();
+            else {
+                $("#tablaArticulos").show();
+                $('#error_comprobante').hide();
+            }
+
+        }
+    </script>
     <?php include_once '../gui/footer.php'; ?>
 </body>
 

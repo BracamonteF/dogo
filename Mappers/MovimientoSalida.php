@@ -50,6 +50,21 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->resultset->fetch_assoc();
     }
 
+    public function findMvimientoSalidaById($id)
+    {
+        $this->query = "SELECT * "
+            . " FROM {$this->nombreTabla} "
+            . " WHERE fk_movimiento  = '{$id}' ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+    }
+
     public function delete($idObjeto)
     {
         return parent::delete($idObjeto);

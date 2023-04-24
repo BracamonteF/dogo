@@ -36,7 +36,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 </p>-->
                 <h5>Informaci&oacute;n sobre la Solicitud</h5>
                 <form action="SalidaBienes.Agregar.Procesar.php" method="post">
-                <?php include_once 'SalidaBienes.Formulario.php'; ?>
+                    <?php include_once 'SalidaBienes.Formulario.php'; ?>
                 </form>
             </div>
         </div>
@@ -44,6 +44,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <script>
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
+
+        function comprobarComprobante() {
+            verificaDatosComprobante();
+        }
     </script>
     <?php include_once "../gui/footer.php"; ?>
 

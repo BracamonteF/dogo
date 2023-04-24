@@ -14,9 +14,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-8">
         <label for="combobox">Proveedor</label>
         <div class="ui-widget">
-            <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="proveedorHelp" required onchange="verificaDatosComprobante();">
+            <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="proveedorHelp" required onchange="comprobarComprobante();">
                 <?php foreach ($ColeccionProveedores->getColeccion() as $Proveedor) { ?>
-                    <option value="<?= $Proveedor->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $Proveedor->getId())) echo "selected"; ?>><?= $Proveedor; ?></option>
+                    <option value="<?= $Proveedor->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_proveedor() == $Proveedor->getId())) echo "selected"; ?>><?= $Proveedor; ?></option>
                 <?php } ?>
             </select>
             <small aria-label="proveedorHelp"><i class="bi bi-exclamation-diamond text-warning"> </i> Si el proveedor no se encuentra en el listado, ingrese a <a href="Proveedor.Agregar.php" target="_blank">este enlace para agregarlo</a>.</small>
@@ -25,7 +25,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="fecha_movimiento">Fecha de Ingreso</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="comprobarComprobante();"/>
         </div>
     </div>
 </div>
@@ -34,7 +34,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
         <div class="ui-widget">
-            <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="verificaDatosComprobante();">
+            <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
                 <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
                     <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
                 <?php } ?>
@@ -44,7 +44,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
     <div class="form-group col-md-4">
         <label for="numero_comprobante">N&uacute;mero del Comprobante</label>
-        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="verificaDatosComprobante();" />
+        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="comprobarComprobante();" />
     </div>
 
     <div class="form-group col-md-4">

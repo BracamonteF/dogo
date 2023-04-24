@@ -8,7 +8,7 @@ if (isset($_POST)) {
 
     try {
 
-        if (!$Mapper->verificarComprobante($_POST['numero_comprobante'], $_POST['fk_proveedor'], $_POST['fk_tipo_comprobante'])) 
+        if (!$Mapper->verificarComprobante($_POST['numero_comprobante'], $_POST['fk_proveedor'], $_POST['fk_tipo_comprobante'], $_POST['anio'])) 
             echo "NoEncontrado";
         
     } catch (\Exception $th) {

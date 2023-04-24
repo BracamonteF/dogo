@@ -31,7 +31,9 @@
     <script>
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
-
+        function comprobarComprobante(){
+            verificaDatosComprobante();
+        }
     </script>
     <?php include_once "../gui/footer.php"; ?>
 
