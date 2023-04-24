@@ -64,17 +64,6 @@ function verificarVacío() {
     }
 }
 
-function removerLineaEditar(id, movimiento, distrito, stock) {
-    if (list.length > 1) {
-        removerLinea(id);
-    } else {
-        var errorVacio = document.getElementById("error_vacio");
-        errorVacio.style.display = "inline";
-    }
-
-
-}
-
 function removerLinea(id) {
 
     $("#formRow_" + id).remove();
@@ -132,7 +121,7 @@ $(document).ready(function () {
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
-                    linea += '<a href="#" onclick=removerLineaEditar(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
+                    linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
