@@ -1,3 +1,7 @@
+<?php
+include_once __DIR__ . '/../Cruda/Core.Init.php';
+?>
+
 <html lang="es">
 
 <head>

@@ -7,6 +7,7 @@
             _create: function() {
                     this.wrapper = $("<span>").addClass("custom-combobox").insertAfter(this.element);
                     this.element.hide();
+                   
                     this._createAutocomplete(this.element.attr('required'));
                     this._createShowAllButton();
                 }
@@ -158,6 +159,12 @@
 
         $("#toggle").on("click", function() {
             $("#combobox3").toggle();
+        });
+
+        $("#combobox4").combobox();
+
+        $("#toggle").on("click", function() {
+            $("#combobox4").toggle();
         });
 
     });
