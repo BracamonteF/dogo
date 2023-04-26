@@ -1095,7 +1095,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' : ',`mod`.`descripcion`) AS `descripcioncompleta` FROM ((((`articulo` `art` join `modelo_articulo` `mod_art` on(`art`.`id` = `mod_art`.`fk_articulo`))join `modelo` `mod` on(`mod_art`.`fk_modelo` = `mod`.`id`)) join `modelo_marca` `mod_mar` on(`mod`.`id` = `mod_mar`.`fk_marca`)) join `marca` `mar` on(`mar`.`id` = `mod_mar`.`fk_marca`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' - ',`mod`.`descripcion`) AS `descripcioncompleta` FROM ((((`articulo` `art` join `modelo_articulo` `mod_art` on(`art`.`id` = `mod_art`.`fk_articulo`))join `modelo` `mod` on(`mod_art`.`fk_modelo` = `mod`.`id`)) join `modelo_marca` `mod_mar` on(`mod`.`id` = `mod_mar`.`fk_marca`)) join `marca` `mar` on(`mar`.`id` = `mod_mar`.`fk_marca`)) ;
 
 -- --------------------------------------------------------
 

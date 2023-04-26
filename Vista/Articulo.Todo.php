@@ -3,7 +3,7 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $Mapper = new \Mappers\Articulo();
-$Array = $Mapper->findByDistrito();
+$Array = $Mapper->findAll();
 $Coleccion = new \Modelo\ArticuloColeccion($Array);
 
 ?>
@@ -81,7 +81,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
             </div>
             <!-- Modal -->
             <div class="modal fade" id="modalCodigo" aria-hidden="true" tabindex="-1">
-                <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
                     <div class="modal-content">
                         <div class="modal-header bg-secondary">
                             <h5 class="modal-title" style="color: aliceblue;">Código de Barras</h5>
@@ -92,8 +92,9 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
                         <div class="modal-body" id="modal_body">
 
                             <form action="#" id="modalForm" method="post">
-                                <img id="img_print" src="" />
+                                <img style="align-items: center;" id="img_print" src="" />
                             </form>
+
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                             <input type="button" id="printButton" class="btn btn-success" value="imprimir" />
 
@@ -142,7 +143,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
         }).done(function(result) {
             articulo = $.parseJSON(result);
         alert(articulo["label"]);
-            $('#img_print').attr("src", "../lib/php-barcode-master\\barcode.php?text=256.2 - ACEITE 927 DIESEL&size=150&codetype=Code39&print=true");
+            $('#img_print').attr("src", "../lib/php-barcode-master\\barcode.php?text="+articulo["label"]+"&size=150&codetype=Code39&print=true");
 
             $.post("guardarImagen.php", {
                 filepath: "../lib/img/codigos_generados/" + articulo["label"] + ".png",
