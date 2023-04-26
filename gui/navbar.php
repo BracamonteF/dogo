@@ -71,6 +71,14 @@
                         <i class="bi bi-rulers"></i>
                         Unidades de Medida
                     </a>
+                    <a class="dropdown-item" href="../Vista/Modelo.Todo.php">
+                        <i class="bi bi-gear-wide-connected"></i>
+                        Modelos
+                    </a>
+                    <a class="dropdown-item" href="../Vista/Marca.Todo.php">
+                        <i class="bi bi-patch-check"></i>
+                        Marcas
+                    </a>
                 </div>
             </li>
             <li class="nav-item dropdown">
@@ -96,10 +104,6 @@
                         <i class="bi bi-cone-striped"></i>
                         Obras
                     </a>
-                    <a class="dropdown-item" href="../Vista/Distrito.Todo.php">
-                        <i class="bi bi-pin-map-fill"></i>
-                        Distritos
-                    </a>
                 </div>
             </li>
             <li class="navbar-item">
@@ -119,7 +123,7 @@
                 <div class="dropdown-menu dropdown-menu-right dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
                     <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar/"><i class="bi bi-geo-alt"> </i> Portal AGVP </a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar:2096/" ><i class="bi bi-envelope-at"> </i> Webmail </a>
+                    <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar:2096/"><i class="bi bi-envelope-at"> </i> Webmail </a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="http://localhost/intranet"><i class="bi bi-check-square"> </i> Intranet </a>
                     <div class="dropdown-divider"></div>
