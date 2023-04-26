@@ -142,7 +142,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
             data: data
         }).done(function(result) {
             articulo = $.parseJSON(result);
-        alert(articulo["label"]);
+      
             $('#img_print').attr("src", "../lib/php-barcode-master\\barcode.php?text="+articulo["label"]+"&size=150&codetype=Code39&print=true");
 
             $.post("guardarImagen.php", {
