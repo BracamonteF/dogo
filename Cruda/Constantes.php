@@ -19,7 +19,7 @@ setlocale(LC_TIME, 'es_AR.utf8');
     const APPDIR = "agvp_dogo";
     const REMOTESERVERIP = "192.168.0.23";
     const LOCALSERVERIP = "localhost";
-    const IP = Constantes::REMOTESERVERIP;  
+    const IP = Constantes::LOCALSERVERIP;  
     const SERVER = "http://" . Constantes::IP;
     const APPURL = "http://" . Constantes::IP . "/agvp_dogo";
     const URL_LOGIN = "http://" . Constantes::IP . "/agvp_dogo/Vista/index.php";

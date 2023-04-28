@@ -79,7 +79,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 
                     <div class="form-row">
                         <div class="form-group col-md-4">
-                            <label for="combobox">Tipo de Salida</label>
+                            <label for="combobox">Tipo de Comprobante</label>
                             <div class="ui-widget">
                                 <select id="fk_articulo" name="fk_articulo" class="form-control" onchange="cambioDeVale(event);" aria-describedby="emailHelp" required>
                                     <option value="1">Vale Gas Oil</option>
@@ -90,14 +90,37 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
                         </div>
 
                         <div class="form-group col-md-4">
-                            <label for="numero_comprobante">N&uacute;mero del Comprobante</label>
+                            <label for="numero_comprobante">Nº de Comprobante</label>
                             <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" onchange="verificaDatosComprobante();" />
                         </div>
 
                         <div class="form-group col-md-4">
-                            <label for="combobox">Fecha de Salida</label>
+                            <label for="combobox">Fecha de Comprobante</label>
                             <div class="ui-widget">
                                 <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Tipo de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="Orden de Compra" readonly />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Nº de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Fecha de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="date" name="fecha_comprobante_asociado" class="form-control" id="fecha_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>"  />
                             </div>
                         </div>
                     </div>

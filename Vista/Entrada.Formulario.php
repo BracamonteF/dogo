@@ -47,9 +47,13 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="comprobarComprobante();" />
     </div>
 
-    <div class="form-group col-md-4">
-        <label for="solicitud_elementos">Solicitud de Elementos</label>
-        <input type="text" name="solicitud_elementos" class="form-control" aria-describedby="solicitudElementosHelp" />
+    <div class="form-group col-md-2">
+        <label for="n_orden_compra">Nº Orden de Compra</label>
+        <input type="text" name="n_orden_compra" class="form-control" aria-describedby="numeroOrdenComprasHelp" />
+    </div>
+    <div class="form-group col-md-2">
+        <label for="anio_orden_compra">Año Orden de Compra</label>
+        <input type="text" name="anio_orden_compra" class="form-control" aria-describedby="anioOrdenCompraHelp" />
     </div>
 </div>
 

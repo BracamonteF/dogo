@@ -70,19 +70,48 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                 <h5>Informaci&oacute;n sobre la Solicitud</h5>
                 <form action="SalidaBienes.Agregar.Procesar.php" method="post">
 
-                    <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>" >
+                    <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
                     <input type="hidden" name="fk_tipo_comprobante" id="fk_tipo_comprobante" value="105">
                     <div class="form-row">
-                        <div class="form-group col-md-6">
-                            <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>
-                            <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="verificaDatosComprobante();"/>
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Tipo de Comprobante</label>
+                            <div class="ui-widget">
+                                <input type="text" name="fk_tipo_comprobante" class="form-control" id="fk_tipo_comprobante" value="Orden de Trabajo" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="numero_comprobante">Nº de Comprobante</label>
+                            <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="verificaDatosComprobante();" />
                             <!--<p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
 -->
                         </div>
-                        <div class="form-group col-md-6">
-                            <label for="fecha_movimiento">Fecha de la Solicitud</label>
+                        <div class="form-group col-md-4">
+                            <label for="fecha_movimiento">Fecha de Comprobante</label>
                             <div class="ui-widget">
-                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="verificaDatosComprobante();"/>
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="verificaDatosComprobante();" />
+                            </div>
+                        </div>
+                    </div>
+                    <span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Tipo de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="Vale" readonly />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Nº de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="" />
+                            </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label for="combobox">Fecha de Comprobante Asociado</label>
+                            <div class="ui-widget">
+                                <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
                             </div>
                         </div>
                     </div>
@@ -105,7 +134,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                         </div>
                     </div>
 
-                    <span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
+                    
                     <hr />
                     <div class="form-row" id="tablaArticulos">
                         <div class="form-group col">

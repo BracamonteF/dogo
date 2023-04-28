@@ -13,19 +13,19 @@ $ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
 
 $salida = array();
 
-foreach($ArrayFindAllDistritos as $Distrito) {
+foreach ($ArrayFindAllDistritos as $Distrito) {
     $salida[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
 }
-foreach($ArrayFindAllAreas as $Area) {
+foreach ($ArrayFindAllAreas as $Area) {
     $salida[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
 }
-foreach($ArrayFindAllAgentes as $Agente) {
+foreach ($ArrayFindAllAgentes as $Agente) {
     $salida[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
 }
-foreach($ArrayFindAllMoviles as $Movil) {
+foreach ($ArrayFindAllMoviles as $Movil) {
     $salida[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
 }
-foreach($ArrayFindAllObras as $Obra) {
+foreach ($ArrayFindAllObras as $Obra) {
     $salida[] =  array("id" => $Obra["id"], "label" => $Obra["descripcioncompleta"]);
 }
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
@@ -37,49 +37,77 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
 <div class="form-row">
     <div class="form-group col-md-4">
-        <label for="numero_comprobante">N&uacute;mero de la Solicitud</label>
-        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="comprobarComprobante();"/>
+        <label for="combobox">Tipo de Comprobante</label>
+        <div class="ui-widget">
+            <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
+                <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
+                <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
+                    <option value="<?= $TipoComprobante->getId() ?>" <?php if(isset($ObjetoCreado) && ($ObjetoCreado->getFk_tipo_comprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label for="numero_comprobante">Nº de Comprobante</label>
+        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="comprobarComprobante();" />
         <!--<p class="alert alert-danger">TODO CERO : BUSCAR LOS DATOS DE LA SOLICITUD, PARA IDENTIFICAR SI YA FUE CARGADA ANTERIORMENTE, Y SI YA HUBO SALIDAS. POSIBLES TABLAS: MOVIMIENTO_ENTRADA (Todos los articulos pedidos) y MOVIMIENTO_SALIDA (Articulos ya entregados). En ambos casos, JOIN ARTICULO_MOVIMIENTO.</p>
 -->
     </div>
+
     <div class="form-group col-md-4">
+        <label for="combobox">Fecha de Comprobante</label>
+        <div class="ui-widget">
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="comprobarComprobante();" />
+        </div>
+    </div>
+</div>
+
+<span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
+
+<div class="form-row">
+    <div class="form-group col-md-4">
+        <label for="combobox">Tipo de Comprobante Asociado</label>
+        <div class="ui-widget">
+            <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="" readonly/>
+        </div>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label for="combobox">Nº de Comprobante Asociado</label>
+        <div class="ui-widget">
+            <input type="text" name="fk_tipo_comprobante_asociado" class="form-control" id="fk_tipo_comprobante_asociado" value="" />
+        </div>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label for="combobox">Fecha de Comprobante Asociado</label>
+        <div class="ui-widget">
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>"  />
+        </div>
+    </div>
+</div>
+<div class="form-row">
+  
+    <div class="form-group col-md-6">
         <label for="combobox">Solicitante</label>
         <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
+        <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($salida as $solicitante) { ?>
                 <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
             <?php } ?>
         </select>
     </div>
-    <div class="form-group col-md-4">
-    <label for="combobox2">Destinatario</label>
+    <div class="form-group col-md-6">
+        <label for="combobox2">Destinatario</label>
         <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
+        <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($salida as $destinatario) { ?>
                 <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
             <?php } ?>
         </select>
     </div>
 </div>
-<div class="form-row">
-    <div class="form-group col-md-6">
-        <label for="combobox">Tipo de Comprobante</label>
-        <div class="ui-widget">
-            <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
-                <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
-                    <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_tipo_comprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
-                <?php } ?>
-            </select>
-        </div>
-    </div>
-
-    <div class="form-group col-md-6">
-        <label for="combobox">Fecha de la Solicitud</label>
-        <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="comprobarComprobante();"/>
-        </div>
-    </div>
-</div>
-
-<span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
 <hr />
 <div class="form-row" id="tablaArticulos">
     <div class="form-group col">
@@ -105,7 +133,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                 <th>total</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
             </tr>
-            </thead>
+        </thead>
         <tbody id="tBody">
         </tbody>
         <tfoot id="tFoot">
