@@ -21,13 +21,13 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante;
+    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante, $Tipo_comprobante_asociado, $Numero_comprobante_asociado;
 
     /**
      *
      * @var string
      */
-    protected $fecha_movimiento;
+    protected $fecha_movimiento, $Fecha_comprobante_asociado;
 
     function __construct($arrayDatos)
     {
@@ -170,5 +170,68 @@ class MovimientoSalida extends \Modelo\Movimiento
     public function setTotal_comprobante($derivado_total_comprobante)
     {
         $this->derivado_total_comprobante = $derivado_total_comprobante;
+    }
+
+    /**
+     * Get the value of Tipo_comprobante_asociado
+     *
+     * @return  int
+     */ 
+    public function getTipo_comprobante_asociado()
+    {
+        return $this->Tipo_comprobante_asociado;
+    }
+
+    /**
+     * Set the value of Tipo_comprobante_asociado
+     *
+     * @param  int  $Tipo_comprobante_asociado
+     */ 
+    public function setTipo_comprobante_asociado(int $Tipo_comprobante_asociado)
+    {
+        $this->Tipo_comprobante_asociado = $Tipo_comprobante_asociado;
+
+    }
+
+    /**
+     * Get the value of Numero_comprobante_asociado
+     *
+     * @return  int
+     */ 
+    public function getNumero_comprobante_asociado()
+    {
+        return $this->Numero_comprobante_asociado;
+    }
+
+    /**
+     * Set the value of Numero_comprobante_asociado
+     *
+     * @param  int  $Numero_comprobante_asociado
+     */ 
+    public function setNumero_comprobante_asociado(int $Numero_comprobante_asociado)
+    {
+        $this->Numero_comprobante_asociado = $Numero_comprobante_asociado;
+
+    }
+
+    /**
+     * Get the value of Fecha_comprobante_asociado
+     *
+     * @return  string
+     */ 
+    public function getFecha_comprobante_asociado()
+    {
+        return $this->Fecha_comprobante_asociado;
+    }
+
+    /**
+     * Set the value of Fecha_comprobante_asociado
+     *
+     * @param  string  $Fecha_comprobante_asociado
+     */ 
+    public function setFecha_comprobante_asociado(string $Fecha_comprobante_asociado)
+    {
+        $this->Fecha_comprobante_asociado = $Fecha_comprobante_asociado;
+
     }
 }

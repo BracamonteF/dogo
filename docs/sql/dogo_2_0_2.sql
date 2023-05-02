@@ -837,6 +837,9 @@ CREATE TABLE `movimiento_salida` (
   `fk_movimiento` int(11) NOT NULL,
   `fk_solicitante` int(10) NOT NULL DEFAULT 0,
   `fk_destino` int(11) NOT NULL,
+  `Tipo_comprobante_asociado` varchar(250),
+  `Numero_comprobante_asocado` int(11),
+  `Fecha_comprobante_asociado` timestamp,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -907,10 +910,18 @@ CREATE TABLE `tipo_comprobante` (
 --
 
 INSERT INTO `tipo_comprobante` (`id`, `descripcion`, `es_entrada`, `es_salida`) VALUES
-(2, 'Remito', 1, 0),
-(105, 'Orden de Trabajo', 0, 1),
-(1312, 'Vale de Combustible', 0, 1),
-(1313, 'Solicitud de Elementos', 0, 1);
+(1, 'Remito', 1, 0),
+(2, 'Factura', 1, 0),
+(3, 'Acta', 1, 0),
+(4, 'Pedido de Elementos', 1, 0),
+(5, 'Movimiento de Bienes', 1, 1),
+(6, 'Orden de Trabajo', 0, 1),
+(7, 'Vale de Combustible', 0, 1),
+(8, 'Vale de GasOil', 0, 1),
+(9, 'Vale de Nafta', 0, 1);
+
+
+
 
 -- --------------------------------------------------------
 

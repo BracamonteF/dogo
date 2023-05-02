@@ -8,23 +8,23 @@ function verificaDatosComprobante() {
 
     if(tipo_comprobante === "Movimiento de Bienes"){
         
-        $("#fk_tipo_comprobante_asociado").val('Pedido de Elementos');
+        $("#Tipo_comprobante_asociado").val('Pedido de Elementos');
     }
     switch (tipo_comprobante) {
         case "Movimiento de Bienes":
-            $("#fk_tipo_comprobante_asociado").val('Pedido de Elementos');
+            $("#Tipo_comprobante_asociado").val('Pedido de Elementos');
             break;
         case "Orden de Trabajo":
-            $("#fk_tipo_comprobante_asociado").val("Vale");
+            $("#Tipo_comprobante_asociado").val("Vale");
             break;
         case "Vale de Combustible":
-            $("#fk_tipo_comprobante_asociado").val("Orden de Compra");
+            $("#Tipo_comprobante_asociado").val("Orden de Compra");
             break;
-        case "Vale GasOil":
-            $("#fk_tipo_comprobante_asociado").val("Orden de Compra");
+        case "Vale de GasOil":
+            $("#Tipo_comprobante_asociado").val("Orden de Compra");
             break;
-        case "Vale Nafta":
-            $("#fk_tipo_comprobante_asociado").val("Orden de Compra");
+        case "Vale de Nafta":
+            $("#Tipo_comprobante_asociado").val("Orden de Compra");
             break;
     }
 

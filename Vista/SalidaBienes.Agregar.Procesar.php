@@ -3,6 +3,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 //\Cruda\SessionManager::checkPermisoRedirect(\Cruda\PermisosSistema::ABM_GENERAL);
 
 if (count($_POST) > 0) {
+
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
     // Obtiene los articulos del movimiento del POST
     foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
