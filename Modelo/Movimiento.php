@@ -102,9 +102,9 @@ class Movimiento extends \Cruda\ModeloGenerico
     }
 
     /**
-     * Set the value of fechaRegistro
+     * Set the value of numero_comprobante
      *
-     * @param  int  $fechaRegistro
+     * @param  int  $numero_comprobante
      *
      */
     public function setNumero_comprobante($numero_comprobante)

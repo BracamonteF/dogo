@@ -29,7 +29,7 @@ foreach ($ArrayFindAllObras as $Obra) {
     $salida[] =  array("id" => $Obra["id"], "label" => $Obra["descripcioncompleta"]);
 }
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
-$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1 ");
+$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 
 ?>
@@ -42,7 +42,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
             <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
                 <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
                 <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
-                    <option value="<?= $TipoComprobante->getId() ?>" <?php if(isset($ObjetoCreado) && ($ObjetoCreado->getFkTipoComprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
+                    <?php if ($TipoComprobante->getDescripcion() != 'Vale de GasOil' && $TipoComprobante->getDescripcion() != 'Vale de Nafta') { ?>
+                        <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFkTipoComprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
+                    <?php } ?>
                 <?php } ?>
             </select>
         </div>
@@ -69,30 +71,30 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="text" name="Tipo_comprobante_asociado" class="form-control" id="Tipo_comprobante_asociado" value="" readonly/>
+            <input type="text" name="Tipo_comprobante_asociado" class="form-control" id="Tipo_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTipo_comprobante_asociado()) : null;?>" readonly />
         </div>
     </div>
 
     <div class="form-group col-md-4">
         <label for="combobox">Nº de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="text" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="" />
+            <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante_asociado() : null;?>" />
         </div>
     </div>
 
     <div class="form-group col-md-4">
         <label for="combobox">Fecha de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="date" name="Fecha_comprobante_asociado" class="form-control" id="Fecha_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>"  />
+            <input type="date" name="Fecha_comprobante_asociado" class="form-control" id="Fecha_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_comprobante_asociado(), 0, 10)) : date('Y-m-d', time()); ?>" />
         </div>
     </div>
 </div>
 <div class="form-row">
-  
+
     <div class="form-group col-md-6">
         <label for="combobox">Solicitante</label>
         <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
-        <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
+            <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($salida as $solicitante) { ?>
                 <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFkSolicitante() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
             <?php } ?>
@@ -101,7 +103,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-6">
         <label for="combobox2">Destinatario</label>
         <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
-        <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
+            <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($salida as $destinatario) { ?>
                 <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getDestino() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
             <?php } ?>

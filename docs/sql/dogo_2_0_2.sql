@@ -838,7 +838,7 @@ CREATE TABLE `movimiento_salida` (
   `fk_solicitante` int(10) NOT NULL DEFAULT 0,
   `fk_destino` int(11) NOT NULL,
   `Tipo_comprobante_asociado` varchar(250),
-  `Numero_comprobante_asocado` int(11),
+  `Numero_comprobante_asociado` int(11),
   `Fecha_comprobante_asociado` timestamp,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -847,22 +847,22 @@ CREATE TABLE `movimiento_salida` (
 -- Volcado de datos para la tabla `movimiento_salida`
 --
 
-INSERT INTO `movimiento_salida` (`id`, `fk_movimiento`, `fk_solicitante`, `fk_destino`, `derivado_total_comprobante`) VALUES
-(1, 54, 0, 3, 24.00),
-(2, 55, 0, 4, 4500.00),
-(3, 56, 0, 1, 3000.00),
-(4, 57, 0, 0, 4000.00),
-(5, 58, 3, 0, 4000.00),
-(6, 59, 1, 6, 5000.00),
-(8, 61, 1, 5, 4000.00),
-(9, 62, 1, 5, 5000.00),
-(10, 63, 2, 7, 5000.00),
-(11, 64, 1, 5, 5000.00),
-(12, 87, 2, 13, 115000.00),
-(14, 89, 5, 5, 60000.00),
-(15, 90, 5, 13, 112.00),
-(16, 91, 5, 5, 10000.00),
-(17, 92, 5, 13, 112.00);
+INSERT INTO `movimiento_salida` (`id`, `fk_movimiento`, `fk_solicitante`, `fk_destino`, `Tipo_comprobante_asociado`, `Numero_comprobante_asociado`, `Fecha_comprobante_asociado`, `derivado_total_comprobante`) VALUES
+(1, 54, 0, 3, null, null, null, 24.00),
+(2, 55, 0, 4, null, null, null, 4500.00),
+(3, 56, 0, 1, null, null, null, 3000.00),
+(4, 57, 0, 0, null, null, null, 4000.00),
+(5, 58, 3, 0, null, null, null, 4000.00),
+(6, 59, 1, 6, null, null, null, 5000.00),
+(8, 61, 1, 5, null, null, null, 4000.00),
+(9, 62, 1, 5, null, null, null, 5000.00),
+(10, 63, 2, 7, null, null, null, 5000.00),
+(11, 64, 1, 5, null, null, null, 5000.00),
+(12, 87, 2, 13, null, null, null, 115000.00),
+(14, 89, 5, 5, null, null, null, 60000.00),
+(15, 90, 5, 13, null, null, null, 112.00),
+(16, 91, 5, 5, null, null, null, 10000.00),
+(17, 92, 5, 13, null, null, null, 112.00);
 
 -- --------------------------------------------------------
 

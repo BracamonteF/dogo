@@ -95,6 +95,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <div class="modal-body">
                                 <form action="#" id="modalForm" method="post">
                                     <input type="hidden" name="idSalida" id="idSalida" class="form-control">
+                                    <input type="hidden" name="tipoComprobante" id="tipoComprobante" class="form-control">
                                     <div>
                                         <label for="clave" class="form-label">Clave Administrador</label>
                                         <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
@@ -125,17 +126,31 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     function verificarClave() {
 
         let clave = $("#clave").val();
-
+        let id = $("#idSalida").val();
         $.ajax({
             type: 'POST',
             url: 'Movimiento.VerificarClave.php',
             data: {
-                administrador: clave
+                administrador: clave,
+                id: id
             },
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-                    window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
+                     
+                    let id = data['data']['id'];
+                    
+                    switch (id) {
+                        case '5':
+                            window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
+                            break;
+                        case '6':
+                            window.location.href = "OrdenDeTrabajo.Editar.php?id=" + $("#idSalida").val();
+                            break;
+                        case '7':
+                            window.location.href = "SalidaCombustible.Editar.php?id=" + $("#idSalida").val();
+                            break;
+                    }
                 } else {
                     document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
                 }
@@ -145,6 +160,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
     function enviaID(id) {
         $('#idSalida').val(id);
+
 
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus')

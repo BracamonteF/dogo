@@ -77,7 +77,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      */
     public function insert($Objeto)
     {
-    
+
         $this->bdconexion->autocommit(false);
 
         try {
@@ -85,7 +85,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", "
-                . $Objeto->getNumero_Comprobante() . ", "
+                . (int)($Objeto->getNumero_Comprobante()) . ", "
                 . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
@@ -98,8 +98,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $idMovimientoCreado . ", "
                 . (int)($Objeto->getFkSolicitante()) . ", "
-                . (int)($Objeto->getDestino()) . ", "
-                . (int)($Objeto->getTipo_comprobante_asociado()) . ", "
+                . (int)($Objeto->getDestino()) . ", '"
+                . $Objeto->getTipo_comprobante_asociado() . "', "
                 . (int)($Objeto->getNumero_comprobante_asociado()) . ", '"
                 . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "', "
                 . (int)($Objeto->getTotal_comprobante()) . ")";

@@ -41,7 +41,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 if (is_int($_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG']) && $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] >= 0) {
                     $autorizacionIngreso = $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'];
                     $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_OK;
-                    
+
                 ?>
 
                     <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
@@ -50,7 +50,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                     if ($_GET['modelo'] == 'Entrada') {
                     ?>
                         <p>
-                            <h3>Autorización de Ingreso: <?php echo $autorizacionIngreso ?></h3>
+                        <h3>Autorización de Ingreso: <?php echo $autorizacionIngreso ?></h3>
                         </p>
 
                 <?php
@@ -78,9 +78,16 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                     <a href="<?= $_GET['modelo']; ?>.Agregar.php" class="btn btn-outline-success">
                         <i class="oi oi-plus"> </i> Agregar otro elemento
                     </a>
-                    <a href="<?= $_GET['modelo']; ?>.Todo.php" class="btn btn-outline-primary">
-                        <i class="oi oi-list"> </i> Ir a Panel de Control
-                    </a>
+                    <?php if (isset($_GET['modelo']) && ($_GET['modelo'] === "SalidaBienes" || $_GET['modelo'] === "SalidaCombustible" || $_GET['modelo'] === "OrdenDeTrabajo")) { ?>
+                        <a href="Salida.Todo.php" class="btn btn-outline-primary">
+                            <i class="oi oi-list"> </i> Ir a Panel de Control
+                        </a>
+                    <?php } else {?>
+                        <a href="<?= $_GET['modelo']; ?>.Todo.php" class="btn btn-outline-primary">
+                            <i class="oi oi-list"> </i> Ir a Panel de Control
+                        </a>
+                    <?php }?>
+
                 </p>
             </div>
         </div>

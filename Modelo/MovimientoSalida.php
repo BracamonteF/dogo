@@ -49,13 +49,11 @@ class MovimientoSalida extends \Modelo\Movimiento
      * Set the value of fk_tipo_comprobante
      *
      * @param int $fk_tipo_comprobante
-     * @return self
      */
     public function setFkTipoComprobante($fk_tipo_comprobante)
     {
         $this->fk_tipo_comprobante = $fk_tipo_comprobante;
 
-        return $this;
     }
     
     /**
@@ -249,13 +247,10 @@ class MovimientoSalida extends \Modelo\Movimiento
      * Set the value of numero_comprobante
      *
      * @param  int  $numero_comprobante
-     *
-     * @return  self
      */ 
-    public function setNumero_comprobante(int $numero_comprobante)
+    public function setNumero_comprobante($numero_comprobante)
     {
         $this->numero_comprobante = $numero_comprobante;
 
-        return $this;
     }
 }
