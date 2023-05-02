@@ -21,7 +21,11 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
+<<<<<<< HEAD
     protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante, $Tipo_comprobante_asociado, $Numero_comprobante_asociado;
+=======
+    protected $numero_comprobante, $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante;
+>>>>>>> 6eb922d6fddf0c809a55c97282911d8558e36285
 
     /**
      *
@@ -173,6 +177,7 @@ class MovimientoSalida extends \Modelo\Movimiento
     }
 
     /**
+<<<<<<< HEAD
      * Get the value of Tipo_comprobante_asociado
      *
      * @return  int
@@ -233,5 +238,20 @@ class MovimientoSalida extends \Modelo\Movimiento
     {
         $this->Fecha_comprobante_asociado = $Fecha_comprobante_asociado;
 
+=======
+     * Get the value of numero_comprobante
+     */
+    public function getNumero_comprobante()
+    {
+        return $this->numero_comprobante;
+    }
+
+    /**
+     * Set the value of numero_comprobante
+     */
+    public function setNumero_comprobante($numero_comprobante)
+    {
+        $this->numero_comprobante = $numero_comprobante;
+>>>>>>> 6eb922d6fddf0c809a55c97282911d8558e36285
     }
 }

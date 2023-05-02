@@ -6,7 +6,7 @@ $Mapper = new \Mappers\MovimientoSalida();
 $mov = $Mapper->findMovimientoById($_GET['id']);
 $salida = $Mapper->findMvimientoSalidaById($_GET['id']);
 $elementosDeObjetoCreado = array_merge($salida, $mov);
-$ObjetoCreado = new \Modelo\Salida($elementosDeObjetoCreado);
+$ObjetoCreado = new \Modelo\MovimientoSalida($elementosDeObjetoCreado);
 
 $MapperArtculos = new \Mappers\ArticuloMovimiento();
 $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_GET['id']);
@@ -47,7 +47,7 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
                     <form action="SalidaBienes.Editar.Procesar.php" method="post">
                         <input type="hidden" name="fecha_creada" class="form-control" id="fecha_creada" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
                         <input type="hidden" name="comprobante_creado" class="form-control" id="comprobante_creado" value="<?= htmlspecialchars($ObjetoCreado->getNumero_comprobante()); ?>" />
-                        <input type="hidden" name="tipo_creado" class="form-control" id="tipo_creado" value="<?= $ObjetoCreado->getFk_tipo_comprobante(); ?>" />
+                        <input type="hidden" name="tipo_creado" class="form-control" id="tipo_creado" value="<?= $ObjetoCreado->getFkTipoComprobante(); ?>" />
                         <?php include_once 'SalidaBienes.Formulario.php'; ?>
                     </form>
                 </div>
