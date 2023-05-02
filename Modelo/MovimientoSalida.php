@@ -21,7 +21,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    protected $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante;
+    protected $numero_comprobante, $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante;
 
     /**
      *
@@ -170,5 +170,21 @@ class MovimientoSalida extends \Modelo\Movimiento
     public function setTotal_comprobante($derivado_total_comprobante)
     {
         $this->derivado_total_comprobante = $derivado_total_comprobante;
+    }
+
+    /**
+     * Get the value of numero_comprobante
+     */
+    public function getNumero_comprobante()
+    {
+        return $this->numero_comprobante;
+    }
+
+    /**
+     * Set the value of numero_comprobante
+     */
+    public function setNumero_comprobante($numero_comprobante)
+    {
+        $this->numero_comprobante = $numero_comprobante;
     }
 }
