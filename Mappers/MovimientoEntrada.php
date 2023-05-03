@@ -123,7 +123,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                 ++$j;
             }
-
+            $Entrada["fecha_movimiento"] = substr($Entrada["fecha_movimiento"], 0, 10);
             $Entradas["data"][$i] = $Entrada;
             ++$i;
         }

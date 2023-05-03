@@ -43,8 +43,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->query = "SELECT * FROM " . $this->nombreTablaMovimiento . " WHERE " . $this->nombreAtributoId . "=" . $id;
         $this->resultset = $this->bdconexion->query($this->query);
 
-        if(!$this->resultset){
-            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
 
         return $this->resultset->fetch_assoc();
@@ -208,7 +208,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $articulosExistentes = $this->resultset->fetch_all(MYSQLI_ASSOC);
 
                 //FLAG QUE DEFINE SI EL ARTICULO DEL MOVIMIENTO EDITADO ES NUEVO O EXISTENTE
-                $nuevo = true;             
+                $nuevo = true;
 
                 foreach ($articulosExistentes as $articuloExistente) {
 
@@ -311,17 +311,14 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
 
                             $this->ejecutarQuery();
-                        } 
-
+                        }
                     } catch (\Exception $ex) {
                         $eliminado = "error BD";
                         $this->bdconexion->rollback();
                         throw $ex;
                     }
-
                 }
             }
-
         } catch (\Exception $ex) {
             $editado = false;
             $this->bdconexion->rollback();
@@ -371,10 +368,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 ++$j;
             }
-
+            $Salida["fecha_movimiento"] = substr($Salida["fecha_movimiento"], 0, 10);
             $Salidas["data"][$i] = $Salida;
             ++$i;
         }
+  
 
         return $Salidas;
     }
@@ -403,14 +401,14 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         if ($distrito != 8) {
-           
-                if ($fechaInicial > $fechaActual ) {
-                    //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
-                } else {
-                    $MapperVistaMovimientoSalida = new \Mappers\VistaMovimientoSalida();
-                    $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito, $fechaInicial, $fechaFinal);
-                }
-        }        
+
+            if ($fechaInicial > $fechaActual) {
+                //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
+            } else {
+                $MapperVistaMovimientoSalida = new \Mappers\VistaMovimientoSalida();
+                $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito, $fechaInicial, $fechaFinal);
+            }
+        }
         return $salidasDestinos;
     }
 
@@ -421,8 +419,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "FROM {$this->nombreTabla} Sal, {$this->nombreTablaMovimiento} Mov "
             . "WHERE Mov.id = Sal.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
-            . "AND YEAR(Mov.fecha_movimiento) = {$anio} " 
-            . "AND Mov.fk_distrito = {$_SESSION["distrito"]} " 
+            . "AND YEAR(Mov.fecha_movimiento) = {$anio} "
+            . "AND Mov.fk_distrito = {$_SESSION["distrito"]} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
 
         try {
