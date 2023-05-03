@@ -1055,6 +1055,7 @@ CREATE TABLE `vw_movimiento_salida` (
 ,`distrito` int(11)
 ,`derivado_total_comprobante` double(12,2)
 ,`destino` int(11)
+,`nombre_destino` varchar(250)
 );
 
 -- --------------------------------------------------------
@@ -1151,7 +1152,12 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `comp`.`descripcion` AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino` FROM (((`movimiento` `mov` join `movimiento_salida` `movs` on(`mov`.`id` = `movs`.`fk_movimiento`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `destino` `des` on(`movs`.`fk_destino` = `des`.`id`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `comp`.`descripcion` AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino`FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on(`mov`.`id` = `movs`.`fk_movimiento`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `destino` `des` on(`movs`.`fk_destino` = `des`.`id`)) join (SELECT `id`, `descripcion` AS `nombre_destino`  FROM `destino` WHERE `descripcion` IS NOT NULL
+UNION
+SELECT `fk_destino` AS `id`, `nombre` AS `nombre_destino` FROM `destino_agente`
+UNION
+SELECT `fk_destino` AS `id`, CONCAT(`destino`.`legajo`, ' - ', `destino_movil`.`dominio`) AS `nombre_destino` FROM `destino_movil` JOIN `destino` ON `destino`.`id` = `destino_movil`.`fk_destino`) AS `des_aux`
+ on(`des_aux`.`id` = `des`.`id`));
 
 -- --------------------------------------------------------
 

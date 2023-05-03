@@ -213,7 +213,7 @@ $(document).ready(function () {
             data: 'fecha_movimiento' 
         },
         {
-            data: 'destino'
+            data: 'nombre_destino'
         },
         {
             data: 'tipo_comprobante'

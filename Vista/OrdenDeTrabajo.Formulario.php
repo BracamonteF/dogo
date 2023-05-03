@@ -71,7 +71,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="combobox">Nº de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="" />
+            <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante_asociado() : NULL; ?>" />
         </div>
     </div>
 
@@ -88,7 +88,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <select id="combobox" name="fk_solicitante" class="form-control" aria-describedby="proveedorHelp" required>
             <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($solicitantes as $solicitante) { ?>
-                <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
+                <option value="<?= $solicitante["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFkSolicitante() == $solicitante["id"])) echo "selected"; ?>><?= $solicitante["label"]; ?></option>
             <?php } ?>
         </select>
     </div>
@@ -97,7 +97,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
             <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($destinos as $destinatario) { ?>
-                <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
+                <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getDestino() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
             <?php } ?>
         </select>
     </div>

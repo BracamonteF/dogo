@@ -38,7 +38,7 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
         <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="oi oi-pencil"> </i> Editar Salida
+                    <i class="oi oi-pencil"> </i> Editar Salida 
                 </h5>
             </div>
             <div class="card-body">
