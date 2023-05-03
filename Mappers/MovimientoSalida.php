@@ -335,7 +335,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findSalidaPeriodo($fechaDesde, $fechaHasta)
     {
-        $this->query = "SELECT id, CAST(fecha_movimiento AS VARCHAR(10)) as fecha_movimiento, "
+        $this->query = "SELECT id, fecha_movimiento, "
             . " destino, nombre_destino, numero_comprobante, derivado_total_comprobante, tipo_comprobante "
             . " FROM {$this->nombreViewSalida} "
             . " WHERE fecha_movimiento >= '{$fechaDesde}' "
