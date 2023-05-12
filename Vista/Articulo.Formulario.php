@@ -114,6 +114,7 @@ $ColeccionUnidadMedida = new \Modelo\UnidadMedidaColeccion($ArrayFindAllUnidadMe
                 $.each(data.data, function(idx, obj) {
 
                     var option = document.createElement("OPTION");
+                    option.value = obj.id;
                     option.innerHTML = obj.descripcion;
                     document.getElementById("modelo").appendChild(option);
 

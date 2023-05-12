@@ -11,7 +11,7 @@ if (count($_POST) > 0) {
 
     try {
 
-        $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado, $_POST["codigo_barra"]);
+        $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado, $_POST["fk_modelo"], $_POST["fk_marca"]);
     } catch (\Exception $th) {
         $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_ERROR;
         $Error = $th->getCode();

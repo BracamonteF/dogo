@@ -13,7 +13,7 @@ class Articulo extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_nomenclador, $fk_unidad_medida, $distrito;
+    protected $fk_nomenclador,$fk_marca_modelo, $fk_unidad_medida, $distrito;
 
 
     /**
@@ -242,5 +242,26 @@ class Articulo extends \Cruda\ModeloGenerico {
     public function __toString()
     {
         return $this->fk_nomenclador . " - " . $this->getDescripcion();
+    }
+
+    /**
+     * Get the value of fk_marca_modelo
+     *
+     * @return  int
+     */ 
+    public function getFk_marca_modelo()
+    {
+        return $this->fk_marca_modelo;
+    }
+
+    /**
+     * Set the value of fk_marca_modelo
+     *
+     * @param  int  $fk_marca_modelo
+     */ 
+    public function setFk_marca_modelo(int $fk_marca_modelo)
+    {
+        $this->fk_marca_modelo = $fk_marca_modelo;
+
     }
 }

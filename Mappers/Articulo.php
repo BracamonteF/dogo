@@ -57,24 +57,32 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @param \Modelo\Articulo $Objeto
      * @return Int 
      */
-    public function insert($Objeto, $codigoBarra = null)
+    public function insert($Objeto, $modelo = 1, $marca = 1)
     {
         $this->bdconexion->autocommit(false);
 
         try {
+            $this->query = "SELECT id " .
+                " FROM modelo_marca WHERE fk_modelo = '" . $modelo . "' AND fk_marca = '" . $marca . "'";
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            $fk_modelo_marca = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['id'];
 
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . (int)($Objeto->getFk_nomenclador()) . ", "
                 . " NULL, "
-                . (int)($Objeto->getFk_unidadMedida()) . ", '"
+                . (int)($Objeto->getFk_unidadMedida()) . ", "
+                . (int)($fk_modelo_marca) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
                 . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
                 . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
 
+            $this->ejecutarQuery();
             $idArticuloCreado = $this->bdconexion->insert_id;
+
 
             /**
              * @todo [26/09/22] validar campo de formulario en blanco
@@ -92,8 +100,6 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . $idArticuloCreado . ", "
                 . "'" . $this->bdconexion->escape_string($codigoBarra) . "')";
             */
-
-            $this->ejecutarQuery();
         } catch (\Exception $ex) {
             $this->bdconexion->rollback();
             throw $ex;

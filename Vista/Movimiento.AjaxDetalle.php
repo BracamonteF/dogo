@@ -8,8 +8,10 @@ $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 $salida = array();
 foreach($ArrayFindAll as $Articulo) {
     $stock = 0;
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"]))
+    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])){
         $stock = $DistritoArticulo["derivado_stock"];
+    }
+        
     $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock);
 }
 
