@@ -56,9 +56,9 @@ $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);
                                 </td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-warning" href="UnidadMedida.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
-                                    <a name="" id="" class="btn btn-outline-danger" href="UnidadMedida.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#exampleModalCenter" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);"><i class="oi oi-circle-x">
+                                    <!--<a name="" id="" class="btn btn-outline-danger" href="UnidadMedida.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#exampleModalCenter" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);"><i class="oi oi-circle-x">
                                         </i>
-                                        Eliminar</a>
+                                        Eliminar</a>-->
                                 </td>
                             </tr>
                         <?php } ?>

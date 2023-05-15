@@ -4,10 +4,10 @@ use PHPUnit\Framework\IncompleteTest;
 
 
 
-if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/TipoComprobante.Todo.php")) {
+/*if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/TipoComprobante.Todo.php")) {
     header("Location: TipoComprobante.Todo.php");
     die();
-}
+}*/
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\TipoComprobante();

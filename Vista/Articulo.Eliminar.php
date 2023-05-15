@@ -2,10 +2,10 @@
 
 
 
-if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/Articulo.Todo.php")) {
+/*if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/Articulo.Todo.php")) {
     header("Location: Articulo.Todo.php");
     die();
-}
+}*/
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\Articulo();
