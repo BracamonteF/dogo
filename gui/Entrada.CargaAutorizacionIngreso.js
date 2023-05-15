@@ -23,13 +23,11 @@ function cargaAutorizacionIngreso() {
 
 
 $('#fecha_movimiento').on('change', function() {
-    alert("AAAA");
     cargaAutorizacionIngreso();
 });
 
 $('#fecha_movimiento').on('keypress', (function (e) {
     $(this).off('change blur');
-    alert("BBB");
     $(this).on('blur', function () {
         cargaAutorizacionIngreso();
     });
