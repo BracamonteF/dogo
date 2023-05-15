@@ -66,7 +66,8 @@ var $tablaModeloMarca;
             $idModeloCreado = $this->bdconexion->insert_id;
 
             $this->query = "INSERT INTO {$this->tablaModeloMarca} "
-                . "VALUES ($idModeloCreado, "
+                . "VALUES (NULL, "
+                . $idModeloCreado .", "
                 . (int)($Objeto->getFk_marca()) . " )";
 
             $this->ejecutarQuery();

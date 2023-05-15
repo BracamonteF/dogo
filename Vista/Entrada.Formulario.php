@@ -14,7 +14,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-8">
         <label for="combobox">Proveedor</label>
         <div class="ui-widget">
-            <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="proveedorHelp" required onchange="comprobarComprobante();">
+            <select id="combobox" name="fk_proveedor" class="form-control" aria-describedby="proveedorHelp" required onfocus="autocomplete" onchange="comprobarComprobante();">
                 <?php foreach ($ColeccionProveedores->getColeccion() as $Proveedor) { ?>
                     <option value="<?= $Proveedor->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_proveedor() == $Proveedor->getId())) echo "selected"; ?>><?= $Proveedor; ?></option>
                 <?php } ?>

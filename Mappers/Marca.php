@@ -42,11 +42,10 @@ class Marca extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, '"
                 . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "')";
 
-
+            $this->ejecutarQuery();
 
             $idArticuloCreado = $this->bdconexion->insert_id;
 
-            $this->ejecutarQuery();
             
         } catch (\Exception $ex) {
             throw $ex;
