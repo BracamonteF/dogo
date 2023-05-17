@@ -32,8 +32,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function delete($idObjeto)
     {
         $this->bdconexion->autocommit(false);
-        $this->bdconexion->begin_transaction();
-
+        
         $this->query = "DELETE FROM {$this->nombreTabla} "
             . "WHERE {$this->nombreAtributoId} = {$idObjeto}";
 
@@ -74,7 +73,6 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->bdconexion->autocommit(false);
-        $this->bdconexion->begin_transaction();
 
         $this->query = "INSERT INTO {$this->nombreTabla} "
             . "VALUES (NULL, "
@@ -126,8 +124,7 @@ class Proveedor extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->bdconexion->autocommit(false);
-        $this->bdconexion->begin_transaction();
-
+        
         $this->query = "UPDATE {$this->nombreTabla} "
             . "SET cuit_cuil = " . (int)($Proveedor->getCuitCuil()) . ", "
             . "razon_social = '{$this->bdconexion->escape_string($Proveedor->getRazonSocial())}', "

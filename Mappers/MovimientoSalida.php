@@ -352,6 +352,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
         $Salidas = array();
         $SalidasPeriodo = $this->findSalidaPeriodo($fechaDesde, $fechaHasta);
+
         $MapperArtculos = new \Mappers\ArticuloMovimiento();
 
         $i = 0;
@@ -372,7 +373,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $Salidas["data"][$i] = $Salida;
             ++$i;
         }
-  
+
 
         return $Salidas;
     }

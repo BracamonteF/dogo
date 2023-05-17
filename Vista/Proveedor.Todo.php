@@ -66,8 +66,8 @@ $Coleccion = new \Modelo\ProveedorColeccion($Array);
                                     <a name="" id="" class="btn btn-outline-warning" href="Proveedor.Editar.php?id=<?= $Item->getId(); ?>" role="button">
                                         <i class="oi oi-pencil"> </i> Editar</a>
 
-                                    <a name="" id="" class="btn btn-outline-danger" href="Proveedor.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#ModalConfirmacionEliminar" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);">
-                                        <i class="oi oi-circle-x"></i> Eliminar</a>
+                                    <!--<a name="" id="" class="btn btn-outline-danger" href="Proveedor.Eliminar.php?id=<?= $Item->getId(); ?>" role="button" data-toggle="modal" data-target="#ModalConfirmacionEliminar" onClick="cambiaHrefBottonEliminar(<?= $Item->getId(); ?>);">
+                                        <i class="oi oi-circle-x"></i> Eliminar</a>-->
                                 </td>
                             </tr>
                         <?php
