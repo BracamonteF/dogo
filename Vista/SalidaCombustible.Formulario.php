@@ -108,7 +108,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-2">
         <label for="cantidad">Cantidad de Litros</label>
         <div class="ui-widget">
-            <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required />
+            <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()"/>
         </div>
     </div>
     <div class="form-group col-md-2">
@@ -118,6 +118,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         </div>
     </div>
 </div>
-<span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
+<span id="error_comprobante" class="text-danger">Número de comprobante repetido. <br></span>
+<span id="error_stock" class="text-danger">No hay suficiente stock. <br></span>
 <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
 </div>

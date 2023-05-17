@@ -87,6 +87,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
         $("#stock").val(stock);
         $('#btnConfirmar').hide();
         $('#error_comprobante').hide();
+        $('#error_stock').hide();
 
         function cambioDeVale(event) {
             console.log("dsadas");
@@ -95,6 +96,26 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
             if (selectedOption === "108")
                 stock = document.getElementById('stock_nafta').value;
             $("#stock").val(stock);
+        }
+
+        function comprobarStock() {
+            var litros_a_sacar = $('#cantidad').val();
+            var litros_disponibles = $('#stock').val();
+
+            var submitBtn = document.getElementById("btnConfirmar");
+            var errorStocks = document.getElementById("error_stock");
+
+            errorStocks.style.display = "none";
+            submitBtn.disabled = false;
+
+            $('#stock').removeClass('is-invalid');
+            $('#cantidad').removeClass('is-invalid');
+            if (litros_a_sacar*1 > litros_disponibles*1) {
+                $('#stock').addClass('is-invalid');
+                $('#cantidad').addClass('is-invalid');
+                submitBtn.disabled = true;
+                errorStocks.style.display = "inline";
+            }
         }
     </script>
     <?php include_once "../gui/footer.php"; ?>

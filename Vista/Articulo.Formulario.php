@@ -3,20 +3,20 @@ $MapperNomenclador = new \Mappers\Nomenclador();
 $ArrayFindAllNomenclador = $MapperNomenclador->findAll();
 $ColeccionNomenclador = new \Modelo\NomencladorColeccion($ArrayFindAllNomenclador);
 
+$Mapper_modelo_marca = new \Mappers\Modelo_marca();
 $MapperModelo = new \Mappers\Modelo();
+
 $MapperMarca = new \Mappers\Marca();
 $ArrayFindAllMarca = $MapperMarca->findAll();
 $ColeccionMarca = new \Modelo\MarcaColeccion($ArrayFindAllMarca);
+
 $MapperUnidadMedida = new \Mappers\UnidadMedida();
 $ArrayFindAllUnidadMedida = $MapperUnidadMedida->findAll();
 $ColeccionUnidadMedida = new \Modelo\UnidadMedidaColeccion($ArrayFindAllUnidadMedida);
 
-if (isset($ObjetoCreado)) {
-    $Mapper_modelo_marca = new \Mappers\Modelo_marca();
-    $Modelo_marca = new \Modelo\Modelo_marca($Mapper_modelo_marca->findById($ObjetoCreado->getFk_marca_modelo()));
-    $ColeccionModelo = new \Modelo\MarcaColeccion($MapperModelo->findByIdMarca($Modelo_marca->getFk_marca()));
-}
-
+$Datos_modelo_marca = isset($ObjetoCreado) ? $Mapper_modelo_marca->findById($ObjetoCreado->getFk_marca_modelo()) : $Mapper_modelo_marca->findById(1);
+$Modelo_marca = new \Modelo\Modelo_marca($Datos_modelo_marca);
+$ColeccionModelo = new \Modelo\MarcaColeccion($MapperModelo->findByIdMarca($Modelo_marca->getFk_marca()));
 
 ?>
 
@@ -45,8 +45,7 @@ if (isset($ObjetoCreado)) {
     <div class="form-group col-md-4">
         <label for="combobox">Marca</label>
         <div class="ui-widget">
-            <select id="marca" name="fk_marca" class="form-control" aria-describedby="emailHelp">
-                <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
+            <select id="marca" name="fk_marca" class="form-control" aria-describedby="emailHelp" required>
                 <?php foreach ($ColeccionMarca->getColeccion() as $ItemMarca) { ?>
                     <option value="<?= $ItemMarca->getId() ?>" <?php if (isset($Modelo_marca) && ($Modelo_marca->getFk_marca() == $ItemMarca->getId())) echo "selected"; ?>><?= $ItemMarca->getDescripcion(); ?></option>
                 <?php } ?>
@@ -58,8 +57,8 @@ if (isset($ObjetoCreado)) {
     <div class="form-group col-md-4">
         <label for="combobox">Modelo</label>
         <div class="ui-widget">
-            <select id="modelo" name="fk_modelo" class="form-control" aria-describedby="emailHelp">
-                <?php if (isset($ObjetoCreado)) foreach ($ColeccionModelo->getColeccion() as $ItemModelo) { ?>
+            <select id="modelo" name="fk_modelo" class="form-control" aria-describedby="emailHelp" required>
+                <?php   foreach ($ColeccionModelo->getColeccion() as $ItemModelo) { ?>
                     <option value="<?= $ItemModelo->getId() ?>" <?php if (isset($Modelo_marca) && ($Modelo_marca->getFk_modelo() == $ItemModelo->getId())) echo "selected"; ?>><?= $ItemModelo->getDescripcion(); ?></option>
                 <?php } ?>
             </select>
@@ -70,7 +69,7 @@ if (isset($ObjetoCreado)) {
     <div class="form-group col-md-4">
         <label for="combobox">Unidad de medida</label>
         <div class="ui-widget">
-            <select id="combobox4" name="fk_unidad_medida" class="form-control" aria-describedby="emailHelp">
+            <select id="combobox4" name="fk_unidad_medida" class="form-control" aria-describedby="emailHelp" required>
                 <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
                 <?php foreach ($ColeccionUnidadMedida->getColeccion() as $ItemUnidadMedida) { ?>
                     <option value="<?= $ItemUnidadMedida->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_unidadMedida() == $ItemUnidadMedida->getId())) echo "selected"; ?>><?= $ItemUnidadMedida; ?></option>
@@ -117,9 +116,7 @@ if (isset($ObjetoCreado)) {
             success: function(data) {
 
                 document.getElementById("modelo").innerHTML = "";
-                var option = document.createElement("OPTION");
-                option.innerHTML = "";
-                document.getElementById("modelo").appendChild(option);
+                
 
                 $.each(data.data, function(idx, obj) {
 
