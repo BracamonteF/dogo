@@ -317,5 +317,20 @@ class Usuario extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $idLoginUsuarioCreado;;
     }
 
+    function cambiarDistrito($nombreUsuario, $distrito){
+        
+        $this->query = "UPDATE {$this->nombreTabla} "
+        . "SET distrito = '" . $distrito . "' "
+        . "WHERE nombre_usuario = '{$nombreUsuario}'";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return $distrito;
+    }
+
  
 }

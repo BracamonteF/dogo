@@ -8,10 +8,15 @@
 </head>
 
 <body>
-    <?php include_once __DIR__ . '/../gui/navbar.php'; ?>
+    <?php include_once __DIR__ . '/../gui/navbar.php'; 
+    $mapperDistrito = new \Mappers\Distrito();
+    $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($_SESSION['distrito']));
+    ?>
+    
     <div class="jumbo-pic text-white">
         <h1 class="jumbotron-titulo">¡Hola, <?php echo $_SESSION['nombre_completo'] ?>!</h1>
-        <h3>Usted est&aacute; en el sistema de Dep&oacute;sitos - Operativo y Gesti&oacute;n.</h3>
+        <h3>Usted est&aacute; en el sistema de Dep&oacute;sitos</h3>
+        <h3 id="sistema-distrito">Distrito: <?php echo $objetoDistrito->getDescripcion();?>.</h3>
         <div>
             <img class="logo-santacruz" src="../lib/img/logo_santacruz.png" alt="">
         </div>

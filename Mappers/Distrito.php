@@ -3,15 +3,15 @@
 namespace Mappers;
 
 /**
- * Mapper de la clase Permiso
+ * Mapper de la clase Distrito
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class Permiso extends \Cruda\BDMapper implements \Cruda\MapperInterface
+class Distrito extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     function __construct()
     {
-        $this->nombreTabla = \Cruda\BDConfig::SCHEMA_DISTRITOS;
+        $this->nombreTabla = \Cruda\BDConfig::SCHEMA_DISTRITOS.".distritos";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }

@@ -4,6 +4,9 @@
  * @see https://getbootstrap.com/docs/4.0/components/navbar/
  * 
  */
+$distritoCambio = ($_SESSION['distrito'] == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+$mapperDistrito = new \Mappers\Distrito();
+$objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio));
 ?>
 <style>
     .navbar {
@@ -13,7 +16,6 @@
 </style>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
     <a class="navbar-brand text-warning" href="../Vista/menu.php">
         <i class="oi oi-home"></i>
         <?= Cruda\Constantes::NOMBRE_SISTEMA; ?>
@@ -112,6 +114,18 @@
                     Reportes
                 </a>
             </li>
+            <li class="navbar-item">
+                <a id="boton-cambio-distrito" class="nav-link" href="#" onclick="CambiarDistrito();">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Cambiar a <?php echo $objetoDistrito->getDescripcion(); ?>
+                </a>
+            </li>
+            <!-- Por si algun dia se quiere implementar un switch: 
+            <label class="switch">
+                <label for="switch">RG:</label>
+                <input id="switch" name="switch" type="checkbox">
+                <span class="slider round"></span>
+            </label>-->
         </ul>
 
         <ul class="navbar-nav ml-auto nav-flex-icons">
@@ -134,5 +148,6 @@
             </li>
         </ul>
     </div>
+
 </nav>
 <!--/.Navbar -->

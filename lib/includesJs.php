@@ -20,3 +20,5 @@
 <script type="text/javascript" src="../lib/mdb/js/addons/vfs_fonts.js"></script>
 <script type="text/javascript" src="../lib/mdb/js/addons/buttons.html5.min.js"></script>
 <script type="text/javascript" src="../lib/mdb/js/addons/buttons.print.min.js"></script>
+<script type="text/javascript" src="../gui/CambiarDistrito.js"></script>
+
