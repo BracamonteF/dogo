@@ -401,7 +401,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $destinosAInformar = $destinosBD;
         }
 
-        if ($distrito != 8) {
+        if ($distrito != 9) {
 
             if ($fechaInicial > $fechaActual) {
                 //MENSAJE FECHA INICIAL NO PUEDE SER MAYOR A LA FECHA ACTUAL o FECHA FINAL
@@ -410,6 +410,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito, $fechaInicial, $fechaFinal);
             }
         }
+       
         return $salidasDestinos;
     }
 

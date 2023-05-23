@@ -74,7 +74,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
                             <th>Autorizaci&oacute;n Ingreso</th>
-                            <th class="exporta">Proveedor</th>
+                            <th class="exporta" style="width: 18%">Proveedor</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
                             <th>Opciones</th>

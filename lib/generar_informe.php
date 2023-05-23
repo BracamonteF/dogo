@@ -19,7 +19,16 @@ switch ($tipoInforme) {
 
         break;
 
-    case 2: //SALIDAS POR DESTINO (PERIODO)
+    case 2: //ARTICULOS SIN STOCK
+
+        $distrito = $_SESSION["distrito"];
+        $articulos = $_POST["fk_articulo"];
+
+        GeneradorInformes::generarInformeSinStockArticulos($distrito, $articulos);
+
+        break;
+
+    case 3: //SALIDAS POR DESTINO (PERIODO)
 
         $fechaInicial = filter_input(INPUT_POST, "fecha_desde", FILTER_SANITIZE_STRING);
         $fechaFinal = filter_input(INPUT_POST, "fecha_hasta", FILTER_SANITIZE_STRING);
@@ -30,6 +39,8 @@ switch ($tipoInforme) {
         GeneradorInformes::generarInformeSalidaDestinos($fechaActual, $fechaInicial, $fechaFinal, $distrito, $destinos);
 
         break;
+
+
 
     default:
         header("Location: ./Entrada.Todo.php");

@@ -127,6 +127,42 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $articulosEncontrados;
     }
 
+    public function sinStockArticulos($distrito = null, $articulos = null)
+    {
+        $articulosEncontrados = array();
+        $articulosBD = array();
+        $articulosAInformar = array();
+
+        if (isset($articulos) && !empty($articulos)) {
+            $articulosAInformar = $articulos;
+        } else {
+
+            $articulosTodos = $this->findAllFKArticulos();
+
+            foreach ($articulosTodos as $articuloTodo) {
+
+                $articulosBD[] =  $articuloTodo["fk_articulo"];
+            }
+
+            $articulosAInformar = $articulosBD;
+        }
+
+        foreach ($articulosAInformar as $articuloAInformar) {
+
+            if ($distrito == null) {
+                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock = 0');
+            }
+            if ($distrito != null) {
+                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock = 0');
+            }
+            if ($articuloBuscado != false) {
+                $articulosEncontrados[] = $articuloBuscado;
+            }
+        }
+
+        return $articulosEncontrados;
+    }
+
     public function findById($id)
     {
         return parent::findById($id);
