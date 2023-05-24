@@ -4,9 +4,14 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 if (!empty($_POST['administrador'])) {
 
     $Mapper = new \Mappers\ClaveEditar();
-    $MapperMovimiento = new \Mappers\Movimiento();
 
-    $tipoComprobante = $MapperMovimiento->findById($_POST['id'])["fk_tipo_comprobante"];
+    if (isset($_POST['id']) && !empty($_POST['id'])) {
+        $MapperMovimiento = new \Mappers\Movimiento();
+        $tipoComprobante = $MapperMovimiento->findById($_POST['id'])["fk_tipo_comprobante"];
+    } else {
+        $tipoComprobante = "";
+    }
+
     $claveEdicionEntradas = $Mapper->verificarClaveEdision($_POST['administrador']);
 
     if ($claveEdicionEntradas) {

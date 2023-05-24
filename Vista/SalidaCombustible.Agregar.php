@@ -15,40 +15,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 // -- CORROBORAR claves UNIQUE. Ej.: la numeración es única independiente del año o del distrito?
 // 
 
-$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
-$MapperAgentes = new \Mappers\DestinoAgente();
-$MapperMoviles = new \Mappers\DestinoMovil();
-$MapperDestinos = new \Mappers\Destino();
-
-$ArrayFindAllAgentes = $MapperAgentes->findBusqueda("");
-$ArrayFindAllMoviles = $MapperMoviles->findDescripcionCompletaMoviles("");
-$ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
-$ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
-$ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
-
-$solicitantes = array();
-$moviles = array();
-
-foreach ($ArrayFindAllDistritos as $Distrito) {
-    $solicitantes[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
-}
-foreach ($ArrayFindAllAreas as $Area) {
-    $solicitantes[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
-}
-foreach ($ArrayFindAllAgentes as $Agente) {
-    $solicitantes[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
-}
-foreach ($ArrayFindAllMoviles as $Movil) {
-    $moviles[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
-}
-
-$MapperTiposComprobante = new \Mappers\TipoComprobante();
-$ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1 ");
-$ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
-
-$Gasoil = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
-$Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
-
 ?>
 
 <html lang="es">
@@ -81,41 +47,27 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
     </div>
     </div>
     <script>
-        var stock = document.getElementById('stock_gasoil').value;
-        if (document.getElementById('fk_articulo').value === "108")
-            stock = document.getElementById('stock_nafta').value;
-        $("#stock").val(stock);
-        $('#btnConfirmar').hide();
         $('#error_comprobante').hide();
-        $('#error_stock').hide();
 
-        function cambioDeVale(event) {
-            console.log("dsadas");
-            const selectedOption = event.target.value;
-            var stock = document.getElementById('stock_gasoil').value;
-            if (selectedOption === "108")
-                stock = document.getElementById('stock_nafta').value;
-            $("#stock").val(stock);
-        }
+        function comprobarComprobante() {
+            var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
+            var numero_comprobante = $("#numero_comprobante").val();
+            var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
 
-        function comprobarStock() {
-            var litros_a_sacar = $('#cantidad').val();
-            var litros_disponibles = $('#stock').val();
+            var fk_tipo_comprobante_creado = $("#tipo_creado").val();
+            var numero_comprobante_creado = $("#comprobante_creado").val();
+            var fecha_creada = new Date($("#fecha_creada").val()).getFullYear();
 
-            var submitBtn = document.getElementById("btnConfirmar");
-            var errorStocks = document.getElementById("error_stock");
+            var tipos_igaules = (fk_tipo_comprobante == fk_tipo_comprobante_creado);
+            var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
+            var fechas_igaules = (fecha == fecha_creada);
 
-            errorStocks.style.display = "none";
-            submitBtn.disabled = false;
-
-            $('#stock').removeClass('is-invalid');
-            $('#cantidad').removeClass('is-invalid');
-            if (litros_a_sacar*1 > litros_disponibles*1) {
-                $('#stock').addClass('is-invalid');
-                $('#cantidad').addClass('is-invalid');
-                submitBtn.disabled = true;
-                errorStocks.style.display = "inline";
+            if (!(tipos_igaules && numeros_igaules && fechas_igaules))
+                verificaDatosComprobante();
+            else {
+                $('#error_comprobante').hide();
             }
+
         }
     </script>
     <?php include_once "../gui/footer.php"; ?>

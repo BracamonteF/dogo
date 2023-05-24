@@ -15,6 +15,10 @@ $ColeccionInformes = [
     [
         "id" => 3,
         "nombre" => "Salidas a destinos por periodo"
+    ],
+    [
+        "id" => 4,
+        "nombre" => "Entradas por rango de autorizaciones de ingreso"
     ]
 
 ];
@@ -162,6 +166,25 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                     <!-- FIN FORMULARIO SALIDAS POR DESTINO -->
 
+                     <!-- INICIO FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
+                     <div class="form-row" id="tablaEntradaRangoAutorizacionIngreso">
+                        <div class="form-group col">
+                            <h5><b>Seleccionar Rango</b></h5>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="numero_desde">Desde</label>
+                                    <input type="number" name="numero_desde" class="form-control" aria-describedby="emailHelp" required>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="numero_hasta">Hasta</label>
+                                    <input type="number" name="numero_hasta" class="form-control" aria-describedby="emailHelp" required>
+                                </div>
+                            </div>
+                            <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
+                        </div>
+                    </div>
+                    <!-- FIN FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
+
                     <input id="submit" type="submit" class="btn btn-success" value="Generar" />
                 </form>
             </div>
@@ -178,6 +201,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     $(document).ready(function() {
         //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();
+        $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#tablaSalidaDestinos").hide();
     });
 
@@ -189,6 +213,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $('#tablaStockArticulos').hide();
         $("#tablaSinStockArticulos").hide();
         $("#tablaSalidaDestinos").hide();
+        $("#tablaEntradaRangoAutorizacionIngreso").hide();
 
         //Modifica el action del formulario segun informe correspondiente
         $("#Informes").attr("action", val);
@@ -202,6 +227,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         }
         if (id == 3) {
             $("#tablaSalidaDestinos").show();
+        }
+        if (id == 4) {
+            $("#tablaEntradaRangoAutorizacionIngreso").show();
         }
     }
 </script>

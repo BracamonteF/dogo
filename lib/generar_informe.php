@@ -40,6 +40,15 @@ switch ($tipoInforme) {
 
         break;
 
+    case 4: //ENTRADAS POR AUTORIZACION DE INGRESO (RANGO)
+
+        $numeroInicial = filter_input(INPUT_POST, "numero_desde", FILTER_SANITIZE_STRING);
+        $numeroFinal = filter_input(INPUT_POST, "numero_hasta", FILTER_SANITIZE_STRING);
+        $distrito = $_SESSION["distrito"];
+
+        GeneradorInformes::generarInformeEntradasAutorizacionIngreso($numeroInicial, $numeroFinal, $distrito);
+
+        break;
 
 
     default:

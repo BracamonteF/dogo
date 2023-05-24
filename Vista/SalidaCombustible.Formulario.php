@@ -11,26 +11,30 @@ $ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
 $ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
 $ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
 
-$salida = array();
+$solicitantes = array();
+$moviles = array();
 
 foreach ($ArrayFindAllDistritos as $Distrito) {
-    $salida[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
+    $solicitantes[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllAreas as $Area) {
-    $salida[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
+    $solicitantes[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllAgentes as $Agente) {
-    $salida[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
+    $solicitantes[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllMoviles as $Movil) {
-    $salida[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
+    $moviles[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
 }
-foreach ($ArrayFindAllObras as $Obra) {
-    $salida[] =  array("id" => $Obra["id"], "label" => $Obra["descripcioncompleta"]);
-}
+
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
+
+$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+
+$Gasoil = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
+$Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
 
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
@@ -101,7 +105,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <select id="combobox2" name="fk_destino" class="form-control" aria-describedby="proveedorHelp" required>
             <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($moviles as $destinatario) { ?>
-                <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
+                <option value="<?= $destinatario["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getDestino() == $destinatario["id"])) echo "selected"; ?>><?= $destinatario["label"]; ?></option>
             <?php } ?>
         </select>
     </div>
@@ -122,3 +126,42 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 <span id="error_stock" class="text-danger">No hay suficiente stock. <br></span>
 <input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
 </div>
+
+<script>
+        var stock = document.getElementById('stock_gasoil').value;
+        if (document.getElementById('fk_articulo').value === "108")
+            stock = document.getElementById('stock_nafta').value;
+        $("#stock").val(stock);
+        $('#btnConfirmar').hide();
+        $('#error_comprobante').hide();
+        $('#error_stock').hide();
+
+        function cambioDeVale(event) {
+            console.log("dsadas");
+            const selectedOption = event.target.value;
+            var stock = document.getElementById('stock_gasoil').value;
+            if (selectedOption === "108")
+                stock = document.getElementById('stock_nafta').value;
+            $("#stock").val(stock);
+        }
+
+        function comprobarStock() {
+            var litros_a_sacar = $('#cantidad').val();
+            var litros_disponibles = $('#stock').val();
+
+            var submitBtn = document.getElementById("btnConfirmar");
+            var errorStocks = document.getElementById("error_stock");
+
+            errorStocks.style.display = "none";
+            submitBtn.disabled = false;
+
+            $('#stock').removeClass('is-invalid');
+            $('#cantidad').removeClass('is-invalid');
+            if (litros_a_sacar*1 > litros_disponibles*1) {
+                $('#stock').addClass('is-invalid');
+                $('#cantidad').addClass('is-invalid');
+                submitBtn.disabled = true;
+                errorStocks.style.display = "inline";
+            }
+        }
+    </script>
