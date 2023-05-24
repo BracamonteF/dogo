@@ -194,7 +194,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 
             if (!(tipos_igaules && numeros_igaules && fechas_igaules)) {
                 $('#btnConfirmar').hide();
-                verificaDatosComprobante();
+                verificaDatosComprobanteEdicion();
             } else {
                 $('#error_comprobante').hide();
                 $('#btnConfirmar').show();
