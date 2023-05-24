@@ -46,30 +46,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         </div>
     </div>
     </div>
-    <script>
-        $('#error_comprobante').hide();
-
-        function comprobarComprobante() {
-            var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
-            var numero_comprobante = $("#numero_comprobante").val();
-            var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
-
-            var fk_tipo_comprobante_creado = $("#tipo_creado").val();
-            var numero_comprobante_creado = $("#comprobante_creado").val();
-            var fecha_creada = new Date($("#fecha_creada").val()).getFullYear();
-
-            var tipos_igaules = (fk_tipo_comprobante == fk_tipo_comprobante_creado);
-            var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
-            var fechas_igaules = (fecha == fecha_creada);
-
-            if (!(tipos_igaules && numeros_igaules && fechas_igaules))
-                verificaDatosComprobante();
-            else {
-                $('#error_comprobante').hide();
-            }
-
-        }
-    </script>
     <?php include_once "../gui/footer.php"; ?>
 
 </body>

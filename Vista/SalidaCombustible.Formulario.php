@@ -42,6 +42,12 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 <input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
 <input type="hidden" id="stock_nafta" name="stock_nafta" value="<?= $Nafta['derivado_stock']; ?>">
 
+<?php if (isset($ObjetoCreado)) { ?>
+    <input type="hidden" name="fecha_creada" class="form-control" id="fecha_creada" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
+    <input type="hidden" name="comprobante_creado" class="form-control" id="comprobante_creado" value="<?= $ObjetoCreado->getNumero_comprobante(); ?>" />
+    <input type="hidden" name="tipo_creado" class="form-control" id="tipo_creado" value="<?= $ObjetoCreado->getFkTipoComprobante(); ?>" />
+<?php } ?>
+
 <div class="form-row">
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
@@ -56,7 +62,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 
     <div class="form-group col-md-4">
         <label for="numero_comprobante">Nº de Comprobante</label>
-        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante() : NULL; ?>" onchange="verificaDatosComprobante();" />
+        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante() : NULL; ?>" onchange="comprobarComprobante();" />
     </div>
 
     <div class="form-group col-md-4">
@@ -112,7 +118,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
     <div class="form-group col-md-2">
         <label for="cantidad">Cantidad de Litros</label>
         <div class="ui-widget">
-            <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()"/>
+            <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()" />
         </div>
     </div>
     <div class="form-group col-md-2">
@@ -128,40 +134,75 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 </div>
 
 <script>
+    var stock = document.getElementById('stock_gasoil').value;
+    if (document.getElementById('fk_articulo').value === "108")
+        stock = document.getElementById('stock_nafta').value;
+    $("#stock").val(stock);
+    $('#btnConfirmar').hide();
+    $('#error_comprobante').hide();
+    $('#error_stock').hide();
+
+    function cambioDeVale(event) {
+        console.log("dsadas");
+        const selectedOption = event.target.value;
         var stock = document.getElementById('stock_gasoil').value;
-        if (document.getElementById('fk_articulo').value === "108")
+        if (selectedOption === "108")
             stock = document.getElementById('stock_nafta').value;
         $("#stock").val(stock);
-        $('#btnConfirmar').hide();
-        $('#error_comprobante').hide();
-        $('#error_stock').hide();
+    }
 
-        function cambioDeVale(event) {
-            console.log("dsadas");
-            const selectedOption = event.target.value;
-            var stock = document.getElementById('stock_gasoil').value;
-            if (selectedOption === "108")
-                stock = document.getElementById('stock_nafta').value;
-            $("#stock").val(stock);
+    function comprobarStock() {
+        var litros_a_sacar = $('#cantidad').val();
+        var litros_disponibles = $('#stock').val();
+
+        var submitBtn = document.getElementById("btnConfirmar");
+        var errorStocks = document.getElementById("error_stock");
+
+        errorStocks.style.display = "none";
+        submitBtn.disabled = false;
+
+        $('#stock').removeClass('is-invalid');
+        $('#cantidad').removeClass('is-invalid');
+        if (litros_a_sacar * 1 > litros_disponibles * 1) {
+            $('#stock').addClass('is-invalid');
+            $('#cantidad').addClass('is-invalid');
+            submitBtn.disabled = true;
+            errorStocks.style.display = "inline";
         }
+    }
+</script>
 
-        function comprobarStock() {
-            var litros_a_sacar = $('#cantidad').val();
-            var litros_disponibles = $('#stock').val();
+<script>
+    $('#error_comprobante').hide();
+    $('#btnConfirmar').show();
 
-            var submitBtn = document.getElementById("btnConfirmar");
-            var errorStocks = document.getElementById("error_stock");
+    function comprobarComprobante() {
+        var es_edicion = $("#comprobante_creado").val();
 
-            errorStocks.style.display = "none";
-            submitBtn.disabled = false;
+        if (es_edicion != "") {
+            var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
+            var numero_comprobante = $("#numero_comprobante").val();
+            var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
 
-            $('#stock').removeClass('is-invalid');
-            $('#cantidad').removeClass('is-invalid');
-            if (litros_a_sacar*1 > litros_disponibles*1) {
-                $('#stock').addClass('is-invalid');
-                $('#cantidad').addClass('is-invalid');
-                submitBtn.disabled = true;
-                errorStocks.style.display = "inline";
+            var fk_tipo_comprobante_creado = $("#tipo_creado").val();
+            var numero_comprobante_creado = $("#comprobante_creado").val();
+            var fecha_creada = new Date($("#fecha_creada").val()).getFullYear();
+
+            var tipos_igaules = (fk_tipo_comprobante == fk_tipo_comprobante_creado);
+            var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
+            var fechas_igaules = (fecha == fecha_creada);
+
+            if (!(tipos_igaules && numeros_igaules && fechas_igaules)) {
+                $('#btnConfirmar').hide();
+                verificaDatosComprobante();
+            } else {
+                $('#error_comprobante').hide();
+                $('#btnConfirmar').show();
             }
+        } else {
+            verificaDatosComprobante();
         }
-    </script>
+
+
+    }
+</script>
