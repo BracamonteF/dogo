@@ -113,6 +113,7 @@ $(document).ready(function () {
             dataType: 'json',
             success: function (data) {
                 $.each(data.data, function (idx, obj) {
+                    var desactivar = (obj.stock - obj.cantidad < 0) ? "disabled" : "";
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<input type="hidden" id="cantidad_original_' + obj.idArticulo + '" value="' + obj.cantidad + '" />';
@@ -121,7 +122,7 @@ $(document).ready(function () {
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
-                    linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
+                    linea += '<button class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); '+ desactivar +'> <i class="oi oi-circle-x"> </i></button >';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
