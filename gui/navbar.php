@@ -114,12 +114,6 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     Reportes
                 </a>
             </li>
-            <li class="navbar-item">
-                <a id="boton-cambio-distrito" class="nav-link" href="#" onclick="CambiarDistrito();">
-                    <i class="bi bi-arrow-clockwise"></i>
-                    Cambiar a <?php echo $objetoDistrito->getDescripcion(); ?>
-                </a>
-            </li>
             <!-- Por si algun dia se quiere implementar un switch: 
             <label class="switch">
                 <label for="switch">RG:</label>
