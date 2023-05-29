@@ -24,7 +24,7 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
 
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <script type="text/javascript" src="../gui/MovimientoSalida.SubformularioDetalle.js"></script>
+    
     <script type="text/javascript" src="../gui/Salida.VerificarComprobante.js"></script>
     <?php include_once '../lib/includeComboboxJQueryUI.php'; ?>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida</title>

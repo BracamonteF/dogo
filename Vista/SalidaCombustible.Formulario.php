@@ -5,6 +5,7 @@ $MapperAgentes = new \Mappers\DestinoAgente();
 $MapperMoviles = new \Mappers\DestinoMovil();
 $MapperDestinos = new \Mappers\Destino();
 
+
 $ArrayFindAllAgentes = $MapperAgentes->findBusqueda("");
 $ArrayFindAllMoviles = $MapperMoviles->findDescripcionCompletaMoviles("");
 $ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
@@ -36,11 +37,16 @@ $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 $Gasoil = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
 $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
 
+$MapperArticulo = new \Mappers\Articulo();
+
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
-
-<input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
-<input type="hidden" id="stock_nafta" name="stock_nafta" value="<?= $Nafta['derivado_stock']; ?>">
+<?php if ($Gasoil != null) { ?>
+    <input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
+<?php } ?>
+<?php if ($Nafta != null) { ?>
+    <input type="hidden" id="stock_nafta" name="stock_nafta" value="<?= $Nafta['derivado_stock']; ?>">
+<?php } ?>
 
 <?php if (isset($ObjetoCreado)) { ?>
     <input type="hidden" name="fecha_creada" class="form-control" id="fecha_creada" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
@@ -62,7 +68,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
 
     <div class="form-group col-md-4">
         <label for="numero_comprobante">Nº de Comprobante</label>
-        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante() : NULL; ?>" onchange="comprobarComprobante();" />
+        <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante() : NULL; ?>" onchange="comprobarComprobante();" required />
     </div>
 
     <div class="form-group col-md-4">
@@ -115,17 +121,23 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
             <?php } ?>
         </select>
     </div>
-    <div class="form-group col-md-2">
-        <label for="cantidad">Cantidad de Litros</label>
+    <div class="form-group col-md-1">
+        <label for="cantidad">Cantidad Litros</label>
         <div class="ui-widget">
             <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()" />
         </div>
     </div>
-    <div class="form-group col-md-2">
+    <div class="form-group col-md-1">
         <label for="stock">Litros disponibles</label>
         <div class="ui-widget">
             <input id="stock" name="stock" type="number" class="form-control" readonly />
         </div>
+    </div>
+    <div class="form-group col-md-2">
+        <label for="preciounitario">Precio</label>
+        <select id="preciounitario" name="preciounitario" class="form-control" aria-describedby="proveedorHelp" required>
+
+        </select>
     </div>
 </div>
 <span id="error_comprobante" class="text-danger">Número de comprobante repetido. <br></span>
@@ -179,7 +191,7 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
     function comprobarComprobante() {
         var es_edicion = $("#comprobante_creado").val();
 
-        if (es_edicion != "") {
+        if (es_edicion != undefined) {
             var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
             var numero_comprobante = $("#numero_comprobante").val();
             var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
@@ -204,5 +216,48 @@ $Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 10
         }
 
 
+    }
+</script>
+
+<script>
+    $(document).ready(function() {
+        listarPrecios();
+    });
+
+    $("#fk_articulo").change(function() {
+        listarPrecios();
+    });
+
+    $("#fecha_movimiento").change(function() {
+        listarPrecios();
+    });
+
+    function listarPrecios(){
+        var id = $("#fk_articulo").val();
+        var fecha = $("#fecha_movimiento").val();
+
+        $.ajax({
+            type: 'POST',
+            url: "Precio.AjaxCombustible.php",
+            data: {
+                id: id,
+                fecha: fecha
+            },
+            dataType: 'json',
+            success: function(data) {
+
+                document.getElementById("preciounitario").innerHTML = "";
+
+                $.each(data.data, function(idx, obj) {
+                    if (data.data != undefined) {
+                        var option = document.createElement("OPTION");
+                        option.value = obj.precio_unitario;
+                        option.innerHTML = "$ " + obj.precio_unitario + " | " + obj.fecha_movimiento.substring(0, 10);
+                        document.getElementById("preciounitario").appendChild(option);
+                    }
+                });
+
+            }
+        });
     }
 </script>

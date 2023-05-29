@@ -52,6 +52,32 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    public function getPrecios($id, $fecha = null)
+    {
+
+        if ($fecha != null && $fecha != "") {
+            $this->query = "SELECT fecha_movimiento, precio_unitario FROM movimiento JOIN movimiento_articulo ON movimiento.id = movimiento_articulo.fk_movimiento" .
+                " JOIN movimiento_entrada ON movimiento.id = movimiento_entrada.fk_movimiento " .
+                " WHERE movimiento_articulo.fk_articulo = {$id} AND movimiento.fecha_movimiento <= '{$fecha}' AND movimiento.fk_distrito = " . $_SESSION['distrito'] .
+                " ORDER BY fecha_movimiento DESC , precio_unitario DESC LIMIT 5";
+        } else {
+
+            $this->query = "SELECT fecha_movimiento, precio_unitario FROM movimiento JOIN movimiento_articulo ON movimiento.id = movimiento_articulo.fk_movimiento" .
+                " JOIN movimiento_entrada ON movimiento.id = movimiento_entrada.fk_movimiento " .
+                " WHERE movimiento_articulo.fk_articulo = {$id} AND movimiento.fk_distrito = " . $_SESSION['distrito'] .
+                " ORDER BY fecha_movimiento DESC , precio_unitario DESC LIMIT 5";
+        }
+
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     /**
      * 
      * @param \Modelo\Articulo $Objeto
@@ -74,7 +100,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . " NULL, "
                 . (int)($Objeto->getFk_unidadMedida()) . ", "
                 . (int)($fk_modelo_marca) . ", '"
-                . strtoupper ( $this->bdconexion->escape_string($Objeto->getDescripcion()) ) . "', "
+                . strtoupper($this->bdconexion->escape_string($Objeto->getDescripcion())) . "', "
                 . (int)($Objeto->getNumerado()) . ", "
                 . "CURRENT_DATE(), "
                 . (int)($Objeto->getResumen()) . ", '"
