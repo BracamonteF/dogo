@@ -402,7 +402,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     //INSERT tabla distrito_articulo
                     $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                         . "VALUES ("
-                        . (int)($Objeto->getFk_distrito()) . ", "
+                        . $_SESSION['distrito'] . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
                         . (int)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getPrecio_unitario()) . ", "
@@ -411,6 +411,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                         . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
                         . "derivado_precio = {$precio_supremo}, "
                         . "derivado_saldo = derivado_stock * {$precio_supremo}";
+
 
                     $this->ejecutarQuery();
                 }
