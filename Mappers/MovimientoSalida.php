@@ -185,18 +185,18 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
             $IdMovimientoSalida = $MapperMovimientoSalida->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
-
+   
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "fk_solicitante = " . (int)($Objeto->getFkSolicitante()) . ", "
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
-                . "Tipo_comprobante_asociado = " . (int)($Objeto->getTipo_comprobante_asociado()) . ", "
-                . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", '"
-                . "Fecha_comprobante_asociado = " . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "', "
+                . "Tipo_comprobante_asociado = '" . $Objeto->getTipo_comprobante_asociado() . "', "
+                . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", "
+                . "Fecha_comprobante_asociado = " . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . ", "
                 . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
             $this->ejecutarQuery();
-
+    
             foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
 
                 //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A EDITAR
@@ -267,13 +267,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     //INSERT tabla distrito_articulo
                     $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                         . "VALUES ("
-                        . (int)($_POST['distrito']) . ", "
+                        . (int)($_SESSION['distrito']) . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
                         . (int)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getPrecio_unitario()) . ", "
                         . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ") "
                         . "ON DUPLICATE KEY UPDATE "
-                        . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
+                        . "derivado_stock = derivado_stock - {$articuloNuevo->getCantidad()}, "
                         . "derivado_saldo = derivado_stock * derivado_precio";
 
                     $this->ejecutarQuery();
@@ -299,6 +299,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         $stockExistente = $this->resultset->fetch_assoc();
 
                         if ($stockExistente) {
+                            
                             //DELET tabla movimiento_articulo 
                             $this->query = "DELETE FROM movimiento_articulo "
                                 . "WHERE fk_movimiento = {$articuloExistente['fk_movimiento']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
@@ -307,7 +308,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                             //UPDATE tabla distrito_articulo (modifica stock)
                             $this->query = "UPDATE distrito_articulo SET "
-                                . "derivado_stock = " . $stockExistente['derivado_stock'] - $articuloExistente['cantidad'] . " "
+                                . "derivado_stock = " . $stockExistente['derivado_stock'] + $articuloExistente['cantidad'] . " "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
 
                             $this->ejecutarQuery();
