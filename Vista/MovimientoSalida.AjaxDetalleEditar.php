@@ -3,8 +3,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (!empty($_POST['id'])) {
 
-    $MapperArtculos = new \Mappers\ArticuloMovimiento();
-    $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_POST['id']);
+    $MapperArticulos = new \Mappers\Articulo();
+    $MapperArticulosMovimiento = new \Mappers\ArticuloMovimiento();
+    $ArticulosByMovimiento = $MapperArticulosMovimiento->findByIdMovimiento($_POST['id']);
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     $Salida = array();
 
@@ -19,10 +20,18 @@ if (!empty($_POST['id'])) {
         $Salida['data'][$j]["idArticulo"] = $Articulo['id'];
         $Salida['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Salida['data'][$j]["cantidad"] = $Articulo['cantidad'];
-        $Salida['data'][$j]["precio_unitario"] = $Articulo['precio_unitario'];
+        $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], NULL);
+       
+        $i = 0;
+        foreach ($UltimosPrecios as $UltimoPrecio) {
+            $Precio[$i]["fecha_movimiento"] = $UltimoPrecio['fecha_movimiento'];
+            $Precio[$i]["precio_unitario"] = $UltimoPrecio['precio_unitario'];
+
+            $i++;
+        }
+        $Salida['data'][$j]["precio"] = $Precio;
         $Salida['data'][$j]["stock"] = $stock;
         $j = $j + 1;
     }
-
     echo json_encode($Salida);
 }

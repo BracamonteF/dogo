@@ -62,7 +62,7 @@ function verificaStockTodos() {
     submitBtn.disabled = false;
 
     list.forEach(element => {
-        if ($("#stock_" + element).val()*1 < $('#cantidad_' + element).val()*1) {
+        if ($("#stock_" + element).val() * 1 < $('#cantidad_' + element).val() * 1) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }
@@ -142,7 +142,11 @@ function agregarLinea(ui) {
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
-    linea += '<td><input type="number" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" value="' + ui.item.precio + '" readonly /></td>';
+    linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
+    ui.item.precio.forEach(function (precio) {
+        linea += '<option value="' + precio.precio_unitario + '" >' + precio.precio_unitario + '</option>';
+    });
+    linea += '</select></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
     linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
     linea += '<td style="text-align: center;">';
@@ -175,7 +179,13 @@ $(document).ready(function () {
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
-                    linea += '<td><input type="number" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" readonly /></td>';
+                    linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
+                    var i = 0;
+                    obj.precio.forEach(function (precio) {
+                        linea += '<option value="' + precio.precio_unitario + '" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getArticulos_movimiento()['+i+']->getPrecio_unitario() == '+precio.precio_unitario+')) echo "selected"; ?>>' + precio.precio_unitario + '</option>';
+                        i++;
+                    });
+                    linea += '</select></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td><input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock * 1 + obj.cantidad * 1) + '" readonly /></td>';
@@ -204,8 +214,21 @@ $(document).ready(function () {
 });
 
 $(function () {
+    var fecha = $('#fecha_movimiento').val();
     $("#fk_articulo").autocomplete({
-        source: "MovimientoSalida.AjaxDetalle.php",
+        source: function (request, response) {
+            $.ajax({
+                url: "MovimientoSalida.AjaxDetalle.php",
+                dataType: "json",
+                data: {
+                    term: request.term,
+                    fecha: fecha
+                },
+                success: function (data) {
+                    response(data);
+                }
+            });
+        },
         minLength: 1,
         response: function (event, ui) {
 

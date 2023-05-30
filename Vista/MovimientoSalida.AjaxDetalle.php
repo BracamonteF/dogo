@@ -9,12 +9,21 @@ $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 $salida = array();
 foreach ($ArrayFindAll as $Articulo) {
     $stock = 0;
-    $precio = 0;
+    $Precio = array();
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         $stock = $DistritoArticulo["derivado_stock"];
-        $precio = $DistritoArticulo["derivado_precio"];
+
+        $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $_GET['fecha']);
+       
+        $i = 0;
+        foreach ($UltimosPrecios as $UltimoPrecio) {
+            $Precio[$i]["fecha_movimiento"] = $UltimoPrecio['fecha_movimiento'];
+            $Precio[$i]["precio_unitario"] = $UltimoPrecio['precio_unitario'];
+
+            $i++;
+        }
     }
-    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "precio" => $precio);
+    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "precio" => $Precio);
 }
 
 echo json_encode($salida);
