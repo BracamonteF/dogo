@@ -3,6 +3,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (!empty($_POST['id'])) {
 
+    $MapperMovimiento = new \Mappers\Movimiento();
     $MapperArticulos = new \Mappers\Articulo();
     $MapperArticulosMovimiento = new \Mappers\ArticuloMovimiento();
     $ArticulosByMovimiento = $MapperArticulosMovimiento->findByIdMovimiento($_POST['id']);
@@ -12,16 +13,18 @@ if (!empty($_POST['id'])) {
 
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
+        $MovimientoArticulo = new \Modelo\ArticuloMovimiento($MapperArticulosMovimiento->findByIdMovimientoIdArticulo($_POST['id'], $Articulo['id'])[0]);
         $stock = 0;
         if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"]))
             $stock = $DistritoArticulo["derivado_stock"];
+        $Salida['data'][$j]["precio_real"] = $MovimientoArticulo->getPrecio_unitario();
         $Salida['data'][$j]["idMovimiento"] = $_POST['id'];
         $Salida['data'][$j]["distrito"] = $_SESSION['distrito'];
         $Salida['data'][$j]["idArticulo"] = $Articulo['id'];
         $Salida['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Salida['data'][$j]["cantidad"] = $Articulo['cantidad'];
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], NULL);
-       
+
         $i = 0;
         foreach ($UltimosPrecios as $UltimoPrecio) {
             $Precio[$i]["fecha_movimiento"] = $UltimoPrecio['fecha_movimiento'];

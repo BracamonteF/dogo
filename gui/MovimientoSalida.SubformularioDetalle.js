@@ -182,7 +182,8 @@ $(document).ready(function () {
                     linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     var i = 0;
                     obj.precio.forEach(function (precio) {
-                        linea += '<option value="' + precio.precio_unitario + '" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getArticulos_movimiento()['+i+']->getPrecio_unitario() == '+precio.precio_unitario+')) echo "selected"; ?>>' + precio.precio_unitario + '</option>';
+                        selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
+                        linea += '<option value="' + precio.precio_unitario + '" '+ selected +'>' + precio.precio_unitario + '</option>';
                         i++;
                     });
                     linea += '</select></td>';
