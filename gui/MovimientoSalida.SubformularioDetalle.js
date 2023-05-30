@@ -188,10 +188,10 @@ $(document).ready(function () {
                     });
                     linea += '</select></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
-                    linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock * 1 + obj.cantidad * 1) + '" readonly /></td>';
+                    linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_real + '" id="total_' + obj.idArticulo + '" readonly /></td>';
+                    linea += '<input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock * 1 + obj.cantidad * 1) + '" readonly />';
                     linea += '<td style="text-align: center;">';
-                    linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
+                    linea += '<button class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + ');> <i class="oi oi-circle-x"> </i></button >'; 
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');

@@ -124,9 +124,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
             <tr>
                 <th class="col-md-6">Articulo</th>
                 <th>Cantidad</th>
-                <th>Precio Unitario</th>
-                <th>stock</th>
-                <th>total</th>
+                <th class="col-md-2">Precio Unitario</th>
+                <th class="col-md-1">stock</th>
+                <th class="col-md-1">total</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
             </tr>
         </thead>
