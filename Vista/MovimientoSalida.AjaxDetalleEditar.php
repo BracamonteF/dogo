@@ -7,6 +7,7 @@ if (!empty($_POST['id'])) {
     $MapperArticulos = new \Mappers\Articulo();
     $MapperArticulosMovimiento = new \Mappers\ArticuloMovimiento();
     $ArticulosByMovimiento = $MapperArticulosMovimiento->findByIdMovimiento($_POST['id']);
+    $fecha = substr($MapperMovimiento->findById($_POST['id'])["fecha_movimiento"],0,10);
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     $Salida = array();
 
@@ -23,7 +24,7 @@ if (!empty($_POST['id'])) {
         $Salida['data'][$j]["idArticulo"] = $Articulo['id'];
         $Salida['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Salida['data'][$j]["cantidad"] = $Articulo['cantidad'];
-        $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], NULL);
+        $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $fecha);
 
         $i = 0;
         foreach ($UltimosPrecios as $UltimoPrecio) {
