@@ -73,11 +73,14 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Index</th>
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Salida</th>
-                            <th class="exporta">Destinatario</th>
+                            <th class="exporta" style="width: 25%">Destinatario
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </th>
                             <th class="exporta">Tipo Comprobante</th>
                             <th class="exporta">Nº Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
-                            <th>Opciones</th>
+                            <th style="text-align: center; width: 13%">Opciones</th>
                         </tr>
                     </thead>
                 </table>
@@ -137,9 +140,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-                     
+
                     let id = data['data']['id'];
-                    
+
                     switch (id) {
                         case '5':
                             window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();

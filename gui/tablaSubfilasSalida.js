@@ -79,7 +79,8 @@ function dt_print(e, dt, button, config, has_child_rows) {
     // Open a new window for the printable table
     var win = window.open();
 
-    var title = "Salidas efectuadas desde .... hata ....";
+    var title = "Salidas efectuadas desde "+ document.getElementsByName("fecha_desde")[0].value +" hata "+ document.getElementsByName("fecha_hasta")[0].value;
+
 
     if (typeof title === 'function') {
         title = title();
@@ -109,7 +110,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
 
     // Inject the table and other surrounding information
     win.document.body.innerHTML =
-        '<h1>' + title + '</h1>' +
+        '<h3>' + title + '</h3>' +
         '<div>' +
         (typeof config.message === 'function' ?
             config.message(dt, button, config) :
@@ -227,7 +228,8 @@ $(document).ready(function () {
         {
             data: 'id',
             render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'
+                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'+
+                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
             }
         },
         ],

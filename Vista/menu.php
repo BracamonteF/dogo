@@ -22,7 +22,7 @@
         <h3>Usted est&aacute; en el sistema de Dep&oacute;sitos</h3>
         <h3 id="sistema-distrito">Distrito: <?php echo $objetoDistrito->getDescripcion(); ?>.</h3>
         <button id="boton-cambio-distrito" class="btn btn-secondary" onclick="CambiarDistrito();">
-            <i class="bi bi-arrow-clockwise"></i>
+        <i class="bi bi-arrow-clockwise"></i>
             Cambiar a <?php echo $objetoDistritoContrario->getDescripcion(); ?>
         </button>
         <div>

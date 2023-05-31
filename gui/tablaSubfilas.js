@@ -25,7 +25,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
         }
 
         str += '<table class="dataTable no-footer">'
-        str += '<tbody style="background-color: red">';
+        str += '<tbody style="background-color: red">'; //CUERPO TABLA ARTICULOS---------
 
         // Add body rows
         subtable.find('tbody').children('tr').each(function (index, tr) {
@@ -34,7 +34,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
             });
             str += addRow(lines, 'td', true);
         });
-        alert(str);
+        //alert(str);
         return str + '</tbody></table></td></tr>';
     };
 
@@ -43,26 +43,27 @@ function dt_print(e, dt, button, config, has_child_rows) {
 
     if (config.header) {
 
-        html += '<thead>' + addRow(data.header, 'th') + '</thead>';
+        html += '<thead style="background-color: green"><b>' + addRow(data.header, 'th') + '</b></thead>'; //ENCABEZADO PRINCIPAL--------
     }
 
-    html += '<tbody>';
+    html += '<tbody>'; //CUERPO TABLA MOVIMIENTO----------
 
     for (var i = 0, ien = data.body.length; i < ien; i++) {
 
         html += addRow(data.body[i], 'td');
-
         if (has_child_rows) {
             $("td.dt-control").click();
 
             if (dt.row(row_idx).child() && dt.row(row_idx).child.isShown()) {
                 var row_idx = data.body[i][0];
-                html += addSubTable($(dt.row(row_idx).child()).find('table:visible'), data.body[0].length);
+                html += addSubTable($(dt.row(row_idx).child()).find('table:visible'), data.body[0].length-1);
+                $("td.dt-control").click();
             } else {
                 $(".paginate_button.next").click();
                 $("td.dt-control").click();
                 var row_idx = data.body[i][0];
-                html += addSubTable($(dt.row(row_idx).child()).find('table:visible'), data.body[0].length);
+                html += addSubTable($(dt.row(row_idx).child()).find('table:visible'), data.body[0].length-1);
+                $("td.dt-control").click();
             }
         }
     }
@@ -79,7 +80,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
     // Open a new window for the printable table
     var win = window.open();
 
-    var title = "Entradas efectuadas desde .... hata ....";
+    var title = "Entradas efectuadas desde "+ document.getElementsByName("fecha_desde")[0].value +" hata "+ document.getElementsByName("fecha_hasta")[0].value;
 
     if (typeof title === 'function') {
         title = title();
@@ -109,7 +110,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
 
     // Inject the table and other surrounding information
     win.document.body.innerHTML =
-        '<h1>' + title + '</h1>' +
+        '<h3>' + title + '</h3>' +
         '<div>' +
         (typeof config.message === 'function' ?
             config.message(dt, button, config) :
@@ -227,7 +228,8 @@ $(document).ready(function () {
         {
             data: 'id',
             render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'
+                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>' +
+                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
             }
         },
         ],

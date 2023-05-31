@@ -9,24 +9,19 @@ if (count($_POST) > 0) {
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
 
     // Obtiene los articulos del movimiento del POST
-var_dump($_POST);
-die;
-    foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
 
-        $Articulo[] = new \Modelo\ArticuloMovimiento(array(
-                        "fk_articulo" => $_POST["fk_articulo"][$fkA],
-                        "cantidad" => $_POST["cantidad"][$fkA],
-                        "estado" => 1,
-                        "precio_unitario" => $_POST["preciounitario"][$fkA]
-        ));
-    }
-    
-    $ObjetoCreado->setArticulos_movimiento($Articulos);
+    $Articulo[] = new \Modelo\ArticuloMovimiento(array(
+        "fk_articulo" => $_POST["fk_articulo"],
+        "cantidad" => $_POST["cantidad"],
+        "estado" => 1,
+        "precio_unitario" => $_POST["preciounitario"]
+    ));
+    $ObjetoCreado->setTotal_comprobante($_POST["cantidad"]*$_POST["preciounitario"]);
+    $ObjetoCreado->setArticulos_movimiento($Articulo);
 
     $Mapper = new \Mappers\MovimientoSalida();
 
     $idObjetoEditado = $Mapper->update($ObjetoCreado);
-    
 }
 
 ?>
