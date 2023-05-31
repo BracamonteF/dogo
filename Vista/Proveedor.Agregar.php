@@ -1,3 +1,5 @@
+<?php \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_PROVEEDORES); 
+ ?>
 <html lang="es">
 
 <head>

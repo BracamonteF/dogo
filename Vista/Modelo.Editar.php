@@ -2,6 +2,7 @@
 
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
 $Mapper = new \Mappers\Modelo();
 $ObjetoCreado = new \Modelo\Modelo($Mapper->findMarcaModeloById($_GET['id']));

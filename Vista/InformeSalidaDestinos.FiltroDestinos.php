@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-
+\Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_REPORTES, \Cruda\Permisos::REPORTE_MENSUAL_SALIDAS_POR_DESTINO); 
 $MapperAgentes = new \Mappers\DestinoAgente();
 $MapperMoviles = new \Mappers\DestinoMovil();
 $MapperDestinos = new \Mappers\Destino();

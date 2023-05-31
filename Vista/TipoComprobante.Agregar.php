@@ -1,3 +1,5 @@
+<?php \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
+ ?>
 <html lang="es">
 
 <head>

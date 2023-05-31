@@ -1,3 +1,4 @@
+<?php \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA); ?>
 <html lang="es">
 
 <head>

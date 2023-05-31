@@ -1,4 +1,6 @@
 <?php
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
+
 $MapperNomenclador = new \Mappers\Nomenclador();
 $ArrayFindAllNomenclador = $MapperNomenclador->findAll();
 $ColeccionNomenclador = new \Modelo\NomencladorColeccion($ArrayFindAllNomenclador);

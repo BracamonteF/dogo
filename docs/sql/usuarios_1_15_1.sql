@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 17-03-2023 a las 15:03:09
--- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 8.1.6
+-- Tiempo de generación: 31-05-2023 a las 19:53:14
+-- Versión del servidor: 10.4.25-MariaDB
+-- Versión de PHP: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -66,7 +66,21 @@ INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
 (6, 'ABM Nomenclador', 2),
 (7, 'Acceso a sistema', 1),
 (8, 'Acceso a sistema', 2),
-(9, 'Acceso a sistema', 3);
+(9, 'Acceso a sistema', 3),
+(10, 'Cargar Entradas', 1),
+(11, 'Ver Entradas', 1),
+(12, 'Cargar Salidas', 1),
+(13, 'Ver salidas', 1),
+(14, 'Reporte mensual_Salidas por destino', 1),
+(15, 'Cambio de Distrito RG_SC', 1),
+(16, 'Ver reportes', 1),
+(17, 'SOLO VER entradas', 1),
+(18, 'SOLO VER salidas', 1),
+(19, 'ABM nomenclador', 1),
+(20, 'ABM proveedores', 1),
+(21, 'ABM unidad de medida', 1),
+(22, 'ABM tipos de comprobante', 1),
+(23, 'ABM destinatarios', 1);
 
 -- --------------------------------------------------------
 
@@ -87,7 +101,15 @@ CREATE TABLE `rol` (
 INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
 (1, 'Administrador del Sistema (Informatica)', 3),
 (2, 'Supervisor', 3),
-(5, 'Administrador', 2);
+(5, 'Administrador', 2),
+(6, 'Usuario Multidistrito', 1),
+(7, 'Tecnica Conservación', 1),
+(8, 'Gerencia', 1),
+(9, 'Administrador del Nomenclador', 1),
+(10, 'Administrador de Parametros', 1),
+(11, 'Operador de Entradas', 1),
+(12, 'Administrador de destinos', 1),
+(13, 'Operador de Salidas', 1);
 
 -- --------------------------------------------------------
 
@@ -112,7 +134,22 @@ INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
 (2, 4),
 (2, 9),
 (5, 6),
-(5, 8);
+(5, 8),
+(6, 15),
+(7, 14),
+(8, 16),
+(8, 17),
+(8, 18),
+(9, 19),
+(10, 20),
+(10, 21),
+(10, 22),
+(11, 10),
+(11, 11),
+(12, 23),
+(13, 12),
+(13, 13),
+(13, 18);
 
 -- --------------------------------------------------------
 
@@ -157,7 +194,8 @@ CREATE TABLE `usuario` (
 INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`, `distrito`) VALUES
 (4, 'victor', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin', 1),
 (7, 'esantos', 'eder@eder.com', '2966', '$argon2i$v=19$m=65536,t=4,p=1$Lk45eWR3VjhaTlQwZC5NYw$eIOXTu6Esfjgmj6aA9XE8HKtaXl6eYBzwqgGO0CnG68', 'Eder dos Santos', 1),
-(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1);
+(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1),
+(9, 'valeria', 'asd@asd.com', '-', '$argon2i$v=19$m=65536,t=4,p=1$NmRBUDdrQ1ZhSkJtNzhxMA$AOqxYp0yu0G45vLbWeuZAYSdPlfKNSeBiW4MWXvId7E', 'Valeria', 1);
 
 -- --------------------------------------------------------
 
@@ -176,10 +214,15 @@ CREATE TABLE `usuario_rol` (
 --
 
 INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
-(4, 1, '2022-11-17 15:51:19'),
-(4, 2, '2022-12-14 17:37:33'),
-(4, 5, '2022-12-14 17:36:38'),
-(8, 2, '2022-11-18 16:47:40');
+(4, 6, '2023-05-31 17:52:56'),
+(4, 7, '2023-05-31 17:52:56'),
+(4, 8, '2023-05-31 17:52:56'),
+(4, 9, '2023-05-31 17:52:56'),
+(4, 10, '2023-05-31 17:52:56'),
+(4, 11, '2023-05-31 17:52:56'),
+(4, 12, '2023-05-31 17:52:56'),
+(4, 13, '2023-05-31 17:52:56'),
+(8, 11, '2023-05-31 17:08:03');
 
 --
 -- Índices para tablas volcadas
@@ -242,13 +285,13 @@ ALTER TABLE `usuario_rol`
 -- AUTO_INCREMENT de la tabla `permiso`
 --
 ALTER TABLE `permiso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `sistema`
@@ -260,7 +303,7 @@ ALTER TABLE `sistema`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Restricciones para tablas volcadas

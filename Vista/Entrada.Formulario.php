@@ -1,4 +1,6 @@
 <?php
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_ENTRADAS); 
+
 $MapperProveedores = new \Mappers\Proveedor();
 $ArrayFindAll = $MapperProveedores->findAll();
 $ColeccionProveedores = new \Modelo\ProveedorColeccion($ArrayFindAll);

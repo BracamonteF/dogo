@@ -21,10 +21,12 @@
         <h1 class="jumbotron-titulo">¡Hola, <?php echo $_SESSION['nombre_completo'] ?>!</h1>
         <h3>Usted est&aacute; en el sistema de Dep&oacute;sitos</h3>
         <h3 id="sistema-distrito">Distrito: <?php echo $objetoDistrito->getDescripcion(); ?>.</h3>
+        <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC)) { ?>
         <button id="boton-cambio-distrito" class="btn btn-secondary" onclick="CambiarDistrito();">
             <i class="bi bi-arrow-clockwise"></i>
             Cambiar a <?php echo $objetoDistritoContrario->getDescripcion(); ?>
         </button>
+        <?php } ?>
         <div>
             <img class="logo-santacruz" src="../lib/img/logo_santacruz.png" alt="">
         </div>

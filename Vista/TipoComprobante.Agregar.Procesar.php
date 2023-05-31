@@ -1,6 +1,6 @@
 <?php
 
-
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 

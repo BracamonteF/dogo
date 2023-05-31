@@ -3,7 +3,7 @@
 
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_PROVEEDORES);
 if (count($_POST) > 0) {
     $_POST["fk_proveedor"] = 1;
     $ObjetoProveedor = new \Modelo\Proveedor($_POST);

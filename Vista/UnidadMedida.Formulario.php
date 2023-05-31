@@ -1,3 +1,4 @@
+<?php \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA); ?>
 <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() :null; ?>">
 <div class="form-group">
     <label for="descripcion">Descripci&oacute;n</label>

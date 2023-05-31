@@ -1,4 +1,5 @@
 <?php
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
 
 

@@ -1,4 +1,6 @@
 <?php
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
+
 $MapperMarca = new \Mappers\Marca();
 $ArrayFindAllMarca = $MapperMarca->findAll();
 $ColeccionMarca = new \Modelo\MarcaColeccion($ArrayFindAllMarca);

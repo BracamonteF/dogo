@@ -1,6 +1,6 @@
 <?php
 
-
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA);
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 

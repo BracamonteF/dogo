@@ -1,5 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::VER_REPORTES); 
 
 use \Cruda\DateHandler as DateHandler;
 

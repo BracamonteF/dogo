@@ -1,5 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
 // @todo 11/12/2022 Hacer los 2 Combobox a continuación. No usar AJAX, en principio no es data que deban manejar desde depósito.
 // @todo 11/12/2022 Hacer buscador de Destinos SEGÚN DISTRITO. 

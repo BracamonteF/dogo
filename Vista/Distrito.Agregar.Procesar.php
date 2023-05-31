@@ -3,6 +3,7 @@
 
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
 if (count($_POST) > 0) {
     

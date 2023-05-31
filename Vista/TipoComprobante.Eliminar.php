@@ -1,7 +1,7 @@
 <?php
 
 use PHPUnit\Framework\IncompleteTest;
-
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
 
 
 /*if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/TipoComprobante.Todo.php")) {

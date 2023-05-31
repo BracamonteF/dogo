@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA);
 $Mapper = new \Mappers\UnidadMedida();
 $ArrayFindAll = $Mapper->findAll();
 $Coleccion = new \Modelo\UnidadMedidaColeccion($ArrayFindAll);

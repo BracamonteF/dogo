@@ -1,4 +1,6 @@
 <?php
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC); 
+
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 $mapperUsuario = new \Mappers\Usuario();
 $mapperDistrito = new \Mappers\Distrito();
