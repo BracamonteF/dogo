@@ -1,6 +1,7 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_SALIDAS, \Cruda\Permisos::SOLO_VER_SALIDAS);
+
 use \Cruda\DateHandler as DateHandler;
 
 $fechaDesdeDmy = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHandler::getFechaMesVencido(DateHandler::FORMATO_DMY);
@@ -97,6 +98,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </div>
                             <div class="modal-body">
                                 <form action="#" id="modalForm" method="post">
+                                    <input type="hidden" name="eliminar" id="eliminar" class="form-control">
                                     <input type="hidden" name="idSalida" id="idSalida" class="form-control">
                                     <input type="hidden" name="tipoComprobante" id="tipoComprobante" class="form-control">
                                     <div>
@@ -130,6 +132,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
         let clave = $("#clave").val();
         let id = $("#idSalida").val();
+
         $.ajax({
             type: 'POST',
             url: 'Movimiento.VerificarClave.php',
@@ -140,20 +143,26 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-
+                    let eliminar = $("#eliminar").val();
                     let id = data['data']['id'];
 
-                    switch (id) {
-                        case '5':
-                            window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
-                            break;
-                        case '6':
-                            window.location.href = "OrdenDeTrabajo.Editar.php?id=" + $("#idSalida").val();
-                            break;
-                        case '7':
-                            window.location.href = "SalidaCombustible.Editar.php?id=" + $("#idSalida").val();
-                            break;
+                    if (eliminar) {
+                        alert('ENTRA');
+                        window.location.href = "Salida.Eliminar.php?id=" + $("#idSalida").val();
+                    } else {
+                        switch (id) {
+                            case '5':
+                                window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
+                                break;
+                            case '6':
+                                window.location.href = "OrdenDeTrabajo.Editar.php?id=" + $("#idSalida").val();
+                                break;
+                            case '7':
+                                window.location.href = "SalidaCombustible.Editar.php?id=" + $("#idSalida").val();
+                                break;
+                        }
                     }
+
                 } else {
                     document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
                 }
@@ -161,9 +170,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         });
     }
 
-    function enviaID(id) {
+    function enviaID(id, eliminar) {
         $('#idSalida').val(id);
-
+        $('#eliminar').val(eliminar);
 
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus')

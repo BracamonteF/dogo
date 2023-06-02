@@ -2,6 +2,8 @@
 
 namespace Mappers;
 
+use FFI\Exception;
+
 /**
  * Mapper de la clase MovimientoSalida
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
@@ -63,11 +65,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
-    }
-
-    public function delete($idObjeto)
-    {
-        return parent::delete($idObjeto);
     }
 
     /**
@@ -185,7 +182,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
             $IdMovimientoSalida = $MapperMovimientoSalida->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
-   
+
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "fk_solicitante = " . (int)($Objeto->getFkSolicitante()) . ", "
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
@@ -196,7 +193,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
             $this->ejecutarQuery();
-    
+
             foreach ($Objeto->getArticulos_movimiento() as $articuloNuevo) {
 
                 //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A EDITAR
@@ -291,28 +288,25 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 if ($borrado) {
 
                     try {
-                        //VERIFICA que el stock sea suficiente para no generar negativo al decrementar
+                        //RECUPERA STOCK ACTUAL PARA SUMAR AL STOCK DEL ARTICULO A ELIMINAR
                         $this->query = "SELECT * FROM distrito_articulo "
-                            . "WHERE distrito_articulo.fk_articulo = " . $articuloExistente['fk_articulo'] . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'] . " AND distrito_articulo.derivado_stock >= " . $articuloExistente['cantidad'];
+                            . "WHERE distrito_articulo.fk_articulo = " . $articuloExistente['fk_articulo'] . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'];
 
                         $this->resultset = $this->bdconexion->query($this->query);
                         $stockExistente = $this->resultset->fetch_assoc();
 
-                        if ($stockExistente) {
-                            
-                            //DELET tabla movimiento_articulo 
-                            $this->query = "DELETE FROM movimiento_articulo "
-                                . "WHERE fk_movimiento = {$articuloExistente['fk_movimiento']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+                        //DELET tabla movimiento_articulo 
+                        $this->query = "DELETE FROM movimiento_articulo "
+                            . "WHERE fk_movimiento = {$articuloExistente['fk_movimiento']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
 
-                            $this->ejecutarQuery();
+                        $this->ejecutarQuery();
 
-                            //UPDATE tabla distrito_articulo (modifica stock)
-                            $this->query = "UPDATE distrito_articulo SET "
-                                . "derivado_stock = " . $stockExistente['derivado_stock'] + $articuloExistente['cantidad'] . " "
-                                . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
+                        //UPDATE tabla distrito_articulo (modifica stock)
+                        $this->query = "UPDATE distrito_articulo SET "
+                            . "derivado_stock = " . $stockExistente['derivado_stock'] + $articuloExistente['cantidad'] . " "
+                            . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloExistente['fk_articulo']}";
 
-                            $this->ejecutarQuery();
-                        }
+                        $this->ejecutarQuery();
                     } catch (\Exception $ex) {
                         $eliminado = "error BD";
                         $this->bdconexion->rollback();
@@ -330,6 +324,81 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
     }
 
+    /**
+     * 
+     * @param \Modelo\MovimientoSalida $Objeto
+     * @return Int 
+     */
+
+    public function delete($Objeto)
+    {
+        $this->bdconexion->autocommit(false);
+
+        try {
+
+            $eliminado = 'eliminado';
+
+            foreach ($Objeto->getArticulos_movimiento() as $articuloEiminar) {
+
+                //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A ELIMINAR
+                $this->query = "SELECT * "
+                    . "FROM {$this->nombreTablaMovimientoArticulo} AS MA "
+                    . "WHERE MA.fk_movimiento = " . $Objeto->getId();
+
+                $this->resultset = $this->bdconexion->query($this->query);
+                $articulosExistentes = $this->resultset->fetch_all(MYSQLI_ASSOC);
+
+                foreach ($articulosExistentes as $articuloExistente) {
+
+                    if ($articuloEiminar->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
+
+                        //RECUPERA STOCK ACTUAL PARA SUMAR AL STOCK DEL ARTICULO A ELIMINAR
+                        $this->query = "SELECT * FROM distrito_articulo "
+                            . "WHERE distrito_articulo.fk_articulo = " . $articuloEiminar->getFk_articulo() . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'];
+
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockExistente = $this->resultset->fetch_assoc()['derivado_stock'];
+
+                        //DELET tabla movimiento_articulo 
+                        $this->query = "DELETE FROM movimiento_articulo "
+                            . "WHERE fk_movimiento = {$articuloEiminar->getFk_movimiento()} AND fk_articulo = {$articuloEiminar->getFk_articulo()}";
+
+                        $this->ejecutarQuery();
+
+                        //UPDATE tabla distrito_articulo (modifica stock)
+                        $this->query = "UPDATE distrito_articulo SET "
+                            . "derivado_stock = " . $stockExistente + $articuloEiminar->getCantidad() . " "
+                            . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEiminar->getFk_articulo()}";
+
+                        $this->ejecutarQuery();
+                    } 
+                }
+            }
+
+            //DELETE tabla movimiento (supertipo)
+            $this->query = "DELETE FROM {$this->nombreTablaMovimiento} WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+
+            $this->ejecutarQuery();
+
+            //DELETE tabla movimiento_salida (subtipo)
+
+            $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
+            $IdMovimientoSalida = $MapperMovimientoSalida->findAll(" WHERE fk_movimiento = " . $Objeto->getId())[0]['id'];
+
+            $this->query = "DELETE FROM {$this->nombreTabla} WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
+
+            $this->ejecutarQuery();
+
+        } catch (\Exception $ex) {
+            $eliminado = "error BD";
+            $this->bdconexion->rollback();
+            throw $ex;
+        } 
+            $this->bdconexion->commit();
+            $this->bdconexion->autocommit(true);
+            return $eliminado;
+        
+    }
 
     public function findSalidaPeriodo($fechaDesde, $fechaHasta)
     {
@@ -345,7 +414,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-
+      
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
@@ -411,7 +480,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $salidasDestinos = $MapperVistaMovimientoSalida->jsonSalidas($destinosAInformar,  $distrito, $fechaInicial, $fechaFinal);
             }
         }
-       
+
         return $salidasDestinos;
     }
 
