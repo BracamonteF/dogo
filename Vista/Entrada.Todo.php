@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::SOLO_VER_ENTRADAS); 
+\Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::EDITAR_ENTRADAS);
 
 use \Cruda\DateHandler as DateHandler;
 
@@ -17,7 +17,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <script type="text/javascript" src="../gui/tablaSubfilas.js"></script>
+    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
+        <script type="text/javascript" src="../gui/tablaSubfilas.js"></script>
+    <?php } else { ?>
+        <script type="text/javascript" src="../gui/tablaSubfilasSinEditar.js"></script>
+    <?php } ?>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Entradas</title>
 </head>
 
@@ -63,10 +67,15 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                         </div>
                     </div>
                 </form>
-
-                <script>
-                    var columnasSinSort = [1, 7];
-                </script>
+                <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
+                    <script>
+                        var columnasSinSort = [1, 7];
+                    </script>
+                <?php } else { ?>
+                    <script>
+                        var columnasSinSort = [1, 6];
+                    </script>
+                <?php } ?>
 
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm">
                     <thead>
@@ -82,7 +91,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
-                            <th style="text-align: center; width: 13%">Opciones</th>
+                            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
+                                < <th style="text-align: center; width: 13%">Opciones</th>
+                            <?php } ?>
                         </tr>
                     </thead>
                 </table>

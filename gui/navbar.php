@@ -51,10 +51,10 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <?php if (\Cruda\SessionManager::checkPermisosGeneralyEspecifico(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::SOLO_VER_ENTRADAS)) { ?>
+                    <?php if (\Cruda\SessionManager::checkPermisosGeneralyEspecifico(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
                         <a class="dropdown-item" href="../Vista/Entrada.Todo.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
                     <?php } ?>
-                    <?php if (\Cruda\SessionManager::checkPermisosGeneralyEspecifico(\Cruda\Permisos::VER_SALIDAS, \Cruda\Permisos::SOLO_VER_SALIDAS)) { ?>
+                    <?php if (\Cruda\SessionManager::checkPermisosGeneralyEspecifico(\Cruda\Permisos::VER_SALIDAS, \Cruda\Permisos::EDITAR_SALIDAS)) { ?>
                         <a class="dropdown-item" href="../Vista/Salida.Todo.php"><i class="bi bi-box-arrow-in-left"></i></i> Salidas</a>
                     <?php } ?>
                 </div>

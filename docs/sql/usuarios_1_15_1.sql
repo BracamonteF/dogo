@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 31-05-2023 a las 19:53:14
+-- Tiempo de generación: 02-06-2023 a las 17:12:41
 -- Versión del servidor: 10.4.25-MariaDB
 -- Versión de PHP: 8.1.10
 
@@ -68,14 +68,14 @@ INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
 (8, 'Acceso a sistema', 2),
 (9, 'Acceso a sistema', 3),
 (10, 'Cargar Entradas', 1),
-(11, 'Ver Entradas', 1),
+(11, 'Editar Entradas', 1),
 (12, 'Cargar Salidas', 1),
-(13, 'Ver salidas', 1),
+(13, 'Editar salidas', 1),
 (14, 'Reporte mensual_Salidas por destino', 1),
 (15, 'Cambio de Distrito RG_SC', 1),
 (16, 'Ver reportes', 1),
-(17, 'SOLO VER entradas', 1),
-(18, 'SOLO VER salidas', 1),
+(17, 'Ver entradas', 1),
+(18, 'Ver salidas', 1),
 (19, 'ABM nomenclador', 1),
 (20, 'ABM proveedores', 1),
 (21, 'ABM unidad de medida', 1),
@@ -109,7 +109,8 @@ INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
 (10, 'Administrador de Parametros', 1),
 (11, 'Operador de Entradas', 1),
 (12, 'Administrador de destinos', 1),
-(13, 'Operador de Salidas', 1);
+(13, 'Operador de Salidas', 1),
+(14, 'Admin DOGO', 1);
 
 -- --------------------------------------------------------
 
@@ -149,7 +150,17 @@ INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
 (12, 23),
 (13, 12),
 (13, 13),
-(13, 18);
+(13, 18),
+(14, 7),
+(14, 10),
+(14, 11),
+(14, 12),
+(14, 13),
+(14, 14),
+(14, 15),
+(14, 16),
+(14, 17),
+(14, 18);
 
 -- --------------------------------------------------------
 
@@ -219,10 +230,14 @@ INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
 (4, 8, '2023-05-31 17:52:56'),
 (4, 9, '2023-05-31 17:52:56'),
 (4, 10, '2023-05-31 17:52:56'),
-(4, 11, '2023-05-31 17:52:56'),
 (4, 12, '2023-05-31 17:52:56'),
 (4, 13, '2023-05-31 17:52:56'),
-(8, 11, '2023-05-31 17:08:03');
+(8, 1, '2023-06-01 14:08:10'),
+(8, 5, '2023-06-01 14:08:10'),
+(8, 9, '2023-06-01 14:11:33'),
+(8, 10, '2023-06-01 14:11:33'),
+(8, 12, '2023-06-01 14:11:33'),
+(8, 14, '2023-06-01 14:11:33');
 
 --
 -- Índices para tablas volcadas
@@ -291,7 +306,7 @@ ALTER TABLE `permiso`
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `sistema`

@@ -2,7 +2,7 @@
 
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::VER_ENTRADAS); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::EDITAR_ENTRADAS); 
 
 
 if (count($_POST) > 0) {
