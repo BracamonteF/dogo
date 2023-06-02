@@ -1,7 +1,7 @@
 <?php
 
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::VER_SALIDAS);
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::EDITAR_SALIDAS);
 
 $Mapper = new \Mappers\MovimientoSalida();
 $mov = $Mapper->findMovimientoById($_GET['id']);
