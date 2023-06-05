@@ -48,8 +48,13 @@ $ObjetoEliminado = $Mapper->delete($ObjetoCreado);
                     <p>Entrada eliminada correctamente.</p>
                 <?php } ?>
                 <?php if ($ObjetoEliminado != 'eliminado') { ?>
-                    <p class="alert alert-danger">Hubo un error</p>
-                    <p>No fue posible eliminar la Entrada. Por favor, intente nuevamente. Si el problema persiste, contacte el administrador del sistema.</p>
+                    <?php if (substr($ObjetoEliminado, 0, 5) == 'stock') { ?>
+                        <p class="alert alert-danger">Stock insuficiente</p>
+                        <p>No fue posible eliminar la Entrada. El artículo <?php echo substr($ObjetoEliminado, 5) ?> no cuenta con stock suficiente.</p>
+                    <?php } else { ?>
+                        <p class="alert alert-danger">Hubo un error</p>
+                        <p>No fue posible eliminar la Entrada. Por favor, intente nuevamente. Si el problema persiste, contacte el administrador del sistema.</p>
+                    <?php } ?>
                 <?php } ?>
             </div>
             <div class="card-footer">

@@ -517,13 +517,11 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                             $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad()) 
                                 . " WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
-
+              
                             $this->ejecutarQuery();
                         } else {
-                            var_dump("FALTA STOCK");
-                            die;
-                            //ALMACENAR EL NOMBRE Y CODIGO DE LOS ARTICULOS QUE NO TIENEN STOCK INSERTANDO EN UN ARRAY LUEGO
-                            //ENVIAR MENSAJE DE STOCK INSUFICIENTE (HAY STOCK NEGATIVO) ENVIANDO ARRAY DE ARTICULOS PARA MOSTRAR EN MENSAJE
+                           
+                            return "stock".$articuloEliminado->getDescripcion();
 
                         }
                     }
