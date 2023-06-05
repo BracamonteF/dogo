@@ -93,7 +93,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Total Comprobante</th>
                             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
                                 < <th style="text-align: center; width: 13%">Opciones</th>
-                            <?php } ?>
+                                <?php } ?>
                         </tr>
                     </thead>
                 </table>
@@ -110,6 +110,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </div>
                             <div class="modal-body">
                                 <form action="#" id="modalForm" method="post">
+                                    <input type="hidden" name="eliminar" id="eliminar" class="form-control">
                                     <input type="hidden" name="idEntrada" id="idEntrada" class="form-control">
                                     <div>
                                         <label for="clave" class="form-label">Clave Administrador</label>
@@ -141,17 +142,27 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     function verificarClave() {
 
         let clave = $("#clave").val();
+        let id = $("#idEntrada").val();
 
         $.ajax({
             type: 'POST',
             url: 'Movimiento.VerificarClave.php',
             data: {
-                administrador: clave
+                administrador: clave,
+                id: id
             },
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-                    window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
+                    let eliminar = $("#eliminar").val();
+                    let id = data['data']['id'];
+
+                    if (eliminar) {
+                        window.location.href = "Entrada.Eliminar.php?id=" + $("#idEntrada").val();
+                    } else {
+                        window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
+                    }
+
                 } else {
                     document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
                 }
@@ -159,9 +170,10 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         });
     }
 
-    function enviaID(id) {
+    function enviaID(id, eliminar) {
         $('#idEntrada').val(id);
-
+        $('#eliminar').val(eliminar);
+    
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus')
         })

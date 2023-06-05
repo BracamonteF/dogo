@@ -1,5 +1,4 @@
 function verificaDatosComprobante() {
-alert("HOLA");
     var fecha = new Date($("#fecha_movimiento").val());
     var anio = fecha.getFullYear();
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();

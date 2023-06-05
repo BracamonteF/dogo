@@ -40,7 +40,7 @@ $ObjetoEliminado = $Mapper->delete($ObjetoCreado);
     <div class="container-fluid">
         <div class="card">
             <div class="card-header">
-                <h5><i class="oi oi-pencil"> </i> Eliminar Salida</h5>
+                <h5><i class="oi oi-circle-x"> </i> Eliminar Salida</h5>
             </div>
             <div class="card-body">
                 <?php if ($ObjetoEliminado == 'eliminado') { ?>

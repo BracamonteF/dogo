@@ -1,7 +1,7 @@
 <?php
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
-
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
 $Mapper = new \Mappers\Articulo();
 $Array = $Mapper->findAll();

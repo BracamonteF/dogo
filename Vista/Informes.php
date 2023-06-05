@@ -145,6 +145,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
                             <label for="fk_destinos">
                                 <h5><b>Seleccionar Destinos</b></h5>
+                                <p>Tenga en cuenta que si desea listar <b>todos</b> los destinos <b>no</b> debe filtrar <b>ninguno</b></p>
                             </label>
                             <div class="ui-widget">
                                 <input id="fk_destinos" name="fk_destinos" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />

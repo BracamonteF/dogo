@@ -228,8 +228,8 @@ $(document).ready(function () {
         {
             data: 'id',
             render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>' +
-                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] +')" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
+                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] +', false)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>' +
+                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] +', true)" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
             }
         },
         ],

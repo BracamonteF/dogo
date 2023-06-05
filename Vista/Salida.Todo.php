@@ -159,7 +159,6 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     let id = data['data']['id'];
 
                     if (eliminar) {
-                        alert('ENTRA');
                         window.location.href = "Salida.Eliminar.php?id=" + $("#idSalida").val();
                     } else {
                         switch (id) {
