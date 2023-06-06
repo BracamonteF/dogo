@@ -166,16 +166,32 @@ function agregarLinea(ui) {
 
 }
 
-$(document).ready(function () {
+function verificarFecha(fecha = null) {
     var id = $('#id').val();
+    var fech = $('#fecha_movimiento').val();
+
     if (id) {
         $.ajax({
             type: 'POST',
             url: 'MovimientoSalida.AjaxDetalleEditar.php',
-            data: { id: id },
+            data: {
+                id: id,
+                fech: fech
+            },
             dataType: 'json',
             success: function (data) {
                 $.each(data.data, function (idx, obj) {
+
+                    if (fecha != null) {
+
+                        $("#formRow_" + obj.idArticulo).remove();
+                        const index = list.indexOf(parseInt(obj.idArticulo));
+                        if (index > -1) {
+                            list.splice(index, 1);
+                        }
+
+                    }
+
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
@@ -183,7 +199,7 @@ $(document).ready(function () {
                     var i = 0;
                     obj.precio.forEach(function (precio) {
                         selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
-                        linea += '<option value="' + precio.precio_unitario + '" '+ selected +'>' + precio.precio_unitario + '</option>';
+                        linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>' + precio.precio_unitario + '</option>';
                         i++;
                     });
                     linea += '</select></td>';
@@ -203,15 +219,26 @@ $(document).ready(function () {
                     var errorVacio = document.getElementById("error_vacio");
                     errorVacio.style.display = "none";
                     list.push(parseInt(obj.idArticulo));
-
+                    modificaCantidadEditar(obj.idArticulo);
                 });
+                if (fecha != null) {
 
+                    totalComprobante = 0;
+                    list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
+                    $("#totalComp").val(totalComprobante);
+                }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
                 alert("some error");
             }
         });
     }
+}
+
+
+$(document).ready(function () {
+    verificarFecha();
+
 });
 
 $(function () {
@@ -226,7 +253,9 @@ $(function () {
                     fecha: fecha
                 },
                 success: function (data) {
+
                     response(data);
+
                 }
             });
         },
@@ -249,3 +278,19 @@ $(function () {
         }
     });
 });
+
+/*function recargaPrecioAgregar(id, cantidad) {
+
+    $.ajax({
+        url: "MovimientoSalida.AjaxDetalle.php",
+        dataType: "json",
+        data: {
+            fecha: fecha
+        },
+        success: function (data) {
+           
+                agregarLinea(data);
+    
+        }
+    });
+}*/

@@ -7,7 +7,7 @@ if (!empty($_POST['id'])) {
     $MapperArticulos = new \Mappers\Articulo();
     $MapperArticulosMovimiento = new \Mappers\ArticuloMovimiento();
     $ArticulosByMovimiento = $MapperArticulosMovimiento->findByIdMovimiento($_POST['id']);
-    $fecha = substr($MapperMovimiento->findById($_POST['id'])["fecha_movimiento"],0,10);
+    $fecha = $_POST['fech'];
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     $Salida = array();
 
