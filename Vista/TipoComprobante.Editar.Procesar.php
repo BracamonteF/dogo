@@ -1,8 +1,7 @@
 <?php
-
-
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
+
 $Mapper = new \Mappers\TipoComprobante(); 
 $ObjetoCreado = new \Modelo\TipoComprobante($_POST); 
 $idObjetoEditado = $Mapper->update($ObjetoCreado);

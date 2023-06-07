@@ -2,7 +2,6 @@
 include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';  
 \Cruda\SessionManager::checkUsuarioPreLogin();
 
-
 if(!isset($_POST)) {
    
     header('Location: ' . \Cruda\Constantes::URL_LOGIN);

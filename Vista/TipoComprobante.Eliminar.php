@@ -1,5 +1,5 @@
 <?php
-
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 use PHPUnit\Framework\IncompleteTest;
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
 
@@ -9,7 +9,7 @@ use PHPUnit\Framework\IncompleteTest;
     die();
 }*/
 
-include_once __DIR__ . '/../Cruda/Core.Init.php';
+
 $Mapper = new \Mappers\TipoComprobante();
 try {
     $ObjetoEliminado = $Mapper->delete($_GET['id']);

@@ -6,9 +6,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     die();
 }*/
 
-include_once __DIR__ . '/../Cruda/Core.Init.php';
-
-
 $Mapper = new \Mappers\Proveedor();
 try {
    

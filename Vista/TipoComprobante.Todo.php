@@ -1,7 +1,7 @@
 <?php
-
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
+
 $Mapper = new \Mappers\TipoComprobante();
 $ArrayFindAll = $Mapper->findAll();
 $Coleccion = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);

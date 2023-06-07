@@ -1,8 +1,6 @@
 <?php
-
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
-
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE);
 
 if (count($_POST) > 0) {
 

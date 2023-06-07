@@ -1,5 +1,5 @@
 <?php
-
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA);
 
 if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/UnidadMedida.Todo.php")) {
@@ -7,14 +7,12 @@ if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Const
     die();
 }
 
-include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\UnidadMedida();
 try {
     $ObjetoEliminado = $Mapper->delete($_GET['id']);
 } catch (\Exception $th) {
     echo $th->getMessage();
 }
-
 
 ?>
 

@@ -1,7 +1,6 @@
 <?php
-
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA);
 include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA);
 
 $Mapper = new \Mappers\UnidadMedida();
 $ObjetoCreado = new \Modelo\UnidadMedida($Mapper->findById($_GET['id']));

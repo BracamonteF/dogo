@@ -1,14 +1,13 @@
 <?php
+include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
-
-
 
 /*if (!isset($_SERVER["HTTP_REFERER"]) || ($_SERVER["HTTP_REFERER"] != Cruda\Constantes::APPURL . "/Vista/Articulo.Todo.php")) {
     header("Location: Articulo.Todo.php");
     die();
 }*/
 
-include_once __DIR__ . '/../Cruda/Core.Init.php';
+
 $Mapper = new \Mappers\Articulo();
 try {
     $ObjetoEliminado = $Mapper->delete($_GET['id']);
