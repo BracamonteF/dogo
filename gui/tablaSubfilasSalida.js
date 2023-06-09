@@ -180,19 +180,27 @@ $(document).ready(function () {
 
         }
     });
-
+ 
     var table = $('#csvtable').DataTable({
-        "pageLength": 10,
-        "aaSorting": [],
-
+       
+        //"pageLength": 10,
+        //"aaSorting": [],
+        processing: true,
+        serverSide: true,
+        columnDefs: [{
+            //orderable: false
+            orderable: false,
+            targets: columnasSinSort
+        }],
         ajax: {
             type: 'POST',
-            url: 'Movimiento.AjaxDatosSubfilasSalidas.php',
-            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value},
+            url: 'Movimiento.AjaxSSDatosSubfilasSalidas.php',
+            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value, distrito:document.getElementsByName("distrito")[0].value },
             dataSrc: function (data) {
                 return data.data;
             }
         },
+        dom: 'Bfrtip',
         columns: [{
             /*
              * column exists for purpose of printing/exporting
@@ -211,35 +219,25 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: 'fecha_movimiento' 
+            data: '2' //fecha_movimiento
         },
         {
-            data: 'nombre_destino'
+            data: '3' //nombre_destino
         },
         {
-            data: 'tipo_comprobante'
+            data: '4' //tipo_comprobante
         },
         {
-            data: 'numero_comprobante'
+            data: '5' //numero_comprobante
         },
         {
-            data: 'derivado_total_comprobante'
+            data: '6' //derivado_total_comprobante
         },
         {
-            data: 'id',
-            render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] + ', false)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>'+
-                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] + ', true)" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
-            }
+            data: '0' //id
         },
         ],
-        
-        columnDefs: [{
-            //orderable: false
-            orderable: false,
-            targets: columnasSinSort
-        }],
-        dom: 'Bfrtip',
+    
         buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
             {
@@ -295,13 +293,13 @@ $(document).ready(function () {
     //Busqueda por columnas
     table.columns().every(function () {
         var table = this;
-
         $('input', this.header()).on('keyup change', function () {
 
             if (table.search() !== this.value) {
                 table.search(this.value).draw();
             }
         });
+        
     });
 
     $('.dataTables_length').addClass('bs-select');

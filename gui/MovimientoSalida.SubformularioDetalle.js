@@ -138,11 +138,13 @@ function removerLinea(id) {
 }
 
 function agregarLinea(ui) {
+
     var linea = '<td>';
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
+   
     ui.item.precio.forEach(function (precio) {
         linea += '<option value="' + precio.precio_unitario + '" >' + precio.precio_unitario + '</option>';
     });

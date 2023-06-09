@@ -24,7 +24,7 @@ try {
     echo "<script>console.log('" . $_SESSION['nombre_completo'] . "')</script>";
     $loginOk = true;
     $_SESSION['login_status'] = \Cruda\Login::LOGIN_OK;
-    
+
 } catch (\Exception $ex) {
     echo "<script>console.log('" . $ex . "')</script>";
     $loginOk = false;

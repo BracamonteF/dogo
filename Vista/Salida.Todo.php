@@ -42,7 +42,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                 </h5>
             </div>
             <div class="card-body">
-
+            <input type="hidden" name="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
                 <form method="POST">
                     <div class="row">
                         <div class="col-md-4 col-sm-12">
@@ -155,10 +155,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
+                    
                     let eliminar = $("#eliminar").val();
                     let id = data['data']['id'];
-
-                    if (eliminar==true) {
+ 
+                    if (eliminar=='true') {
                         window.location.href = "Salida.Eliminar.php?id=" + $("#idSalida").val();
                     } else {
                         switch (id) {

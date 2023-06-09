@@ -4,6 +4,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
 if (count($_POST) > 0) {
+    
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $_POST["fk_articulo"]))
