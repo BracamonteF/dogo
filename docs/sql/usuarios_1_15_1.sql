@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 02-06-2023 a las 17:12:41
--- Versión del servidor: 10.4.25-MariaDB
--- Versión de PHP: 8.1.10
+-- Tiempo de generación: 12-06-2023 a las 10:53:51
+-- Versión del servidor: 10.4.24-MariaDB
+-- Versión de PHP: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -230,6 +230,7 @@ INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
 (4, 8, '2023-05-31 17:52:56'),
 (4, 9, '2023-05-31 17:52:56'),
 (4, 10, '2023-05-31 17:52:56'),
+(4, 11, '2023-06-02 16:04:50'),
 (4, 12, '2023-05-31 17:52:56'),
 (4, 13, '2023-05-31 17:52:56'),
 (8, 1, '2023-06-01 14:08:10'),

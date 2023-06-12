@@ -525,7 +525,7 @@ CREATE TABLE `proveedor` (
 --
 
 INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`) VALUES
-(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', '0', 'Bahia Blanca'),
+(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', '0', 'Bahia Blanca');
 
 -- --------------------------------------------------------
 
