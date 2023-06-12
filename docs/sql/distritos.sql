@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-12-2022 a las 08:49:51
+-- Tiempo de generación: 12-06-2023 a las 10:31:57
 -- Versión del servidor: 10.4.24-MariaDB
 -- Versión de PHP: 8.1.6
 
@@ -43,7 +43,8 @@ INSERT INTO `distritos` (`id`, `descripcion`) VALUES
 (4, 'Gobernador Gregores'),
 (5, 'Perito Moreno'),
 (6, 'Las Heras'),
-(7, 'Puerto Deseado');
+(7, 'Puerto Deseado'),
+(8, 'Sede Central');
 
 --
 -- Índices para tablas volcadas
@@ -63,7 +64,7 @@ ALTER TABLE `distritos`
 -- AUTO_INCREMENT de la tabla `distritos`
 --
 ALTER TABLE `distritos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
