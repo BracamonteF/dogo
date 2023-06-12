@@ -182,13 +182,19 @@ $(document).ready(function () {
     });
 
     var table = $('#csvtable').DataTable({
-        "pageLength": 10,
-        "aaSorting": [],
-
+        //"pageLength": 10,
+        //"aaSorting": [],
+        processing: true,
+        serverSide: true,
+        columnDefs: [{
+            //orderable: false
+            orderable: false,
+            targets: columnasSinSort
+        }],
         ajax: {
             type: 'POST',
-            url: 'Movimiento.AjaxDatosSubfilas.php',
-            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value},
+            url: 'Movimiento.AjaxSSDatosSubfilas.php',
+            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value, distrito:document.getElementsByName("distrito")[0].value},
             dataSrc: function (data) {
                 return data.data;
             }
@@ -211,34 +217,26 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: 'fecha_movimiento'
+            data: '2' //fecha_movimiento
         },
         {
-            data: 'autorizacion_ingreso'
+            data: '3' //autorizacion_ingreso
         },
         {
-            data: 'razon_social'
+            data: '4' //razon_social
         },
         {
-            data: 'tipo_comprobante'
+            data: '5' //tipo_comprobante
         },
         {
-            data: 'derivado_total_comprobante'
+            data: '6' //derivado_total_comprobante
         },
         {
-            data: 'id',
-            render: function (data, type, value) {
-                return '<td><a name="" id="" class="btn btn-outline-warning mr-2" href="#" onclick="enviaID('+ value["id"] +', false)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a></td>' +
-                '<td><a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('+ value["id"] +', true)" data-toggle="modal" data-target="#modalClave" role="button"> <i class="oi oi-circle-x"> </i> Eliminar</a></td>';
-            }
+            data: '0', //id
         },
         ],
         
-        columnDefs: [{
-            //orderable: false
-            orderable: false,
-            targets: columnasSinSort
-        }],
+        
         dom: 'Bfrtip',
         buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',

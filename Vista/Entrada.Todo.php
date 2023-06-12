@@ -42,7 +42,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                 </h5>
             </div>
             <div class="card-body">
-
+                <input type="hidden" name="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
                 <form method="POST">
                     <div class="row">
                         <div class="col-md-4 col-sm-12">
@@ -93,7 +93,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Total Comprobante</th>
                             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
                                 <th style="text-align: center; width: 13%">Opciones</th>
-                                <?php } ?>
+                            <?php } ?>
                         </tr>
                     </thead>
                 </table>
@@ -157,7 +157,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     let eliminar = $("#eliminar").val();
                     let id = data['data']['id'];
 
-                    if (eliminar) {
+                    if (eliminar=='true') {
                         window.location.href = "Entrada.Eliminar.php?id=" + $("#idEntrada").val();
                     } else {
                         window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
@@ -173,7 +173,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     function enviaID(id, eliminar) {
         $('#idEntrada').val(id);
         $('#eliminar').val(eliminar);
-    
+
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus')
         })

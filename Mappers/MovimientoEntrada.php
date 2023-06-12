@@ -189,7 +189,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     {
         $this->bdconexion->autocommit(false);
 
-        try {
+        try { for($ix=0; $ix<20000; $ix++){
             //INSERT tabla atorizacion_ingreso (contador)
             $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
                 . "VALUES ( "
@@ -263,7 +263,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     . "derivado_saldo = derivado_stock * derivado_precio";
 
                 $this->ejecutarQuery();
-            }
+            }}
         } catch (\Exception $ex) {
 
             $this->bdconexion->rollback();
