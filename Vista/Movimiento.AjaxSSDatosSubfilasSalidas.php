@@ -28,7 +28,3 @@ foreach ($movimientos['data'] as $Salida) {
 }
 
 echo json_encode($movimientos);
-
-/*echo json_encode(
-    \Cruda\SSP::simple( $_POST, $Mapper->getSqlDetails(), $Mapper->getTable(), $Mapper->getPrimaryKey(), $Mapper->getColumns() )
-);*/

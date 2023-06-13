@@ -200,7 +200,7 @@ $(document).ready(function () {
                 return data.data;
             }
         },
-        dom: 'Bfrtip',
+        dom: 'ftip',
         columns: [{
             /*
              * column exists for purpose of printing/exporting
@@ -238,7 +238,7 @@ $(document).ready(function () {
         },
         ],
     
-        buttons: [
+       /* buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
             {
                 extend: 'excel',
@@ -257,7 +257,7 @@ $(document).ready(function () {
 
                     dt_print(e, dt, button, config, true)
                 },
-                /* true here means table has child rows */
+                // true here means table has child rows 
                 text: 'Imprimir (Alt+P)',
                 exportOptions: {
                     columns: ".exporta"
@@ -274,7 +274,7 @@ $(document).ready(function () {
                     columns: ".exporta"
                 }
             }
-            /*,
+            ,
                         {
                             extend: 'copy',
                             text: 'Copiar en Portapeles (Alt+C)',
@@ -282,9 +282,9 @@ $(document).ready(function () {
                                 key: 'c',
                                 altKey: true
                             }
-                        }*/
+                        }
 
-        ],
+        ],*/
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }

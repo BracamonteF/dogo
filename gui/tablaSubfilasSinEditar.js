@@ -160,7 +160,7 @@ function format(d) {
         hijos = hijos + d.detalle[i].cantidad;
         hijos = hijos + '</td>';
         hijos = hijos + '<td style="width: 100;border: none; background: #FFF; text-align: justified;">';
-        hijos = hijos + d.detalle[i].precio_unitario;
+        hijos = hijos + '$ ' + d.detalle[i].precio_unitario;
         hijos = hijos + '</td>';
         hijos = hijos + '</tr>';
     }
@@ -182,12 +182,13 @@ $(document).ready(function () {
     });
 
     var table = $('#csvtable').DataTable({
-        "pageLength": 10,
-        "aaSorting": [],
-
+        //"pageLength": 10,
+        //"aaSorting": [],
+        processing: true,
+        serverSide: true,
         ajax: {
             type: 'POST',
-            url: 'Movimiento.AjaxDatosSubfilas.php',
+            url: 'Movimiento.AjaxSSDatosSubfilas.php',
             data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value},
             dataSrc: function (data) {
                 return data.data;
@@ -211,19 +212,19 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: 'fecha_movimiento'
+            data: '2' //fecha_movimiento
         },
         {
-            data: 'autorizacion_ingreso'
+            data: '3' //autorizacion_ingreso
         },
         {
-            data: 'razon_social'
+            data: '4' //razon_social
         },
         {
-            data: 'tipo_comprobante'
+            data: '5' //tipo_comprobante
         },
         {
-            data: 'derivado_total_comprobante'
+            data: '6' //derivado_total_comprobante
         },
         ],
         
@@ -232,8 +233,8 @@ $(document).ready(function () {
             orderable: false,
             targets: columnasSinSort
         }],
-        dom: 'Bfrtip',
-        buttons: [
+        dom: 'ftip',
+        /*buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
             {
                 extend: 'excel',
@@ -252,7 +253,7 @@ $(document).ready(function () {
 
                     dt_print(e, dt, button, config, true)
                 },
-                /* true here means table has child rows */
+                // true here means table has child rows 
                 text: 'Imprimir (Alt+P)',
                 exportOptions: {
                     columns: ".exporta"
@@ -269,7 +270,7 @@ $(document).ready(function () {
                     columns: ".exporta"
                 }
             }
-            /*,
+            ,
                         {
                             extend: 'copy',
                             text: 'Copiar en Portapeles (Alt+C)',
@@ -277,9 +278,9 @@ $(document).ready(function () {
                                 key: 'c',
                                 altKey: true
                             }
-                        }*/
+                        }
 
-        ],
+        ],*/
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }
