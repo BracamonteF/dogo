@@ -160,7 +160,7 @@ function format(d) {
         hijos = hijos + d.detalle[i].cantidad;
         hijos = hijos + '</td>';
         hijos = hijos + '<td style="width: 100;border: none; background: #FFF; text-align: justified;">';
-        hijos = hijos + d.detalle[i].precio_unitario;
+        hijos = hijos + '$ ' + d.detalle[i].precio_unitario;
         hijos = hijos + '</td>';
         hijos = hijos + '</tr>';
     }

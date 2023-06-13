@@ -160,7 +160,7 @@ function format(d) {
         hijos = hijos + d.detalle[i].cantidad;
         hijos = hijos + '</td>';
         hijos = hijos + '<td style="width: 100;border: none; background: #FFF; text-align: justified;">';
-        hijos = hijos + d.detalle[i].precio_unitario;
+        hijos = hijos + '$ ' + d.detalle[i].precio_unitario;
         hijos = hijos + '</td>';
         hijos = hijos + '</tr>';
     }
@@ -237,8 +237,8 @@ $(document).ready(function () {
         ],
         
         
-        dom: 'Bfrtip',
-        buttons: [
+       dom: 'ftip',
+       /* buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
             {
                 extend: 'excel',
@@ -257,7 +257,7 @@ $(document).ready(function () {
 
                     dt_print(e, dt, button, config, true)
                 },
-                /* true here means table has child rows */
+                // true here means table has child rows 
                 text: 'Imprimir (Alt+P)',
                 exportOptions: {
                     columns: ".exporta"
@@ -274,7 +274,7 @@ $(document).ready(function () {
                     columns: ".exporta"
                 }
             }
-            /*,
+            ,
                         {
                             extend: 'copy',
                             text: 'Copiar en Portapeles (Alt+C)',
@@ -282,9 +282,9 @@ $(document).ready(function () {
                                 key: 'c',
                                 altKey: true
                             }
-                        }*/
+                        }
 
-        ],
+        ],*/
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }

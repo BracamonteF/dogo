@@ -77,7 +77,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->autocommit(false);
 
-        try {
+        try { 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "

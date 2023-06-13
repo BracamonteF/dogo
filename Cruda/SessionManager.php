@@ -131,7 +131,7 @@ class SessionManager implements \SessionHandlerInterface
             header('Location: ' . $URL);
         }
     }
-
+    
     static function checkPermisosGeneralyEspecificoRedirect($permiso_general, $permios_especifico, $URL = Constantes::URL_USUARIO)
     {
         if (!self::checkPermisosGeneralyEspecifico($permiso_general, $permios_especifico)) {

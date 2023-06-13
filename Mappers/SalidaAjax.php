@@ -25,6 +25,7 @@ class SalidaAjax
 
         // SQL server connection information
         $this->sql_details = array(
+            'host' => \Cruda\BDConfig::HOST,
             'user' => \Cruda\BDConfig::USUARIO,
             'pass' => \Cruda\BDConfig::PASS,
             'db'   => \Cruda\BDConfig::SCHEMA,
