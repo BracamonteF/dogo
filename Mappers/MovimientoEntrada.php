@@ -138,7 +138,8 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             . " FROM {$this->nombreViewEntrada} "
             . " WHERE autorizacion_ingreso >= '{$numeroInicial}' "
             . " AND autorizacion_ingreso <= '{$numeroFinal}' "
-            . " AND distrito = '{$_SESSION['distrito']}' ";
+            . " AND distrito = '{$_SESSION['distrito']}' "
+            . " ORDER BY id ASC ";
 
         $this->resultset = $this->bdconexion->query($this->query);
 
@@ -149,32 +150,34 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $EntradasAutorizacionIngreso = $this->resultset->fetch_all(MYSQLI_ASSOC);
 
         $MapperArticulos = new \Mappers\ArticuloMovimiento();
+        $ArticulosMovimientos = $MapperArticulos->findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal);
+
         $Entradas = array();
+        $i = 0;
+        $contador = 1;
+
 
         foreach ($EntradasAutorizacionIngreso as $EntradaAutorizacionIngreso) {
-            $Entrada['id'] = $EntradaAutorizacionIngreso['id'];
-            $Entrada['fecha_movimiento'] = $EntradaAutorizacionIngreso['fecha_movimiento'];
-            $Entrada['numero_comprobante'] = $EntradaAutorizacionIngreso['numero_comprobante'];
-            $Entrada['total_comprobante'] = $EntradaAutorizacionIngreso['derivado_total_comprobante'];
-            $Entrada['autorizacion_ingreso'] = $EntradaAutorizacionIngreso['autorizacion_ingreso'];
-            $Entrada['razon_social'] = $EntradaAutorizacionIngreso['razon_social'];
-            $Entrada['cuit_cuil'] = $EntradaAutorizacionIngreso['cuit_cuil'];
-            $Entrada['tipo_comprobante'] = $EntradaAutorizacionIngreso['tipo_comprobante'];
 
-            $ArticulosMovimiento = $MapperArticulos->findByIdMovimiento($EntradaAutorizacionIngreso["id"]);
+            $keys = array();
+            $Articulo = mysqli_fetch_row($ArticulosMovimientos);
 
-            $i = 0;
+            while ($Articulo[1] <= $EntradaAutorizacionIngreso['id'] && $i < count($EntradasAutorizacionIngreso) - 1) {
 
-            foreach ($ArticulosMovimiento as $ArticuloEntrada) {
+                $EntradaAutorizacionIngreso["articulos"][$i]["descripcion"] = $Articulo[2];
+                $EntradaAutorizacionIngreso["articulos"][$i]["cantidad"] = $Articulo[4];
+                $EntradaAutorizacionIngreso["articulos"][$i]["precio_unitario"] = $Articulo[5];
 
-                $articulos["articulos"][$i]["descripcion"] = $ArticuloEntrada["descripcion"];
-                $articulos["articulos"][$i]["cantidad"] = $ArticuloEntrada["cantidad"];
-                $articulos["articulos"][$i]["precio_unitario"] = $ArticuloEntrada["precio_unitario"];
-
+                array_push($keys, $i);
+                $Articulo = mysqli_fetch_row($ArticulosMovimientos);
+                $contador++;
                 $i++;
+                // var_dump($keys);  
             }
+            mysqli_data_seek($ArticulosMovimientos, $contador - 1);
+            //$ArticulosMovimientos = array_diff_key($ArticulosMovimientos, array_flip($keys));
 
-            $Entradas[] = $Entrada + $articulos;
+            $Entradas[] = $EntradaAutorizacionIngreso;
         }
 
         return $Entradas;
@@ -189,7 +192,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     {
         $this->bdconexion->autocommit(false);
 
-        try { 
+        try {
             //INSERT tabla atorizacion_ingreso (contador)
             $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
                 . "VALUES ( "
@@ -510,19 +513,18 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                             //ELIMINAR EL ARTICULO (NO HAY STOCK NEGATIVO)
                             $this->query = "DELETE FROM {$this->nombreTablaMovimientoArticulo} WHERE fk_movimiento = {$Objeto->getId()} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
- 
+
                             $this->ejecutarQuery();
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
                             $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
-                                . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad()) 
+                                . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad())
                                 . " WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
-              
+
                             $this->ejecutarQuery();
                         } else {
-                           
-                            return "stock".$articuloEliminado->getDescripcion();
 
+                            return "stock" . $articuloEliminado->getDescripcion();
                         }
                     }
                 }
@@ -542,7 +544,6 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $this->query = "DELETE FROM {$this->nombreTabla} WHERE {$this->nombreAtributoId} = {$IdMovimientoEntrada}";
 
             $this->ejecutarQuery();
-
         } catch (\Exception $ex) {
             $eliminado = "error BD";
             $this->bdconexion->rollback();

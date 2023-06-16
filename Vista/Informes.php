@@ -175,7 +175,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <div class="row">
                                 <div class="col-md-6 col-sm-12">
                                     <label for="numero_desde">Desde</label>
-                                    <input type="number" id="numero_desde" name="numero_desde" class="form-control" aria-describedby="emailHelp" required>
+                                    <input type="number" id="numero_desde" name="numero_desde" class="form-control" min="0" aria-describedby="emailHelp" pattern="^[0-9]+" onblur="calcularHasta()" required>
                                 </div>
                                 <div class="col-md-6 col-sm-12">
                                     <label for="numero_hasta">Hasta</label>
@@ -187,7 +187,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
-                    <input id="submit" type="submit" class="btn btn-success" value="Generar" />
+                    <input id="submit" type="submit" class="btn btn-success" onclick="" value="Generar" />
                 </form>
             </div>
             <div class="card-footer">
@@ -208,6 +208,22 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#numero_hasta").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
     });
+    
+    function calcularHasta() {
+     let desde = $("#numero_desde").val();
+     let hasta = desde*1 + 500;
+     $("#numero_hasta").val(hasta);
+    }
+
+    function nuevoRango() {
+     let desde = $("#numero_desde").val();
+     let nuevoDesde = desde*1 + 501;
+     $("#numero_desde").val(nuevoDesde);
+     let nuevoHasta = nuevoDesde*1 + 500;
+     $("#numero_hasta").val(nuevoHasta);
+    
+    }
+
 
     function cambiarAction(val) {
         //Obtiene el id del informe seleccionado
@@ -239,6 +255,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             $("#tablaEntradaRangoAutorizacionIngreso").show();
             $("#numero_desde").prop("required", true);
             $("#numero_hasta").prop("required", true);
+
         }
     }
 </script>

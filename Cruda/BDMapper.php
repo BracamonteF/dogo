@@ -29,7 +29,8 @@ class BDMapper implements \Cruda\MapperInterface {
     protected $bdconexion;
 
     function __construct() {
-        $this->bdconexion = new BDConexion();
+         
+         $this->bdconexion = BDConexion::getInstance();
     }
 
     /**

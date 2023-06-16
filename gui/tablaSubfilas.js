@@ -237,10 +237,10 @@ $(document).ready(function () {
         ],
         
         
-       dom: 'ftip',
-       /* buttons: [
+       dom: 'Bftip',
+        buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
-            {
+           /* {
                 extend: 'excel',
                 text: 'Exportar a Excel (Alt+X)',
                 exportOptions: {
@@ -266,7 +266,7 @@ $(document).ready(function () {
                     key: 'p',
                     altKey: true
                 }
-            },
+            },*/
             {
                 extend: 'pdf',
                 text: 'Exportar a PDF',
@@ -274,7 +274,7 @@ $(document).ready(function () {
                     columns: ".exporta"
                 }
             }
-            ,
+            /*,
                         {
                             extend: 'copy',
                             text: 'Copiar en Portapeles (Alt+C)',
@@ -283,8 +283,8 @@ $(document).ready(function () {
                                 altKey: true
                             }
                         }
-
-        ],*/
+*/
+        ],
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }

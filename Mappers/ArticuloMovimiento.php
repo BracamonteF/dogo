@@ -24,6 +24,18 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
         return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento);
     }
 
+    public function findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal)
+    {
+        $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where autorizacion_ingreso >= {$numeroInicial} AND autorizacion_ingreso <= {$numeroFinal} ORDER BY fk_movimiento ASC " ;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset;
+    }
+
     public function findByIdMovimientoIdArticulo($idMovimiento, $idartuclo)
     {
         return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento . ' AND fk_articulo = '. $idartuclo);

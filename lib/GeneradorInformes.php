@@ -348,7 +348,7 @@ class GeneradorInformes extends TCPDF
         $MapperDestino = new \Mappers\Destino();
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
 
-        $MapperMovimientoEntrada = new \Mappers\Movimientoentrada();
+        $MapperMovimientoEntrada = new \Mappers\MovimientoEntrada();
         $entradas = $MapperMovimientoEntrada->entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal);
 
         $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
@@ -399,7 +399,7 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:10%">{$fecha}</td>
                     <td align="center" style="width:40%">{$entrada['razon_social']} - ({$entrada['cuit_cuil']})</td>
                     <td align="center" style="width:15%">{$entrada["tipo_comprobante"]}</td>
-                    <td align="center" style="width:15%">{$entrada["total_comprobante"]}</td>
+                    <td align="center" style="width:15%">{$entrada["derivado_total_comprobante"]}</td>
                 </tr>
                 <tr  nobr="true" >
                     <td align="center" colspan="6">
@@ -450,11 +450,10 @@ class GeneradorInformes extends TCPDF
 
         ob_end_clean();
 
-
         $fechaGeneradoNombreArchivo = str_replace("/", "-", $fechaGenerado); // Se reemplaza "/" por "-".
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 }
