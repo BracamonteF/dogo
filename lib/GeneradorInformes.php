@@ -454,6 +454,11 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
+       /* $fi=fopen("c:\\DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".html","a")
+        or die("NO se pudo crear el archivo");
+        fwrite($fi,$cuerpoHtmlDocumento);
+        fclose($fi); */
+        
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 }
