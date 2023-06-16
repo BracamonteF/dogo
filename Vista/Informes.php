@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::VER_REPORTES); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::VER_REPORTES);
 
 use \Cruda\DateHandler as DateHandler;
 
@@ -179,7 +179,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                                 </div>
                                 <div class="col-md-6 col-sm-12">
                                     <label for="numero_hasta">Hasta</label>
-                                    <input type="number" id="numero_hasta" name="numero_hasta" class="form-control" aria-describedby="emailHelp" required>
+                                    <input type="number" id="numero_hasta" name="numero_hasta" class="form-control" aria-describedby="emailHelp" onblur="calcularHasta()" required>
                                 </div>
                             </div>
                             <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
@@ -188,6 +188,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
                     <input id="submit" type="submit" class="btn btn-success" onclick="" value="Generar" />
+                    <span id="error_rango" class="text-danger">El rango exede las 500 autorizaciones.<br></span>
+
                 </form>
             </div>
             <div class="card-footer">
@@ -203,25 +205,33 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     $(document).ready(function() {
         //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();
+        $("#error_rango").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
     });
-    
+
     function calcularHasta() {
-     let desde = $("#numero_desde").val();
-     let hasta = desde*1 + 500;
-     $("#numero_hasta").val(hasta);
+        var submitBtn = document.getElementById("submit");
+        var errorStocks = document.getElementById("error_rango");
+        errorStocks.style.display = "none";
+        submitBtn.disabled = false;
+        $('#numero_hasta').removeClass('is-invalid');
+        if (($("#numero_hasta").val() * 1 - $("#numero_desde").val() * 1) > 500) {
+            $('#numero_hasta').addClass('is-invalid');
+            errorStocks.style.display = "block";
+            submitBtn.disabled = true;
+        }
     }
 
     function nuevoRango() {
-     let desde = $("#numero_desde").val();
-     let nuevoDesde = desde*1 + 501;
-     $("#numero_desde").val(nuevoDesde);
-     let nuevoHasta = nuevoDesde*1 + 500;
-     $("#numero_hasta").val(nuevoHasta);
-    
+        let desde = $("#numero_desde").val();
+        let nuevoDesde = desde * 1 + 501;
+        $("#numero_desde").val(nuevoDesde);
+        let nuevoHasta = nuevoDesde * 1 + 500;
+        $("#numero_hasta").val(nuevoHasta);
+
     }
 
 
@@ -233,10 +243,10 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $('#tablaStockArticulos').hide();
         $("#tablaSinStockArticulos").hide();
         $("#tablaSalidaDestinos").hide();
-        $("#tablaEntradaRangoAutorizacionIngreso").hide();   
+        $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
-     
+
 
         //Modifica el action del formulario segun informe correspondiente
         $("#Informes").attr("action", val);
