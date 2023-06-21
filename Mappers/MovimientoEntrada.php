@@ -159,23 +159,19 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
         foreach ($EntradasAutorizacionIngreso as $EntradaAutorizacionIngreso) {
 
-            $keys = array();
             $Articulo = mysqli_fetch_row($ArticulosMovimientos);
 
-            while ($Articulo[1] <= $EntradaAutorizacionIngreso['id'] && $i < count($EntradasAutorizacionIngreso) - 1) {
+            while ($Articulo[1] <= $EntradaAutorizacionIngreso['id'] && $i < count($EntradasAutorizacionIngreso)) {
 
                 $EntradaAutorizacionIngreso["articulos"][$i]["descripcion"] = $Articulo[2];
                 $EntradaAutorizacionIngreso["articulos"][$i]["cantidad"] = $Articulo[4];
                 $EntradaAutorizacionIngreso["articulos"][$i]["precio_unitario"] = $Articulo[5];
 
-                array_push($keys, $i);
                 $Articulo = mysqli_fetch_row($ArticulosMovimientos);
                 $contador++;
                 $i++;
-                // var_dump($keys);  
             }
             mysqli_data_seek($ArticulosMovimientos, $contador - 1);
-            //$ArticulosMovimientos = array_diff_key($ArticulosMovimientos, array_flip($keys));
 
             $Entradas[] = $EntradaAutorizacionIngreso;
         }

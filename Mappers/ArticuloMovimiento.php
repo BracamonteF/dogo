@@ -26,7 +26,7 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
 
     public function findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal)
     {
-        $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where autorizacion_ingreso >= {$numeroInicial} AND autorizacion_ingreso <= {$numeroFinal} ORDER BY fk_movimiento ASC " ;
+        $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where autorizacion_ingreso >= {$numeroInicial} AND autorizacion_ingreso <= {$numeroFinal} AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if(!$this->resultset){
