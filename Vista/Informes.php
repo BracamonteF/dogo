@@ -169,33 +169,72 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     <!-- FIN FORMULARIO SALIDAS POR DESTINO -->
 
                     <!-- INICIO FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
-                    <div class="form-row" id="tablaEntradaRangoAutorizacionIngreso">
+                    <div class="form-row" id="formularioEntradaRangoAutorizacionIngreso">
                         <div class="form-group col">
                             <h5><b>Seleccionar Rango</b></h5>
                             <div class="row">
                                 <div class="col-md-6 col-sm-12">
                                     <label for="numero_desde">Desde</label>
-                                    <input type="number" id="numero_desde" name="numero_desde" class="form-control" min="0" aria-describedby="emailHelp" pattern="^[0-9]+" onblur="calcularHasta()" required>
+                                    <input type="number" id="numero_desde" name="numero_desde" class="form-control" min="0" aria-describedby="emailHelp" pattern="^[0-9]+" onblur="calcularHasta(); showBotonVer()" required>
                                 </div>
                                 <div class="col-md-6 col-sm-12">
                                     <label for="numero_hasta">Hasta</label>
-                                    <input type="number" id="numero_hasta" name="numero_hasta" class="form-control" aria-describedby="emailHelp" onblur="calcularHasta()" required>
+                                    <input type="number" id="numero_hasta" name="numero_hasta" class="form-control" aria-describedby="emailHelp" onblur="calcularHasta(); showBotonVer();" required>
                                 </div>
                             </div>
                             <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
+                            <small aria-label="articuloHelp"></i> &nbsp;&nbsp;&nbsp;&nbsp;Recuerde que para generar un PDF del informe el rango <b>no debe ser mayor a 500</b> autorizaciones de ingreso.</small><br />
+
                         </div>
                     </div>
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
-                    <input id="submit" type="submit" class="btn btn-success" onclick="" value="Generar" />
-                    <span id="error_rango" class="text-danger">El rango exede las 500 autorizaciones.<br></span>
+                    <!-- INICIO TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
+
+                    
+                    <!-- FIN TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
+                    <input id="submit" type="submit" class="btn btn-success" onclick="" value="Generar PDF" />
+                    <span id="error_rango" class="text-danger">El rango exede las 500 autorizaciones solo puede ver las entradas.<br></span>
                 </form>
+                <hr>
+                <div  id="tablaEntradaRangoAutorizacionIngreso">
+                    
+                        <script type="text/javascript" src="../gui/Informe.tablaEntradaRangoAutorizacionIngreso.js"></script>
+                        <label>
+                            <h5><b>Entradas</b></h5>
+                        </label>
+                        
+                        <input type="hidden" name="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
+
+                        <table id="csvtabletablaEntradaRangoAutorizacionIngreso" class="table table-striped table-hover table-responsive-sm table-sm">
+                            <thead>
+                                <tr class="table-info">
+                                    <th class="exporta">Index</th>
+                                    <th style="width: 5%"></th>
+                                    <th class="exporta">Nº</th>
+                                    <th>Autorizaci&oacute;n Ingreso</th>
+                                    <th class="exporta">Fecha</th>
+                                    <th class="exporta" style="width: 40%">Proveedor
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </th>
+                                    <th class="exporta">Comprobante</th>
+                                    <th class="exporta">Total</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                <input id="listar" type="button" class="btn btn-primary" onclick="listar()" value="Ver Entradas" />
+
             </div>
             <div class="card-footer">
 
             </div>
         </div>
+
+
     </div>
 
     <?php include_once "../gui/footer.php"; ?>
@@ -207,6 +246,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#tablaSinStockArticulos").hide();
         $("#error_rango").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
+        $("#listar").hide();
+        $("#submit").show();
+        $("#formularioEntradaRangoAutorizacionIngreso").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
@@ -214,14 +256,20 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
     function calcularHasta() {
         var submitBtn = document.getElementById("submit");
+        var listarBtn = document.getElementById("listar");
+        var entradaTbl = document.getElementById("tablaEntradaRangoAutorizacionIngreso");
         var errorStocks = document.getElementById("error_rango");
         errorStocks.style.display = "none";
-        submitBtn.disabled = false;
+        submitBtn.hidden = false; 
+        entradaTbl.hidden = true;
         $('#numero_hasta').removeClass('is-invalid');
-        if (($("#numero_hasta").val() * 1 - $("#numero_desde").val() * 1) > 500) {
+        if (($("#numero_hasta").val() * 1 - $("#numero_desde").val() * 1) > 500) { 
+            submitBtn.hidden = true;
+            listarBtn.hidden = false;
             $('#numero_hasta').addClass('is-invalid');
             errorStocks.style.display = "block";
-            submitBtn.disabled = true;
+           
+            //submitBtn.disabled = true;
         }
     }
 
@@ -234,6 +282,12 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
     }
 
+    function showBotonVer() {
+        if ($("#numero_desde").val() != "" && $("#numero_hasta").val() != "") {
+            $("#listar").show();
+            $("#submit").show();
+        }
+    }
 
     function cambiarAction(val) {
         //Obtiene el id del informe seleccionado
@@ -244,6 +298,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#tablaSinStockArticulos").hide();
         $("#tablaSalidaDestinos").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
+        $("#listar").hide();
+        $("#formularioEntradaRangoAutorizacionIngreso").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
 
@@ -262,10 +318,12 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             $("#tablaSalidaDestinos").show();
         }
         if (id == 4) {
-            $("#tablaEntradaRangoAutorizacionIngreso").show();
+            $("#formularioEntradaRangoAutorizacionIngreso").show();
+            $("#submit").hide();
+            $("#numero_desde").val("");
+            $("#numero_hasta").val("");
             $("#numero_desde").prop("required", true);
             $("#numero_hasta").prop("required", true);
-
         }
     }
 </script>
