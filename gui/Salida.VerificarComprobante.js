@@ -1,9 +1,6 @@
-function verificaDatosComprobanteEdicion(){
-    var fecha = new Date($("#fecha_movimiento").val());
-    var anio = fecha.getFullYear();
-    var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
+function verificaComprobanteAsociado() {
+
     var tipo_comprobante = $("#fk_tipo_comprobante option:selected").text();
-    var var_numero_comprobante = $("#numero_comprobante").val();
 
     if(tipo_comprobante === "Movimiento de Bienes"){
         
@@ -26,6 +23,15 @@ function verificaDatosComprobanteEdicion(){
             $("#Tipo_comprobante_asociado").val("Orden de Compra");
             break;
     }
+}
+
+function verificaDatosComprobanteEdicion(){
+    var fecha = new Date($("#fecha_movimiento").val());
+    var anio = fecha.getFullYear();
+    var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
+    var var_numero_comprobante = $("#numero_comprobante").val();
+
+    verificaComprobanteAsociado();
 
     if (!anio || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
         
@@ -65,30 +71,9 @@ function verificaDatosComprobante() {
     var fecha = new Date($("#fecha_movimiento").val());
     var anio = fecha.getFullYear();
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
-    var tipo_comprobante = $("#fk_tipo_comprobante option:selected").text();
     var var_numero_comprobante = $("#numero_comprobante").val();
 
-    if(tipo_comprobante === "Movimiento de Bienes"){
-        
-        $("#Tipo_comprobante_asociado").val('Pedido de Elementos');
-    }
-    switch (tipo_comprobante) {
-        case "Movimiento de Bienes":
-            $("#Tipo_comprobante_asociado").val('Pedido de Elementos');
-            break;
-        case "Orden de Trabajo":
-            $("#Tipo_comprobante_asociado").val("Vale");
-            break;
-        case "Vale de Combustible":
-            $("#Tipo_comprobante_asociado").val("Orden de Compra");
-            break;
-        case "Vale de GasOil":
-            $("#Tipo_comprobante_asociado").val("Orden de Compra");
-            break;
-        case "Vale de Nafta":
-            $("#Tipo_comprobante_asociado").val("Orden de Compra");
-            break;
-    }
+    verificaComprobanteAsociado();
 
     if (!anio || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
         $("#tablaArticulos").hide();

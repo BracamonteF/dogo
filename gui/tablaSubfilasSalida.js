@@ -185,6 +185,7 @@ $(document).ready(function () {
        
         //"pageLength": 10,
         //"aaSorting": [],
+        order: [[2, 'desc']],
         processing: true,
         serverSide: true,
         columnDefs: [{
@@ -219,22 +220,31 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: '2' //fecha_movimiento
+            data: '2', //id
+            visible: false
         },
         {
-            data: '3' //nombre_destino
+            data: '3', //fecha_movimiento
+            orderable: false
         },
         {
-            data: '4' //tipo_comprobante
+            data: '4', //nombre_destino
+            orderable: false
         },
         {
-            data: '5' //numero_comprobante
+            data: '5', //tipo_comprobante
+            orderable: false
+        },
+       /* {
+            data: '6' //numero_comprobante
+        },*/
+        {
+            data: '6', //derivado_total_comprobante
+            orderable: false
         },
         {
-            data: '6' //derivado_total_comprobante
-        },
-        {
-            data: '0' //id
+            data: '0', //id
+            orderable: false
         },
         ],
     

@@ -47,7 +47,19 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         $('#error_comprobante').hide();
 
         function comprobarComprobante() {
-            verificaDatosComprobante();
+
+            if ($('#fk_tipo_comprobante').val() === '5') {
+                $('#numero_comprobante').val("");
+                $('#label_numero_comprobante').hide();
+                $('#numero_comprobante').hide();
+                $("#tablaArticulos").show();
+                verificaComprobanteAsociado();
+            } else {
+                $('#label_numero_comprobante').show();
+                $('#numero_comprobante').show();
+                verificaDatosComprobante();
+            }
+            
         }
     </script>
     <?php include_once "../gui/footer.php"; ?>

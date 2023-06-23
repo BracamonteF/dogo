@@ -12,17 +12,19 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     var $nombreTablaMovimientoArticulo;
-    var $nombreTablaAutorizacionIngreso;
+   // var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewSalida;
     var $nombreTablaMovimiento;
+    var $nombreTablaMovimientoBien;
 
     function __construct()
     {
         $this->nombreTabla = "movimiento_salida";
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
-        $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
+       // $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
+        $this->nombreTablaMovimientoBien = "movimiento_bien";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreViewSalida = "vw_movimiento_salida";
         $this->nombreAtributoId = "id";
@@ -78,12 +80,38 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->bdconexion->autocommit(false);
 
         try { 
+             //INSERT tabla movimiento_bien (contador)
+             $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
+             . "VALUES ( "
+             . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+             . " {$_SESSION['distrito']}, "
+             . 1 . ") "
+             . "ON DUPLICATE KEY UPDATE "
+             . "numero = numero + 1";
+
+         $this->ejecutarQuery();
+
+         //Retorna ultimo movimiento de bienes de año y distrito indicado
+         $this->query = "SELECT CONCAT(numero,'/', anio) AS numero "
+             . "FROM {$this->nombreTablaMovimientoBien} Mb "
+             . "WHERE Mb.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) 
+             . " AND Mb.fk_distrito = {$_SESSION['distrito']} ";
+
+         $this->resultset = $this->bdconexion->query($this->query);
+         $ultimoMovimientoBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
+
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
-                . $_SESSION['distrito'] . ", "
-                . (int)($Objeto->getNumero_Comprobante()) . ", "
-                . (int)($Objeto->getFkTipoComprobante()) . ", "
+                . $_SESSION['distrito'] . ", ";
+
+                if($Objeto->getNumero_Comprobante() == ""){
+                    $this->query .= $ultimoMovimientoBienes . ", ";
+                } else{
+                    $this->query .= ($Objeto->getNumero_Comprobante()) . ", ";
+                }
+
+                $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 

@@ -32,12 +32,12 @@ class SalidaAjax
         );
 
         $this->columns = array(
-            array('db' => 'fecha_movimiento',  'dt' => 2),
-            array('db' => 'nombre_destino',  'dt' => 3),
-            array('db' => 'tipo_comprobante',  'dt' => 4),
-            array('db' => 'numero_comprobante',  'dt' => 5),
+            array('db' => 'fecha_movimiento',  'dt' => 3),
+            array('db' => 'nombre_destino',  'dt' => 4),
+            array('db' => 'tipo_comprobante',  'dt' => 5),
+           // array('db' => 'numero_comprobante',  'dt' => 6),
             array('db' => 'derivado_total_comprobante',  'dt' => 6),
-            array('db' => 'id',  'dt' => 10),
+            array('db' => 'id',  'dt' => 2),
             array(
                 'db' => 'id',
                 'dt' => 0,

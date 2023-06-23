@@ -217,6 +217,21 @@ END
 $$
 DELIMITER ;
 
+--
+-- Disparadores `numero_comprobante_NULL`
+--
+DELIMITER $$
+CREATE TRIGGER `tg_comprobante_null` BEFORE INSERT ON `movimiento` FOR EACH ROW   
+   BEGIN 
+     IF (New.numero_comprobante IS NULL) THEN 
+      
+        SET NEW.numero_comprobante = NEW.id;
+    
+    END IF;
+END
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -265,6 +280,18 @@ INSERT INTO `articulo_codificador` (`id_nomenclador`, `id_ultimo_articulo`) VALU
 
 CREATE TABLE `autorizacion_ingreso` (
   `anio` year(4) NOT NULL,
+  `numero` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `movimiento_bien`
+--
+
+CREATE TABLE `movimiento_bien` (
+  `anio` year(4) NOT NULL,
+  `fk_distrito` int(10) NOT NULL DEFAULT 1
   `numero` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -847,6 +874,12 @@ ALTER TABLE `articulo`
 --
 ALTER TABLE `autorizacion_ingreso`
   ADD PRIMARY KEY (`anio`);
+
+  --
+-- Indices de la tabla `movimiento_bien`
+--
+ALTER TABLE `movimiento_bien`
+  ADD PRIMARY KEY (`anio`,`fk_distrito`);
 
 --
 -- Indices de la tabla `destino`

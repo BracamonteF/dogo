@@ -21,7 +21,7 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
 
     public function findByIdMovimiento($idMovimiento)
     {
-        return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento);
+        return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento );
     }
 
     public function findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal)
