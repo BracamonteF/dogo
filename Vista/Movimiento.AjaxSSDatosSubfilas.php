@@ -5,7 +5,7 @@ $Mapper = new \Mappers\EntradaAjax();
 $MapperArticulos = new \Mappers\ArticuloMovimiento();
 
 $movimientos = array();
-$movimientos=\Cruda\SSP::complex( $_POST, $Mapper->getSqlDetails(), $Mapper->getTable(), $Mapper->getPrimaryKey(), $Mapper->getColumns(),null, "fecha_movimiento >= '{$_POST['fechaDesde']}' AND fecha_movimiento <= '{$_POST['fechaHasta']}'
+$movimientos=\Cruda\SSP::complex( $_POST, $Mapper->getSqlDetails(), $Mapper->getTable(), $Mapper->getPrimaryKey(), $Mapper->getColumns(), null, "fecha_movimiento >= '{$_POST['fechaDesde']}' AND fecha_movimiento <= '{$_POST['fechaHasta']}'
  AND distrito = '{$_POST['distrito']}'" );
 
 $i = 0;

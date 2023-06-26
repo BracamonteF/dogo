@@ -12,7 +12,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     var $nombreTablaMovimientoArticulo;
-   // var $nombreTablaAutorizacionIngreso;
+    // var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewSalida;
     var $nombreTablaMovimiento;
@@ -23,7 +23,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTabla = "movimiento_salida";
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
-       // $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
+        // $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaMovimientoBien = "movimiento_bien";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
         $this->nombreViewSalida = "vw_movimiento_salida";
@@ -79,39 +79,66 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->autocommit(false);
 
-        try { 
-             //INSERT tabla movimiento_bien (contador)
-             $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
-             . "VALUES ( "
-             . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
-             . " {$_SESSION['distrito']}, "
-             . 1 . ") "
-             . "ON DUPLICATE KEY UPDATE "
-             . "numero = numero + 1";
+        try {
+            //INSERT tabla movimiento_bien (contador)
+            $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
+                . "VALUES ( "
+                . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+                . " {$_SESSION['distrito']}, "
+                . 1 . ") "
+                . "ON DUPLICATE KEY UPDATE "
+                . "numero = numero + 1";
 
-         $this->ejecutarQuery();
+            $this->ejecutarQuery();
 
-         //Retorna ultimo movimiento de bienes de año y distrito indicado
-         $this->query = "SELECT CONCAT(numero,'/', anio) AS numero "
-             . "FROM {$this->nombreTablaMovimientoBien} Mb "
-             . "WHERE Mb.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) 
-             . " AND Mb.fk_distrito = {$_SESSION['distrito']} ";
+            //Retorna ultimo movimiento de bienes de año y distrito indicado
+            $this->query = "SELECT CONCAT(numero,'_', anio) AS numero, fk_distrito "
+                . "FROM {$this->nombreTablaMovimientoBien} Mb "
+                . "WHERE Mb.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4)
+                . " AND Mb.fk_distrito = {$_SESSION['distrito']} ";
 
-         $this->resultset = $this->bdconexion->query($this->query);
-         $ultimoMovimientoBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
+            $this->resultset = $this->bdconexion->query($this->query);
+            $movimietonBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+            $ultimoMovimientoBienes = $movimietonBienes["numero"];
+            $idDistrito = $movimietonBienes["fk_distrito"];
 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", ";
 
-                if($Objeto->getNumero_Comprobante() == ""){
-                    $this->query .= $ultimoMovimientoBienes . ", ";
-                } else{
-                    $this->query .= ($Objeto->getNumero_Comprobante()) . ", ";
-                }
+            if ($Objeto->getNumero_Comprobante() == "") {
 
-                $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
+                switch ($idDistrito) {
+                    case 1:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/RG', ";
+                        break;
+                    case 2:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/CF', ";
+                        break;
+                    case 3:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/PB', ";
+                    case 4:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/GG', ";
+                        break;
+                    case 5:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/PM', ";
+                        break;
+                    case 6:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/LH', ";
+                        break;
+                    case 7:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/PD', ";
+                        break;
+                    case 8:
+                        $this->query .= " '" . $ultimoMovimientoBienes . "/SC', ";
+                        break;
+                }
+            } else {
+                $this->query .= " '" . ($Objeto->getNumero_Comprobante()) . "', ";
+            }
+
+            $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 
@@ -399,7 +426,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                             . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEiminar->getFk_articulo()}";
 
                         $this->ejecutarQuery();
-                    } 
+                    }
                 }
             }
 
@@ -416,16 +443,14 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "DELETE FROM {$this->nombreTabla} WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
             $this->ejecutarQuery();
-
         } catch (\Exception $ex) {
             $eliminado = "error BD";
             $this->bdconexion->rollback();
             throw $ex;
-        } 
-            $this->bdconexion->commit();
-            $this->bdconexion->autocommit(true);
-            return $eliminado;
-        
+        }
+        $this->bdconexion->commit();
+        $this->bdconexion->autocommit(true);
+        return $eliminado;
     }
 
     public function findSalidaPeriodo($fechaDesde, $fechaHasta)
@@ -442,7 +467,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-      
+
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 

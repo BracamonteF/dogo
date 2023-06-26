@@ -172,11 +172,22 @@ function format(d) {
 }
 
 $(document).ready(function () {
+
+    /*$('#csvtable thead th').each(function() {
+
+        let title = $('#csvtable thead th').eq($(this).index()).text();
+
+        $(this).html('<input id="input' + $(this).index() + '" type="text" class="form-control" placeholder="filter by ' + title + '" />')
+            .css('padding-left', '4px');
+        $(this).on('keyup change', function() {
+            table.column($(this).index()).search($('#input' + $(this).index()).val()).draw();
+        });
+    });*/
     $('#csvtable thead th').each(function () {
         let title = $(this).text();
         if (title != "" && title != "Opciones" && title != "Index") {
 
-            $(this).html(title + ' <input type="text" class="col-search-input" placeholder="Buscar" />');
+            $(this).html(title + ' <input type="text" class="form-control" placeholder="Buscar" />').css('padding-left', '4px');
 
         }
     });
@@ -188,6 +199,7 @@ $(document).ready(function () {
         order: [[2, 'desc']],
         processing: true,
         serverSide: true,
+        searchDelay: 600,
         columnDefs: [{
             //orderable: false
             orderable: false,
@@ -201,7 +213,7 @@ $(document).ready(function () {
                 return data.data;
             }
         },
-        dom: 'ftip',
+        dom: 'tip',
         columns: [{
             /*
              * column exists for purpose of printing/exporting
@@ -301,6 +313,24 @@ $(document).ready(function () {
     });
 
     //Busqueda por columnas
+    var input_filter_timeout;
+    $('#csvtable thead input').on('keyup change', function() {
+      that = this
+      clearTimeout(input_filter_timeout);
+      input_filter_timeout = setTimeout(function() {
+        table
+          .column($(that).parent().index() + ':visible')
+          .search(that.value)
+          .draw();
+      }, table.context[0].searchDelay);
+    });
+
+   
+
+
+
+/*
+    //Busqueda por columnas
     table.columns().every(function () {
         var table = this;
         $('input', this.header()).on('keyup change', function () {
@@ -310,7 +340,7 @@ $(document).ready(function () {
             }
         });
         
-    });
+    });*/
 
     $('.dataTables_length').addClass('bs-select');
 

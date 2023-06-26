@@ -476,12 +476,12 @@ class SSP
 			$sql = $bindings;
 		}
 
-		$sql = str_replace("`fecha_movimiento`", "SUBSTRING(`fecha_movimiento`, 1, 10) AS `fecha_movimiento`", $sql);
-		$sql = str_replace("`derivado_total_comprobante`", "CONCAT('$ ',`derivado_total_comprobante`) AS derivado_total_comprobante", $sql);
-		$sql = str_replace("`tipo_comprobante`", "CONCAT(tipo_comprobante,' - (', numero_comprobante ,')') AS tipo_comprobante", $sql);
-		if (strpos($sql, '`vw_movimiento_entrada`') !== false) {
+		//$sql = str_replace("`fecha_movimiento`", "SUBSTRING(`fecha_movimiento`, 1, 10) AS `fecha_movimiento`", $sql);
+		//$sql = str_replace("`derivado_total_comprobante`", "CONCAT('$ ',`derivado_total_comprobante`) AS derivado_total_comprobante", $sql);
+		//$sql = str_replace("`tipo_comprobante`", "CONCAT(tipo_comprobante,' - (', numero_comprobante ,')') AS tipo_comprobante", $sql);
+		/*if (strpos($sql, '`vw_movimiento_entrada`') !== false) {
 			$sql = str_replace("`razon_social`", "CONCAT('(',cuit_cuil, ') - ', razon_social) AS razon_social", $sql);
-		}
+		}*/
 
 		$stmt = $db->prepare($sql);
 		//echo $sql;

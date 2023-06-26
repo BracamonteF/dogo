@@ -1,5 +1,5 @@
 
-function dt_print(e, dt, button, config, has_child_rows) {
+/*function dt_print(e, dt, button, config, has_child_rows) {
 
     var data = dt.buttons.exportData(config.exportOptions);
     var addRow = function (d, tag, child_row) {
@@ -138,7 +138,7 @@ function dt_print(e, dt, button, config, has_child_rows) {
             win.close();
         }
     }, 250);
-}
+}*/
 
 function format(d) {
     var hijos = '<table style="width: 100%;">';
@@ -172,12 +172,23 @@ function format(d) {
 }
 
 $(document).ready(function () {
+/*$('#csvtable thead th').each(function() {
+
+        let title = $('#csvtable thead th').eq($(this).index()).text();
+
+        $(this).html('<input id="input' + $(this).index() + '" type="text" class="form-control" placeholder="filter by ' + title + '" />')
+            .css('padding-left', '4px');
+        $(this).on('keyup change', function() {
+            table.column($(this).index()).search($('#input' + $(this).index()).val()).draw();
+        });
+    });*/
+    
     $('#csvtable thead th').each(function () {
         let title = $(this).text();
         if (title != "" && title != "Opciones" && title != "Index") {
 
-            $(this).html(title + ' <input type="text" class="col-search-input" placeholder="Buscar" />');
-
+            $(this).html(title + ' <input type="text" class="form-control" placeholder="Buscar" />').css('padding-left', '4px');
+    
         }
     });
 
@@ -186,6 +197,7 @@ $(document).ready(function () {
         //"aaSorting": [],
         processing: true,
         serverSide: true,
+        searchDelay: 600,
         columnDefs: [{
             //orderable: false
             orderable: false,
@@ -217,27 +229,32 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: '2' //fecha_movimiento
+            data: '2', //fecha_movimiento
+            orderable: false
         },
         {
-            data: '3' //autorizacion_ingreso
+            data: '3', //autorizacion_ingreso
+            orderable: false
         },
         {
-            data: '4' //razon_social
+            data: '4', //razon_social
+            orderable: false
         },
         {
-            data: '5' //tipo_comprobante
+            data: '5', //tipo_comprobante
+            orderable: false
         },
         {
-            data: '6' //derivado_total_comprobante
+            data: '6', //derivado_total_comprobante
+            orderable: false
         },
         {
-            data: '0', //id
+            data: '0' //id
         },
         ],
         
         
-       dom: 'Bftip',
+       dom: 'tip',
         buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
            /* {
@@ -291,16 +308,31 @@ $(document).ready(function () {
     });
 
     //Busqueda por columnas
+    var input_filter_timeout;
+    $('#csvtable thead input').on('keyup change', function() {
+      that = this  
+      clearTimeout(input_filter_timeout);
+      input_filter_timeout = setTimeout(function() {
+        table
+          .column($(that).parent().index() + ':visible')
+          .search(that.value)
+          .draw();
+        
+      }, table.context[0].searchDelay);
+    });
+
+    /*//Busqueda por columnas
     table.columns().every(function () {
         var table = this;
 
         $('input', this.header()).on('keyup change', function () {
 
             if (table.search() !== this.value) {
+                
                 table.search(this.value).draw();
             }
         });
-    });
+    });*/
 
     $('.dataTables_length').addClass('bs-select');
 
