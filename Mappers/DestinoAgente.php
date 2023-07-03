@@ -52,9 +52,6 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findBusqueda($filtrosBusqueda)
     {
-
-
-
         $filtroSplit = explode(" ", $filtrosBusqueda);
         $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
         for ($x = 1; $x < sizeof($filtroSplit); $x++) {
@@ -81,7 +78,7 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @param \Modelo\DestinoAgente $Objeto
      * @return Int 
      */
-    public function insert($Objeto)
+    /*public function insert($Objeto)
     {
 
         $this->query = "INSERT INTO {$this->nombreTabla} "
@@ -97,7 +94,46 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->bdconexion->insert_id;
+    }*/
+    public function insert($Objeto)
+{
+    try {
+        $this->bdconexion->begin_transaction();
+        
+        // Inserta Destino
+        $this->query = "INSERT INTO {$this->nombreTablaDestino} "
+            . "VALUES (NULL, "
+            . \Modelo\Destino::SUBTIPO_DESTINO_AGENTE . ", "
+            . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
+            . "'" . NULL . "', "
+            . "'" . NULL . "', "
+            . $_SESSION['distrito'] . ")";
+
+        $this->ejecutarQuery();
+
+        $destinoID = $this->bdconexion->insert_id;
+
+        // Inserta agente
+        $this->query = "INSERT INTO {$this->nombreTabla} "
+            . "VALUES (NULL, "
+            . $destinoID . ", '"
+            . $this->bdconexion->escape_string($Objeto->getNombre()). "', '"
+            . $this->bdconexion->escape_string($Objeto->getDocumento()) . "')";
+
+        $this->ejecutarQuery();
+
+        $agenteID = $this->bdconexion->insert_id;   
+
+        $this->bdconexion->commit();
+
+        return $agenteID;
+
+    } catch (\Exception $ex) {
+        $this->bdconexion->rollback();
+        throw $ex;
     }
+}
+
 
     public function update($Objeto)
     {;

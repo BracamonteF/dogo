@@ -33,21 +33,21 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
-    public function findIdDestinoByDistrito(){
+    public function findIdDestinoByDistrito()
+    {
 
         $this->query = "SELECT id FROM {$this->nombreTabla} ";
-        if($_SESSION['distrito'] != 8){
+        if ($_SESSION['distrito'] != 8) {
             $this->query = $this->query . " WHERE fk_distrito = '{$_SESSION["distrito"]}' ";
         }
-        
-    $this->resultset = $this->bdconexion->query($this->query);
 
-    if (!$this->resultset) {
-        throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
-    }
+        $this->resultset = $this->bdconexion->query($this->query);
 
-    return $this->resultset->fetch_all(MYSQLI_ASSOC);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
 
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
     public function findDistritoById($id)
@@ -78,10 +78,10 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->query = "INSERT INTO {$this->nombreTabla} "
             . "VALUES (NULL, "
+            . (int)($Objeto->getTipo()) . ", "
             . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
             . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
             . "'" . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "', "
-            . (int)($Objeto->getTipo()) . ", "
             . (int)($Objeto->getDistrito()) . ")";
         try {
             $this->ejecutarQuery();

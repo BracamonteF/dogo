@@ -7,19 +7,19 @@ namespace Modelo;
  *
  * @author usuario
  */
-class DestinoAgente extends \Cruda\ModeloGenerico {
+class DestinoAgente extends Destino {
 
     /**
      *
      * @var int
      */
-    private $destino, $documento;
+    protected $destino, $documento;
 
     /**
      *
      * @var string
      */
-    private $nombre;
+    protected $nombre;
 
     function __construct($arrayDatos) {
 
