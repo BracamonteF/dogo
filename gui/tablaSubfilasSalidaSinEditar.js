@@ -176,14 +176,18 @@ $(document).ready(function () {
         let title = $(this).text();
         if (title != "" && title != "Opciones" && title != "Index") {
 
-            $(this).html(title + ' <input type="text" class="col-search-input" placeholder="Buscar" />');
+            $(this).html(title + ' <input type="text" class="form-control" placeholder="Buscar" />').css('padding-left', '4px');
 
         }
     });
 
     var table = $('#csvtable').DataTable({
-        "pageLength": 10,
-        "aaSorting": [],
+       //"pageLength": 10,
+        //"aaSorting": [],
+        order: [[2, 'desc']],
+        processing: true,
+        serverSide: true,
+        searchDelay: 400,
 
         ajax: {
             type: 'POST',
@@ -285,17 +289,18 @@ $(document).ready(function () {
         }
     });
 
-    //Busqueda por columnas
-    table.columns().every(function () {
-        var table = this;
-
-        $('input', this.header()).on('keyup change', function () {
-
-            if (table.search() !== this.value) {
-                table.search(this.value).draw();
-            }
-        });
-    });
+      //Busqueda por columnas
+      var input_filter_timeout;
+      $('#csvtable thead input').on('keyup change', function() {
+        that = this
+        clearTimeout(input_filter_timeout);
+        input_filter_timeout = setTimeout(function() {
+          table
+            .column($(that).parent().index() + ':visible')
+            .search(that.value)
+            .draw();
+        }, 300);
+      });
 
     $('.dataTables_length').addClass('bs-select');
 

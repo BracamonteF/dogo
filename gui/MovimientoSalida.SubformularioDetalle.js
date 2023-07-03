@@ -144,7 +144,7 @@ function agregarLinea(ui) {
     linea += ui.item.label + '</td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
-   
+
     ui.item.precio.forEach(function (precio) {
         linea += '<option value="' + precio.precio_unitario + '" >' + precio.precio_unitario + '</option>';
     });
@@ -171,7 +171,8 @@ function agregarLinea(ui) {
 function verificarFecha(fecha = null) {
     var id = $('#id').val();
     var fech = $('#fecha_movimiento').val();
-
+    //alert(id);
+    //alert(fech);
     if (id) {
         $.ajax({
             type: 'POST',
@@ -182,8 +183,8 @@ function verificarFecha(fecha = null) {
             },
             dataType: 'json',
             success: function (data) {
+                
                 $.each(data.data, function (idx, obj) {
-
                     if (fecha != null) {
 
                         $("#formRow_" + obj.idArticulo).remove();
@@ -198,12 +199,17 @@ function verificarFecha(fecha = null) {
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
-                    var i = 0;
-                    obj.precio.forEach(function (precio) {
+                    if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
+                        //var i = 0;
+                        obj.precio.forEach(function (precio) {
+                            selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
+                            linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>' + precio.precio_unitario + '</option>';
+                            //i++;
+                        });
+                    }else{
                         selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
                         linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>' + precio.precio_unitario + '</option>';
-                        i++;
-                    });
+                    }
                     linea += '</select></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_real + '" id="total_' + obj.idArticulo + '" readonly /></td>';
@@ -235,12 +241,12 @@ function verificarFecha(fecha = null) {
             }
         });
     }
+    
 }
 
 
 $(document).ready(function () {
-    verificarFecha();
-
+        verificarFecha();
 });
 
 $(function () {

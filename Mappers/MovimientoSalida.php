@@ -106,34 +106,37 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", ";
-
+                $movimientoBien = "";
             if ($Objeto->getNumero_Comprobante() == "") {
 
                 switch ($idDistrito) {
                     case 1:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/RG', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/RG', ";
                         break;
                     case 2:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/CF', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/CF', ";
                         break;
                     case 3:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/PB', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PB', ";
                     case 4:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/GG', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/GG', ";
                         break;
                     case 5:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/PM', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PM', ";
                         break;
                     case 6:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/LH', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/LH', ";
                         break;
                     case 7:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/PD', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PD', ";
                         break;
                     case 8:
-                        $this->query .= " '" . $ultimoMovimientoBienes . "/SC', ";
+                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/SC', ";
                         break;
                 }
+
+                $this->query .= $movimientoBien;
+
             } else {
                 $this->query .= " '" . ($Objeto->getNumero_Comprobante()) . "', ";
             }
@@ -208,7 +211,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-        return $this->bdconexion->insert_id;
+      
+        return $movimientoBien;
     }
 
     /**
@@ -225,9 +229,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $editado = true;
 
             //UPDATE tabla movimiento (supertipo)
-            $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
-                . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
-                . "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
+            $this->query = "UPDATE {$this->nombreTablaMovimiento} SET ";
+            if ($Objeto->getFkTipoComprobante() != "5") {
+                $this->query .= "numero_comprobante = '" . $Objeto->getNumero_comprobante() . "', ";
+            }
+            $this->query .= "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -243,7 +249,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
                 . "Tipo_comprobante_asociado = '" . $Objeto->getTipo_comprobante_asociado() . "', "
                 . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", "
-                . "Fecha_comprobante_asociado = " . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . ", "
+                . "Fecha_comprobante_asociado = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "', "
                 . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 

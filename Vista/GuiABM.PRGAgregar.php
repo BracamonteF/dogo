@@ -38,6 +38,30 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
                 <?php
                 /* Escenario 2: Se cargó exitosamente. Se carga flag PRG_OK en sesion. */
+                if (substr($_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'], -6, 1) == "/") {
+                    $temporal = str_replace("'", "", $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG']);
+                    $movimientoBien = str_replace(",", "", $temporal);
+                    $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_OK;
+
+                ?>
+                    <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
+                    <p>Los datos fueron cargados correctamente.</p>
+
+                    <?php
+                    if ($_GET['modelo'] === "SalidaBienes") {
+                    ?>
+                        <p>
+                        <h3>Movimiento de Bienes: <?php echo $movimientoBien ?></h3>
+                        </p>
+                        <a name="" id="" class="btn btn-success" href="#" onclick=""><i class="oi oi-print"></i> Imprimir Movimieno de Bienes</a>
+
+                <?php
+                    }
+                }
+                ?>
+
+
+                <?php
                 if (is_int($_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG']) && $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] >= 0) {
                     $autorizacionIngreso = $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'];
                     $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_OK;
@@ -46,8 +70,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
                     <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
                     <p>Los datos fueron cargados correctamente.</p>
+
                     <?php
-                    if ($_GET['modelo'] == 'Entrada') {
+                    if ($_GET['modelo'] === 'Entrada') {
                     ?>
                         <p>
                         <h3>Autorización de Ingreso: <?php echo $autorizacionIngreso ?></h3>
@@ -67,7 +92,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                     <p>No fue posible cargar los datos en el sistema. Por favor, intente nuevamente. Si el problema
                         persiste, contacte el administrador del sistema.</p>
 
-
                 <?php
 
                 } ?>
@@ -82,11 +106,11 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <a href="Salida.Todo.php" class="btn btn-outline-primary">
                             <i class="oi oi-list"> </i> Ir a Panel de Control
                         </a>
-                    <?php } else {?>
+                    <?php } else { ?>
                         <a href="<?= $_GET['modelo']; ?>.Todo.php" class="btn btn-outline-primary">
                             <i class="oi oi-list"> </i> Ir a Panel de Control
                         </a>
-                    <?php }?>
+                    <?php } ?>
 
                 </p>
             </div>

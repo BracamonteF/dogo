@@ -38,7 +38,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 ?>
 
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
-<input type="hidden" name="fk_tipo_comprobante" id="fk_tipo_comprobante" value="105">
+<!--<input type="hidden" name="fk_tipo_comprobante" id="fk_tipo_comprobante" value="105">-->
 <div class="form-row">
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
@@ -56,7 +56,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="fecha_movimiento">Fecha de Comprobante</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onchange="verificaDatosComprobante();" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onblur="<?php if(isset($ObjetoCreado)){ echo ('verificarFecha(1)'); } ?>; comprobarComprobante()" />
         </div>
     </div>
 </div>

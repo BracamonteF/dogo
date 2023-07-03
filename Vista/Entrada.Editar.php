@@ -60,6 +60,14 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
         $('#tablaArticulos').show();
         $('#error_comprobante').hide();
 
+        $(document).keydown(function(e) {
+            if (e.keyCode === 107) {
+                e.preventDefault(); 
+                if(!$("#tablaArticulos").is(":hidden"))
+                    $("#fk_articulo").focus();
+            }
+        });
+
         function comprobarComprobante() {
             var fk_proveedor = $("#combobox").val();
             var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();

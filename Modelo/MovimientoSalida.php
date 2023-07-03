@@ -217,7 +217,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @return  string
      */ 
-    public function getFecha_comprobante_asociado()
+    public function getFecha_comprobante_asociado() 
     {
         return $this->Fecha_comprobante_asociado;
     }
@@ -227,7 +227,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @param  string  $Fecha_comprobante_asociado
      */ 
-    public function setFecha_comprobante_asociado(string $Fecha_comprobante_asociado)
+    public function setFecha_comprobante_asociado($Fecha_comprobante_asociado)
     {
         $this->Fecha_comprobante_asociado = $Fecha_comprobante_asociado;
 

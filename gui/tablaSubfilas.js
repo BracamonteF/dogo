@@ -197,7 +197,7 @@ $(document).ready(function () {
         //"aaSorting": [],
         processing: true,
         serverSide: true,
-        searchDelay: 600,
+        searchDelay: 400,
         columnDefs: [{
             //orderable: false
             orderable: false,
@@ -318,7 +318,7 @@ $(document).ready(function () {
           .search(that.value)
           .draw();
         
-      }, table.context[0].searchDelay);
+      }, 300);
     });
 
     /*//Busqueda por columnas

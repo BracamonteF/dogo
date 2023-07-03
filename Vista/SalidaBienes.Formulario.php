@@ -59,9 +59,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     </div>
 
     <div class="form-group col-md-4">
-        <label for="combobox">Fecha de Comprobante</label>
+        <label for="fecha_movimiento">Fecha de Comprobante</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onblur="comprobarComprobante(); <?php if(isset($ObjetoCreado)){ echo ('verificarFecha(1)'); } ?>" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getFecha_movimiento()) : date('Y-m-d', time()); ?>" onblur="comprobarComprobante(); <?php if(isset($ObjetoCreado)){ echo ('verificarFecha(1)'); } ?>" />
         </div>
     </div>
 </div>
@@ -70,21 +70,21 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
 <div class="form-row">
     <div class="form-group col-md-4">
-        <label for="combobox">Tipo de Comprobante Asociado</label>
+        <label for="Tipo_comprobante_asociado">Tipo de Comprobante Asociado</label>
         <div class="ui-widget">
             <input type="text" name="Tipo_comprobante_asociado" class="form-control" id="Tipo_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTipo_comprobante_asociado()) : null;?>" readonly />
         </div>
     </div>
 
     <div class="form-group col-md-4">
-        <label for="combobox">Nº de Comprobante Asociado</label>
+        <label for="Numero_comprobante_asociado">Nº de Comprobante Asociado</label>
         <div class="ui-widget">
             <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante_asociado() : null;?>" />
         </div>
     </div>
 
     <div class="form-group col-md-4">
-        <label for="combobox">Fecha de Comprobante Asociado</label>
+        <label for="Fecha_comprobante_asociado">Fecha de Comprobante Asociado</label>
         <div class="ui-widget">
             <input type="date" name="Fecha_comprobante_asociado" class="form-control" id="Fecha_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_comprobante_asociado(), 0, 10)) : date('Y-m-d', time()); ?>" />
         </div>

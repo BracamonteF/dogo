@@ -43,8 +43,17 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         </div>
     </div>
     <script>
+
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
+
+        $(document).keydown(function(e) {
+            if (e.keyCode === 107) {
+                e.preventDefault(); 
+                if(!$("#tablaArticulos").is(":hidden"))
+                    $("#fk_articulo").focus();
+            }
+        });
 
         function comprobarComprobante() {
 
@@ -53,7 +62,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 $('#label_numero_comprobante').hide();
                 $('#numero_comprobante').hide();
                 $("#tablaArticulos").show();
-                verificaComprobanteAsociado();
+                asignarTipoComprobanteAsociado();
             } else {
                 $('#label_numero_comprobante').show();
                 $('#numero_comprobante').show();

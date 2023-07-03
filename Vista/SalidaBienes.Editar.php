@@ -5,7 +5,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 $Mapper = new \Mappers\MovimientoSalida();
 $mov = $Mapper->findMovimientoById($_GET['id']);
 $salida = $Mapper->findMvimientoSalidaById($_GET['id']);
+
 $elementosDeObjetoCreado = array_merge($salida, $mov);
+
 $ObjetoCreado = new \Modelo\MovimientoSalida($elementosDeObjetoCreado);
 
 $MapperArtculos = new \Mappers\ArticuloMovimiento();
@@ -38,7 +40,7 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
         <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="oi oi-pencil"> </i> Editar Salida 
+                    <i class="oi oi-pencil"> </i> Editar Salida
                 </h5>
             </div>
             <div class="card-body">
@@ -55,8 +57,20 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
         </div>
     </div>
     <script>
+        $(document).ready(function() {
+            comprobarComprobante();
+        });
+
         $('#tablaArticulos').show();
         $('#error_comprobante').hide();
+
+        $(document).keydown(function(e) {
+            if (e.keyCode === 107) {
+                e.preventDefault();
+                if (!$("#tablaArticulos").is(":hidden"))
+                    $("#fk_articulo").focus();
+            }
+        });
 
         function comprobarComprobante() {
             var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
@@ -71,9 +85,30 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
             var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
             var fechas_igaules = (fecha == fecha_creada);
 
-            if (!(tipos_igaules && numeros_igaules && fechas_igaules))
-                verificaDatosComprobante();
-            else {
+            if (!(tipos_igaules && numeros_igaules && fechas_igaules)) {
+                if (fk_tipo_comprobante === '5') {
+                    if($('#id').val() === null){
+                         $('#numero_comprobante').val("");
+                    }
+                    $('#label_numero_comprobante').hide();
+                    $('#numero_comprobante').hide();
+                    $("#tablaArticulos").show();
+                    asignarTipoComprobanteAsociado();
+                } else {
+                    $('#label_numero_comprobante').show();
+                    $('#numero_comprobante').show();
+                    verificaDatosComprobante();
+                }
+            } else {
+                if (fk_tipo_comprobante === '5') {
+                    $('#numero_comprobante').val("");
+                    $('#label_numero_comprobante').hide();
+                    $('#numero_comprobante').hide();
+                    asignarTipoComprobanteAsociado();
+                } else {
+                    $('#label_numero_comprobante').show();
+                    $('#numero_comprobante').show();
+                }
                 $("#tablaArticulos").show();
                 $('#error_comprobante').hide();
             }

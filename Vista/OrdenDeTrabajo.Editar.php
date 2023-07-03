@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::EDITAR_SALIDAS); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::EDITAR_SALIDAS);
 
 $Mapper = new \Mappers\MovimientoSalida();
 $mov = $Mapper->findMovimientoById($_GET['id']);
@@ -58,11 +58,20 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
         $('#tablaArticulos').show();
         $('#error_comprobante').hide();
 
-        function comprobarComprobante() {
+        $(document).keydown(function(e) {
+            if (e.keyCode === 107) {
+                e.preventDefault();
+                if (!$("#tablaArticulos").is(":hidden"))
+                    $("#fk_articulo").focus();
+            }
+        });
+
+        function verificarModificaciones() {
+
             var fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
             var numero_comprobante = $("#numero_comprobante").val();
             var fecha = new Date($("#fecha_movimiento").val()).getFullYear();
-
+            
             var fk_tipo_comprobante_creado = $("#tipo_creado").val();
             var numero_comprobante_creado = $("#comprobante_creado").val();
             var fecha_creada = new Date($("#fecha_creada").val()).getFullYear();
@@ -71,9 +80,21 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
             var numeros_igaules = (numero_comprobante_creado == numero_comprobante);
             var fechas_igaules = (fecha == fecha_creada);
 
-            if (!(tipos_igaules && numeros_igaules && fechas_igaules))
+            if (!(tipos_igaules && numeros_igaules && fechas_igaules)) {
+                return true;
+            } else {
+                return false;
+            }
+
+        }
+
+        async function comprobarComprobante() {
+
+            let modifica = await verificarModificaciones();
+            
+            if (modifica) {
                 verificaDatosComprobante();
-            else {
+            } else {
                 $("#tablaArticulos").show();
                 $('#error_comprobante').hide();
             }

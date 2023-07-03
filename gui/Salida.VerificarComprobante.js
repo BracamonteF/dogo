@@ -1,4 +1,4 @@
-function verificaComprobanteAsociado() {
+function asignarTipoComprobanteAsociado() {
 
     var tipo_comprobante = $("#fk_tipo_comprobante option:selected").text();
 
@@ -31,7 +31,7 @@ function verificaDatosComprobanteEdicion(){
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
     var var_numero_comprobante = $("#numero_comprobante").val();
 
-    verificaComprobanteAsociado();
+    asignarTipoComprobanteAsociado();
 
     if (!anio || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
         
@@ -66,14 +66,15 @@ function verificaDatosComprobanteEdicion(){
         });
 }
 
-function verificaDatosComprobante() {
+async function verificaDatosComprobante() {
 
+    await new Promise(r => setTimeout(r, 300));
     var fecha = new Date($("#fecha_movimiento").val());
     var anio = fecha.getFullYear();
     var var_fk_tipo_comprobante = $("#fk_tipo_comprobante").val();
     var var_numero_comprobante = $("#numero_comprobante").val();
 
-    verificaComprobanteAsociado();
+    asignarTipoComprobanteAsociado();
 
     if (!anio || !var_fk_tipo_comprobante || (var_numero_comprobante === '')) {
         $("#tablaArticulos").hide();

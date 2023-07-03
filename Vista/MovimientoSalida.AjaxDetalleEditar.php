@@ -11,7 +11,6 @@ if (!empty($_POST['id'])) {
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
     $Salida = array();
 
-
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
         $MovimientoArticulo = new \Modelo\ArticuloMovimiento($MapperArticulosMovimiento->findByIdMovimientoIdArticulo($_POST['id'], $Articulo['id'])[0]);
@@ -25,17 +24,26 @@ if (!empty($_POST['id'])) {
         $Salida['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Salida['data'][$j]["cantidad"] = $Articulo['cantidad'];
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $fecha);
+       
+        if (isset($UltimosPrecios) && !empty($UltimosPrecios)) {
+            
+            $i = 0;
+            foreach ($UltimosPrecios as $UltimoPrecio) {
 
-        $i = 0;
-        foreach ($UltimosPrecios as $UltimoPrecio) {
-            $Precio[$i]["fecha_movimiento"] = $UltimoPrecio['fecha_movimiento'];
-            $Precio[$i]["precio_unitario"] = $UltimoPrecio['precio_unitario'];
+                $Precio[$i]["fecha_movimiento"] = $UltimoPrecio['fecha_movimiento'];
+                $Precio[$i]["precio_unitario"] = $UltimoPrecio['precio_unitario'];
 
-            $i++;
+                $i++;
+            }
+            $Salida['data'][$j]["precio"] = $Precio;
+        } else{
+            $Precio[0]["precio_unitario"] = $MovimientoArticulo->getPrecio_unitario();
+            $Salida['data'][$j]["precio"] = $Precio;
         }
-        $Salida['data'][$j]["precio"] = $Precio;
+
         $Salida['data'][$j]["stock"] = $stock;
         $j = $j + 1;
     }
+ 
     echo json_encode($Salida);
 }
