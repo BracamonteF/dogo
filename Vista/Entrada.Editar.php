@@ -66,6 +66,20 @@ $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
                 if(!$("#tablaArticulos").is(":hidden"))
                     $("#fk_articulo").focus();
             }
+            if (e.key === '-') {
+                // Obtener el nombre del elemento HTML activo
+                const activeElementParent = document.activeElement.closest('[id^="formRow_"]');
+                // Extraer el valor de x
+                const regex = /formRow_(\d+)/;
+                const match = activeElementParent.id.match(regex);
+
+                if (match) {
+                    const x = match[1];
+                    var boton = document.getElementById("eliminar_" + x);
+                    if (!boton.disabled)
+                        removerLinea(x);
+                }
+            }
         });
 
         function comprobarComprobante() {

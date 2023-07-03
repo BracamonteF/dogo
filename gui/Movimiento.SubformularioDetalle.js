@@ -122,7 +122,7 @@ $(document).ready(function () {
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
-                    linea += '<button class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); '+ desactivar +'> <i class="oi oi-circle-x"> </i></button >';
+                    linea += '<button id="eliminar_'+ obj.idArticulo +'" class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); '+ desactivar +'> <i class="oi oi-circle-x"> </i></button >';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
