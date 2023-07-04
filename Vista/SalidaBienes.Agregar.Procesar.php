@@ -4,7 +4,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
 if (count($_POST) > 0) {
-
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
     // Obtiene los articulos del movimiento del POST
     foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
@@ -19,6 +18,7 @@ if (count($_POST) > 0) {
     $Mapper = new \Mappers\MovimientoSalida();
 
     try {
+        $_SESSION[\Cruda\Constantes::ID_SISTEMA]['Objeto'] = $_POST;
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);
     } catch (\Exception $th) {
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_ERROR;

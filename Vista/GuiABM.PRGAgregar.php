@@ -49,11 +49,12 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
                     <?php
                     if ($_GET['modelo'] === "SalidaBienes") {
+                        $_SESSION[Cruda\Constantes::ID_SISTEMA]['MovimientoBien'] = $movimientoBien;
                     ?>
                         <p>
                         <h3>Movimiento de Bienes: <?php echo $movimientoBien ?></h3>
                         </p>
-                        <a name="" id="" class="btn btn-success" href="#" onclick=""><i class="oi oi-print"></i> Imprimir Movimieno de Bienes</a>
+                        <a name="" id="" class="btn btn-success" href="../lib/generar_informe.php?tipo=5" onclick=""><i class="oi oi-print"></i> Imprimir Movimieno de Bienes</a>
 
                 <?php
                     }

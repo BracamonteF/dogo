@@ -26,12 +26,12 @@ function verificaStockFila(id) {
     var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
     $('#cantidad_' + id).val(cantidadFloat);
     var cantidadStock = $('#stock_' + id).val();
-    var cantidadOriginal = $('#cantidad_original_'+id).val();
+    var cantidadOriginal = $('#cantidad_original_' + id).val();
 
     $('#stock_' + id).removeClass('is-invalid');
     $('#cantidad_' + id).removeClass('is-invalid');
-   
-    if (((cantidadOriginal *1) - (cantidadFloat * 1)) > cantidadStock * 1) {
+
+    if (((cantidadOriginal * 1) - (cantidadFloat * 1)) > cantidadStock * 1) {
         console.log(cantidadFloat + " > " + cantidadStock);
         $('#stock_' + id).addClass('is-invalid');
         $('#cantidad_' + id).addClass('is-invalid');
@@ -48,7 +48,7 @@ function verificaStockTodos() {
     list.forEach(element => {
         console.log(element);
         console.log($("#stock_" + element).val());
-        if ($("#stock_" + element).val() < ($('#cantidad_original_' + element).val()-$('#cantidad_' + element).val())) {
+        if ($("#stock_" + element).val() < ($('#cantidad_original_' + element).val() - $('#cantidad_' + element).val())) {
             submitBtn.disabled = true;
             errorStocks.style.display = "inline";
         }
@@ -122,7 +122,7 @@ $(document).ready(function () {
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
-                    linea += '<button id="eliminar_'+ obj.idArticulo +'" class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); '+ desactivar +'> <i class="oi oi-circle-x"> </i></button >';
+                    linea += '<button id="eliminar_' + obj.idArticulo + '" class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); ' + desactivar + '> <i class="oi oi-circle-x"> </i></button >';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
@@ -144,6 +144,7 @@ $(document).ready(function () {
         });
     }
 });
+
 
 $(function () {
     $("#fk_articulo").autocomplete({
