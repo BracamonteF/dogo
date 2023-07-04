@@ -397,7 +397,7 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:10%">{$entrada['id']}</td>
                     <td align="center" style="width:10%">{$entrada['autorizacion_ingreso']}</td>
                     <td align="center" style="width:10%">{$fecha}</td>
-                    <td align="center" style="width:40%">{$entrada['razon_social']} - ({$entrada['cuit_cuil']})</td>
+                    <td align="center" style="width:40%">{$entrada['razon_social']})</td>
                     <td align="center" style="width:15%">{$entrada["tipo_comprobante"]}</td>
                     <td align="center" style="width:15%">{$entrada["derivado_total_comprobante"]}</td>
                 </tr>
