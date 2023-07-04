@@ -43,17 +43,16 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         </div>
     </div>
     <script>
-
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
 
         $(document).keydown(function(e) {
             if (e.keyCode === 107) {
-                e.preventDefault(); 
-                if(!$("#tablaArticulos").is(":hidden"))
+                e.preventDefault();
+                if (!$("#tablaArticulos").is(":hidden"))
                     $("#fk_articulo").focus();
             }
-            if (e.key === '-') {     
+            if (e.key === '-') {
                 // Obtener el nombre del elemento HTML activo
                 const activeElementParent = document.activeElement.closest('[id^="formRow_"]');
                 // Extraer el valor de x
@@ -65,6 +64,17 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                     removerLinea(x);
                 }
             }
+            if (e.keyCode === 9) {
+                // Obtener el nombre del elemento HTML activo
+                const activeElementParent = document.activeElement.id;
+                if (!$("#tablaArticulos").is(":hidden")) {
+                    if (activeElementParent.substring(0, 15) === "preciounitario_") {
+                        e.preventDefault();
+                        $("#guardar").focus();
+                    }
+                }
+            }
+
         });
 
         function comprobarComprobante() {
@@ -80,7 +90,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 $('#numero_comprobante').show();
                 verificaDatosComprobante();
             }
-            
+
         }
     </script>
     <?php include_once "../gui/footer.php"; ?>

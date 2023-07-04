@@ -50,6 +50,15 @@ switch ($tipoInforme) {
 
         break;
 
+    case 5: //IMPRESION MOVIMIENTO DE BIENES
+    
+        $distrito = $_SESSION["distrito"];
+
+        GeneradorInformes::generarMovimietnoBienes($distrito);
+
+        break;
+
+
 
     default:
         header("Location: ./Entrada.Todo.php");

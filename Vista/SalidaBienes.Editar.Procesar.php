@@ -3,7 +3,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::EDITAR_SALIDAS);
 
 if (count($_POST) > 0) {
-
+    $_POST["numero_comprobante"] = $_POST["comprobante_creado"];
+    
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
 
     // Obtiene los articulos del movimiento del POST
@@ -11,19 +12,18 @@ if (count($_POST) > 0) {
     foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
 
         $Articulos[] = new \Modelo\ArticuloMovimiento(array(
-                        "fk_articulo" => $_POST["fk_articulo"][$fkA],
-                        "cantidad" => $_POST["cantidad"][$fkA],
-                        "estado" => 1,
-                        "precio_unitario" => $_POST["preciounitario"][$fkA]
+            "fk_articulo" => $_POST["fk_articulo"][$fkA],
+            "cantidad" => $_POST["cantidad"][$fkA],
+            "estado" => 1,
+            "precio_unitario" => $_POST["preciounitario"][$fkA]
         ));
     }
-    
+
     $ObjetoCreado->setArticulos_movimiento($Articulos);
 
     $Mapper = new \Mappers\MovimientoSalida();
 
     $idObjetoEditado = $Mapper->update($ObjetoCreado);
-    
 }
 
 ?>
@@ -44,9 +44,19 @@ if (count($_POST) > 0) {
                 <h5><i class="oi oi-pencil"> </i> Editar Salidas</h5>
             </div>
             <div class="card-body">
-                <?php if ($idObjetoEditado) { ?>
+                <?php if ($idObjetoEditado) {
+                    $movimientoBien = $ObjetoCreado->getNumero_comprobante();
+                    $_SESSION[Cruda\Constantes::ID_SISTEMA]['MovimientoBien'] = $movimientoBien;
+                    $_SESSION[\Cruda\Constantes::ID_SISTEMA]['Objeto'] = $_POST;
+                ?>
+
                     <p class="alert alert-success">Operaci&oacute;n realizada con &eacute;xito.</p>
                     <p>Salida editada correctamente.</p>
+
+                    <p>
+                        <h3>Movimiento de Bienes: <?php echo $movimientoBien ?></h3>
+                    </p>
+                    <a name="" id="" class="btn btn-success" href="../lib/generar_informe.php?tipo=5" onclick=""><i class="oi oi-print"></i> Imprimir Movimieno de Bienes</a>
                 <?php } ?>
                 <?php if (!$idObjetoEditado) { ?>
                     <p class="alert alert-danger">Hubo un error</p>
