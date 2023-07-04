@@ -13,7 +13,7 @@ class DestinoAgente extends Destino {
      *
      * @var int
      */
-    protected $destino, $documento;
+    protected $fk_destino, $documento;
 
     /**
      *
@@ -33,7 +33,7 @@ class DestinoAgente extends Destino {
      */ 
     public function getDestino()
     {
-        return $this->destino;
+        return $this->fk_destino;
     }
 
     /**
@@ -64,7 +64,7 @@ class DestinoAgente extends Destino {
      */ 
     public function setDestino(int $destino)
     {
-        $this->destino = $destino;
+        $this->fk_destino = $destino;
     }
 
     /**
