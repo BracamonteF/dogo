@@ -165,9 +165,20 @@ $MapperArticulo = new \Mappers\Articulo();
     }
 
     function comprobarStock() {
-        var litros_a_sacar = $('#cantidad').val();
-        var litros_disponibles = $('#stock').val();
+        if($('#cantidad').val()!=""){
+            var litros_a_sacar = $('#cantidad').val();
+           
+        }else{
+            var litros_a_sacar = 0;
+        }
 
+        if($('#stock').val()!=""){
+            var litros_disponibles = $('#stock').val();
+           
+        }else{
+            var litros_a_sacar = 0;
+        }
+        
         var submitBtn = document.getElementById("btnConfirmar");
         var errorStocks = document.getElementById("error_stock");
 
