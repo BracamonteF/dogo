@@ -35,7 +35,6 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findIdDestinoByDistrito()
     {
-
         $this->query = "SELECT id FROM {$this->nombreTabla} ";
         if ($_SESSION['distrito'] != 8) {
             $this->query = $this->query . " WHERE fk_distrito = '{$_SESSION["distrito"]}' ";
@@ -49,6 +48,22 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
+    
+    public function findbyTipo($tipo)
+    {
+
+        $this->query = "SELECT * FROM {$this->nombreTabla} WHERE tipo = {$tipo} ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+
 
     public function findDistritoById($id)
     {
@@ -82,7 +97,7 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
             . "'" . $this->bdconexion->escape_string($Objeto->getDescripcion()) . "', "
             . "'" . $this->bdconexion->escape_string($Objeto->getObservaciones()) . "', "
-            . (int)($Objeto->getDistrito()) . ")";
+            . $_SESSION['distrito'] . ")";
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {

@@ -117,11 +117,11 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                         <i class="bi bi-people-fill"></i>
                         Personas
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/DestinoArea.Todo.php">
                         <i class="bi bi-diagram-3"></i>
                         &Aacute;reas
                     </a>
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/DestinoObra.Todo.php">
                         <i class="bi bi-cone-striped"></i>
                         Obras
                     </a>
