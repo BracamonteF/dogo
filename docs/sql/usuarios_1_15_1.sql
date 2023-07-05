@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1deb5ubuntu1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: 127.0.0.1
--- Tiempo de generación: 12-06-2023 a las 10:53:51
--- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 8.1.6
+-- Servidor: localhost:3306
+-- Tiempo de generación: 05-07-2023 a las 11:30:20
+-- Versión del servidor: 8.0.33-0ubuntu0.22.04.2
+-- Versión de PHP: 8.1.2-1ubuntu2.11
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,10 +28,10 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `clave_edision` (
-  `fk_sistema` int(11) NOT NULL,
-  `fk_usuario` int(11) NOT NULL,
-  `clave` varchar(500) CHARACTER SET utf8 COLLATE utf8_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `fk_sistema` int NOT NULL,
+  `fk_usuario` int NOT NULL,
+  `clave` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Volcado de datos para la tabla `clave_edision`
@@ -48,10 +48,10 @@ INSERT INTO `clave_edision` (`fk_sistema`, `fk_usuario`, `clave`) VALUES
 --
 
 CREATE TABLE `permiso` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
-  `fk_sistema` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `id` int NOT NULL,
+  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `fk_sistema` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `permiso`
@@ -89,10 +89,10 @@ INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
 --
 
 CREATE TABLE `rol` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL,
-  `fk_sistema` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `id` int NOT NULL,
+  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `fk_sistema` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `rol`
@@ -119,9 +119,9 @@ INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
 --
 
 CREATE TABLE `rol_permiso` (
-  `fk_rol` int(11) NOT NULL,
-  `fk_permiso` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `fk_rol` int NOT NULL,
+  `fk_permiso` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `rol_permiso`
@@ -130,37 +130,37 @@ CREATE TABLE `rol_permiso` (
 INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
 (1, 2),
 (1, 4),
-(1, 5),
-(1, 9),
 (2, 4),
-(2, 9),
+(1, 5),
 (5, 6),
+(14, 7),
 (5, 8),
-(6, 15),
+(1, 9),
+(2, 9),
+(11, 10),
+(14, 10),
+(11, 11),
+(14, 11),
+(13, 12),
+(14, 12),
+(13, 13),
+(14, 13),
 (7, 14),
+(14, 14),
+(6, 15),
+(14, 15),
 (8, 16),
+(14, 16),
 (8, 17),
+(14, 17),
 (8, 18),
+(13, 18),
+(14, 18),
 (9, 19),
 (10, 20),
 (10, 21),
 (10, 22),
-(11, 10),
-(11, 11),
-(12, 23),
-(13, 12),
-(13, 13),
-(13, 18),
-(14, 7),
-(14, 10),
-(14, 11),
-(14, 12),
-(14, 13),
-(14, 14),
-(14, 15),
-(14, 16),
-(14, 17),
-(14, 18);
+(12, 23);
 
 -- --------------------------------------------------------
 
@@ -169,9 +169,9 @@ INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
 --
 
 CREATE TABLE `sistema` (
-  `id` int(11) NOT NULL,
-  `descripcion` varchar(250) COLLATE utf8_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `id` int NOT NULL,
+  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `sistema`
@@ -189,24 +189,23 @@ INSERT INTO `sistema` (`id`, `descripcion`) VALUES
 --
 
 CREATE TABLE `usuario` (
-  `id` int(11) NOT NULL,
-  `nombre_usuario` varchar(250) COLLATE utf8_bin NOT NULL,
-  `mail` varchar(250) COLLATE utf8_bin DEFAULT NULL,
-  `whatsapp` varchar(250) COLLATE utf8_bin DEFAULT NULL,
-  `password` varchar(1000) COLLATE utf8_bin NOT NULL,
-  `nombre_completo` varchar(250) CHARACTER SET utf8 NOT NULL,
-  `distrito` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `id` int NOT NULL,
+  `nombre_usuario` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `mail` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL,
+  `whatsapp` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL,
+  `password` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `nombre_completo` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  `distrito` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `usuario`
 --
 
 INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`, `distrito`) VALUES
-(4, 'victor', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin', 1),
-(7, 'esantos', 'eder@eder.com', '2966', '$argon2i$v=19$m=65536,t=4,p=1$Lk45eWR3VjhaTlQwZC5NYw$eIOXTu6Esfjgmj6aA9XE8HKtaXl6eYBzwqgGO0CnG68', 'Eder dos Santos', 1),
-(8, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1),
-(9, 'valeria', 'asd@asd.com', '-', '$argon2i$v=19$m=65536,t=4,p=1$NmRBUDdrQ1ZhSkJtNzhxMA$AOqxYp0yu0G45vLbWeuZAYSdPlfKNSeBiW4MWXvId7E', 'Valeria', 1);
+(1, 'victor', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin', 1),
+(2, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1),
+(3, 'valeria', 'asd@asd.com', '-', '$argon2i$v=19$m=65536,t=4,p=1$NmRBUDdrQ1ZhSkJtNzhxMA$AOqxYp0yu0G45vLbWeuZAYSdPlfKNSeBiW4MWXvId7E', 'Valeria', 1);
 
 -- --------------------------------------------------------
 
@@ -215,30 +214,30 @@ INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `
 --
 
 CREATE TABLE `usuario_rol` (
-  `fk_usuario` int(11) NOT NULL,
-  `fk_rol` int(11) NOT NULL,
-  `fecha_desde` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+  `fk_usuario` int NOT NULL,
+  `fk_rol` int NOT NULL,
+  `fecha_desde` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
 
 --
 -- Volcado de datos para la tabla `usuario_rol`
 --
 
 INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
-(4, 6, '2023-05-31 17:52:56'),
-(4, 7, '2023-05-31 17:52:56'),
-(4, 8, '2023-05-31 17:52:56'),
-(4, 9, '2023-05-31 17:52:56'),
-(4, 10, '2023-05-31 17:52:56'),
-(4, 11, '2023-06-02 16:04:50'),
-(4, 12, '2023-05-31 17:52:56'),
-(4, 13, '2023-05-31 17:52:56'),
-(8, 1, '2023-06-01 14:08:10'),
-(8, 5, '2023-06-01 14:08:10'),
-(8, 9, '2023-06-01 14:11:33'),
-(8, 10, '2023-06-01 14:11:33'),
-(8, 12, '2023-06-01 14:11:33'),
-(8, 14, '2023-06-01 14:11:33');
+(1, 6, '2023-05-31 17:52:56'),
+(1, 7, '2023-05-31 17:52:56'),
+(1, 8, '2023-05-31 17:52:56'),
+(1, 9, '2023-05-31 17:52:56'),
+(1, 10, '2023-05-31 17:52:56'),
+(1, 11, '2023-06-02 16:04:50'),
+(1, 12, '2023-05-31 17:52:56'),
+(1, 13, '2023-05-31 17:52:56'),
+(2, 1, '2023-06-01 14:08:10'),
+(2, 5, '2023-06-01 14:08:10'),
+(2, 9, '2023-06-01 14:11:33'),
+(2, 10, '2023-06-01 14:11:33'),
+(2, 12, '2023-06-01 14:11:33'),
+(2, 14, '2023-06-01 14:11:33');
 
 --
 -- Índices para tablas volcadas
@@ -301,25 +300,25 @@ ALTER TABLE `usuario_rol`
 -- AUTO_INCREMENT de la tabla `permiso`
 --
 ALTER TABLE `permiso`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `sistema`
 --
 ALTER TABLE `sistema`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Restricciones para tablas volcadas
@@ -329,27 +328,27 @@ ALTER TABLE `usuario`
 -- Filtros para la tabla `permiso`
 --
 ALTER TABLE `permiso`
-  ADD CONSTRAINT `fk_PERMISO_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_PERMISO_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`);
 
 --
 -- Filtros para la tabla `rol`
 --
 ALTER TABLE `rol`
-  ADD CONSTRAINT `fk_ROL_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_ROL_SISTEMA1` FOREIGN KEY (`fk_sistema`) REFERENCES `sistema` (`id`);
 
 --
 -- Filtros para la tabla `rol_permiso`
 --
 ALTER TABLE `rol_permiso`
-  ADD CONSTRAINT `fk_ROL_PERMISO_PERMISO1` FOREIGN KEY (`fk_permiso`) REFERENCES `permiso` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_ROL_PERMISO_ROL` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_ROL_PERMISO_PERMISO1` FOREIGN KEY (`fk_permiso`) REFERENCES `permiso` (`id`),
+  ADD CONSTRAINT `fk_ROL_PERMISO_ROL` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`);
 
 --
 -- Filtros para la tabla `usuario_rol`
 --
 ALTER TABLE `usuario_rol`
-  ADD CONSTRAINT `fk_USUARIO_ROL_ROL1` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_USUARIO_ROL_USUARIO1` FOREIGN KEY (`fk_usuario`) REFERENCES `usuario` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_USUARIO_ROL_ROL1` FOREIGN KEY (`fk_rol`) REFERENCES `rol` (`id`),
+  ADD CONSTRAINT `fk_USUARIO_ROL_USUARIO1` FOREIGN KEY (`fk_usuario`) REFERENCES `usuario` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

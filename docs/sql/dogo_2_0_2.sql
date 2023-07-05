@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.1.1deb5ubuntu1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: 127.0.0.1
--- Tiempo de generación: 12-06-2023 a las 09:55:27
--- Versión del servidor: 10.4.24-MariaDB
--- Versión de PHP: 8.1.6
+-- Servidor: localhost:3306
+-- Tiempo de generación: 05-07-2023 a las 11:27:58
+-- Versión del servidor: 8.0.33-0ubuntu0.22.04.2
+-- Versión de PHP: 8.1.2-1ubuntu2.11
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,17 +28,17 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `articulo` (
-  `id` int(11) NOT NULL,
-  `fk_nomenclador` int(11) NOT NULL,
-  `codigo` int(10) UNSIGNED DEFAULT NULL COMMENT 'Codigo del Nomenclador. Ejemplo: en 256.1 (GASOIL) es 1. Se genera por trigger.',
-  `fk_unidad_medida` int(11) NOT NULL,
-  `fk_marca_modelo` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_nomenclador` int NOT NULL,
+  `codigo` int UNSIGNED DEFAULT NULL COMMENT 'Codigo del Nomenclador. Ejemplo: en 256.1 (GASOIL) es 1. Se genera por trigger.',
+  `fk_unidad_medida` int NOT NULL,
+  `fk_marca_modelo` int NOT NULL,
   `descripcion` varchar(250) NOT NULL,
   `numerado` char(1) NOT NULL,
   `fecha_alta` date NOT NULL,
   `resumen` char(1) NOT NULL,
   `ubicacion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `articulo`
@@ -217,21 +217,6 @@ END
 $$
 DELIMITER ;
 
---
--- Disparadores `numero_comprobante_NULL`
---
-DELIMITER $$
-CREATE TRIGGER `tg_comprobante_null` BEFORE INSERT ON `movimiento` FOR EACH ROW   
-   BEGIN 
-     IF (New.numero_comprobante IS NULL) THEN 
-      
-        SET NEW.numero_comprobante = NEW.id;
-    
-    END IF;
-END
-$$
-DELIMITER ;
-
 -- --------------------------------------------------------
 
 --
@@ -239,9 +224,9 @@ DELIMITER ;
 --
 
 CREATE TABLE `articulo_codificador` (
-  `id_nomenclador` int(11) NOT NULL,
-  `id_ultimo_articulo` int(11) NOT NULL COMMENT 'Almacena el último id de articulo cargado para el nomenclador concreto.'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `id_nomenclador` int NOT NULL,
+  `id_ultimo_articulo` int NOT NULL COMMENT 'Almacena el último id de articulo cargado para el nomenclador concreto.'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `articulo_codificador`
@@ -279,22 +264,9 @@ INSERT INTO `articulo_codificador` (`id_nomenclador`, `id_ultimo_articulo`) VALU
 --
 
 CREATE TABLE `autorizacion_ingreso` (
-  `anio` year(4) NOT NULL,
-  `numero` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `movimiento_bien`
---
-
-CREATE TABLE `movimiento_bien` (
-  `anio` year(4) NOT NULL,
-  `fk_distrito` int(10) NOT NULL DEFAULT 1
-  `numero` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+  `anio` year NOT NULL,
+  `numero` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -303,13 +275,13 @@ CREATE TABLE `movimiento_bien` (
 --
 
 CREATE TABLE `destino` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `tipo` enum('AGENTE','AREA','DISTRITO','MOVIL','OBRA') NOT NULL,
   `legajo` varchar(45) DEFAULT NULL,
   `descripcion` varchar(250) DEFAULT NULL,
   `observaciones` text NOT NULL,
-  `fk_distrito` int(10) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `fk_distrito` int NOT NULL DEFAULT '1'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `destino`
@@ -338,11 +310,11 @@ INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `
 --
 
 CREATE TABLE `destino_agente` (
-  `id` int(11) NOT NULL,
-  `fk_destino` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_destino` int NOT NULL,
   `nombre` varchar(250) NOT NULL,
-  `documento` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `documento` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `destino_agente`
@@ -361,10 +333,10 @@ INSERT INTO `destino_agente` (`id`, `fk_destino`, `nombre`, `documento`) VALUES
 --
 
 CREATE TABLE `destino_movil` (
-  `id` int(11) NOT NULL,
-  `fk_destino` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_destino` int NOT NULL,
   `dominio` varchar(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `destino_movil`
@@ -381,12 +353,12 @@ INSERT INTO `destino_movil` (`id`, `fk_destino`, `dominio`) VALUES
 --
 
 CREATE TABLE `distrito_articulo` (
-  `fk_distrito` int(11) NOT NULL,
-  `fk_articulo` int(11) NOT NULL,
-  `derivado_stock` int(11) NOT NULL,
+  `fk_distrito` int NOT NULL,
+  `fk_articulo` int NOT NULL,
+  `derivado_stock` int NOT NULL,
   `derivado_precio` double(12,2) NOT NULL,
   `derivado_saldo` double(12,2) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -395,15 +367,14 @@ CREATE TABLE `distrito_articulo` (
 --
 
 CREATE TABLE `distrito_proveedor` (
-  `id` int(11) NOT NULL,
-  `fk_proveedor` int(11) NOT NULL,
-  `fk_distrito` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_proveedor` int NOT NULL,
+  `fk_distrito` int NOT NULL,
   `domicilio` varchar(250) NOT NULL,
   `localidad` varchar(250) NOT NULL,
-  `telefono` int(11) NOT NULL,
+  `telefono` int NOT NULL,
   `email` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -412,17 +383,16 @@ CREATE TABLE `distrito_proveedor` (
 --
 
 CREATE TABLE `marca` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `descripcion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `marca`
 --
 
 INSERT INTO `marca` (`id`, `descripcion`) VALUES
-(1, 'Sin Marca'),
-(2, 'Toyota');
+(1, 'Sin Marca');
 
 -- --------------------------------------------------------
 
@@ -431,17 +401,16 @@ INSERT INTO `marca` (`id`, `descripcion`) VALUES
 --
 
 CREATE TABLE `modelo` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `descripcion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `modelo`
 --
 
 INSERT INTO `modelo` (`id`, `descripcion`) VALUES
-(1, 'Sin Modelo'),
-(7, 'Hilux');
+(1, 'Sin Modelo');
 
 -- --------------------------------------------------------
 
@@ -450,18 +419,17 @@ INSERT INTO `modelo` (`id`, `descripcion`) VALUES
 --
 
 CREATE TABLE `modelo_marca` (
-  `id` int(11) NOT NULL,
-  `fk_modelo` int(11) NOT NULL,
-  `fk_marca` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `id` int NOT NULL,
+  `fk_modelo` int NOT NULL,
+  `fk_marca` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `modelo_marca`
 --
 
 INSERT INTO `modelo_marca` (`id`, `fk_modelo`, `fk_marca`) VALUES
-(1, 1, 1),
-(2, 7, 2);
+(1, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -470,13 +438,13 @@ INSERT INTO `modelo_marca` (`id`, `fk_modelo`, `fk_marca`) VALUES
 --
 
 CREATE TABLE `movimiento` (
-  `id` int(11) NOT NULL,
-  `fk_distrito` int(11) NOT NULL,
-  `numero_comprobante` int(30) NOT NULL,
-  `fk_tipo_comprobante` int(11) NOT NULL,
-  `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
-  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `id` int NOT NULL,
+  `fk_distrito` int NOT NULL,
+  `numero_comprobante` int NOT NULL,
+  `fk_tipo_comprobante` int NOT NULL,
+  `fecha_movimiento` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `fecha_registro` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -485,15 +453,16 @@ CREATE TABLE `movimiento` (
 --
 
 CREATE TABLE `movimiento_articulo` (
-  `id` int(11) NOT NULL,
-  `fk_movimiento` int(11) NOT NULL,
-  `fk_articulo` int(11) NOT NULL,
-  `cantidad` int(11) NOT NULL,
-  `estado` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_movimiento` int NOT NULL,
+  `fk_articulo` int NOT NULL,
+  `cantidad` int NOT NULL,
+  `estado` int NOT NULL,
   `precio_unitario` double(12,2) NOT NULL,
   `observaciones` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
+ 
 -- --------------------------------------------------------
 
 --
@@ -501,15 +470,15 @@ CREATE TABLE `movimiento_articulo` (
 --
 
 CREATE TABLE `movimiento_entrada` (
-  `id` int(11) NOT NULL,
-  `fk_movimiento` int(11) NOT NULL,
-  `fk_area_solicita` int(11) NOT NULL,
-  `fk_proveedor` int(11) NOT NULL,
-  `autorizacion_ingreso` int(11) NOT NULL,
-  `numero_orden_compra` int(11) NOT NULL,
-  `anio_orden_compra` year(4) NOT NULL,
+  `id` int NOT NULL,
+  `fk_movimiento` int NOT NULL,
+  `fk_area_solicita` int NOT NULL,
+  `fk_proveedor` int NOT NULL,
+  `autorizacion_ingreso` int NOT NULL,
+  `numero_orden_compra` int NOT NULL,
+  `anio_orden_compra` year NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -518,15 +487,15 @@ CREATE TABLE `movimiento_entrada` (
 --
 
 CREATE TABLE `movimiento_salida` (
-  `id` int(11) NOT NULL,
-  `fk_movimiento` int(11) NOT NULL,
-  `fk_solicitante` int(10) NOT NULL DEFAULT 0,
-  `fk_destino` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `fk_movimiento` int NOT NULL,
+  `fk_solicitante` int NOT NULL DEFAULT '0',
+  `fk_destino` int NOT NULL,
   `Tipo_comprobante_asociado` varchar(250) DEFAULT NULL,
-  `Numero_comprobante_asociado` int(11) DEFAULT NULL,
-  `Fecha_comprobante_asociado` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `Numero_comprobante_asociado` int DEFAULT NULL,
+  `Fecha_comprobante_asociado` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -535,24 +504,17 @@ CREATE TABLE `movimiento_salida` (
 --
 
 CREATE TABLE `proveedor` (
-  `id` int(11) NOT NULL,
-  `cuit_cuil` int(11) NOT NULL,
+  `id` int NOT NULL,
+  `cuit_cuil` int NOT NULL,
   `razon_social` varchar(250) NOT NULL,
-  `categoria` int(11) NOT NULL,
-  `exento` int(11) NOT NULL,
-  `convenio` int(11) NOT NULL,
-  `iva` int(11) NOT NULL,
+  `categoria` int NOT NULL,
+  `exento` int NOT NULL,
+  `convenio` int NOT NULL,
+  `iva` int NOT NULL,
   `iibb` varchar(45) NOT NULL,
   `cbu` varchar(50) NOT NULL,
   `beneficiario` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
---
--- Volcado de datos para la tabla `proveedor`
---
-
-INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento`, `convenio`, `iva`, `iibb`, `cbu`, `beneficiario`) VALUES
-(1, 2147483647, 'BAHIA BLANCA S.A.', 0, 0, 0, 1, '01-26789', '0', 'Bahia Blanca');
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
 
@@ -561,11 +523,11 @@ INSERT INTO `proveedor` (`id`, `cuit_cuil`, `razon_social`, `categoria`, `exento
 --
 
 CREATE TABLE `tipo_comprobante` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `descripcion` varchar(250) NOT NULL,
-  `es_entrada` tinyint(4) NOT NULL,
-  `es_salida` tinyint(4) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `es_entrada` tinyint NOT NULL,
+  `es_salida` tinyint NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `tipo_comprobante`
@@ -589,24 +551,24 @@ INSERT INTO `tipo_comprobante` (`id`, `descripcion`, `es_entrada`, `es_salida`) 
 --
 
 CREATE TABLE `unidad_medida` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `descripcion` varchar(250) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Volcado de datos para la tabla `unidad_medida`
 --
 
 INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
-(137, 'm3 - metros cúbicos'),
-(159, 'm2 - metros cuadrados'),
-(160, 'Km - kilometros'),
-(161, 'L - litros'),
-(162, 'm - metros'),
-(173, 'U - Unidad'),
-(174, 'kg - Kilogramos'),
-(175, 'g - Gramos'),
-(176, 'T/Tn - Toneladas');
+(1, 'm3 - metros cúbicos'),
+(2, 'm2 - metros cuadrados'),
+(3, 'Km - kilometros'),
+(4, 'L - litros'),
+(5, 'm - metros'),
+(6, 'U - Unidad'),
+(7, 'kg - Kilogramos'),
+(8, 'g - Gramos'),
+(9, 'T/Tn - Toneladas');
 
 -- --------------------------------------------------------
 
@@ -615,9 +577,9 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_agente_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` varchar(278)
-,`distrito` int(10)
+,`distrito` int
 );
 
 -- --------------------------------------------------------
@@ -627,9 +589,9 @@ CREATE TABLE `vw_agente_descripcion_completa` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_area_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` varchar(257)
-,`distrito` int(10)
+,`distrito` int
 );
 
 -- --------------------------------------------------------
@@ -639,7 +601,7 @@ CREATE TABLE `vw_area_descripcion_completa` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_articulo_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` text
 );
 
@@ -650,9 +612,9 @@ CREATE TABLE `vw_articulo_descripcion_completa` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_distrito_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` varchar(261)
-,`distrito` int(10)
+,`distrito` int
 );
 
 -- --------------------------------------------------------
@@ -662,9 +624,9 @@ CREATE TABLE `vw_distrito_descripcion_completa` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_marca_modelo` (
-`fk_marca` int(11)
+`fk_marca` int
 ,`marca_descripcion` varchar(250)
-,`id` int(11)
+,`id` int
 ,`descripcion` varchar(250)
 );
 
@@ -675,25 +637,9 @@ CREATE TABLE `vw_marca_modelo` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_movil_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` varchar(85)
-,`distrito` int(10)
-);
-
--- --------------------------------------------------------
-
---
--- Estructura Stand-in para la vista `vw_movimiento_articulo_entrada`
--- (Véase abajo para la vista actual)
---
-CREATE TABLE `vw_movimiento_articulo_entrada` (
-`id` int(11)
-,`fk_movimiento` int(11)
-,`atorizacion_ingreso` int(11)
-,`descripcion` varchar(275)
-,`fk_articulo` int(11)
-,`cantidad` int(11)
-,`precio_unitario` double(12,2)
+,`distrito` int
 );
 
 -- --------------------------------------------------------
@@ -703,11 +649,11 @@ CREATE TABLE `vw_movimiento_articulo_entrada` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_movimiento_articulo` (
-`id` int(11)
-,`fk_movimiento` int(11)
+`id` int
+,`fk_movimiento` int
 ,`descripcion` varchar(275)
-,`fk_articulo` int(11)
-,`cantidad` int(11)
+,`fk_articulo` int
+,`cantidad` int
 ,`precio_unitario` double(12,2)
 );
 
@@ -718,14 +664,14 @@ CREATE TABLE `vw_movimiento_articulo` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_movimiento_entrada` (
-`id` int(11)
+`id` int
 ,`fecha_movimiento` timestamp
-,`numero_comprobante` int(30)
+,`numero_comprobante` int
 ,`derivado_total_comprobante` double(12,2)
-,`autorizacion_ingreso` int(11)
-,`distrito` int(11)
+,`autorizacion_ingreso` int
+,`distrito` int
 ,`razon_social` varchar(250)
-,`cuit_cuil` int(11)
+,`cuit_cuil` int
 ,`tipo_comprobante` varchar(250)
 );
 
@@ -736,13 +682,13 @@ CREATE TABLE `vw_movimiento_entrada` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_movimiento_salida` (
-`id` int(11)
+`id` int
 ,`fecha_movimiento` timestamp
-,`numero_comprobante` int(30)
+,`numero_comprobante` int
 ,`tipo_comprobante` varchar(250)
-,`distrito` int(11)
+,`distrito` int
 ,`derivado_total_comprobante` double(12,2)
-,`destino` int(11)
+,`destino` int
 ,`nombre_destino` varchar(250)
 );
 
@@ -753,9 +699,9 @@ CREATE TABLE `vw_movimiento_salida` (
 -- (Véase abajo para la vista actual)
 --
 CREATE TABLE `vw_obra_descripcion_completa` (
-`id` int(11)
+`id` int
 ,`descripcioncompleta` varchar(257)
-,`distrito` int(10)
+,`distrito` int
 );
 
 -- --------------------------------------------------------
@@ -765,7 +711,7 @@ CREATE TABLE `vw_obra_descripcion_completa` (
 --
 DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on(`destino_agente`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'agente''agente'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on((`destino_agente`.`fk_destino` = `destino`.`id`))) WHERE (`destino`.`tipo` = 'agente\'agente') ;
 
 -- --------------------------------------------------------
 
@@ -774,7 +720,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_area_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('AREA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'area''area'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('AREA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'area\'area') ;
 
 -- --------------------------------------------------------
 
@@ -783,7 +729,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' - ',`mod`.`descripcion`) AS `descripcioncompleta` FROM (((`articulo` `art` join `modelo_marca` `mod_mar` on(`art`.`fk_marca_modelo` = `mod_mar`.`id`)) join `marca` `mar` on(`mar`.`id` = `mod_mar`.`fk_marca`)) join `modelo` `mod` on(`mod`.`id` = `mod_mar`.`fk_modelo`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' - ',`mod`.`descripcion`) AS `descripcioncompleta` FROM (((`articulo` `art` join `modelo_marca` `mod_mar` on((`art`.`fk_marca_modelo` = `mod_mar`.`id`))) join `marca` `mar` on((`mar`.`id` = `mod_mar`.`fk_marca`))) join `modelo` `mod` on((`mod`.`id` = `mod_mar`.`fk_modelo`))) ;
 
 -- --------------------------------------------------------
 
@@ -792,7 +738,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_distrito_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('DISTRITO - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'distrito''distrito'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('DISTRITO - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'distrito\'distrito') ;
 
 -- --------------------------------------------------------
 
@@ -801,7 +747,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_marca_modelo`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_marca_modelo`  AS SELECT `marca`.`id` AS `fk_marca`, `marca`.`descripcion` AS `marca_descripcion`, `modelo`.`id` AS `id`, `modelo`.`descripcion` AS `descripcion` FROM ((`marca` join `modelo_marca` on(`marca`.`id` = `modelo_marca`.`fk_marca`)) join `modelo` on(`modelo`.`id` = `modelo_marca`.`fk_modelo`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_marca_modelo`  AS SELECT `marca`.`id` AS `fk_marca`, `marca`.`descripcion` AS `marca_descripcion`, `modelo`.`id` AS `id`, `modelo`.`descripcion` AS `descripcion` FROM ((`marca` join `modelo_marca` on((`marca`.`id` = `modelo_marca`.`fk_marca`))) join `modelo` on((`modelo`.`id` = `modelo_marca`.`fk_modelo`))) ;
 
 -- --------------------------------------------------------
 
@@ -810,7 +756,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movil_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat('MOVIL - ','[Legajo: ',`destino`.`legajo`,' - Dominio: ',`destino_movil`.`dominio`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_movil` join `destino` on(`destino_movil`.`fk_destino` = `destino`.`id`)) WHERE `destino`.`tipo` = 'movil''movil'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat('MOVIL - ','[Legajo: ',`destino`.`legajo`,' - Dominio: ',`destino_movil`.`dominio`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_movil` join `destino` on((`destino_movil`.`fk_destino` = `destino`.`id`))) WHERE (`destino`.`tipo` = 'movil\'movil') ;
 
 -- --------------------------------------------------------
 
@@ -819,16 +765,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_articulo`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario` FROM (`movimiento_articulo` `mova` join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`))  ;
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vw_movimiento_articulo_entrada`
---
-DROP TABLE IF EXISTS `vw_movimiento_articulo_entrada`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo_entrada`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito` FROM (((`movimiento_articulo` `mova` join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`)) join `movimiento` `mov` on(`mov`.`id` = `mova`.`fk_movimiento`)) join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario` FROM (`movimiento_articulo` `mova` join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) ;
 
 -- --------------------------------------------------------
 
@@ -837,7 +774,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_entrada`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito`,  concat('(',`prov`.`cuit_cuil`,') - ',`prov`.`razon_social`) AS `razon_social`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) ;
 
 -- --------------------------------------------------------
 
@@ -846,7 +783,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, concat(`comp`.`descripcion`,' - (',`mov`.`numero_comprobante`,')')AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on(`mov`.`id` = `movs`.`fk_movimiento`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `destino` `des` on(`movs`.`fk_destino` = `des`.`id`)) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where `destino`.`descripcion` is not null union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on(`destino`.`id` = `destino_movil`.`fk_destino`))) `des_aux` on(`des_aux`.`id` = `des`.`id`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `comp`.`descripcion` AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on((`mov`.`id` = `movs`.`fk_movimiento`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `destino` `des` on((`movs`.`fk_destino` = `des`.`id`))) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where (`destino`.`descripcion` is not null) union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on((`destino`.`id` = `destino_movil`.`fk_destino`)))) `des_aux` on((`des_aux`.`id` = `des`.`id`))) ;
 
 -- --------------------------------------------------------
 
@@ -855,7 +792,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE `destino`.`tipo` = 'obra''obra'  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'obra\'obra') ;
 
 --
 -- Índices para tablas volcadas
@@ -863,7 +800,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 
 --
 -- Indices de la tabla `articulo`
---
+-- 
 ALTER TABLE `articulo`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_ARTICULO_UNIDAD_MEDIDA` (`fk_unidad_medida`),
@@ -874,12 +811,6 @@ ALTER TABLE `articulo`
 --
 ALTER TABLE `autorizacion_ingreso`
   ADD PRIMARY KEY (`anio`);
-
-  --
--- Indices de la tabla `movimiento_bien`
---
-ALTER TABLE `movimiento_bien`
-  ADD PRIMARY KEY (`anio`,`fk_distrito`);
 
 --
 -- Indices de la tabla `destino`
@@ -993,91 +924,91 @@ ALTER TABLE `unidad_medida`
 -- AUTO_INCREMENT de la tabla `articulo`
 --
 ALTER TABLE `articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
 
 --
 -- AUTO_INCREMENT de la tabla `destino`
 --
 ALTER TABLE `destino`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_agente`
 --
 ALTER TABLE `destino_agente`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `destino_movil`
 --
 ALTER TABLE `destino_movil`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `distrito_proveedor`
 --
 ALTER TABLE `distrito_proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `marca`
 --
 ALTER TABLE `marca`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `modelo`
 --
 ALTER TABLE `modelo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `modelo_marca`
 --
 ALTER TABLE `modelo_marca`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento`
 --
 ALTER TABLE `movimiento`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_articulo`
 --
 ALTER TABLE `movimiento_articulo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_entrada`
 --
 ALTER TABLE `movimiento_entrada`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `movimiento_salida`
 --
 ALTER TABLE `movimiento_salida`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `proveedor`
 --
 ALTER TABLE `proveedor`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `tipo_comprobante`
 --
 ALTER TABLE `tipo_comprobante`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `unidad_medida`
 --
 ALTER TABLE `unidad_medida`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
