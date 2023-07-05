@@ -109,7 +109,7 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="../Vista/DestinoMovil.Todo.php">
                         <i class="bi bi-car-front-fill"></i>
                         M&oacute;viles
                     </a>

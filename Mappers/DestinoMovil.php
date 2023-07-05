@@ -10,12 +10,14 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     var $view;
+    var $nombreTablaDestino;
 
     function __construct()
     {
         $this->nombreTabla = "destino_movil";
         $this->view = "vw_movil_descripcion_completa";
         $this->nombreAtributoId = "id";
+        $this->nombreTablaDestino = "destino";
         parent::__construct();
     }
 
@@ -33,7 +35,7 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
         return parent::delete($idObjeto);
     }
-
+    
     /**
      * 
      * @param \Modelo\DestinoMovil $Objeto
@@ -41,23 +43,69 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
      */
     public function insert($Objeto)
     {
-
-        $this->query = "INSERT INTO {$this->nombreTabla} "
-            . "VALUES (NULL, '"
-            . $this->bdconexion->escape_string($Objeto->getDestino())
-            . $this->bdconexion->escape_string($Objeto->getDominio()) . "')";
-
         try {
+            $this->bdconexion->begin_transaction();
+
+            // Inserta Destino
+            $this->query = "INSERT INTO {$this->nombreTablaDestino} "
+                . "VALUES (NULL, "
+                . \Modelo\Destino::SUBTIPO_DESTINO_MOVIL . ", "
+                . "'" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "', "
+                . "'" . NULL . "', "
+                . "'" . NULL . "', "
+                . $_SESSION['distrito'] . ")";
+
             $this->ejecutarQuery();
+
+            $destinoID = $this->bdconexion->insert_id;
+
+            // Inserta Movil
+            $this->query = "INSERT INTO {$this->nombreTabla} "
+                . "VALUES (NULL, "
+                . $destinoID . ", '"
+                . $this->bdconexion->escape_string($Objeto->getDominio()) . "')";
+
+            $this->ejecutarQuery();
+
+            $movilID = $this->bdconexion->insert_id;
+
+            $this->bdconexion->commit();
+
+            return $movilID;
         } catch (\Exception $ex) {
+            $this->bdconexion->rollback();
             throw $ex;
         }
-
-        return $this->bdconexion->insert_id;
     }
-
+    /**
+     * 
+     * @param \Modelo\DestinoMovil $Objeto
+     * 
+     */
     public function update($Objeto)
-    {;
+    {
+        try {
+            $this->bdconexion->begin_transaction();
+            // Actualiza Movil
+            $this->query = "UPDATE {$this->nombreTabla} SET "
+                . "dominio = '" . $this->bdconexion->escape_string($Objeto->getDominio()) . "', "
+                . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+
+            $this->ejecutarQuery();
+
+            // Actualiza Destino
+            $this->query = "UPDATE {$this->nombreTablaDestino} SET "
+                . "legajo = '" . $this->bdconexion->escape_string($Objeto->getLegajo()) . "' "
+                . "WHERE id = " . $Objeto->getDestino();
+
+            $this->ejecutarQuery();
+
+            $this->bdconexion->commit();
+        } catch (\Exception $ex) {
+            $this->bdconexion->rollback();
+            throw $ex;
+        }
+        return true;
     }
 
     public function findDescripcionCompletaMoviles($filtrosBusqueda)

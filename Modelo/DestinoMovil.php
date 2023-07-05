@@ -7,19 +7,19 @@ namespace Modelo;
  *
  * @author usuario
  */
-class DestinoMovil extends \Cruda\ModeloGenerico {
+class DestinoMovil extends Destino {
 
     /**
      *
      * @var int
      */
-    private $destino;
+    protected $fk_destino;
 
     /**
      *
      * @var string
      */
-    private $dominio;
+    protected $dominio;
 
     function __construct($arrayDatos) {
 
@@ -33,7 +33,7 @@ class DestinoMovil extends \Cruda\ModeloGenerico {
      */ 
     public function getDestino()
     {
-        return $this->destino;
+        return $this->fk_destino;
     }
 
     /**
@@ -49,12 +49,12 @@ class DestinoMovil extends \Cruda\ModeloGenerico {
     /**
      * Set the value of destino
      *
-     * @param  int  $destino
+     * @param  int  $fk_destino
      *
      */ 
-    public function setDestino(int $destino)
+    public function setDestino(int $fk_destino)
     {
-        $this->destino = $destino;
+        $this->fk_destino = $fk_destino;
     }
 
     /**

@@ -2,8 +2,8 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
-$Mapper = new \Mappers\Articulo(); 
-$ObjetoCreado = new \Modelo\Articulo($_POST); 
+$Mapper = new \Mappers\Articulo();
+$ObjetoCreado = new \Modelo\Articulo($_POST);
 $idObjetoEditado = $Mapper->update($ObjetoCreado);
 
 ?>

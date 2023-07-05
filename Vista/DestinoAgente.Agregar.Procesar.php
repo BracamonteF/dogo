@@ -19,7 +19,7 @@ if (count($_POST) > 0) {
     }
 
     header("HTTP/1.1 303 See Other");
-    header("Location: " . Cruda\Constantes::APPURL . "/Vista/GuiABM.PRGAgregar.php?modelo=Distrito");
+    header("Location: " . Cruda\Constantes::APPURL . "/Vista/GuiABM.PRGAgregar.php?modelo=DestinoMovil");
     die();
 }
 ?>
