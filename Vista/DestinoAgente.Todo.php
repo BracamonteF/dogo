@@ -40,17 +40,25 @@ $Coleccion = new \Modelo\DestinoAgenteColeccion($Array);
                         <tr class="table-info">
                             <th class="exporta" Style="width: 90%;">Nombre</th>
                             <th class="exporta" Style="width: 90%;">Documento</th>
+                            <th class="exporta" Style="width: 90%;">Legajo</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
+                            <?php
+                            $MapperDestino = new \Mappers\Destino();
+                            $destino = new \Modelo\Destino($MapperDestino->findById($Item->getDestino()));
+                            $Item->setLegajo($destino->getLegajo()); ?>
                             <tr>
                                 <td>
                                     <?= $Item->getNombre(); ?>
                                 </td>
                                 <td>
                                     <?= $Item->getDocumento(); ?>
+                                </td>
+                                <td>
+                                    <?= $Item->getLegajo(); ?>
                                 </td>
                                 <td>
                                     <a name="" id="" class="btn btn-outline-warning" href="DestinoAgente.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
@@ -62,7 +70,7 @@ $Coleccion = new \Modelo\DestinoAgenteColeccion($Array);
                     </tbody>
                 </table>
             </div>
-           
+
             <div class="card-footer">
                 <p>Opciones</p>
                 <p>

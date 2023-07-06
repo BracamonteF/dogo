@@ -32,19 +32,27 @@ $Coleccion = new \Modelo\DestinoMovilColeccion($Array);
                 </p>
 
                 <script>
-                    var columnasSinSort = [1];
+                    var columnasSinSort = [2];
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
                     <thead>
                         <tr class="table-info">
+                            <th class="exporta" Style="width: 90%;">Legajo</th>
                             <th class="exporta" Style="width: 90%;">Dominio</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
+                            <?php 
+                                $MapperDestino = new \Mappers\Destino();
+                                $destino = new \Modelo\Destino($MapperDestino->findById($Item->getDestino()));
+                                $Item->setLegajo($destino->getLegajo()); ?>
                             <tr>
+                                <td>
+                                    <?= $Item->getLegajo(); ?>
+                                </td>
                                 <td>
                                     <?= $Item->getDominio(); ?>
                                 </td>
@@ -58,7 +66,7 @@ $Coleccion = new \Modelo\DestinoMovilColeccion($Array);
                     </tbody>
                 </table>
             </div>
-           
+
             <div class="card-footer">
                 <p>Opciones</p>
                 <p>
