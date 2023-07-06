@@ -42,6 +42,7 @@ $MapperArticulo = new \Mappers\Articulo();
 
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
+<input type="hidden" name="precio_combustible_existente" id="precio_combustible_existente" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getPrecio_unitario() : null; ?>">
 <?php if ($Gasoil != null) { ?>
     <input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
 <?php } ?>
@@ -165,20 +166,20 @@ $MapperArticulo = new \Mappers\Articulo();
     }
 
     function comprobarStock() {
-        if($('#cantidad').val()!=""){
+        if ($('#cantidad').val() != "") {
             var litros_a_sacar = $('#cantidad').val();
-           
-        }else{
+
+        } else {
             var litros_a_sacar = 0;
         }
 
-        if($('#stock').val()!=""){
+        if ($('#stock').val() != "") {
             var litros_disponibles = $('#stock').val();
-           
-        }else{
+
+        } else {
             var litros_a_sacar = 0;
         }
-        
+
         var submitBtn = document.getElementById("btnConfirmar");
         var errorStocks = document.getElementById("error_stock");
 
@@ -244,9 +245,10 @@ $MapperArticulo = new \Mappers\Articulo();
         listarPrecios();
     });
 
-    function listarPrecios(){
+    function listarPrecios() {
         var id = $("#fk_articulo").val();
         var fecha = $("#fecha_movimiento").val();
+        var precio_existente = $("#precio_combustible_existente").val();
 
         $.ajax({
             type: 'POST',
@@ -268,6 +270,15 @@ $MapperArticulo = new \Mappers\Articulo();
                         document.getElementById("preciounitario").appendChild(option);
                     }
                 });
+
+                var sel = document.getElementById("preciounitario");
+
+                for (var i = 0; i < sel.length; i++) {
+                    var opt = sel[i];
+                    if (opt.value === precio_existente) {
+                        document.getElementById("preciounitario").value = precio_existente;
+                    }
+                }
 
             }
         });

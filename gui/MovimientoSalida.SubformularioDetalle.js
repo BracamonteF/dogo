@@ -146,7 +146,7 @@ function agregarLinea(ui) {
     linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
     ui.item.precio.forEach(function (precio) {
-        linea += '<option value="' + precio.precio_unitario + '" >' + precio.precio_unitario + '</option>';
+        linea += '<option value="' + precio.precio_unitario + '" >$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
     });
     linea += '</select></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
@@ -203,7 +203,7 @@ function verificarFecha(fecha = null) {
                         //var i = 0;
                         obj.precio.forEach(function (precio) {
                             selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
-                            linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>' + precio.precio_unitario + '</option>';
+                            linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
                             //i++;
                         });
                     }else{

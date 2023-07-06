@@ -80,66 +80,70 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->bdconexion->autocommit(false);
 
         try {
-            //INSERT tabla movimiento_bien (contador)
-            $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
-                . "VALUES ( "
-                . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
-                . " {$_SESSION['distrito']}, "
-                . 1 . ") "
-                . "ON DUPLICATE KEY UPDATE "
-                . "numero = numero + 1";
+            if ($Objeto->getFkTipoComprobante() === 5) {
+                //INSERT tabla movimiento_bien (contador)
+                $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
+                    . "VALUES ( '"
+                    . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+                    . "{$_SESSION['distrito']}, "
+                    . 1 . ") "
+                    . "ON DUPLICATE KEY UPDATE "
+                    . "numero = numero + 1";
 
-            $this->ejecutarQuery();
+                $this->ejecutarQuery();
 
-            //Retorna ultimo movimiento de bienes de año y distrito indicado
-            $this->query = "SELECT CONCAT(numero,'_', anio) AS numero, fk_distrito "
-                . "FROM {$this->nombreTablaMovimientoBien} Mb "
-                . "WHERE Mb.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4)
-                . " AND Mb.fk_distrito = {$_SESSION['distrito']} ";
+                //Retorna ultimo movimiento de bienes de año y distrito indicado
+                $this->query = "SELECT CONCAT(numero,'_', anio) AS numero, fk_distrito "
+                    . "FROM {$this->nombreTablaMovimientoBien} Mb "
+                    . "WHERE Mb.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4)
+                    . " AND Mb.fk_distrito = {$_SESSION['distrito']} ";
 
-            $this->resultset = $this->bdconexion->query($this->query);
-            $movimietonBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
-            $ultimoMovimientoBienes = $movimietonBienes["numero"];
-            $idDistrito = $movimietonBienes["fk_distrito"];
+                $this->resultset = $this->bdconexion->query($this->query);
+                $movimietonBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
+                $ultimoMovimientoBienes = $movimietonBienes["numero"];
+                $idDistrito = $movimietonBienes["fk_distrito"];
+            }
 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", ";
+            if ($Objeto->getFkTipoComprobante() === 5) {
                 $movimientoBien = "";
-            if ($Objeto->getNumero_Comprobante() == "") {
+                if ($Objeto->getNumero_Comprobante() == "") {
 
-                switch ($idDistrito) {
-                    case 1:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/RG', ";
-                        break;
-                    case 2:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/CF', ";
-                        break;
-                    case 3:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PB', ";
-                    case 4:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/GG', ";
-                        break;
-                    case 5:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PM', ";
-                        break;
-                    case 6:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/LH', ";
-                        break;
-                    case 7:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/PD', ";
-                        break;
-                    case 8:
-                        $movimientoBien = " '" . $ultimoMovimientoBienes . "/SC', ";
-                        break;
+                    switch ($idDistrito) {
+                        case 1:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/RG', ";
+                            break;
+                        case 2:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/CF', ";
+                            break;
+                        case 3:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/PB', ";
+                        case 4:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/GG', ";
+                            break;
+                        case 5:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/PM', ";
+                            break;
+                        case 6:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/LH', ";
+                            break;
+                        case 7:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/PD', ";
+                            break;
+                        case 8:
+                            $movimientoBien = " '" . $ultimoMovimientoBienes . "/SC', ";
+                            break;
+                    }
+
+                    $this->query .= $movimientoBien;
                 }
-
-                $this->query .= $movimientoBien;
-
             } else {
                 $this->query .= " '" . ($Objeto->getNumero_Comprobante()) . "', ";
             }
+
 
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
@@ -211,8 +215,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-      
-        return $movimientoBien;
+        if ($Objeto->getFkTipoComprobante() === 5) {
+            return $movimientoBien;
+        } else {
+            return $idMovimientoCreado;
+        }
     }
 
     /**
