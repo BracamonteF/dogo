@@ -64,6 +64,17 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                     removerLinea(x);
                 }
             }
+            if (e.keyCode === 9) {
+                // Obtener el nombre del elemento HTML activo
+                const activeElementParent = document.activeElement.id;
+                if (!$("#tablaArticulos").is(":hidden")) {
+                    if (activeElementParent.substring(0, 15) === "preciounitario_") {
+                        e.preventDefault();
+                        $("#guardar").focus();
+                    }
+                }
+            }
+
         });
     </script>
     
