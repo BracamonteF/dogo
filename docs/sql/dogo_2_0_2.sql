@@ -709,7 +709,7 @@ CREATE TABLE `vw_obra_descripcion_completa` (
 --
 -- Estructura para la vista `vw_agente_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_agente_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_agente_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_agente_descripcion_completa`  AS SELECT `destino_agente`.`fk_destino` AS `id`, concat('AGENTE - ',`destino_agente`.`nombre`,' [DNI: ',`destino_agente`.`documento`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_agente` join `destino` on((`destino_agente`.`fk_destino` = `destino`.`id`))) WHERE (`destino`.`tipo` = 'agente') ;
 
@@ -718,7 +718,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_area_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_area_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_area_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_area_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('AREA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'area') ;
 
@@ -727,7 +727,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_articulo_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_articulo_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_articulo_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_articulo_descripcion_completa`  AS SELECT `art`.`id` AS `id`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`,' - ',`mar`.`descripcion`,' - ',`mod`.`descripcion`) AS `descripcioncompleta` FROM (((`articulo` `art` join `modelo_marca` `mod_mar` on((`art`.`fk_marca_modelo` = `mod_mar`.`id`))) join `marca` `mar` on((`mar`.`id` = `mod_mar`.`fk_marca`))) join `modelo` `mod` on((`mod`.`id` = `mod_mar`.`fk_modelo`))) ;
 
@@ -736,7 +736,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_distrito_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_distrito_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_distrito_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_distrito_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('DISTRITO - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'distrito') ;
 
@@ -745,7 +745,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_marca_modelo`
 --
-DROP VIEW IF EXISTS `vw_marca_modelo`;
+DROP TABLE IF EXISTS `vw_marca_modelo`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_marca_modelo`  AS SELECT `marca`.`id` AS `fk_marca`, `marca`.`descripcion` AS `marca_descripcion`, `modelo`.`id` AS `id`, `modelo`.`descripcion` AS `descripcion` FROM ((`marca` join `modelo_marca` on((`marca`.`id` = `modelo_marca`.`fk_marca`))) join `modelo` on((`modelo`.`id` = `modelo_marca`.`fk_modelo`))) ;
 
@@ -754,7 +754,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_movil_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_movil_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_movil_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movil_descripcion_completa`  AS SELECT `destino_movil`.`fk_destino` AS `id`, concat('MOVIL - ','[Legajo: ',`destino`.`legajo`,' - Dominio: ',`destino_movil`.`dominio`,']') AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM (`destino_movil` join `destino` on((`destino_movil`.`fk_destino` = `destino`.`id`))) WHERE (`destino`.`tipo` = 'movil') ;
 
@@ -763,7 +763,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_movimiento_articulo`
 --
-DROP VIEW IF EXISTS `vw_movimiento_articulo`;
+DROP TABLE IF EXISTS `vw_movimiento_articulo`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario` FROM (`movimiento_articulo` `mova` join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) ;
 
@@ -772,7 +772,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_movimiento_entrada`
 --
-DROP VIEW IF EXISTS `vw_movimiento_entrada`;
+DROP TABLE IF EXISTS `vw_movimiento_entrada`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) ;
 
@@ -781,7 +781,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_movimiento_salida`
 --
-DROP VIEW IF EXISTS `vw_movimiento_salida`;
+DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `comp`.`descripcion` AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on((`mov`.`id` = `movs`.`fk_movimiento`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `destino` `des` on((`movs`.`fk_destino` = `des`.`id`))) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where (`destino`.`descripcion` is not null) union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on((`destino`.`id` = `destino_movil`.`fk_destino`)))) `des_aux` on((`des_aux`.`id` = `des`.`id`))) ;
 
@@ -790,7 +790,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 -- Estructura para la vista `vw_obra_descripcion_completa`
 --
-DROP VIEW IF EXISTS `vw_obra_descripcion_completa`;
+DROP TABLE IF EXISTS `vw_obra_descripcion_completa`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_obra_descripcion_completa`  AS SELECT `destino`.`id` AS `id`, concat('OBRA - ',`destino`.`descripcion`) AS `descripcioncompleta`, `destino`.`fk_distrito` AS `distrito` FROM `destino` WHERE (`destino`.`tipo` = 'obra') ;
 
