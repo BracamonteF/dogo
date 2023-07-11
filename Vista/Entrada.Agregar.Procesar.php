@@ -1,23 +1,25 @@
 <?php
-include_once __DIR__ . '/../Cruda/Core.Init.php'; 
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_ENTRADAS); 
+include_once __DIR__ . '/../Cruda/Core.Init.php';
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_ENTRADAS);
 
 if (count($_POST) > 0) {
 
     $ObjetoCreado = new \Modelo\Entrada($_POST);
-   
+
     // Obtiene los articulos del movimiento del POST
     foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
 
-        $Articulos[] = new \Modelo\ArticuloMovimiento(array("fk_articulo" => $_POST["fk_articulo"][$fkA], 
-                                                            "cantidad" => $_POST["cantidad"][$fkA], 
-                                                            "estado" => 1, 
-                                                            "precio_unitario" => $_POST["preciounitario"][$fkA]));
+        $Articulos[] = new \Modelo\ArticuloMovimiento(array(
+                    "fk_articulo" => $_POST["fk_articulo"][$fkA],
+                    "cantidad" => $_POST["cantidad"][$fkA],
+                    "estado" => 1,
+                    "precio_unitario" => $_POST["preciounitario"][$fkA],
+                    "ubicacion" => $_POST["ubicacion"][$fkA]
+        ));
     }
 
     $ObjetoCreado->setArticulos_movimiento($Articulos);
 
-  
     $Mapper = new \Mappers\MovimientoEntrada();
 
     try {
@@ -30,5 +32,4 @@ if (count($_POST) > 0) {
     header("HTTP/1.1 303 See Other");
     header("Location: " . \Cruda\Constantes::APPURL . "/Vista/GuiABM.PRGAgregar.php?modelo=Entrada");
     die();
-
 }

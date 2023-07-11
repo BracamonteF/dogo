@@ -247,7 +247,6 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                 $this->ejecutarQuery();
 
-
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
                     . "VALUES ("
@@ -255,13 +254,16 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
-                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ") "
+                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . $articulo_movimiento->getUbicacion() . "') "
                     . "ON DUPLICATE KEY UPDATE "
                     . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
                     . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
-                    . "derivado_saldo = derivado_stock * derivado_precio";
+                    . "derivado_saldo = derivado_stock * derivado_precio, "
+                    . "ubicacion = '{$articulo_movimiento->getUbicacion()}' ";
 
                 $this->ejecutarQuery();
+
             }
         } catch (\Exception $ex) {
 
@@ -372,6 +374,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                                 . "derivado_stock = " . (int)($stockArticulo - $diferencia) . ", "
                                 . "derivado_precio = " . (float)($precio_supremo) . ", "
                                 . "derivado_saldo = " . (float)($precio_supremo * ($stockArticulo - $diferencia)) . " "
+                                . "ubicacion = '" . $articuloNuevo->getUbicacion() . "' "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
                             $this->ejecutarQuery();

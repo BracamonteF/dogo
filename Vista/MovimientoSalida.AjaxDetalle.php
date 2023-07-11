@@ -10,8 +10,14 @@ $salida = array();
 foreach ($ArrayFindAll as $Articulo) {
     $stock = 0;
     $Precio = array();
+    $ubicacion = ""; 
+
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         $stock = $DistritoArticulo["derivado_stock"];
+       
+        if($DistritoArticulo["ubicacion"] != null){
+            $ubicacion = $DistritoArticulo["ubicacion"];
+        }
 
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $_GET['fecha']);
        
@@ -23,7 +29,7 @@ foreach ($ArrayFindAll as $Articulo) {
             $i++;
         }
     }
-    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "precio" => $Precio);
+    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "precio" => $Precio, "ubicacion" => $ubicacion);
 }
 
 echo json_encode($salida);

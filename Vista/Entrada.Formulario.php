@@ -59,12 +59,12 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     </div>
 </div>
 
-<span id="error_comprobante" class="text-danger">Número de comprobante repetido</span>
+<span id="error_comprobante" class="text-danger">N&uacute;mero de comprobante repetido</span>
 <hr />
 <div class="form-row" id="tablaArticulos">
     <div class="form-group col">
         <label for="fk_articulo">
-            <h5><b>2. <?= isset($ObjetoCreado) ? 'Articulos' : 'Buscar Articulos'; ?></b></h5>
+            <h5><b>2. <?= isset($ObjetoCreado) ? 'Articulos' : 'Buscar Art&iacute;culos'; ?></b></h5>
         </label>
         <div class="ui-widget">
             <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
@@ -78,11 +78,12 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
                 <th colspan="5">Detalle de Art&iacute;culos cargados</th>
             </tr>
             <tr>
-                <th class="col-md-6">Articulo</th>
+                <th class="col-md-6">Art&iacute;culo</th>
+                <th>Ubicaci&oacute;n</th>
                 <th>Cantidad</th>
-                <th>Precio Unitario</th>
-                <th>stock</th>
-                <th>total</th>
+                <th style="width: 10%">Precio Unitario</th>
+                <th>Stock</th>
+                <th>Subtotal</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
             </tr>
         </thead>
@@ -90,7 +91,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         </tbody>
         <tfoot id="tFoot">
             <tr>
-                <td colspan="4" style="text-align: right;">Total del Comprobante</td>
+                <td colspan="4" style="text-align: right;"><b>Total Comprobante</b></td>
                 <td><input id="totalComp" name="derivado_total_comprobante" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTotal_comprobante()) : null; ?>" required readonly /></td>
             </tr>
         </tfoot>

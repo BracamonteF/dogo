@@ -12,7 +12,8 @@ if (count($_POST) > 0) {
         $Articulos[] = new \Modelo\ArticuloMovimiento(array("fk_articulo" => $_POST["fk_articulo"][$fkA], 
                                                             "cantidad" => $_POST["cantidad"][$fkA], 
                                                             "estado" => 1, 
-                                                            "precio_unitario" => $_POST["preciounitario"][$fkA]));
+                                                            "precio_unitario" => $_POST["preciounitario"][$fkA],
+                                                            "ubicacion" => $_POST["ubicacion"][$fkA]));
     }
     
     $ObjetoCreado->setArticulos_movimiento($Articulos); 

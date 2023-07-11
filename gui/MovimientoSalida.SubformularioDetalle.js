@@ -138,10 +138,11 @@ function removerLinea(id) {
 }
 
 function agregarLinea(ui) {
-
+    alert(ui.item.ubicacion);
     var linea = '<td>';
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
+    linea += '<td><input type="text" class="form-control" name="ubicacion[' + ui.item.id + ']" value="' + ui.item.ubicacion + '" id="ubicacion_' + ui.item.id + '"/></td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
@@ -160,7 +161,7 @@ function agregarLinea(ui) {
     $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
-    $("#cantidad_" + ui.item.id).focus();
+    $("#ubicacion_" + ui.item.id).focus();
 
     var errorVacio = document.getElementById("error_vacio");
     errorVacio.style.display = "none";
@@ -197,6 +198,7 @@ function verificarFecha(fecha = null) {
 
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
+                    linea += '<td><input type="text" class="form-control" name="ubicacion[' + obj.idArticulo + ']" value="' + obj.ubicacion + '" id="ubicacion_' + obj.idArticulo + '"/></td>';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {

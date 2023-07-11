@@ -21,6 +21,12 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      */
     protected $derivado_precio, $derivado_saldo;
 
+    /**
+     *
+     * @var String
+     */
+    protected $ubicacion;
+
     function __construct($arrayDatos) {
 
         parent::mapeoAtributosArray($arrayDatos);
@@ -124,5 +130,26 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
     public function setDerivado_saldo($derivado_saldo)
     {
         $this->derivado_saldo = $derivado_saldo;
+    }
+
+    /**
+     * Get the value of ubicacion
+     *
+     * @return  String
+     */ 
+    public function getUbicacion()
+    {
+        return $this->ubicacion;
+    }
+
+    /**
+     * Set the value of ubicacion
+     *
+     * @param  String  $ubicacion
+     *
+     */ 
+    public function setUbicacion(String $ubicacion)
+    {
+        $this->ubicacion = $ubicacion;
     }
 }

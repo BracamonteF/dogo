@@ -117,13 +117,14 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
             <small aria-label="articuloHelp"><i class="bi bi-exclamation-diamond text-warning"> </i>Si el art&iacute;culo no se encuentra en el listado, ingrese a <a href="Articulo.Agregar.php" target="_blank">este enlace para agregarlo</a>.</small>
         </div>
     </div>
-    <table class="table table-striped table-hover table-responsive table-sm btn-lg">
+    <table id="tblResumen" class="table table-striped table-hover table-responsive table-sm btn-lg">
         <thead>
             <tr>
                 <th colspan="5">Detalle de Art&iacute;culos cargados</th>
             </tr>
             <tr>
                 <th class="col-md-6">Articulo</th>
+                <th>Ubicaci&oacute;n</th>
                 <th>Cantidad</th>
                 <th class="col-md-2">Precio Unitario</th>
                 <th class="col-md-1">stock</th>

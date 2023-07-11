@@ -173,7 +173,7 @@ INSERT INTO `articulo` (`id`, `fk_nomenclador`, `codigo`, `fk_unidad_medida`, `f
 (126, 44, 3, 6, 1, 'BOTINES DE SEGURIDAD', '0', '2022-11-11', '0', ''),
 (127, 293, 3, 5, 1, 'CABLE BAJO GOMA M.VS', '0', '2022-11-11', '0', ''),
 (128, 293, 4, 6, 1, 'TUBO LED 220 M.VS', '0', '2022-11-11', '0', ''),
-(129, 292, 15, 61, 1, 'CARPETA C/ ELASTICO', '0', '2022-11-11', '0', ''),
+(129, 292, 15, 6, 1, 'CARPETA C/ ELASTICO', '0', '2022-11-11', '0', ''),
 (130, 296, 42, 7, 1, 'TORNILLO DE MADERA', '0', '2022-11-11', '0', ''),
 (131, 265, 2, 1, 1, 'CAL X 25 KG', '0', '2022-11-11', '0', ''),
 (132, 292, 16, 6, 1, 'SOBRES BOLSAS M.VS', '0', '2022-11-11', '0', ''),
@@ -357,7 +357,8 @@ CREATE TABLE `distrito_articulo` (
   `fk_articulo` int NOT NULL,
   `derivado_stock` int NOT NULL,
   `derivado_precio` double(12,2) NOT NULL,
-  `derivado_saldo` double(12,2) NOT NULL
+  `derivado_saldo` double(12,2) NOT NULL,
+  `ubicacion` varchar(250) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
@@ -370,10 +371,10 @@ CREATE TABLE `distrito_proveedor` (
   `id` int NOT NULL,
   `fk_proveedor` int NOT NULL,
   `fk_distrito` int NOT NULL,
-  `domicilio` varchar(250) NOT NULL,
-  `localidad` varchar(250) NOT NULL,
+  `domicilio` varchar(500) NOT NULL,
+  `localidad` varchar(500) NOT NULL,
   `telefono` int NOT NULL,
-  `email` varchar(250) NOT NULL
+  `email` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
@@ -384,7 +385,7 @@ CREATE TABLE `distrito_proveedor` (
 
 CREATE TABLE `marca` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) NOT NULL
+  `descripcion` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
@@ -402,7 +403,7 @@ INSERT INTO `marca` (`id`, `descripcion`) VALUES
 
 CREATE TABLE `modelo` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) NOT NULL
+  `descripcion` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
@@ -459,7 +460,7 @@ CREATE TABLE `movimiento_articulo` (
   `cantidad` int NOT NULL,
   `estado` int NOT NULL,
   `precio_unitario` double(12,2) NOT NULL,
-  `observaciones` varchar(250) NOT NULL
+  `observaciones` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
  
@@ -506,14 +507,14 @@ CREATE TABLE `movimiento_salida` (
 CREATE TABLE `proveedor` (
   `id` int NOT NULL,
   `cuit_cuil` int NOT NULL,
-  `razon_social` varchar(250) NOT NULL,
+  `razon_social` varchar(500) NOT NULL,
   `categoria` int NOT NULL,
   `exento` int NOT NULL,
   `convenio` int NOT NULL,
   `iva` int NOT NULL,
   `iibb` varchar(45) NOT NULL,
   `cbu` varchar(50) NOT NULL,
-  `beneficiario` varchar(250) NOT NULL
+  `beneficiario` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
@@ -524,7 +525,7 @@ CREATE TABLE `proveedor` (
 
 CREATE TABLE `tipo_comprobante` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) NOT NULL,
+  `descripcion` varchar(500) NOT NULL,
   `es_entrada` tinyint NOT NULL,
   `es_salida` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
@@ -552,7 +553,7 @@ INSERT INTO `tipo_comprobante` (`id`, `descripcion`, `es_entrada`, `es_salida`) 
 
 CREATE TABLE `unidad_medida` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) NOT NULL
+  `descripcion` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
@@ -578,7 +579,7 @@ INSERT INTO `unidad_medida` (`id`, `descripcion`) VALUES
 --
 CREATE TABLE `vw_agente_descripcion_completa` (
 `id` int
-,`descripcioncompleta` varchar(278)
+,`descripcioncompleta` varchar(500)
 ,`distrito` int
 );
 
@@ -590,7 +591,7 @@ CREATE TABLE `vw_agente_descripcion_completa` (
 --
 CREATE TABLE `vw_area_descripcion_completa` (
 `id` int
-,`descripcioncompleta` varchar(257)
+,`descripcioncompleta` varchar(500)
 ,`distrito` int
 );
 
@@ -613,7 +614,7 @@ CREATE TABLE `vw_articulo_descripcion_completa` (
 --
 CREATE TABLE `vw_distrito_descripcion_completa` (
 `id` int
-,`descripcioncompleta` varchar(261)
+,`descripcioncompleta` varchar(500)
 ,`distrito` int
 );
 
@@ -625,9 +626,9 @@ CREATE TABLE `vw_distrito_descripcion_completa` (
 --
 CREATE TABLE `vw_marca_modelo` (
 `fk_marca` int
-,`marca_descripcion` varchar(250)
+,`marca_descripcion` varchar(500)
 ,`id` int
-,`descripcion` varchar(250)
+,`descripcion` varchar(500)
 );
 
 -- --------------------------------------------------------
@@ -638,7 +639,7 @@ CREATE TABLE `vw_marca_modelo` (
 --
 CREATE TABLE `vw_movil_descripcion_completa` (
 `id` int
-,`descripcioncompleta` varchar(85)
+,`descripcioncompleta` varchar(500)
 ,`distrito` int
 );
 
@@ -651,7 +652,7 @@ CREATE TABLE `vw_movil_descripcion_completa` (
 CREATE TABLE `vw_movimiento_articulo` (
 `id` int
 ,`fk_movimiento` int
-,`descripcion` varchar(275)
+,`descripcion` varchar(500)
 ,`fk_articulo` int
 ,`cantidad` int
 ,`precio_unitario` double(12,2)
@@ -672,7 +673,7 @@ CREATE TABLE `vw_movimiento_entrada` (
 ,`distrito` int
 ,`razon_social` varchar(250)
 ,`cuit_cuil` int
-,`tipo_comprobante` varchar(250)
+,`tipo_comprobante` varchar(500)
 );
 
 -- --------------------------------------------------------
@@ -685,11 +686,11 @@ CREATE TABLE `vw_movimiento_salida` (
 `id` int
 ,`fecha_movimiento` timestamp
 ,`numero_comprobante` int
-,`tipo_comprobante` varchar(250)
+,`tipo_comprobante` varchar(500)
 ,`distrito` int
 ,`derivado_total_comprobante` double(12,2)
 ,`destino` int
-,`nombre_destino` varchar(250)
+,`nombre_destino` varchar(500)
 );
 
 -- --------------------------------------------------------
@@ -700,7 +701,7 @@ CREATE TABLE `vw_movimiento_salida` (
 --
 CREATE TABLE `vw_obra_descripcion_completa` (
 `id` int
-,`descripcioncompleta` varchar(257)
+,`descripcioncompleta` varchar(500)
 ,`distrito` int
 );
 

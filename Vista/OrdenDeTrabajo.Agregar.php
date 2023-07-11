@@ -62,6 +62,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 if (match) {
                     const x = match[1];
                     removerLinea(x);
+                    $("#fk_articulo").focus();
                 }
             }
             if (e.keyCode === 9) {

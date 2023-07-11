@@ -77,8 +77,8 @@ $Coleccion = new \Modelo\ProveedorColeccion($Array);
                         <div class="modal fade modal-ver" id="ModalVer" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
                             <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                                 <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="exampleModalLongTitle">Informaci&oacute;n del Proveedor</h5>
+                                    <div class="modal-header bg-secondary">
+                                        <h5 class="modal-title" style="color: aliceblue;" id="exampleModalLongTitle">Informaci&oacute;n del Proveedor</h5>
                                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                             <span aria-hidden="true">&times;</span>
                                         </button>

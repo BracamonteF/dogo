@@ -21,6 +21,12 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
      */
     protected $precio_unitario, $cantidad;
 
+     /**
+     *
+     * @var String
+     */
+    protected $ubicacion;
+
     function __construct($arrayDatos) {
 
         parent::mapeoAtributosArray($arrayDatos);
@@ -124,5 +130,26 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
     public function setPrecio_unitario(float $precio_unitario)
     {
         $this->precio_unitario = $precio_unitario;
+    }
+
+    /**
+     * Get the value of ubicacion
+     *
+     * @return  String
+     */ 
+    public function getUbicacion()
+    {
+        return $this->ubicacion;
+    }
+
+    /**
+     * Set the value of ubicacion
+     *
+     * @param  String  $ubicacion
+     *
+     */ 
+    public function setUbicacion(String $ubicacion)
+    {
+        $this->ubicacion = $ubicacion;
     }
 }

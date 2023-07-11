@@ -195,16 +195,17 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
-                    . "VALUES ("
-                    . $_SESSION['distrito'] . ", "
-                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                    . (int)($articulo_movimiento->getCantidad()) . ", "
-                    . (int)($precio_definitivo) . ", "
-                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ") "
-                    . "ON DUPLICATE KEY UPDATE "
-                    . "derivado_stock = derivado_stock - {$articulo_movimiento->getCantidad()}, "
-                    . "derivado_precio = {$precio_definitivo}, "
-                    . "derivado_saldo = derivado_stock * derivado_precio";
+                . "VALUES ("
+                . (int)($_SESSION['distrito']) . ", "
+                . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                . (int)($articulo_movimiento->getCantidad()) . ", "
+                . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
+                . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
+                . $articulo_movimiento->getUbicacion() . "') "
+                . "ON DUPLICATE KEY UPDATE "
+                . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
+                . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
+                . "derivado_saldo = derivado_stock * derivado_precio ";
 
                 $this->ejecutarQuery();
             }
@@ -336,7 +337,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
                         . (int)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getPrecio_unitario()) . ", "
-                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ") "
+                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ", '"
+                        . $articuloNuevo->getUbicacion() . "') "
                         . "ON DUPLICATE KEY UPDATE "
                         . "derivado_stock = derivado_stock - {$articuloNuevo->getCantidad()}, "
                         . "derivado_saldo = derivado_stock * derivado_precio";
