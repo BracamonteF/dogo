@@ -156,7 +156,6 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         try {
             $this->ejecutarQuery();
         } catch (\Exception $ex) {
-            $this->bdconexion->rollback();
             throw $ex;
         }
         return true;

@@ -66,76 +66,96 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR)) { ?>
+                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR)) { ?>
 
-                <a class="dropdown-item" href="../Vista/Articulo.Todo.php">
-                        <i class="bi bi-box2"></i>
-                        Art&iacute;culos
-                    </a>
-                    <a class="dropdown-item" href="../Vista/Modelo.Todo.php">
-                        <i class="bi bi-gear-wide-connected"></i>
-                        Modelos
-                    </a>
-                    <a class="dropdown-item" href="../Vista/Marca.Todo.php">
-                        <i class="bi bi-patch-check"></i>
-                        Marcas
-                    </a>
+                        <a class="dropdown-item" href="../Vista/Articulo.Todo.php">
+                            <i class="bi bi-box2"></i>
+                            Art&iacute;culos
+                        </a>
+                        <a class="dropdown-item" href="../Vista/Modelo.Todo.php">
+                            <i class="bi bi-gear-wide-connected"></i>
+                            Modelos
+                        </a>
+                        <a class="dropdown-item" href="../Vista/Marca.Todo.php">
+                            <i class="bi bi-patch-check"></i>
+                            Marcas
+                        </a>
                     <?php } ?>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_PROVEEDORES)) { ?>
-                    <a class="dropdown-item" href="../Vista/Proveedor.Todo.php">
-                        <i class="bi bi-truck"></i></i>
-                        Proveedores
-                    </a>
+                        <a class="dropdown-item" href="../Vista/Proveedor.Todo.php">
+                            <i class="bi bi-truck"></i></i>
+                            Proveedores
+                        </a>
                     <?php } ?>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE)) { ?>
-                    <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php">
-                        <i class="bi bi-receipt-cutoff"></i>
-                        Tipos de Comprobantes
-                    </a>
+                        <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php">
+                            <i class="bi bi-receipt-cutoff"></i>
+                            Tipos de Comprobantes
+                        </a>
                     <?php } ?>
                     <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA)) { ?>
-                    <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php">
-                        <i class="bi bi-rulers"></i>
-                        Unidades de Medida
-                    </a>  
-                    <?php } ?>      
+                        <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php">
+                            <i class="bi bi-rulers"></i>
+                            Unidades de Medida
+                        </a>
+                    <?php } ?>
                 </div>
             </li>
             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_DESTINATARIOS)) { ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="oi oi-share-boxed"> </i>
+                        Destinatarios
+                        <i class="fa fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                        <a class="dropdown-item" href="../Vista/DestinoMovil.Todo.php">
+                            <i class="bi bi-car-front-fill"></i>
+                            M&oacute;viles
+                        </a>
+                        <a class="dropdown-item" href="../Vista/DestinoAgente.Todo.php">
+                            <i class="bi bi-people-fill"></i>
+                            Personas
+                        </a>
+                        <a class="dropdown-item" href="../Vista/DestinoArea.Todo.php">
+                            <i class="bi bi-diagram-3"></i>
+                            &Aacute;reas
+                        </a>
+                        <a class="dropdown-item" href="../Vista/DestinoObra.Todo.php">
+                            <i class="bi bi-cone-striped"></i>
+                            Obras
+                        </a>
+                    </div>
+                </li>
+            <?php } ?>
+            <?php // if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_DESTINATARIOS)) { 
+            ?>
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="oi oi-share-boxed"> </i>
-                    Destinatarios
+                    <i class="oi oi-plus"> </i>
+                    Adicionales
                     <i class="fa fa-caret-down"></i>
                 </a>
                 <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="../Vista/DestinoMovil.Todo.php">
+                    <a class="dropdown-item" href="../Vista/Ubicacion.Todo.php">
                         <i class="bi bi-car-front-fill"></i>
-                        M&oacute;viles
+                        Ubicaciones
                     </a>
-                    <a class="dropdown-item" href="../Vista/DestinoAgente.Todo.php">
+                    <a class="dropdown-item" href="../Vista/Historial.Articulo.php">
                         <i class="bi bi-people-fill"></i>
-                        Personas
-                    </a>
-                    <a class="dropdown-item" href="../Vista/DestinoArea.Todo.php">
-                        <i class="bi bi-diagram-3"></i>
-                        &Aacute;reas
-                    </a>
-                    <a class="dropdown-item" href="../Vista/DestinoObra.Todo.php">
-                        <i class="bi bi-cone-striped"></i>
-                        Obras
+                        Historial
                     </a>
                 </div>
             </li>
-            <?php } ?> 
-            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::VER_REPORTES)) { ?>     
-            <li class="navbar-item">
-                <a class="nav-link" href="../Vista/Informes.php">
-                    <i class="bi bi-file-earmark-text"></i>
-                    Reportes
-                </a>
-            </li>
-            <?php } ?> 
+            <?php // } ?>
+            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::VER_REPORTES)) { ?>
+                <li class="navbar-item">
+                    <a class="nav-link" href="../Vista/Informes.php">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Reportes
+                    </a>
+                </li>
+            <?php } ?>
 
             <!-- Por si algun dia se quiere implementar un switch: 
             <label class="switch">

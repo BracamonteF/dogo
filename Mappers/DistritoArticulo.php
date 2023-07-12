@@ -60,7 +60,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
             }
             $descripcion = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["descripcioncompleta"];
-            
+
             $articuloBuscado[0]["descripcioncompleta"] = $descripcion;
 
             $this->query = "SELECT unidad_medida.descripcion AS descripcion FROM unidad_medida JOIN articulo ON unidad_medida.id = articulo.fk_unidad_medida WHERE articulo.id = " . $articuloBuscado[0]["fk_articulo"];
@@ -70,7 +70,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
             }
             $unidad = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["descripcion"];
-            
+
             $articuloBuscado[0]["unidad_medida"] = $unidad;
 
             return $articuloBuscado[0];
@@ -168,6 +168,18 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findById($id);
     }
 
+    public function findUbicacionById($id)
+    {
+        $this->query = "SELECT * FROM distrito_articulo WHERE fk_distrito = " . $_SESSION['distrito'] . " AND fk_articulo = " . $id;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     public function deleteArticulo($idObjeto)
     {
         $this->query = "DELETE FROM {$this->nombreTabla} "
@@ -205,6 +217,24 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->bdconexion->insert_id;
+    }
+
+    /**
+     * 
+     * @param \Modelo\DistritoArticulo $Objeto
+     *
+     */
+    function update($Objeto){
+        $this->query = "UPDATE {$this->nombreTabla} SET "
+            . "ubicacion = '" . $Objeto->getUbicacion() . "' "
+            . "WHERE fk_distrito = {$Objeto->getFk_distrito()} AND fk_articulo = {$Objeto->getFk_articulo()}";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+        return true;
     }
 
     function findArticuloDistrito($fk_distrito, $fk_articulo)
