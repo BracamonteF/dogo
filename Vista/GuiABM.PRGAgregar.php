@@ -100,7 +100,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             <div class="card-footer">
                 <p>Opciones:</p>
                 <p>
-                    <a href="<?= $_GET['modelo']; ?>.Agregar.php" class="btn btn-outline-success">
+                    <a id="Agregar_otro" href="<?= $_GET['modelo']; ?>.Agregar.php" class="btn btn-outline-success">
                         <i class="oi oi-plus"> </i> Agregar otro elemento
                     </a>
                     <?php if (isset($_GET['modelo']) && ($_GET['modelo'] === "SalidaBienes" || $_GET['modelo'] === "SalidaCombustible" || $_GET['modelo'] === "OrdenDeTrabajo")) { ?>
@@ -123,3 +123,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 </body>
 
 </html>
+<script>
+    $(document).ready(function() {
+        $("#Agregar_otro").focus();
+    });
+</script>
