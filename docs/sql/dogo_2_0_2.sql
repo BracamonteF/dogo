@@ -679,6 +679,23 @@ CREATE TABLE `vw_movimiento_entrada` (
 -- --------------------------------------------------------
 
 --
+-- Estructura Stand-in para la vista `vw_movimiento_articulo_entrada`
+-- (Ver abajo para la vista actual)
+--
+CREATE TABLE `vw_movimiento_articulo_entrada` (
+`id` int(11)
+, `fk_movimiento`  int(11)
+, `atorizacion_ingreso`  int(11)
+, `descripción`  varchar(275)
+, `fk_articulo`  int(11)
+, `cantidad`  int(11)
+, `precio_unitario` double(12, 2)
+, `distrito` int
+);
+
+-- --------------------------------------------------------
+
+--
 -- Estructura Stand-in para la vista `vw_movimiento_salida`
 -- (Véase abajo para la vista actual)
 --
@@ -768,6 +785,14 @@ DROP TABLE IF EXISTS `vw_movimiento_articulo`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo`  AS SELECT `art`.`id` AS `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`,'.',`art`.`codigo`,' - ',`art`.`descripcion`) AS `descripcion`, `mova`.`fk_articulo` AS `fk_articulo`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario` FROM (`movimiento_articulo` `mova` join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) ;
 
+-- ------------------------------------------------ --------
+
+--
+-- Estructura para la vista `vw_movimiento_articulo_entrada`
+--
+DROP  TABLE IF EXISTS `vw_movimiento_articulo_entrada`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_articulo_entrada`   AS  SELECT  `art` .`id` AS  `id`, `mova`.`fk_movimiento` AS `fk_movimiento`, concat(`art`.`fk_nomenclador`, '.', `art`.`codigo`, ' - ', `art`.`descripcion` ) AS  `descripcion`, `mova`.`fk_articulo`  AS  `fk_articulo`, `mova`.`cantidad`  AS  `cantidad`, `mova`.`precio_unitario`  AS  `precio_unitario`, `move`.`autorizacion_ingreso`  AS  `autorizacion_ingreso`, `mov`.`fk_distrito`  AS  `distrito`  FROM ((( `movimiento_articulo`  `mova`  join  `articulo`  `art`  on ( `mova`.`fk_articulo`  =  `art`.`id` )) join  `movimiento`  `mov`  on ( `mov`.`id`  =  `mova`.`fk_movimiento` )) join  `movimiento_entrada`  `move`  on ( `mov`.`id` =  `move`.`fk_movimiento` ) ) ;
 -- --------------------------------------------------------
 
 --
