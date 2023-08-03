@@ -139,8 +139,7 @@ $MapperArticulo = new \Mappers\Articulo();
             dataType: 'json',
             success: function(r) {
                 r.forEach(element => {
-                    alert(element.estanteria);
-                    $("#estanteria").html('<option value="' + element.estanteria + '">' + element.estanteria + '</option>');
+                    $("#estanteria").append('<option value="' + element.estanteria + '">' + element.estanteria + '</option>');
                 });
 
             }
