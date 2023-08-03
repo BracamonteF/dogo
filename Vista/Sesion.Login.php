@@ -16,7 +16,7 @@ try {
     $Login->verificaPass($_POST['password'], $Usuario->getPassword());
    
     $UsuarioPermisos = $MapperUsuario->findPermisosJSON($Usuario->getId());
-
+    $_SESSION['id_usuario']  = $Usuario->getId();
     $_SESSION['nombre_usuario']  = $Usuario->getNombre_usuario();
     $_SESSION['nombre_completo'] = $Usuario->getNombre_completo();
     $_SESSION['distrito'] = $Usuario->getDistrito();

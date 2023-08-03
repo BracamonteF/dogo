@@ -15,7 +15,10 @@ $Entrada = Array();
         $stock = 0;
         if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])){
             $stock = $DistritoArticulo["derivado_stock"];
-            $ubicacion = $DistritoArticulo["ubicacion"];
+            $zona = $DistritoArticulo["zona"];
+            $estanteria = $DistritoArticulo["estanteria"];
+            $estante = $DistritoArticulo["estante"];
+            $posicion = $DistritoArticulo["posicion"];
         }
         $Entrada['data'][$j]["idMovimiento"] = $_POST['id'];
         $Entrada['data'][$j]["distrito"] = $_SESSION['distrito'];
@@ -24,7 +27,10 @@ $Entrada = Array();
         $Entrada['data'][$j]["cantidad"] = $Articulo['cantidad'];
         $Entrada['data'][$j]["stock"] = $stock;
         $Entrada['data'][$j]["precio_unitario"] = $Articulo['precio_unitario'];
-        $Entrada['data'][$j]["ubicacion"] = $ubicacion;
+        $Entrada['data'][$j]["zona"] = $zona;
+        $Entrada['data'][$j]["estanteria"] = $estanteria;
+        $Entrada['data'][$j]["estante"] = $estante;
+        $Entrada['data'][$j]["posicion"] = $posicion;
         $j = $j + 1;
     }
 

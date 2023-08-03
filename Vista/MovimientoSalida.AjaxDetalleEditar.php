@@ -15,10 +15,17 @@ if (!empty($_POST['id'])) {
     foreach ($ArticulosByMovimiento as $Articulo) {
         $MovimientoArticulo = new \Modelo\ArticuloMovimiento($MapperArticulosMovimiento->findByIdMovimientoIdArticulo($_POST['id'], $Articulo['id'])[0]);
         $stock = 0;
-        $ubicacion = null;
+        $zona = null;
+        $estanteria = null;
+        $estante = null;
+        $posicion = null;
         if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"]))
             $stock = $DistritoArticulo["derivado_stock"];
-            $ubicacion = $DistritoArticulo["ubicacion"];
+            $zona = $DistritoArticulo["zona"];
+            $estanteria = $DistritoArticulo["estanteria"];
+            $estante = $DistritoArticulo["estante"];
+            $posicion = $DistritoArticulo["posicion"];
+
         $Salida['data'][$j]["precio_real"] = $MovimientoArticulo->getPrecio_unitario();
         $Salida['data'][$j]["idMovimiento"] = $_POST['id'];
         $Salida['data'][$j]["distrito"] = $_SESSION['distrito'];
@@ -44,7 +51,10 @@ if (!empty($_POST['id'])) {
         }
 
         $Salida['data'][$j]["stock"] = $stock;
-        $Salida['data'][$j]["ubicacion"] = $ubicacion;
+        $Salida['data'][$j]["zona"] = $zona;
+        $Salida['data'][$j]["estanteria"] = $estanteria;
+        $Salida['data'][$j]["estante"] = $estante;
+        $Salida['data'][$j]["posicion"] = $posicion;
         $j = $j + 1;
     }
  

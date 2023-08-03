@@ -7,6 +7,7 @@
 $distritoCambio = ($_SESSION['distrito'] == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
 $mapperDistrito = new \Mappers\Distrito();
 $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio));
+
 ?>
 <style>
     .navbar {
@@ -141,13 +142,18 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                         <i class="bi bi-car-front-fill"></i>
                         Ubicaciones
                     </a>
+                    <a class="dropdown-item" data-toggle="modal" data-target="#modalClave">
+                        <i class="bi bi-ladder"></i>
+                        Mover Estantería
+                    </a>
                     <a class="dropdown-item" href="../Vista/Historial.Articulo.php">
                         <i class="bi bi-people-fill"></i>
                         Historial
                     </a>
                 </div>
             </li>
-            <?php // } ?>
+            <?php // } 
+            ?>
             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::VER_REPORTES)) { ?>
                 <li class="navbar-item">
                     <a class="nav-link" href="../Vista/Informes.php">
@@ -185,6 +191,57 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
             </li>
         </ul>
     </div>
+    <!-- Modal -->
+    <div class="modal fade" id="modalClave" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger">
+                    <h5 class="modal-title" style="color: aliceblue;">Requiere autorización</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="#" id="modalForm" method="post">
+                        <input type="hidden" name="eliminar" id="eliminar" class="form-control">
 
+                        <div>
+                            <label for="clave" class="form-label">Clave Administrador</label>
+                            <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
+                        </div>
+                        <span id="invalido" style="color:brown; font-size:small;"></span>
+                        </br>
+                        <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </nav>
 <!--/.Navbar -->
+
+<script>
+    function verificarClave() {
+
+        let clave = $("#clave").val();
+alert(clave);
+        $.ajax({
+            type: 'POST',
+            url: 'Ubicacion.VerificarClave.php',
+            data: {
+                administrador: clave
+            },
+            dataType: 'json',
+            success: function(data) {
+                alert(data['data']['clave']);
+                if (data['data']['clave'] == "valida") {
+                    window.location.href = "Ubicacion.Mover.Estanteria.php";
+                } else {
+                    document.getElementById("invalido").innerHTML = "¡Clave incorrecta!";
+                }
+            }
+        });
+
+    }
+</script>

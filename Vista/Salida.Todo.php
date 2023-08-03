@@ -42,7 +42,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                 </h5>
             </div>
             <div class="card-body">
-            <input type="hidden" name="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
+                <input type="hidden" name="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
                 <form method="POST">
                     <div class="row">
                         <div class="col-md-4 col-sm-12">
@@ -91,11 +91,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                             </th>
                             <th class="exporta">Tipo Comprobante</th>
-                           <!-- <th class="exporta">Nº Comprobante</th>-->
+                            <!-- <th class="exporta">Nº Comprobante</th>-->
                             <th class="exporta">Total Comprobante</th>
                             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
                                 <th style="text-align: center; width: 13%">Opciones</th>
-                                <?php } ?>
+                            <?php } ?>
                         </tr>
                     </thead>
                 </table>
@@ -120,18 +120,18 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                                         <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
                                     </div>
                                     <span id="invalido" style="color:brown; font-size:small;"></span>
+                                    </br>
+                                    <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                 </form>
-                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                                <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
                             </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
-    </div>
-    <?php include_once "../gui/footer.php"; ?>
+        <?php include_once "../gui/footer.php"; ?>
 </body>
 
 </html>
@@ -157,11 +157,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             dataType: 'json',
             success: function(data) {
                 if (data['data']['clave'] == "valida") {
-                    
+
                     let eliminar = $("#eliminar").val();
                     let id = data['data']['id'];
- 
-                    if (eliminar=='true') {
+
+                    if (eliminar == 'true') {
                         window.location.href = "Salida.Eliminar.php?id=" + $("#idSalida").val();
                     } else {
                         switch (id) {

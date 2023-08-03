@@ -11,10 +11,13 @@ foreach($ArrayFindAll as $Articulo) {
     $ubicacion = null;
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])){
         $stock = $DistritoArticulo["derivado_stock"];
-        $ubicacion = $DistritoArticulo["ubicacion"];
+        $zona = $DistritoArticulo["zona"];
+        $estanteria = $DistritoArticulo["estanteria"];
+        $estante = $DistritoArticulo["estante"];
+        $posicion = $DistritoArticulo["posicion"];
     }
         
-    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "ubicacion" => $ubicacion);
+    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "zona" => $zona, "estanteria" => $estanteria, "estante" => $estante, "posicion" => $posicion);
 }
 
 echo json_encode($salida);

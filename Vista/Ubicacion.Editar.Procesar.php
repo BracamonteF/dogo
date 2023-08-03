@@ -3,7 +3,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
 $Mapper = new \Mappers\DistritoArticulo();
-$ObjetoCreado = new \Modelo\DistritoArticulo(array("fk_distrito" => $_SESSION['distrito'], "fk_articulo" => $_POST['fk_articulo'], "descripcion" => $_POST['descripcion'], "ubicacion" => $_POST['ubicacion']));
+$ObjetoCreado = new \Modelo\DistritoArticulo(array("fk_distrito" => $_SESSION['distrito'], "fk_articulo" => $_POST['fk_articulo'], "descripcion" => $_POST['descripcion'], "zona" => $_POST['zona'], "estanteria" => $_POST['estanteria'], "estante" => $_POST['estante'], "posicion" => $_POST['posicion']));
 $idObjetoEditado = $Mapper->update($ObjetoCreado);
 
 ?>

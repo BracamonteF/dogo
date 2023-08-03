@@ -118,9 +118,10 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                                         <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
                                     </div>
                                     <span id="invalido" style="color:brown; font-size:small;"></span>
+                                    </br>
+                                    <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                 </form>
-                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                                <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
                             </div>
                         </div>
                     </div>
@@ -158,7 +159,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     let eliminar = $("#eliminar").val();
                     let id = data['data']['id'];
 
-                    if (eliminar=='true') {
+                    if (eliminar == 'true') {
                         window.location.href = "Entrada.Eliminar.php?id=" + $("#idEntrada").val();
                     } else {
                         window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();

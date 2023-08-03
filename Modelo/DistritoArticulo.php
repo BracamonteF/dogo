@@ -13,7 +13,7 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_distrito, $fk_articulo, $derivado_stock;
+    protected $fk_distrito, $fk_articulo, $derivado_stock, $estanteria, $posicion;
    
     /**
      *
@@ -25,7 +25,7 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      *
      * @var String
      */
-    protected $ubicacion;
+    protected $zona, $estante;
 
     function __construct($arrayDatos) {
 
@@ -133,23 +133,89 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
     }
 
     /**
-     * Get the value of ubicacion
+     * Get the value of zona
      *
      * @return  String
      */ 
-    public function getUbicacion()
+    public function getZona()
     {
-        return $this->ubicacion;
+        return $this->zona;
     }
 
     /**
-     * Set the value of ubicacion
+     * Set the value of zona
      *
-     * @param  String  $ubicacion
-     *
+     * @param  String  $zona
      */ 
-    public function setUbicacion(String $ubicacion)
+    public function setZona(String $zona)
     {
-        $this->ubicacion = $ubicacion;
+        $this->zona = $zona;
+    }
+
+    /**
+     * Get the value of estanteria
+     *
+     * @return  int
+     */ 
+    public function getEstanteria()
+    {
+        return $this->estanteria;
+    }
+
+    /**
+     * Set the value of estanteria
+     *
+     * @param  int  $estanteria
+     */ 
+    public function setEstanteria(int $estanteria)
+    {
+        $this->estanteria = $estanteria;
+
+    }
+
+    /**
+     * Get the value of estante
+     *
+     * @return  String
+     */ 
+    public function getEstante()
+    {
+        return $this->estante;
+    }
+
+    /**
+     * Set the value of estante
+     *
+     * @param  String  $estante
+     */ 
+    public function setEstante(String $estante)
+    {
+        $this->estante = $estante;
+    }
+
+    /**
+     * Get the value of posicion
+     *
+     * @return  int
+     */ 
+    public function getPosicion()
+    {
+        return $this->posicion;
+    }
+
+    /**
+     * Set the value of posicion
+     *
+     * @param  int  $posicion
+     */ 
+    public function setPosicion(int $posicion)
+    {
+        $this->posicion = $posicion;
+
+    }
+
+    public function __toString()
+    {
+        return $this->getZona() . " - " . $this->getEstanteria() . " - " . $this->getEstante() . " - " . $this->getPosicion();
     }
 }

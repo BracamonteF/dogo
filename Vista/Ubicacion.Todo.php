@@ -46,10 +46,10 @@ $MapperArticulo = new \Mappers\Articulo();
                                     <?= $MapperArticulo->findDescripcionCompleta($Item->getFk_articulo())[0]["descripcioncompleta"] ?>
                                 </td>
                                 <td>
-                                    <?= $Item->getUbicacion(); ?>
+                                    <?= $Item; ?>
                                 </td>
                                 <td style="text-align: center; width: 13%">
-                                    <a name="" id="" class="btn btn-outline-warning" onclick="enviaID(<?= $Item->getFk_articulo();?>);" href="#" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a>
+                                    <a name="" id="" class="btn btn-outline-warning" onclick="enviaID(<?= $Item->getFk_articulo(); ?>);" href="#" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"> </i> Editar</a>
                                 </td>
                             </tr>
                         <?php
@@ -78,9 +78,10 @@ $MapperArticulo = new \Mappers\Articulo();
                                 <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
                             </div>
                             <span id="invalido" style="color:brown; font-size:small;"></span>
+                            </br>
+                            <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                         </form>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
                     </div>
                 </div>
             </div>
@@ -96,7 +97,7 @@ $MapperArticulo = new \Mappers\Articulo();
 
         let clave = $("#clave").val();
         let id = $("#idUbicacion").val();
-alert(clave);
+
         $.ajax({
             type: 'POST',
             url: 'Ubicacion.VerificarClave.php',
@@ -118,7 +119,7 @@ alert(clave);
 
     function enviaID(id) {
         $('#idUbicacion').val(id);
-       alert(id);
+
         $('#modalClave').on('shown.bs.modal', function() {
             $('#clave').trigger('focus');
         })

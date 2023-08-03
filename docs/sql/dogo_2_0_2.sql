@@ -358,7 +358,10 @@ CREATE TABLE `distrito_articulo` (
   `derivado_stock` int NOT NULL,
   `derivado_precio` double(12,2) NOT NULL,
   `derivado_saldo` double(12,2) NOT NULL,
-  `ubicacion` varchar(250) NOT NULL
+  `zona` varchar(1) NOT NULL,
+  `estanteria` int NOT NULL,
+  `estante` varchar(1),
+  `posicion` int
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------

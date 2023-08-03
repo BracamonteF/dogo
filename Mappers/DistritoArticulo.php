@@ -38,6 +38,19 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->resultset->fetch_all(MYSQLI_ASSOC);*/
     }
 
+    public function findEstanteriasByZona($zona)
+    {
+
+        $this->query = "SELECT zona, estanteria FROM " . $this->nombreTabla . " WHERE zona='" . $zona . "' GROUP BY zona, estanteria";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     public function findArticulos($filtrosBusqueda = null)
     {
 
@@ -224,9 +237,13 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @param \Modelo\DistritoArticulo $Objeto
      *
      */
-    function update($Objeto){
+    function update($Objeto)
+    {
         $this->query = "UPDATE {$this->nombreTabla} SET "
-            . "ubicacion = '" . $Objeto->getUbicacion() . "' "
+            . "zona = '" . $Objeto->getZona() . "', "
+            . "estanteria = " . $Objeto->getEstanteria() . ", "
+            . "estante = '" . $Objeto->getEstante() . "', "
+            . "posicion = " . $Objeto->getPosicion() . " "
             . "WHERE fk_distrito = {$Objeto->getFk_distrito()} AND fk_articulo = {$Objeto->getFk_articulo()}";
 
         try {
@@ -253,5 +270,20 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
 
         return $this->resultset->fetch_assoc();
+    }
+
+    function moverEstanteria($zonaActual, $estanteria, $zonaNueva)
+    {
+        try {
+            $this->query = "UPDATE {$this->nombreTabla} SET "
+                . "zona = '{$zonaNueva}' "
+                . "WHERE zona = '{$zonaActual}' AND estanteria = {$estanteria} AND fk_distrito = '{$_SESSION['distrito']}'";
+
+
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+        return true;
     }
 }

@@ -75,13 +75,16 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <table class="table table-striped table-hover table-responsive table-sm btn-lg">
         <thead>
             <tr>
-                <th colspan="5">Detalle de Art&iacute;culos cargados</th>
+                <th colspan="10">Detalle de Art&iacute;culos cargados</th>
             </tr>
             <tr>
                 <th class="col-md-6">Art&iacute;culo</th>
-                <th>Ubicaci&oacute;n</th>
+                <th style="width: 8%">Zona</th>
+                <th style="width: 8%">Estanter&iacute;a</th>
+                <th style="width: 8%">Estante</th>
+                <th style="width: 8%">Posici&oacute;n</th>
                 <th>Cantidad</th>
-                <th style="width: 10%">Precio Unitario</th>
+                <th style="width: 15%">Precio Unitario</th>
                 <th>Stock</th>
                 <th>Subtotal</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
@@ -91,7 +94,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         </tbody>
         <tfoot id="tFoot">
             <tr>
-                <td colspan="4" style="text-align: right;"><b>Total Comprobante</b></td>
+                <td colspan="8" style="text-align: right;"><b>Total Comprobante</b></td>
                 <td><input id="totalComp" name="derivado_total_comprobante" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTotal_comprobante()) : null; ?>" required readonly /></td>
             </tr>
         </tfoot>
