@@ -6,20 +6,23 @@ $ArrayFindAll = $MapperArticulos->findBusqueda($_GET['term']);
 $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 
 $salida = array();
-foreach($ArrayFindAll as $Articulo) {
+foreach ($ArrayFindAll as $Articulo) {
     $stock = 0;
     $ubicacion = null;
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])){
+    $zona = "";
+    $estanteria = "";
+    $estante = "";
+    $posicion = "";
+
+    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         $stock = $DistritoArticulo["derivado_stock"];
         $zona = $DistritoArticulo["zona"];
         $estanteria = $DistritoArticulo["estanteria"];
         $estante = $DistritoArticulo["estante"];
         $posicion = $DistritoArticulo["posicion"];
     }
-        
+
     $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "zona" => $zona, "estanteria" => $estanteria, "estante" => $estante, "posicion" => $posicion);
 }
 
 echo json_encode($salida);
-
-?>
