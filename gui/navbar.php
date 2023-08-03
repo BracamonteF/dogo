@@ -142,7 +142,7 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                         <i class="bi bi-car-front-fill"></i>
                         Ubicaciones
                     </a>
-                    <a class="dropdown-item" data-toggle="modal" data-target="#modalClave">
+                    <a class="dropdown-item" data-toggle="modal" data-target="#modalClave" onclick="foco()">
                         <i class="bi bi-ladder"></i>
                         Mover Estantería
                     </a>
@@ -204,28 +204,41 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                 <div class="modal-body">
                     <form action="#" id="modalForm" method="post">
                         <input type="hidden" name="eliminar" id="eliminar" class="form-control">
-
+                        <input type="hidden" name="idSalida" id="idSalida" class="form-control">
+                        <input type="hidden" name="tipoComprobante" id="tipoComprobante" class="form-control">
                         <div>
                             <label for="clave" class="form-label">Clave Administrador</label>
                             <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
                         </div>
                         <span id="invalido" style="color:brown; font-size:small;"></span>
                         </br>
-                        <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                        <button type="submit" class="btn btn-primary">Verificar Clave</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     </form>
                 </div>
             </div>
         </div>
+
     </div>
 </nav>
 <!--/.Navbar -->
 
 <script>
+    $('#modalForm').submit(function(event) {
+        event.preventDefault();
+        verificarClave();
+    });
+
+    function foco() {
+        $('#modalClave').on('shown.bs.modal', function() {
+            $('#clave').trigger('focus')
+        })
+    }
+
     function verificarClave() {
 
         let clave = $("#clave").val();
-alert(clave);
+
         $.ajax({
             type: 'POST',
             url: 'Ubicacion.VerificarClave.php',
@@ -234,7 +247,6 @@ alert(clave);
             },
             dataType: 'json',
             success: function(data) {
-                alert(data['data']['clave']);
                 if (data['data']['clave'] == "valida") {
                     window.location.href = "Ubicacion.Mover.Estanteria.php";
                 } else {

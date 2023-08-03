@@ -1,11 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
-$Mapper = new \Mappers\DistritoArticulo();
-$Array = $Mapper->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
-$Coleccion = new \Modelo\DistritoArticuloColeccion($Array);
-$MapperArticulo = new \Mappers\Articulo();
-
 ?>
 <html lang="es">
 
