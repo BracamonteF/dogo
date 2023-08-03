@@ -14,7 +14,10 @@ if (count($_POST) > 0) {
                     "cantidad" => $_POST["cantidad"][$fkA],
                     "estado" => 1,
                     "precio_unitario" => $_POST["preciounitario"][$fkA],
-                    "ubicacion" => $_POST["ubicacion"][$fkA]
+                    "zona" => $_POST["zona"][$fkA],
+                    "estanteria" => $_POST["estanteria"][$fkA],
+                    "estante" => $_POST["estante"][$fkA],
+                    "posicion" => $_POST["posicion"][$fkA]
         ));
     }
 

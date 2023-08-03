@@ -13,7 +13,7 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
      *
      * @var int
      */
-    protected $fk_movimiento, $fk_articulo, $estado;
+    protected $fk_movimiento, $fk_articulo, $estado, $estanteria, $posicion;
 
      /**
      *
@@ -25,7 +25,7 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
      *
      * @var String
      */
-    protected $ubicacion;
+    protected $zona, $estante;
 
     function __construct($arrayDatos) {
 
@@ -132,24 +132,93 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
         $this->precio_unitario = $precio_unitario;
     }
 
+   
+
     /**
-     * Get the value of ubicacion
+     * Get the value of estanteria
      *
-     * @return  String
+     * @return  int
      */ 
-    public function getUbicacion()
+    public function getEstanteria()
     {
-        return $this->ubicacion;
+        return $this->estanteria;
     }
 
     /**
-     * Set the value of ubicacion
+     * Set the value of estanteria
      *
-     * @param  String  $ubicacion
-     *
+     * @param  int  $estanteria
+
      */ 
-    public function setUbicacion(String $ubicacion)
+    public function setEstanteria(int $estanteria)
     {
-        $this->ubicacion = $ubicacion;
+        $this->estanteria = $estanteria;
+
+    }
+
+    /**
+     * Get the value of posicion
+     *
+     * @return  int
+     */ 
+    public function getPosicion()
+    {
+        return $this->posicion;
+    }
+
+    /**
+     * Set the value of posicion
+     *
+     * @param  int  $posicion
+
+     */ 
+    public function setPosicion(int $posicion)
+    {
+        $this->posicion = $posicion;
+
+    }
+
+    /**
+     * Get the value of zona
+     *
+     * @return  String
+     */ 
+    public function getZona()
+    {
+        return $this->zona;
+    }
+
+    /**
+     * Set the value of zona
+     *
+     * @param  String  $zona
+
+     */ 
+    public function setZona(String $zona)
+    {
+        $this->zona = $zona;
+
+    }
+
+    /**
+     * Get the value of estante
+     *
+     * @return  String
+     */ 
+    public function getEstante()
+    {
+        return $this->estante;
+    }
+
+    /**
+     * Set the value of estante
+     *
+     * @param  String  $estante
+
+     */ 
+    public function setEstante(String $estante)
+    {
+        $this->estante = $estante;
+
     }
 }

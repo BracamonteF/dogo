@@ -255,12 +255,18 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     . (int)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
                     . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
-                    . $articulo_movimiento->getUbicacion() . "') "
+                    . $articulo_movimiento->getZona() . "', "
+                    . $articulo_movimiento->getEstanteria() . ", '"
+                    . $articulo_movimiento->getEstante() . "', "
+                    . $articulo_movimiento->getPosicion() . " ) "
                     . "ON DUPLICATE KEY UPDATE "
                     . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
                     . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
                     . "derivado_saldo = derivado_stock * derivado_precio, "
-                    . "ubicacion = '{$articulo_movimiento->getUbicacion()}' ";
+                    . "zona = '{$articulo_movimiento->getZona()}', "
+                    . "estanteria = {$articulo_movimiento->getEstanteria()}, "
+                    . "estante = '{$articulo_movimiento->getEstante()}', "
+                    . "posicion = {$articulo_movimiento->getPosicion()} ";
 
                 $this->ejecutarQuery();
 
@@ -373,8 +379,11 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                             $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo - $diferencia) . ", "
                                 . "derivado_precio = " . (float)($precio_supremo) . ", "
-                                . "derivado_saldo = " . (float)($precio_supremo * ($stockArticulo - $diferencia)) . " "
-                                . "ubicacion = '" . $articuloNuevo->getUbicacion() . "' "
+                                . "derivado_saldo = " . (float)($precio_supremo * ($stockArticulo - $diferencia)) . ", "
+                                . "zona = '" . $articuloNuevo->getZona() . "', "
+                                . "estanteria = " . $articuloNuevo->getEstanteria() . ", "
+                                . "estante = '" . $articuloNuevo->getEstante() . "', "
+                                . "posicion = " . $articuloNuevo->getPosicion() . " "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
                             $this->ejecutarQuery();
