@@ -138,7 +138,6 @@ function removerLinea(id) {
 }
 
 function agregarLinea(ui) {
-    alert(ui.item.ubicacion);
     var linea = '<td>';
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';

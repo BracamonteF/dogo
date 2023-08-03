@@ -84,9 +84,7 @@ $MapperArticulo = new \Mappers\Articulo();
 
                         <div class="form-group col-md-4">
                             <label for="estanteria">Estanter&iacute;a a mover</label>
-                            <select id="estanteria" name="estanteria" class="form-control" aria-describedby="estanteriaHelp" required>
-
-                            </select>
+                            <select id="estanteria" name="estanteria" class="form-control" aria-describedby="estanteriaHelp" required></select>
                             <small aria-label="zonaHelp"><i class="bi bi-info text-primary"> </i>Seleccione estantería a mover</small>
                         </div>
                         <div class="form-group col-md-4">
@@ -116,8 +114,7 @@ $MapperArticulo = new \Mappers\Articulo();
                 </div>
             </div>
         </form>
-       
-    </div>
+
     </div>
     <?php include_once "../gui/footer.php"; ?>
 </body>
@@ -125,5 +122,28 @@ $MapperArticulo = new \Mappers\Articulo();
 </html>
 
 <script>
-    
+    $(document).ready(function() {
+        $('#zonaActual').val(1);
+        recargarLista();
+
+        $('#zonaActual').change(function() {
+            recargarLista();
+        });
+    })
+
+    function recargarLista() {
+        $.ajax({
+            type: "POST",
+            url: "Ubicacion.VerificarEstanterias.php",
+            data: "zonaActual=" + $('#zonaActual').val(),
+            dataType: 'json',
+            success: function(r) {
+                r.forEach(element => {
+                    alert(element.estanteria);
+                    $("#estanteria").html('<option value="' + element.estanteria + '">' + element.estanteria + '</option>');
+                });
+
+            }
+        });
+    }
 </script>

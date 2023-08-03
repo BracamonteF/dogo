@@ -15,8 +15,17 @@ foreach ($ArrayFindAll as $Articulo) {
     if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         $stock = $DistritoArticulo["derivado_stock"];
        
-        if($DistritoArticulo["ubicacion"] != null){
-            $ubicacion = $DistritoArticulo["ubicacion"];
+        if($DistritoArticulo["zona"] != null){
+            $ubicacion = $DistritoArticulo["zona"];
+        }
+        if($DistritoArticulo["estanteria"] != null){
+            $ubicacion = $DistritoArticulo["estanteria"];
+        }
+        if($DistritoArticulo["estante"] != null){
+            $ubicacion = $DistritoArticulo["estante"];
+        }
+        if($DistritoArticulo["posicion"] != null){
+            $ubicacion = $DistritoArticulo["posicion"];
         }
 
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $_GET['fecha']);
