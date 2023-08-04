@@ -17,7 +17,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <!--<script type="text/javascript" src="../gui/MovimientoSalida.FiltrarDestino.js"></script>-->
     <!--<script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script> -->
 
-    <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Ingreso de Elementos</title>
+    <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Elementos</title>
 </head>
 
 <body>
