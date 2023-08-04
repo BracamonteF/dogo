@@ -13,6 +13,10 @@ if (count($_POST) > 0) {
 
         $Articulos[] = new \Modelo\ArticuloMovimiento(array(
                         "fk_articulo" => $_POST["fk_articulo"][$fkA],
+                        "zona" => $_POST["zona"][$fkA],
+                        "estante" => $_POST["estante"][$fkA],
+                        "estanteria" => $_POST["estanteria"][$fkA],
+                        "posicion" => $_POST["posicion"][$fkA],
                         "cantidad" => $_POST["cantidad"][$fkA],
                         "estado" => 1,
                         "precio_unitario" => $_POST["preciounitario"][$fkA]

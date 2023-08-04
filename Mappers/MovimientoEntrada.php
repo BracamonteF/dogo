@@ -269,7 +269,6 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     . "posicion = {$articulo_movimiento->getPosicion()} ";
 
                 $this->ejecutarQuery();
-
             }
         } catch (\Exception $ex) {
 
@@ -417,7 +416,11 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
                         . (int)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getPrecio_unitario()) . ", "
-                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ") "
+                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ", '"
+                        . $articuloNuevo->getZona() . "', "
+                        . $articuloNuevo->getEstanteria() . ", '"
+                        . $articuloNuevo->getEstante() . "', "
+                        . $articuloNuevo->getPosicion() . " ) "
                         . "ON DUPLICATE KEY UPDATE "
                         . "derivado_stock = derivado_stock + {$articuloNuevo->getCantidad()}, "
                         . "derivado_precio = {$precio_supremo}, "

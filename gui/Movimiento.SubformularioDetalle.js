@@ -80,31 +80,65 @@ function removerLinea(id) {
 }
 
 function agregarLinea(ui) {
-    let ocultarubicacion = (ui.item.zona != "" || ui.item.estanteria != "" || ui.item.estante != "" || ui.item.posicion != "");
-    let readonlyStr = ocultarubicacion ? "readonly" : "";
+    let ocultarubicacion = (ui.item.zona != "" || ui.item.estanteria != "" || ui.item.estante != "" || ui.item.posicion != "") ? true : false;
     var linea = '<td>';
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
-    if (ui.item.zona != undefined) {
-        linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" value="' + ui.item.zona + '" ' + readonlyStr + '/></td>';
+
+    if (ocultarubicacion) {
+        linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" value="' + ui.item.zona + '" readonly/></td>';
     } else {
-        linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" ' + readonlyStr + '/></td>';
+        linea += '<td><select name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+        let selected = ("" == ui.item.zona) ? "selected" : ""; 
+        linea +='<option '+ selected +' ></option>'
+        for (let letra = 65; letra <= 74; letra++) {
+            let letraActual = String.fromCharCode(letra);
+            let selected = (letraActual == ui.item.zona) ? "selected" : ""; 
+            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
+          }
+        linea += '</select></td>';
     }
-    if (ui.item.estanteria != undefined) {
-        linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" value="' + ui.item.estanteria + '" ' + readonlyStr + '/></td>';
+
+    if (ocultarubicacion) {
+        linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" value="' + ui.item.estanteria + '" readonly/></td>';
     } else {
-        linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" ' + readonlyStr + '/></td>';
+        linea += '<td><select name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+        let selected = ("" == ui.item.estanteria) ? "selected" : ""; 
+        linea +='<option '+ selected +' ></option>'
+        for (let i = 1; i <= 25; i++) {
+            let selected = (i == ui.item.estanteria) ? "selected" : ""; 
+            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
+          }
+        linea += '</select></td>';
     }
-    if (ui.item.estante != undefined) {
-        linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" value="' + ui.item.estante + '" ' + readonlyStr + '/></td>';
+
+    if (ocultarubicacion) {
+        linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" value="' + ui.item.estante + '" readonly/></td>';
     } else {
-        linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" ' + readonlyStr + '/></td>';
+        linea += '<td><select name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp">'
+        let selected = ("" == ui.item.estante) ? "selected" : ""; 
+        linea +='<option '+ selected +' ></option>'
+        for (let letra = 65; letra <= 74; letra++) {
+            let letraActual = String.fromCharCode(letra);
+            let selected = (letraActual == ui.item.estante) ? "selected" : ""; 
+            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
+          }
+        linea += '</select></td>';
     }
-    if (ui.item.posicion != undefined) {
-        linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" value="' + ui.item.posicion + '" ' + readonlyStr + '/></td>';
+
+    if (ocultarubicacion) {
+        linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" value="' + ui.item.posicion + '" readonly/></td>';
     } else {
-        linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" ' + readonlyStr + '/></td>';
+        linea += '<td><select name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+        let selected = ("" == ui.item.posicion) ? "selected" : ""; 
+        linea +='<option '+ selected +' ></option>'
+        for (let i = 1; i <= 10; i++) {
+            let selected = (i == ui.item.posicion) ? "selected" : ""; 
+            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
+          }
+        linea += '</select></td>';
     }
+
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
@@ -136,16 +170,66 @@ $(document).ready(function () {
             success: function (data) {
                 $.each(data.data, function (idx, obj) {
                     var desactivar = (obj.stock - obj.cantidad < 0) ? "disabled" : "";
-                    let ocultarubicacion = (obj.zona != "" || obj.estanteria != "" || obj.estante != "" || obj.posicion != "");
+                    let ocultarubicacion = (obj.zona != "" || obj.estanteria != "" || obj.estante != "" || obj.posicion != "") ? true : false;
                     let readonlyStr = ocultarubicacion ? "readonly" : "";
 
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<input type="hidden" id="cantidad_original_' + obj.idArticulo + '" value="' + obj.cantidad + '" />';
-                    linea += '<td><input type="text" class="form-control" name="zona[' + obj.idArticulo + ']" value="' + obj.zona + '" id="zona_' + obj.idArticulo + '" ' + readonlyStr + '/></td>';
-                    linea += '<td><input type="text" class="form-control" name="estanteria[' + obj.idArticulo + ']" value="' + obj.estanteria + '" id="estanteria_' + obj.idArticulo + '" ' + readonlyStr + '/></td>';
-                    linea += '<td><input type="text" class="form-control" name="estante[' + obj.idArticulo + ']" value="' + obj.estante + '" id="estante_' + obj.idArticulo + '" ' + readonlyStr + '/></td>';
-                    linea += '<td><input type="text" class="form-control" name="posicion[' + obj.idArticulo + ']" value="' + obj.posicion + '" id="posicion_' + obj.idArticulo + '" ' + readonlyStr + '/></td>';
+                    
+                    if (ocultarubicacion) {
+                        linea += '<td><input type="text" class="form-control" name="zona[' + obj.idArticulo + ']" id="zona_' + obj.idArticulo + '" value="' + obj.zona + '" readonly/></td>';
+                    } else {
+                        linea += '<td><select name="zona[' + obj.idArticulo + ']" id="zona_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
+                        let selected = ("" == obj.zona) ? "selected" : ""; 
+                        linea +='<option '+ selected +' ></option>'
+                        for (let letra = 65; letra <= 74; letra++) {
+                            let letraActual = String.fromCharCode(letra);
+                            let selected = (letraActual == obj.zona) ? "selected" : ""; 
+                            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
+                          }
+                        linea += '</select></td>';
+                    }
+                
+                    if (ocultarubicacion) {
+                        linea += '<td><input type="text" class="form-control" name="estanteria[' + obj.idArticulo + ']" value="' + obj.estanteria + '" id="estanteria_' + obj.idArticulo + '" readonly/></td>';
+                    } else {
+                        linea += '<td><select name="estanteria[' + obj.idArticulo + ']" id="estanteria_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
+                        let selected = ("" == obj.estanteria) ? "selected" : ""; 
+                        linea +='<option '+ selected +' ></option>'
+                        for (let i = 1; i <= 25; i++) {
+                            let selected = (i == obj.estanteria) ? "selected" : ""; 
+                            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
+                          }
+                        linea += '</select></td>';
+                    }
+                
+                    if (ocultarubicacion) {
+                        linea += '<td><input type="text" class="form-control" name="estante[' + obj.idArticulo + ']" id="estante_' + obj.idArticulo + '" value="' + obj.estante + '" readonly/></td>';
+                    } else {
+                        linea += '<td><select name="estante[' + obj.idArticulo + ']" id="estante_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp">'
+                        let selected = ("" == obj.estante) ? "selected" : ""; 
+                        linea +='<option '+ selected +' ></option>'
+                        for (let letra = 65; letra <= 74; letra++) {
+                            let letraActual = String.fromCharCode(letra);
+                            let selected = (letraActual == obj.estante) ? "selected" : ""; 
+                            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
+                          }
+                        linea += '</select></td>';
+                    }
+                
+                    if (ocultarubicacion) {
+                        linea += '<td><input type="text" class="form-control" name="posicion[' + obj.idArticulo + ']" id="posicion_' + obj.idArticulo + '" value="' + obj.posicion + '" readonly/></td>';
+                    } else {
+                        linea += '<td><select name="posicion[' + obj.idArticulo + ']" id="posicion_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
+                        let selected = ("" == obj.idArticulo) ? "selected" : ""; 
+                        linea +='<option '+ selected +' ></option>'
+                        for (let i = 1; i <= 10; i++) {
+                            let selected = (i == obj.idArticulo) ? "selected" : ""; 
+                            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
+                          }
+                        linea += '</select></td>';
+                    }
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
