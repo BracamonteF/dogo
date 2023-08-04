@@ -141,7 +141,20 @@ function agregarLinea(ui) {
     var linea = '<td>';
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
-    linea += '<td><input type="text" class="form-control" name="ubicacion[' + ui.item.id + ']" value="' + ui.item.zona + ' - ' + ui.item.estanteria + ' - ' + ui.item.estante + ' - ' + ui.item.posicion + '" id="ubicacion_' + ui.item.id + '"/></td>';
+    linea += '<td><input type="text" class="form-control" name="ubicacion[' + ui.item.id + ']" value="';
+    if (ui.item.zona != "") {
+        linea += ui.item.zona + ' - ';
+    }
+    if (ui.item.estanteria != "") {
+        linea += ui.item.estanteria + ' - ';
+    }
+    if (ui.item.estante != "") {
+        linea += ui.item.estante + ' - ';
+    }
+    if (ui.item.posicion != "") {
+        linea += ui.item.posicion;
+    }
+    linea += '" id="ubicacion_' + ui.item.id + '" readonly/></td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
@@ -183,7 +196,7 @@ function verificarFecha(fecha = null) {
             },
             dataType: 'json',
             success: function (data) {
-                
+
                 $.each(data.data, function (idx, obj) {
                     if (fecha != null) {
 
@@ -197,7 +210,20 @@ function verificarFecha(fecha = null) {
 
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
-                    linea += '<td><input type="text" class="form-control" name="ubicacion[' + obj.idArticulo + ']" value="' + obj.zona + ' - ' + obj.estanteria + ' - ' + obj.estante + ' - ' + obj.posicion + '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
+                    linea += '<td><input type="text" class="form-control" name="ubicacion[' + obj.idArticulo + ']" value="';
+                    if (obj.zona != "z") {
+                        linea += obj.zona + ' - ';
+                    }
+                    if (obj.estanteria != undefined) {
+                        linea += obj.estanteria + ' - ';
+                    }
+                    if (obj.estante != undefined) {
+                        linea += obj.estante + ' - ';
+                    }
+                    if (obj.posicion != undefined) {
+                        linea += obj.posicion;
+                    }
+                    linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
@@ -207,7 +233,7 @@ function verificarFecha(fecha = null) {
                             linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
                             //i++;
                         });
-                    }else{
+                    } else {
                         selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
                         linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>' + precio.precio_unitario + '</option>';
                     }
@@ -242,12 +268,12 @@ function verificarFecha(fecha = null) {
             }
         });
     }
-    
+
 }
 
 
 $(document).ready(function () {
-        verificarFecha();
+    verificarFecha();
 });
 
 $(function () {
