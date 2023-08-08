@@ -164,6 +164,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getTotal_comprobante()) . ")";
 
             $this->ejecutarQuery();
+
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
 
                 //VERIFICAR FECHA ULTIMO INGRESO ELEMENTOS
@@ -201,12 +202,15 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($articulo_movimiento->getCantidad()) . ", "
                 . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
                 . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
-                . $articulo_movimiento->getUbicacion() . "') "
+                . $articulo_movimiento->getZona() . "', "
+                . (int)$articulo_movimiento->getEstanteria() . ", '"
+                . $articulo_movimiento->getEstante() . "', "
+                . (int)$articulo_movimiento->getPosicion() . ") "
                 . "ON DUPLICATE KEY UPDATE "
                 . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
                 . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
                 . "derivado_saldo = derivado_stock * derivado_precio ";
-
+        
                 $this->ejecutarQuery();
             }
         } catch (\Exception $ex) {
@@ -338,7 +342,10 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . (int)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getPrecio_unitario()) . ", "
                         . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ", '"
-                        . $articuloNuevo->getUbicacion() . "') "
+                        . $articuloNuevo->getZona() . "', "
+                        . (int)$articuloNuevo->getEstanteria() . ", '"
+                        . $articuloNuevo->getEstante() . "', "
+                        . (int)$articuloNuevo->getPosicion() . ") "
                         . "ON DUPLICATE KEY UPDATE "
                         . "derivado_stock = derivado_stock - {$articuloNuevo->getCantidad()}, "
                         . "derivado_saldo = derivado_stock * derivado_precio";

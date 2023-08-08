@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
 
 ?>
@@ -48,11 +48,11 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         $('#error_comprobante').hide();
         $(document).keydown(function(e) {
             if (e.keyCode === 107) {
-                e.preventDefault(); 
-                if(!$("#tablaArticulos").is(":hidden"))
+                e.preventDefault();
+                if (!$("#tablaArticulos").is(":hidden"))
                     $("#fk_articulo").focus();
             }
-            if (e.key === '-') {     
+            if (e.key === '-') {
                 // Obtener el nombre del elemento HTML activo
                 const activeElementParent = document.activeElement.closest('[id^="formRow_"]');
                 // Extraer el valor de x
@@ -77,8 +77,36 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             }
 
         });
-    </script>
     
+
+        function imprimirUbicaciones() {
+
+            const contenidoModal = document.querySelector('#tblResumen').innerHTML;
+
+            const ventanaImpresion = window.open('', '_blank');
+
+            ventanaImpresion.document.write('<html><head><title>Impresión</title>');
+
+            // Cargar estilos 
+            ventanaImpresion.document.write('<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">');
+            ventanaImpresion.document.write('<link rel="stylesheet" href="../lib/imprimirUbicacion.css">');
+
+            ventanaImpresion.document.write('</head><body><table class="table table-striped table-hover table-responsive table-sm btn-lg">');
+            ventanaImpresion.document.write(contenidoModal);
+            ventanaImpresion.document.write('</table></body></html>');
+
+            ventanaImpresion.document.close();
+
+            ventanaImpresion.addEventListener('afterprint', function() {
+                ventanaImpresion.close();
+            });
+
+            ventanaImpresion.onload = function() {
+                ventanaImpresion.print();
+            }
+        }
+    </script>
+
     <?php include_once "../gui/footer.php"; ?>
 
 </body>

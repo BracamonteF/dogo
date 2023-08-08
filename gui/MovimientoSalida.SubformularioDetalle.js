@@ -139,7 +139,7 @@ function removerLinea(id) {
 
 function agregarLinea(ui) {
     var linea = '<td>';
-    linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
+    linea += '<input class="no-imprimir" type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
     linea += '<td><input type="text" class="form-control" name="ubicacion[' + ui.item.id + ']" value="';
     if (ui.item.zona != "") {
@@ -156,21 +156,21 @@ function agregarLinea(ui) {
     }
     linea += '" id="ubicacion_' + ui.item.id + '" readonly/></td>';
     linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
-    linea += '<td><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
+    linea += '<td class="no-imprimir" ><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
     ui.item.precio.forEach(function (precio) {
         linea += '<option value="' + precio.precio_unitario + '" >$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
     });
     linea += '</select></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
-    linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
-    linea += '<td style="text-align: center;">';
+    linea += '<td class="no-imprimir" ><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
+    linea += '<td class="no-imprimir" style="text-align: center;">';
     linea += '<a href="#" onclick=removerLinea(' + ui.item.id + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
     linea += '</td>';
 
     $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
     $("#btnSubmit").remove();
-    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <input id="imprimir" name="imprimir" type="button" class="btn btn-lg btn-success" value="Imprimir Ubicaciones" onclick="imprimirUbicaciones()"/></td></tr>');
     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
     $("#ubicacion_" + ui.item.id).focus();
@@ -225,7 +225,7 @@ function verificarFecha(fecha = null) {
                     }
                     linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
-                    linea += '<td><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
+                    linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
                         //var i = 0;
                         obj.precio.forEach(function (precio) {
@@ -239,15 +239,15 @@ function verificarFecha(fecha = null) {
                     }
                     linea += '</select></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
-                    linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_real + '" id="total_' + obj.idArticulo + '" readonly /></td>';
+                    linea += '<td class="no-imprimir"><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_real + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<input type="hidden" class="form-control" id="stock_real_' + obj.idArticulo + '" value="' + (obj.stock * 1 + obj.cantidad * 1) + '" readonly />';
-                    linea += '<td style="text-align: center;">';
+                    linea += '<td class="no-imprimir" style="text-align: center;">';
                     linea += '<a href="#" onclick=removerLinea(' + obj.idArticulo + ',' + obj.idMovimiento + ',' + obj.distrito + ',' + obj.cantidad + ');> <i class="btn btn-danger oi oi-circle-x"> </i></a>';
                     linea += '</td>';
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+                    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
                     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 

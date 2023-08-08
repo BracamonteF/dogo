@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
 $MapperAgentes = new \Mappers\DestinoAgente();
 $MapperMoviles = new \Mappers\DestinoMovil();
@@ -56,7 +56,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="fecha_movimiento">Fecha de Comprobante</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onblur="<?php if(isset($ObjetoCreado)){ echo ('verificarFecha(1)'); } ?>; comprobarComprobante()" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" onblur="<?php if (isset($ObjetoCreado)) {
+                                                                                                                                                                                                                                                    echo ('verificarFecha(1)');
+                                                                                                                                                                                                                                                } ?>; comprobarComprobante()" />
         </div>
     </div>
 </div>
@@ -120,24 +122,24 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <table id="tblResumen" class="table table-striped table-hover table-responsive table-sm btn-lg">
         <thead>
             <tr>
-                <th colspan="5">Detalle de Art&iacute;culos cargados</th>
+                <th colspan="7">Detalle de Art&iacute;culos cargados</th>
             </tr>
             <tr>
                 <th class="col-md-6">Articulo</th>
-                <th style="width: 8%">Ubicaci&oacute;n</th>
-                <th>Cantidad</th>
-                <th class="col-md-2">Precio Unitario</th>
-                <th class="col-md-1">stock</th>
-                <th class="col-md-1">total</th>
-                <th style="width: 10%; text-align: center;">Opciones</th>
+                <th style="width: 10%">Ubicaci&oacute;n</th>
+                <th style="width: 10%">Cantidad</th>
+                <th class="col-md-2 no-imprimir">Precio Unitario</th>
+                <th style="width: 10%" class="col-md-1">stock</th>
+                <th class="col-md-1 no-imprimir">total</th>
+                <th style="width: 10%; text-align: center;" class="no-imprimir">Opciones</th>
             </tr>
         </thead>
         <tbody id="tBody">
         </tbody>
         <tfoot id="tFoot">
-            <tr>
-                <td colspan="4" style="text-align: right;">Total del Comprobante</td>
-                <td><input id="totalComp" name="derivado_total_comprobante" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTotal_comprobante()) : null; ?>" required readonly /></td>
+            <tr class="no-imprimir">
+                <td colspan="5" style="text-align: right;">Total del Comprobante</td>
+                <td style="width: 5%"><input id="totalComp" name="derivado_total_comprobante" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTotal_comprobante()) : null; ?>" required readonly /></td>
             </tr>
         </tfoot>
     </table>

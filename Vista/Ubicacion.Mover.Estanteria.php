@@ -1,10 +1,7 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
-$Mapper = new \Mappers\DistritoArticulo();
-$Array = $Mapper->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
-$Coleccion = new \Modelo\DistritoArticuloColeccion($Array);
-$MapperArticulo = new \Mappers\Articulo();
+
 
 ?>
 <html lang="es">
@@ -122,14 +119,12 @@ $MapperArticulo = new \Mappers\Articulo();
 </html>
 
 <script>
-    $(document).ready(function() {
-        $('#zonaActual').val(1);
+    
+    
+    $('#zonaActual').change(function() {
+        //alert("ENTRA");
         recargarLista();
-
-        $('#zonaActual').change(function() {
-            recargarLista();
-        });
-    })
+    });
 
     function recargarLista() {
         $.ajax({
@@ -138,6 +133,7 @@ $MapperArticulo = new \Mappers\Articulo();
             data: "zonaActual=" + $('#zonaActual').val(),
             dataType: 'json',
             success: function(r) {
+                $('#estanteria option').remove();
                 r.forEach(element => {
                     $("#estanteria").append('<option value="' + element.estanteria + '">' + element.estanteria + '</option>');
                 });
