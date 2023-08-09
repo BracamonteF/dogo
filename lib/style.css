@@ -89,7 +89,7 @@ input[type="number"]::-moz-number-spin-box {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-    height: 92%;
+    height: 100%;
     width: 100%;
     filter: brightness(0.5);
 }
