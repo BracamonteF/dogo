@@ -11,12 +11,16 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     var $viewDistritos;
     var $viewAreas;
+    var $viewExternos;
+    var $viewDelegaciones;
     var $viewObras;
 
     function __construct()
     {
         $this->nombreTabla = "destino";
         $this->viewAreas = "vw_area_descripcion_completa";
+        $this->viewExternos = "vw_externo_descripcion_completa";
+        $this->viewDelegaciones = "vw_delegacion_descripcion_completa";
         $this->viewDistritos = "vw_distrito_descripcion_completa";
         $this->viewObras = "vw_obra_descripcion_completa";
         $this->nombreAtributoId = "id";
@@ -194,7 +198,7 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }*/
 
         $this->query = "SELECT * " .
-            " FROM {$this->viewAreas} " . $condicionWhere;
+            " FROM {$this->viewDelegaciones} " . $condicionWhere;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
@@ -218,7 +222,7 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }*/
 
         $this->query = "SELECT * " .
-            " FROM {$this->viewAreas} " . $condicionWhere;
+            " FROM {$this->viewExternos} " . $condicionWhere;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
