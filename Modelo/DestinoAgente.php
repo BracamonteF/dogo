@@ -19,7 +19,7 @@ class DestinoAgente extends Destino {
      *
      * @var string
      */
-    protected $nombre;
+    protected $nombre, $cuit;
 
     function __construct($arrayDatos) {
 
@@ -89,4 +89,24 @@ class DestinoAgente extends Destino {
         $this->nombre = $nombre;
     }
     
+
+    /**
+     * Get the value of cuit
+     *
+     * @return  string
+     */ 
+    public function getCuit()
+    {
+        return $this->cuit;
+    }
+
+    /**
+     * Set the value of cuit
+     *
+     * @param  string  $cuit
+     */ 
+    public function setCuit(string $cuit)
+    {
+        $this->cuit = $cuit;
+    }
 }

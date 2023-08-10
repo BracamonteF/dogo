@@ -13,12 +13,20 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
 </div>
 
 <div class="form-row">
-    <div class="form-group col-md-12">
+    <div class="form-group col-md-6">
         <label for="documento">Documento</label>
-        <input type="number" name="documento" class="form-control" id="documento" aria-describedby="cuitHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getDocumento() : null; ?>" required>
+        <input type="number" name="documento" class="form-control" id="documento" aria-describedby="documentoHelp" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getDocumento() : null; ?>" required>
         <small id="cuitHelp" class="form-text text-muted">Ingrese solo n&uacute;meros sin puntos ni separadores.</small>
     </div>
+
+    <div class="form-group col-md-6">
+        <label for="cuit">CUIT</label>
+        <input type="number" name="cuit" class="form-control" id="cuit" aria-describedby="cuitHelp" onblur="verifyCuit()" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getCuit() : null; ?>" required>
+        <small id="cuitHelp" class="form-text text-muted">Ingrese solo n&uacute;meros sin guiones ni separadores.</small>
+    </div>
 </div>
+
+<span id="error_comprobante" class="text-danger">Cuit inválido!</span>
 
 <div class="form-row">
     <div class="form-group col-md-12">
@@ -28,5 +36,5 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
     </div>
 </div>
 
-<input type="submit" class="btn btn-success" value="Confirmar" />
+<input type="submit" id="confirmar" class="btn btn-success" value="Confirmar" />
 <a href="DestinoAgente.Todo.php" class="btn btn-outline-danger"><i class="oi oi-account-logout"> </i> Cancelar </a>

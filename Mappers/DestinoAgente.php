@@ -101,7 +101,8 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "VALUES (NULL, "
                 . $destinoID . ", '"
                 . $this->bdconexion->escape_string($Objeto->getNombre()) . "', '"
-                . $this->bdconexion->escape_string($Objeto->getDocumento()) . "')";
+                . $this->bdconexion->escape_string($Objeto->getDocumento()) . "', '"
+                . $this->bdconexion->escape_string($Objeto->getCuit()) . "')";
 
             $this->ejecutarQuery();
 
