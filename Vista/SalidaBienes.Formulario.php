@@ -9,6 +9,8 @@ $MapperDestinos = new \Mappers\Destino();
 $ArrayFindAllAgentes = $MapperAgentes->findBusqueda("");
 $ArrayFindAllMoviles = $MapperMoviles->findDescripcionCompletaMoviles("");
 $ArrayFindAllAreas = $MapperDestinos->findDescripcionCompletaAreas("");
+$ArrayFindAllDelegaciones = $MapperDestinos->findDescripcionCompletaDelegacion("");
+$ArrayFindAllExternos = $MapperDestinos->findDescripcionCompletaExterno("");
 $ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
 $ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
 
@@ -19,6 +21,12 @@ foreach ($ArrayFindAllDistritos as $Distrito) {
 }
 foreach ($ArrayFindAllAreas as $Area) {
     $salida[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);
+}
+foreach ($ArrayFindAllDelegaciones as $Delegacion) {
+    $salida[] =  array("id" => $Delegacion["id"], "label" => $Delegacion["descripcioncompleta"]);
+}
+foreach ($ArrayFindAllExternos as $Externo) {
+    $salida[] =  array("id" => $Externo["id"], "label" => $Externo["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllAgentes as $Agente) {
     $salida[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);

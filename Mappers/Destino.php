@@ -180,6 +180,54 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
+    public function findDescripcionCompletaDelegacion($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        /*if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }*/
+
+        $this->query = "SELECT * " .
+            " FROM {$this->viewAreas} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function findDescripcionCompletaExterno($filtrosBusqueda)
+    {
+
+        $filtroSplit = explode(" ", $filtrosBusqueda);
+        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+        }
+
+        /*if ($_SESSION['distrito'] != 8) {
+            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+        }*/
+
+        $this->query = "SELECT * " .
+            " FROM {$this->viewAreas} " . $condicionWhere;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     public function findDescripcionCompletaDistritos($filtrosBusqueda)
     {
 
