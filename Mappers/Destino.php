@@ -141,9 +141,9 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
 
-        if ($_SESSION['distrito'] != 8) {
+        /*if ($_SESSION['distrito'] != 8) {
             $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
-        }
+        }*/
 
         $this->query = "SELECT * " .
             " FROM {$this->viewObras} " . $condicionWhere;
@@ -165,9 +165,9 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
         }
 
-        if ($_SESSION['distrito'] != 8) {
+        /*if ($_SESSION['distrito'] != 8) {
             $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
-        }
+        }*/
 
         $this->query = "SELECT * " .
             " FROM {$this->viewAreas} " . $condicionWhere;
