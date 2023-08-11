@@ -100,8 +100,8 @@ $ColeccionModelo = new \Modelo\MarcaColeccion($MapperModelo->findByIdMarca($Mode
 </div>
 
 <div class="form-row">
-    <input type="submit" class="btn btn-success" value="Confirmar" style="margin-right: 4; margin-left: 5;" />
-    <a href="Articulo.Todo.php" class="btn btn-outline-danger"><i class="oi oi-account-logout"> </i> Cancelar </a>
+    <input type="submit" class="btn btn-lg btn-primary" value="Guardar" style="margin-right: 4; margin-left: 5;" />
+    <a href="Articulo.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a>
 </div>
 <script>
     $("#marca").change(function() {

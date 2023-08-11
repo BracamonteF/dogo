@@ -152,7 +152,7 @@ $MapperArticulo = new \Mappers\Articulo();
 </div>
 <span id="error_comprobante" class="text-danger">Número de comprobante repetido. <br></span>
 <span id="error_stock" class="text-danger">No hay suficiente stock. <br></span>
-<input type="submit" id="btnConfirmar" class="btn btn-success" value="Confirmar" />
+<input type="submit" id="btnConfirmar" class="btn btn-lg btn-primary" value="Guardar" />
 </div>
 
 <script>
