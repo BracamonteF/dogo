@@ -102,7 +102,7 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . $destinoID . ", '"
                 . $this->bdconexion->escape_string($Objeto->getNombre()) . "', '"
                 . $this->bdconexion->escape_string($Objeto->getDocumento()) . "', '"
-                . $this->bdconexion->escape_string($Objeto->getCuit()) . "')";
+                . $this->bdconexion->escape_string($Objeto->getCuil()) . "')";
 
             $this->ejecutarQuery();
 
@@ -148,5 +148,21 @@ class DestinoAgente extends \Cruda\BDMapper implements \Cruda\MapperInterface
             throw $ex;
         }
         return true;
+    }
+
+    function verificarCuilRepetido($cuil)
+    {
+
+        $this->query = "SELECT  * "
+            . "FROM {$this->nombreTabla} Agente "
+            . "WHERE Agente.cuil = '{$cuil}' ";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return (bool) $this->resultset->num_rows;
     }
 }

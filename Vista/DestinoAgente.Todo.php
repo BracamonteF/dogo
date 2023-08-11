@@ -32,7 +32,7 @@ $Coleccion = new \Modelo\DestinoAgenteColeccion($Array);
                 </p>
 
                 <script>
-                    var columnasSinSort = [2];
+                    var columnasSinSort = [4];
                 </script>
                 <script src="../gui/tablaSort.js"></script>
                 <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
@@ -40,6 +40,7 @@ $Coleccion = new \Modelo\DestinoAgenteColeccion($Array);
                         <tr class="table-info">
                             <th class="exporta" Style="width: 90%;">Nombre</th>
                             <th class="exporta" Style="width: 90%;">Documento</th>
+                            <th class="exporta" Style="width: 90%;">CUIL</th>
                             <th class="exporta" Style="width: 90%;">Legajo</th>
                             <th>Opciones</th>
                         </tr>
@@ -56,6 +57,9 @@ $Coleccion = new \Modelo\DestinoAgenteColeccion($Array);
                                 </td>
                                 <td>
                                     <?= $Item->getDocumento(); ?>
+                                </td>
+                                <td>
+                                    <?= $Item->getCuil(); ?>
                                 </td>
                                 <td>
                                     <?= $Item->getLegajo(); ?>

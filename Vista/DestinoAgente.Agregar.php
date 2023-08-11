@@ -12,7 +12,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 <body>
     <?php include_once '../gui/navbar.php'; ?>
-    <script src="../gui/verificarCuit.js"></script>
+    
     <div class="container-fluid">
         <div class="card ">
             <div class="card-header">
