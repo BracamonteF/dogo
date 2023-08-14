@@ -7,6 +7,11 @@ $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 
 $salida = array();
 foreach ($ArrayFindAll as $Articulo) {
+    $ArticuloReal = new \Modelo\Articulo($MapperArticulos->findById($Articulo["id"]));
+    $mapperMedida = new \Mappers\UnidadMedida();
+    $medida = new \Modelo\UnidadMedida($mapperMedida->findById($ArticuloReal->getFk_unidadMedida()));
+    $unidad = explode(" - ", $medida->getDescripcion())[0];
+
     $stock = 0;
     $ubicacion = null;
     $zona = "";
@@ -22,7 +27,7 @@ foreach ($ArrayFindAll as $Articulo) {
         $posicion = $DistritoArticulo["posicion"];
     }
 
-    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "zona" => $zona, "estanteria" => $estanteria, "estante" => $estante, "posicion" => $posicion);
+    $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "zona" => $zona, "estanteria" => $estanteria, "estante" => $estante, "posicion" => $posicion, "unidad" => $unidad);
 }
 
 echo json_encode($salida);

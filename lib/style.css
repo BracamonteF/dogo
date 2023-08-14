@@ -1,5 +1,12 @@
 /*--- Css de boton de switch toggle ---*/
 /* The switch - the box around the slider */
+.input-container{
+    display: flex;
+    align-items: end;
+}
+.input-container p{
+    margin-bottom: 0%;
+}
 .switch {
     position: relative;
     display: inline-block;

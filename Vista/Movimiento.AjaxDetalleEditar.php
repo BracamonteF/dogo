@@ -1,19 +1,24 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 
-if(!empty($_POST['id'])){
+if (!empty($_POST['id'])) {
 
-$MapperArtculos = new \Mappers\ArticuloMovimiento();
-$ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_POST['id']);
-$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+    $MapperArtculos = new \Mappers\ArticuloMovimiento();
+    $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_POST['id']);
+    $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
 
-$Entrada = Array();
+    $Entrada = array();
 
 
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
+        $ArticuloReal = new \Modelo\Articulo($MapperArticulos->findById($Articulo["id"]));
+        $mapperMedida = new \Mappers\UnidadMedida();
+        $medida = new \Modelo\UnidadMedida($mapperMedida->findById($ArticuloReal->getFk_unidadMedida()));
+        $unidad = explode(" - ", $medida->getDescripcion())[0];
+
         $stock = 0;
-        if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])){
+        if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
             $stock = $DistritoArticulo["derivado_stock"];
             $zona = $DistritoArticulo["zona"];
             $estanteria = $DistritoArticulo["estanteria"];
@@ -31,9 +36,9 @@ $Entrada = Array();
         $Entrada['data'][$j]["estanteria"] = $estanteria;
         $Entrada['data'][$j]["estante"] = $estante;
         $Entrada['data'][$j]["posicion"] = $posicion;
+        $Entrada['data'][$j]["unidad"] = $unidad;
         $j = $j + 1;
     }
 
-echo json_encode($Entrada);
-
+    echo json_encode($Entrada);
 }

@@ -139,7 +139,7 @@ function agregarLinea(ui) {
         linea += '</select></td>';
     }
 
-    linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>('+ ui.item.unidad +')</p></div></td>';
     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
     linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
@@ -230,7 +230,7 @@ $(document).ready(function () {
                           }
                         linea += '</select></td>';
                     }
-                    linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.cantidad + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
                     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
