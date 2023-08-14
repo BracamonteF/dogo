@@ -13,5 +13,5 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
     </div>
 </div>
 
-<input type="submit" class="btn btn-success" value="Confirmar" />
-<a href="DestinoObra.Todo.php" class="btn btn-outline-danger"><i class="oi oi-account-logout"> </i> Cancelar </a>
+<input type="submit" class="btn btn-lg btn-primary" value="Guardar" style="margin-right: 4; margin-left: 5;" />
+<a href="DestinoObra.Todo.php"><input id="cancelar" name="cancelar" type="button" class="btn btn-lg btn-outline-danger" value="Cancelar" /></a>
