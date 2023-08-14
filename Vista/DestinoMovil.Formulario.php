@@ -2,6 +2,8 @@
 /** @var \Modelo\DestinoMovil $ObjetoCreado */
 $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
 ?>
+<script src="../gui/verificarDominio.js"></script>
+<script src="../gui/verificarLegajo.js"></script>
 <input type="hidden" name="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 <input type="hidden" name="fk_destino" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getDestino() : null; ?>">
 
@@ -13,7 +15,7 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
         <small id="cuitHelp" class="form-text text-muted">Ingrese solo n&uacute;meros sin puntos ni separadores.</small>
     </div>
 </div>
-
+<span id="error_dominio_repetido" class="text-danger">Dominio ya cargado (duplicado)!</span>
 <div class="form-row">
     <div class="form-group col-md-12">
         <label for="legajo">Legajo</label>
@@ -21,6 +23,6 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
         <small id="cuitHelp" class="form-text text-muted">Ingrese solo n&uacute;meros sin puntos ni separadores.</small>
     </div>
 </div>
-
-<input type="submit" class="btn btn-lg btn-primary" value="Guardar" style="margin-right: 4; margin-left: 5;" />
+<span id="error_legajo_repetido" class="text-danger">Legajo ya cargado (duplicado)!</span>
+<input type="submit" id="confirmar" class="btn btn-lg btn-primary" value="Guardar" style="margin-right: 4; margin-left: 5;" />
 <a href="DestinoMovil.Todo.php"><input id="cancelar" name="cancelar" type="button" class="btn btn-lg btn-outline-danger" value="Cancelar" /></a>

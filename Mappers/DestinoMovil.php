@@ -130,4 +130,20 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
+
+    function verificarDominioRepetido($dominio)
+    {
+
+        $this->query = "SELECT  * "
+            . "FROM {$this->nombreTabla} Movil "
+            . "WHERE Movil.dominio = '{$dominio}' ";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return (bool) $this->resultset->num_rows;
+    }
 }

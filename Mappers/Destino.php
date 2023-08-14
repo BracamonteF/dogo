@@ -267,4 +267,20 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
+
+    function verificarLegajoRepetido($legajo)
+    {
+
+        $this->query = "SELECT  * "
+            . "FROM {$this->nombreTabla} Destino "
+            . "WHERE Destino.legajo = '{$legajo}' ";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return (bool) $this->resultset->num_rows;
+    }
 }
