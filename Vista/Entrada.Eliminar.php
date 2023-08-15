@@ -7,7 +7,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 }*/
 
 
-
 $Mapper = new \Mappers\MovimientoEntrada();
 $mov = $Mapper->findMovimientoById($_GET['id']);
 $entrada = $Mapper->findMvimientoEntradaById($_GET['id']);

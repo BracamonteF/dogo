@@ -11,15 +11,16 @@ if (!empty($_POST['administrador'])) {
     } else {
         $tipoComprobante = "";
     }
+   
 
     $claveEdicionEntradas = $Mapper->verificarClaveEdision($_POST['administrador']);
 
     if ($claveEdicionEntradas) {
         $clave['data']['clave'] = "valida";
-        $clave['data']['id'] = $tipoComprobante;
+       $clave['data']['id'] = $tipoComprobante;
     } else {
         $clave['data']['clave'] = "invalida";
-        $clave['data']['id'] = $tipoComprobante;
+      $clave['data']['id'] = $tipoComprobante;
     }
 
     echo json_encode($clave);

@@ -37,19 +37,20 @@ class EntradaAjax
             array('db' => 'razon_social',  'dt' => 4),
             array('db' => 'tipo_comprobante',  'dt' => 5),
             array('db' => 'derivado_total_comprobante',  'dt' => 6),
+            array('db' => 'articulo',  'dt' => 7),
             array('db' => 'id',  'dt' => 10),
             array(
                 'db' => 'id',
                 'dt' => 0,
                 'formatter' => function ($d) {
-                    return '<a name="" id="" class="btn btn-outline-warning" href="#" onclick="enviaID('. $d .', false)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"></i>Editar</a>
-                            <a name="" id="" class="btn btn-outline-danger" href="#" onclick="enviaID('. $d .', true)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-circle-x"></i>Eliminar</a>';
+                    return '<a class="btn btn-outline-warning" href="#" onclick="enviaID('. $d .', false)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-pencil"></i>Editar</a>
+                            <a class="btn btn-outline-danger" href="#" onclick="enviaID('. $d .', true)" data-toggle="modal" data-target="#modalClave" role="button"><i class="oi oi-circle-x"></i>Eliminar</a>';
                 }
             )
         );
 
 
-        $this->table = 'vw_movimiento_entrada';
+        $this->table = 'vw_movimiento_entrada_nueva';
     }
 
 

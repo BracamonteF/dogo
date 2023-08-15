@@ -251,10 +251,14 @@ $(document).ready(function () {
         {
             data: '0' //id
         },
+        {
+            data: '7', 
+            visible: false 
+        },       
         ],
         
         
-       dom: 'tip',
+       dom: 'ftip',
         buttons: [
             //            'copy', 'csv', 'excel', 'pdf', 'print',
            /* {

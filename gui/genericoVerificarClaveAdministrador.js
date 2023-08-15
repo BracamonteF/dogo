@@ -3,7 +3,7 @@ $('#modalForm').submit(function(event) {
     verificarClave();
 });
 function enviaID(id, eliminar) {
-    $('#idEntrada').val(id);
+    $('#idElemento').val(id);
     $('#eliminar').val(eliminar);
 
     $('#modalClave').on('shown.bs.modal', function() {

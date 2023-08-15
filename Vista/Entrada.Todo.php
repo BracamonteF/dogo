@@ -99,33 +99,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </thead>
                 </table>
 
-                <!-- Modal -->
-                <div class="modal fade" id="modalClave" aria-hidden="true" tabindex="-1">
-                    <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header bg-danger">
-                                <h5 class="modal-title" style="color: aliceblue;">Requiere autorización</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <form action="#" id="modalForm" method="post">
-                                    <input type="hidden" name="eliminar" id="eliminar" class="form-control">
-                                    <input type="hidden" name="idEntrada" id="idEntrada" class="form-control">
-                                    <div>
-                                        <label for="clave" class="form-label">Clave Administrador</label>
-                                        <input type="password" name="clave" id="clave" class="form-control" required onload="this.focus()">
-                                    </div>
-                                    <span id="invalido" style="color:brown; font-size:small;"></span>
-                                    </br>
-                                    <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
-                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php include_once "Clave.Administrador.Modal.php"; ?>
 
             </div>
         </div>
@@ -144,7 +118,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     function verificarClave() {
 
         let clave = $("#clave").val();
-        let id = $("#idEntrada").val();
+        let id = $("#idElemento").val();
 
         $.ajax({
             type: 'POST',
@@ -155,14 +129,15 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             },
             dataType: 'json',
             success: function(data) {
+                
                 if (data['data']['clave'] == "valida") {
+                   
                     let eliminar = $("#eliminar").val();
-                    let id = data['data']['id'];
 
                     if (eliminar == 'true') {
-                        window.location.href = "Entrada.Eliminar.php?id=" + $("#idEntrada").val();
+                        window.location.href = "Entrada.Eliminar.php?id=" + id;
                     } else {
-                        window.location.href = "Entrada.Editar.php?id=" + $("#idEntrada").val();
+                        window.location.href = "Entrada.Editar.php?id=" + id;
                     }
 
                 } else {
@@ -173,7 +148,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     }
 
     function enviaID(id, eliminar) {
-        $('#idEntrada').val(id);
+      
+        $('#idElemento').val(id);  
+        alert($('#idElemento').val());
         $('#eliminar').val(eliminar);
 
         $('#modalClave').on('shown.bs.modal', function() {

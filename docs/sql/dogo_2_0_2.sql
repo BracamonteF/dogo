@@ -2785,6 +2785,25 @@ CREATE TABLE `vw_movimiento_entrada` (
 -- --------------------------------------------------------
 
 --
+-- Estructura Stand-in para la vista `vw_movimiento_entrada_nueva`
+-- (Véase abajo para la vista actual)
+--
+CREATE TABLE `vw_movimiento_entrada` (
+`id` int
+,`fecha_movimiento` timestamp
+,`numero_comprobante` int
+,`derivado_total_comprobante` double(12,2)
+,`autorizacion_ingreso` int
+,`distrito` int
+,`razon_social` varchar(500)
+,`cuit_cuil` int
+,`tipo_comprobante` varchar(500)
+, `articulo` varchar(5000)
+);
+
+-- --------------------------------------------------------
+
+--
 -- Estructura Stand-in para la vista `vw_movimiento_salida`
 -- (Véase abajo para la vista actual)
 --
@@ -2909,6 +2928,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 DROP TABLE IF EXISTS `vw_movimiento_entrada`;
 
 CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) ;
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_movimiento_entrada_nueva`
+--
+
+DROP VIEW IF EXISTS `vw_movimiento_entrada_nueva`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_nueva`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante`, GROUP_CONCAT(`art`.`descripcion`) AS `articulo` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `movimiento_articulo` `mova` on((`mov`.`id` = `mova`.`fk_movimiento`))) join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) GROUP BY `mov`.`numero_comprobante`;
 
 -- --------------------------------------------------------
 

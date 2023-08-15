@@ -10,7 +10,7 @@
             <div class="modal-body">
                 <form action="#" id="modalForm" method="post">
                     <input type="hidden" name="eliminar" id="eliminar" class="form-control">
-                    <input type="hidden" name="idSalida" id="idSalida" class="form-control">
+                    <input type="hidden" name="idElemento" id="idElemento" class="form-control">
                     <input type="hidden" name="tipoComprobante" id="tipoComprobante" class="form-control">
                     <div>
                         <label for="clave" class="form-label">Clave Administrador</label>
@@ -18,7 +18,7 @@
                     </div>
                     <span id="invalido" style="color:brown; font-size:small;"></span>
                     </br>
-                    <button type="submit" class="btn btn-primary" onclick="verificarClave()">Verificar Clave</button>
+                    <button type="submit" class="btn btn-primary" >Verificar Clave</button>
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                 </form>
             </div>
