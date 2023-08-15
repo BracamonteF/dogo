@@ -149,8 +149,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
     function enviaID(id, eliminar) {
       
-        $('#idElemento').val(id);  
-        alert($('#idElemento').val());
+        $('#idElemento').val(id); 
         $('#eliminar').val(eliminar);
 
         $('#modalClave').on('shown.bs.modal', function() {
