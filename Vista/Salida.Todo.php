@@ -113,7 +113,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     function verificarClave() {
 
         let clave = $("#clave").val();
-        let id = $("#idSalida").val();
+        let id = $("#idElemento").val();
 
         $.ajax({
             type: 'POST',
@@ -130,17 +130,17 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     let id = data['data']['id'];
 
                     if (eliminar == 'true') {
-                        window.location.href = "Salida.Eliminar.php?id=" + $("#idSalida").val();
+                        window.location.href = "Salida.Eliminar.php?id=" + $("#idElemento").val();
                     } else {
                         switch (id) {
                             case '5':
-                                window.location.href = "SalidaBienes.Editar.php?id=" + $("#idSalida").val();
+                                window.location.href = "SalidaBienes.Editar.php?id=" + $("#idElemento").val();
                                 break;
                             case '6':
-                                window.location.href = "OrdenDeTrabajo.Editar.php?id=" + $("#idSalida").val();
+                                window.location.href = "OrdenDeTrabajo.Editar.php?id=" + $("#idElemento").val();
                                 break;
                             case '7':
-                                window.location.href = "SalidaCombustible.Editar.php?id=" + $("#idSalida").val();
+                                window.location.href = "SalidaCombustible.Editar.php?id=" + $("#idElemento").val();
                                 break;
                         }
                     }
