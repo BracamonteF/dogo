@@ -6,13 +6,13 @@ if (!empty($_POST['id'])) {
     $MapperArtculos = new \Mappers\ArticuloMovimiento();
     $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_POST['id']);
     $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
-
+    $MapperArtculosIndividuales = new \Mappers\Articulo();
     $Entrada = array();
 
 
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
-        $ArticuloReal = new \Modelo\Articulo($MapperArticulos->findById($Articulo["id"]));
+        $ArticuloReal = new \Modelo\Articulo($MapperArtculosIndividuales->findById($Articulo['id']));
         $mapperMedida = new \Mappers\UnidadMedida();
         $medida = new \Modelo\UnidadMedida($mapperMedida->findById($ArticuloReal->getFk_unidadMedida()));
         $unidad = explode(" - ", $medida->getDescripcion())[0];

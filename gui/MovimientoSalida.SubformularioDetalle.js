@@ -155,7 +155,8 @@ function agregarLinea(ui) {
         linea += ui.item.posicion;
     }
     linea += '" id="ubicacion_' + ui.item.id + '" readonly/></td>';
-    linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
+    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
+    //linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td class="no-imprimir" ><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
     ui.item.precio.forEach(function (precio) {
@@ -224,7 +225,8 @@ function verificarFecha(fecha = null) {
                         linea += obj.posicion;
                     }
                     linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.cantidad + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
+                    //linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
                         //var i = 0;
@@ -257,14 +259,17 @@ function verificarFecha(fecha = null) {
                     modificaCantidadEditar(obj.idArticulo);
                 });
                 if (fecha != null) {
-
                     totalComprobante = 0;
                     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
                     $("#totalComp").val(totalComprobante);
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
-                alert("some error");
+                var errorMessage = "Error en la solicitud AJAX:";
+                errorMessage += "\nStatus: " + textStatus;
+                errorMessage += "\nError: " + errorThrown;
+                alert(errorMessage);
+                console.log(errorMessage);
             }
         });
     }
