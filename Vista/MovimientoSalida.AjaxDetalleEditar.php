@@ -1,5 +1,5 @@
 <?php
-include_once __DIR__ . '/../Cruda/Core.Init.php';
+include_once __DIR__ . '/../Cruda/Core.Init.CheckOff.php';
 
 if (!empty($_POST['id'])) {
 
@@ -13,6 +13,10 @@ if (!empty($_POST['id'])) {
 
     $j = 0;
     foreach ($ArticulosByMovimiento as $Articulo) {
+        $ArticuloReal = new \Modelo\Articulo($MapperArticulos->findById($Articulo['id']));
+        $mapperMedida = new \Mappers\UnidadMedida();
+        $medida = new \Modelo\UnidadMedida($mapperMedida->findById($ArticuloReal->getFk_unidadMedida()));
+        $unidad = explode(" - ", $medida->getDescripcion())[0];
         $MovimientoArticulo = new \Modelo\ArticuloMovimiento($MapperArticulosMovimiento->findByIdMovimientoIdArticulo($_POST['id'], $Articulo['id'])[0]);
         $stock = 0;
         $zona = null;
@@ -32,6 +36,7 @@ if (!empty($_POST['id'])) {
         $Salida['data'][$j]["idArticulo"] = $Articulo['id'];
         $Salida['data'][$j]["descripcion"] = $Articulo['descripcion'];
         $Salida['data'][$j]["cantidad"] = $Articulo['cantidad'];
+        $Salida['data'][$j]["unidad"] = $unidad;
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $fecha);
        
         if (isset($UltimosPrecios) && !empty($UltimosPrecios)) {
@@ -55,6 +60,7 @@ if (!empty($_POST['id'])) {
         $Salida['data'][$j]["estanteria"] = $estanteria;
         $Salida['data'][$j]["estante"] = $estante;
         $Salida['data'][$j]["posicion"] = $posicion;
+        $Salida['data'][$j]["unidad"] = $unidad;
         $j = $j + 1;
     }
  

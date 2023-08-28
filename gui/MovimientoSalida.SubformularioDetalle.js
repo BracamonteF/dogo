@@ -155,7 +155,8 @@ function agregarLinea(ui) {
         linea += ui.item.posicion;
     }
     linea += '" id="ubicacion_' + ui.item.id + '" readonly/></td>';
-    linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
+    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
+    //linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td class="no-imprimir" ><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
 
     ui.item.precio.forEach(function (precio) {
@@ -170,7 +171,7 @@ function agregarLinea(ui) {
 
     $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
     $("#btnSubmit").remove();
-    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <input id="imprimir" name="imprimir" type="button" class="btn btn-lg btn-success" value="Imprimir Ubicaciones" onclick="imprimirUbicaciones()"/></td></tr>');
+    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <input id="imprimir" name="imprimir" type="button" class="btn btn-lg btn-success" value="Imprimir Ubicaciones" onclick="imprimirUbicaciones()"/> <a href="https://www.google.com/search?q=unit+converter" class="btn btn-success" target="_blank">Conversor de Unidades</a></td></tr>');
     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
     $("#ubicacion_" + ui.item.id).focus();
@@ -224,7 +225,8 @@ function verificarFecha(fecha = null) {
                         linea += obj.posicion;
                     }
                     linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.cantidad + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
+                    //linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
                         //var i = 0;
@@ -247,7 +249,7 @@ function verificarFecha(fecha = null) {
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="Entrada.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a></td></tr>');
+                    $("#tFoot").append('<tr class="no-imprimir" id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="Entrada.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a> <a href="https://www.google.com/search?q=unit+converter" class="btn btn-success" target="_blank">Conversor de Unidades</a></td></tr>');
                     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
@@ -257,14 +259,17 @@ function verificarFecha(fecha = null) {
                     modificaCantidadEditar(obj.idArticulo);
                 });
                 if (fecha != null) {
-
                     totalComprobante = 0;
                     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
                     $("#totalComp").val(totalComprobante);
                 }
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
-                alert("some error");
+                var errorMessage = "Error en la solicitud AJAX:";
+                errorMessage += "\nStatus: " + textStatus;
+                errorMessage += "\nError: " + errorThrown;
+                alert(errorMessage);
+                console.log(errorMessage);
             }
         });
     }

@@ -89,13 +89,13 @@ function agregarLinea(ui) {
         linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" value="' + ui.item.zona + '" readonly/></td>';
     } else {
         linea += '<td><select name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.zona) ? "selected" : ""; 
-        linea +='<option '+ selected +' ></option>'
+        let selected = ("" == ui.item.zona) ? "selected" : "";
+        linea += '<option ' + selected + ' ></option>'
         for (let letra = 65; letra <= 74; letra++) {
             let letraActual = String.fromCharCode(letra);
-            let selected = (letraActual == ui.item.zona) ? "selected" : ""; 
-            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
-          }
+            let selected = (letraActual == ui.item.zona) ? "selected" : "";
+            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+        }
         linea += '</select></td>';
     }
 
@@ -103,12 +103,12 @@ function agregarLinea(ui) {
         linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" value="' + ui.item.estanteria + '" readonly/></td>';
     } else {
         linea += '<td><select name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.estanteria) ? "selected" : ""; 
-        linea +='<option '+ selected +' ></option>'
+        let selected = ("" == ui.item.estanteria) ? "selected" : "";
+        linea += '<option ' + selected + ' ></option>'
         for (let i = 1; i <= 25; i++) {
-            let selected = (i == ui.item.estanteria) ? "selected" : ""; 
-            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
-          }
+            let selected = (i == ui.item.estanteria) ? "selected" : "";
+            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+        }
         linea += '</select></td>';
     }
 
@@ -116,13 +116,13 @@ function agregarLinea(ui) {
         linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" value="' + ui.item.estante + '" readonly/></td>';
     } else {
         linea += '<td><select name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp">'
-        let selected = ("" == ui.item.estante) ? "selected" : ""; 
-        linea +='<option '+ selected +' ></option>'
+        let selected = ("" == ui.item.estante) ? "selected" : "";
+        linea += '<option ' + selected + ' ></option>'
         for (let letra = 65; letra <= 74; letra++) {
             let letraActual = String.fromCharCode(letra);
-            let selected = (letraActual == ui.item.estante) ? "selected" : ""; 
-            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
-          }
+            let selected = (letraActual == ui.item.estante) ? "selected" : "";
+            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+        }
         linea += '</select></td>';
     }
 
@@ -130,16 +130,16 @@ function agregarLinea(ui) {
         linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" value="' + ui.item.posicion + '" readonly/></td>';
     } else {
         linea += '<td><select name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.posicion) ? "selected" : ""; 
-        linea +='<option '+ selected +' ></option>'
+        let selected = ("" == ui.item.posicion) ? "selected" : "";
+        linea += '<option ' + selected + ' ></option>'
         for (let i = 1; i <= 10; i++) {
-            let selected = (i == ui.item.posicion) ? "selected" : ""; 
-            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
-          }
+            let selected = (i == ui.item.posicion) ? "selected" : "";
+            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+        }
         linea += '</select></td>';
     }
 
-    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>('+ ui.item.unidad +')</p></div></td>';
+    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
     linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
@@ -149,7 +149,7 @@ function agregarLinea(ui) {
 
     $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
     $("#btnSubmit").remove();
-    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /></td></tr>');
+    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="https://www.google.com/search?q=unit+converter" class="btn btn-success" target="_blank">Conversor de Unidades</a></td></tr>');
     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
     $("#ubicacion_" + ui.item.id).focus();
@@ -176,61 +176,61 @@ $(document).ready(function () {
                     var linea = '<td>' + obj.descripcion + '</td>';
                     linea += '<input type="hidden" name="fk_articulo[' + obj.idArticulo + ']" value="' + obj.idArticulo + '" />';
                     linea += '<input type="hidden" id="cantidad_original_' + obj.idArticulo + '" value="' + obj.cantidad + '" />';
-                    
+
                     if (ocultarubicacion) {
                         linea += '<td><input type="text" class="form-control" name="zona[' + obj.idArticulo + ']" id="zona_' + obj.idArticulo + '" value="' + obj.zona + '" readonly/></td>';
                     } else {
                         linea += '<td><select name="zona[' + obj.idArticulo + ']" id="zona_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
-                        let selected = ("" == obj.zona) ? "selected" : ""; 
-                        linea +='<option '+ selected +' ></option>'
+                        let selected = ("" == obj.zona) ? "selected" : "";
+                        linea += '<option ' + selected + ' ></option>'
                         for (let letra = 65; letra <= 74; letra++) {
                             let letraActual = String.fromCharCode(letra);
-                            let selected = (letraActual == obj.zona) ? "selected" : ""; 
-                            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
-                          }
+                            let selected = (letraActual == obj.zona) ? "selected" : "";
+                            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+                        }
                         linea += '</select></td>';
                     }
-                
+
                     if (ocultarubicacion) {
                         linea += '<td><input type="text" class="form-control" name="estanteria[' + obj.idArticulo + ']" value="' + obj.estanteria + '" id="estanteria_' + obj.idArticulo + '" readonly/></td>';
                     } else {
                         linea += '<td><select name="estanteria[' + obj.idArticulo + ']" id="estanteria_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
-                        let selected = ("" == obj.estanteria) ? "selected" : ""; 
-                        linea +='<option '+ selected +' ></option>'
+                        let selected = ("" == obj.estanteria) ? "selected" : "";
+                        linea += '<option ' + selected + ' ></option>'
                         for (let i = 1; i <= 25; i++) {
-                            let selected = (i == obj.estanteria) ? "selected" : ""; 
-                            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
-                          }
+                            let selected = (i == obj.estanteria) ? "selected" : "";
+                            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+                        }
                         linea += '</select></td>';
                     }
-                
+
                     if (ocultarubicacion) {
                         linea += '<td><input type="text" class="form-control" name="estante[' + obj.idArticulo + ']" id="estante_' + obj.idArticulo + '" value="' + obj.estante + '" readonly/></td>';
                     } else {
                         linea += '<td><select name="estante[' + obj.idArticulo + ']" id="estante_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp">'
-                        let selected = ("" == obj.estante) ? "selected" : ""; 
-                        linea +='<option '+ selected +' ></option>'
+                        let selected = ("" == obj.estante) ? "selected" : "";
+                        linea += '<option ' + selected + ' ></option>'
                         for (let letra = 65; letra <= 74; letra++) {
                             let letraActual = String.fromCharCode(letra);
-                            let selected = (letraActual == obj.estante) ? "selected" : ""; 
-                            linea +='<option ' + selected +' value="'+ letraActual +'">'+ letraActual +'</option>'
-                          }
+                            let selected = (letraActual == obj.estante) ? "selected" : "";
+                            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+                        }
                         linea += '</select></td>';
                     }
-                
+
                     if (ocultarubicacion) {
                         linea += '<td><input type="text" class="form-control" name="posicion[' + obj.idArticulo + ']" id="posicion_' + obj.idArticulo + '" value="' + obj.posicion + '" readonly/></td>';
                     } else {
                         linea += '<td><select name="posicion[' + obj.idArticulo + ']" id="posicion_' + obj.idArticulo + '" class="form-control" aria-describedby="zonaHelp" required>'
-                        let selected = ("" == obj.idArticulo) ? "selected" : ""; 
-                        linea +='<option '+ selected +' ></option>'
+                        let selected = ("" == obj.idArticulo) ? "selected" : "";
+                        linea += '<option ' + selected + ' ></option>'
                         for (let i = 1; i <= 10; i++) {
-                            let selected = (i == obj.idArticulo) ? "selected" : ""; 
-                            linea +='<option ' + selected +' value="'+ i +'">'+ i +'</option>'
-                          }
+                            let selected = (i == obj.idArticulo) ? "selected" : "";
+                            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+                        }
                         linea += '</select></td>';
                     }
-                    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.cantidad + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
+                    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /><p>(' + obj.unidad + ')</p></div></td>';
                     linea += '<td><input required type="number" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
@@ -240,7 +240,7 @@ $(document).ready(function () {
 
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
-                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="Entrada.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a></td></tr>');
+                    $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="Entrada.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a> <a href="https://www.google.com/search?q=unit+converter" class="btn btn-success" target="_blank">Conversor de Unidades</a></td></tr>');
                     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe existir por lo menos un artículo</span>');
 
@@ -252,7 +252,11 @@ $(document).ready(function () {
 
             },
             error: function (XMLHttpRequest, textStatus, errorThrown) {
-                alert("some error");
+                var errorMessage = "Error en la solicitud AJAX:";
+                errorMessage += "\nStatus: " + textStatus;
+                errorMessage += "\nError: " + errorThrown;
+                alert(errorMessage);
+                console.log(errorMessage);
             }
         });
     }
