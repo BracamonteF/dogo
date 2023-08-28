@@ -78,6 +78,33 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
         });
 
+        function imprimirUbicaciones() {
+
+            const contenidoModal = document.querySelector('#tblResumen').innerHTML;
+
+            const ventanaImpresion = window.open('', '_blank');
+
+            ventanaImpresion.document.write('<html><head><title>Impresión</title>');
+
+            // Cargar estilos 
+            ventanaImpresion.document.write('<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">');
+            ventanaImpresion.document.write('<link rel="stylesheet" href="../lib/imprimirUbicacion.css">');
+
+            ventanaImpresion.document.write('</head><body><table class="table table-striped table-hover table-responsive table-sm btn-lg">');
+            ventanaImpresion.document.write(contenidoModal);
+            ventanaImpresion.document.write('</table></body></html>');
+
+            ventanaImpresion.document.close();
+
+            ventanaImpresion.addEventListener('afterprint', function() {
+                ventanaImpresion.close();
+            });
+
+            ventanaImpresion.onload = function() {
+                ventanaImpresion.print();
+            }
+        }
+
         function comprobarComprobante() {
 
             if ($('#fk_tipo_comprobante').val() === '5') {
@@ -94,6 +121,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
         }
     </script>
+
     <?php include_once "../gui/footer.php"; ?>
 
 </body>

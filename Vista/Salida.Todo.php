@@ -102,9 +102,10 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                 <?php include_once "Clave.Administrador.Modal.php"; ?>
             </div>
         </div>
-        <?php include_once "../gui/footer.php"; ?>
-</body>
+    </div>
+    <?php include_once "../gui/footer.php"; ?>
 
+</body>
 </html>
 
 <script type="text/javascript" src="../gui/genericoVerificarClaveAdministrador.js"></script>
