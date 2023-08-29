@@ -51,10 +51,18 @@ switch ($tipoInforme) {
         break;
 
     case 5: //IMPRESION MOVIMIENTO DE BIENES
-    
+
         $distrito = $_SESSION["distrito"];
 
         GeneradorInformes::generarMovimietnoBienes($distrito);
+
+        break;
+
+    case 6: //IMPRESION AUTORIZACION DE INGRESO
+
+        $distrito = $_SESSION["distrito"];
+
+        GeneradorInformes::generarAutorizacionIngreso($distrito);
 
         break;
 
