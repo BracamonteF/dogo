@@ -35,7 +35,10 @@ class EntradaAjax
             array('db' => 'fecha_movimiento',  'dt' => 2),
             array('db' => 'autorizacion_ingreso',  'dt' => 3),
             array('db' => 'razon_social',  'dt' => 4),
-            array('db' => 'tipo_comprobante',  'dt' => 5),
+            array('db' => 'tipo_comprobante',  'dt' => 5,
+            'formatter' => function ($d) {
+                return  $d . ' ('.$d.')';
+            }),
             array('db' => 'derivado_total_comprobante',  'dt' => 6),
             array('db' => 'articulo',  'dt' => 7),
             array('db' => 'id',  'dt' => 10),
