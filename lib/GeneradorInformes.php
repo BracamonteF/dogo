@@ -628,4 +628,171 @@ class GeneradorInformes extends TCPDF
 
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
+
+    static function generarAutorizacionIngreso($distrito = null, $movimientoBienes = null)
+    {
+
+        if (isset($_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto'])) {
+         $ObjetoCreado = new \Modelo\MovimientoSalida($_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto']);
+            // Obtiene los articulos del movimiento del POST
+            foreach ($_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto']['fk_articulo'] as $idArticulo => $fkA) {
+
+                $Articulos[] = new \Modelo\ArticuloMovimiento(array(
+                    "fk_articulo" => $_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto']["fk_articulo"][$fkA],
+                    "cantidad" => $_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto']["cantidad"][$fkA],
+                    "estado" => 1,
+                    "precio_unitario" => $_SESSION[Cruda\Constantes::ID_SISTEMA]['Objeto']["preciounitario"][$fkA]
+                ));
+            }
+
+            $ObjetoCreado->setArticulos_movimiento($Articulos);     
+
+        $movimientoBienes = $_SESSION[Cruda\Constantes::ID_SISTEMA]['MovimientoBien'];
+
+        $MapperDestino = new \Mappers\Destino();
+        $NombreDistrito = $MapperDestino->findDistritoById($distrito);
+
+        $pageLayout = array(216, 340);
+        $documentoPdf = new GeneradorInformes('p', PDF_UNIT, $pageLayout, true, "UTF-8", false);
+
+        $fechaGenerado = date("m-d-Y", strtotime($ObjetoCreado->getFecha_movimiento()));
+
+        /* INFORMACIÓN BÁSICA DEL DOCUMENTO */
+        $documentoPdf->SetCreator(PDF_CREATOR);
+        $documentoPdf->SetKeywords("Deposito Operativo de Gestión Online, DOGO, PDF, Informe");
+
+        /* PROPIEDADES DEL DOCUMENTO */
+        $documentoPdf->SetAutoPageBreak(true, PDF_MARGIN_BOTTOM);
+        $documentoPdf->SetFont(PDF_FONT_NAME_MAIN, "", PDF_FONT_SIZE_MAIN - 2);
+        $documentoPdf->setFooterData(array(128, 128, 128), array(230, 230, 230));
+        $documentoPdf->setFooterFont(array(PDF_FONT_NAME_DATA, "", PDF_FONT_SIZE_DATA));
+        $documentoPdf->setFooterMargin(PDF_MARGIN_FOOTER);
+        $documentoPdf->Footer();
+        $documentoPdf->SetTextColorArray(array(0, 0, 0));
+        $documentoPdf->AddPage();
+
+        $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/movmiento_bienes.png">');
+
+        /* SECCIÓN DEL INFORME: TABLA */
+        $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+                <table cellpadding="5">
+                <thead>
+                    <tr>
+                        <th style="width:40%" ><b>Depósito:</b> {$NombreDistrito[0]["descripcion"]} </th>
+                        <th style="width:20%" ></th>
+                        <th align="rigth" style="width:40%" ><b>Fecha:</b> {$fechaGenerado} </th>
+                    </tr>
+                    <tr><th></th></tr>
+                    <tr>
+                    <th style="width:20%"></th>
+                        <th align="center" style="width:30%; border: black 1px solid;"><b>MOVIMIENTO DE BIENES</b></th>
+                        <th align="lefth" style="width:30%; border: black 1px solid;">Nº {$movimientoBienes}</th>
+                        <th style="width:20%"></th>
+                    </tr>
+                    <tr><th></th></tr>
+                    <tr><th></th></tr>
+                    <tr >
+                        <th style="width:40%; font-size:small;">AREA ENTREGO: Deposito </th>
+                        <th align="center" style="width:20%">........................</th>
+                        <th style="width:5%"></th>
+                        <th align="lefth" style="width:35%; font-size:small;">AREA RECIBIO: ............................................. </th>
+                    </tr>
+                    <tr>
+                        <th style="width:40%; font-size:small;">RESPONSABLE: Jefe de Deposito </th>
+                        <th align="center" style="width:20%; font-size:small;">JEFE DISTRITO</th>
+                        <th style="width:5%"></th>
+                        <th align="lefth" style="width:35%; font-size:small;">RESPONSABLE: ............................................. </th>
+                    </tr>
+                    </thead>
+                </table>
+                <tr><th></th></tr>
+                <table border="1px" cellpadding="5">
+                <thead>
+                    <tr >
+                        <th align="center" style="width:8%"><b>ITEM</b></th>
+                        <th align="center" style="width:8%"><b>UNID</b></th>
+                        <th align="center" style="width:8%"><b>CANT</b></th>
+                        <th align="center" style="width:53%"><b>ELEMENTO</b></th>
+                        <th align="center" style="width:5%"><b>E</b></th>
+                        <th align="center" style="width:18%"><b>MATRICULA</b></th>
+                    </tr>
+                </thead>
+                <tbody>
+                EOD;
+
+        $MaperArticulo = new \Mappers\Articulo();
+
+        $i = 0;
+        foreach ($ObjetoCreado->getArticulos_movimiento() as $articulo) {
+
+            //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
+            $descripcionArticuloSinMarca = str_replace("- Sin Marca", "", $MaperArticulo->findDescripcionCompleta($articulo->getFk_articulo())[0]["descripcioncompleta"]);
+            $descripcionArticuloSinModelo = str_replace("- Sin Modelo", "", $descripcionArticuloSinMarca);
+
+                $cuerpoHtmlDocumento .= <<<EOD
+                    <tr nobr="true" >
+                        <td align="center" style="width:8%"></td>
+                        <td align="center" style="width:8%"></td>
+                        <td align="center" style="width:8%">{$articulo->getCantidad()}</td>
+                        <td align="lefth" style="width:53%">{$descripcionArticuloSinModelo}</td>
+                        <td align="center" style="width:5%">{$articulo->getEstado()}</td>
+                        <td align="center" style="width:18%"></td>
+                    </tr>
+                    EOD;
+           
+            $i++;
+        }
+
+        while($i<=18){
+            
+                $cuerpoHtmlDocumento .= <<<EOD
+                    <tr nobr="true" >
+                        <td align="center" style="width:8%"></td>
+                        <td align="center" style="width:8%"></td>
+                        <td align="center" style="width:8%"></td>
+                        <td align="center" style="width:53%"></td>
+                        <td align="center" style="width:5%"></td>
+                        <td align="center" style="width:18%"></td>
+                    </tr>
+                    EOD;
+
+            $i++;
+        }
+
+        $cuerpoHtmlDocumento .= '</tbody></table>';
+        $cuerpoHtmlDocumento .= <<<EOD
+            <table cellpadding="5">
+                <thead>
+                    <tr><th></th></tr>
+                    <tr><th></th></tr>
+                    <tr><th></th></tr>
+                    <tr><th></th></tr>
+                    <tr >
+                        <th align="center" style="width:25%">..................................</th>
+                        <th align="center" style="width:25%">...................</th>
+                        <th align="center" style="width:25%">...................</th>
+                        <th align="center" style="width:25%">.......................................</th>
+                    </tr>
+                    <tr>
+                        <th align="center" style="width:25%; font-size:small;">DEPOSITO/PATRIMONIO</th>
+                        <th align="center" style="width:25%; font-size:small;">ENTREGO</th>
+                        <th align="center" style="width:25%; font-size:small;">RECIBIO</th>
+                        <th align="center" style="width:25%; font-size:small;">RESPONSABLE DEL CARGO</th>
+                    </tr>
+                </thead>
+            </table>
+            EOD;
+       
+
+        $documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
+
+        ob_end_clean();
+
+        $fechaGeneradoNombreArchivo = str_replace("/", "-", $fechaGenerado); // Se reemplaza "/" por "-".
+        $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
+        $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
+
+        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+    }
+}
 }
