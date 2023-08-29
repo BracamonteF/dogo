@@ -79,8 +79,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->autocommit(false);
 
-        try {
-            if ($Objeto->getFkTipoComprobante() === 5) {
+        try { 
+            $ultimoMovimientoBienes = "";
+            $idDistrito = "";
+            if ($Objeto->getFkTipoComprobante() == 5) {
+               
                 //INSERT tabla movimiento_bien (contador)
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
                     . "VALUES ( '"
@@ -102,14 +105,16 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $movimietonBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
                 $ultimoMovimientoBienes = $movimietonBienes["numero"];
                 $idDistrito = $movimietonBienes["fk_distrito"];
+
             }
 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, "
                 . $_SESSION['distrito'] . ", ";
-            if ($Objeto->getFkTipoComprobante() === 5) {
+            if ($Objeto->getFkTipoComprobante() == 5) {
                 $movimientoBien = "";
+                
                 if ($Objeto->getNumero_Comprobante() == "") {
 
                     switch ($idDistrito) {
@@ -183,6 +188,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 echo $Objeto->getFechaMovimiento() . "   ---   ";
                 echo $fechaUltimaSalida . "   ---   ";
                 echo $precio_definitivo;
+
                 //INSERT tabla movimiento_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
                     . "VALUES (NULL, "
@@ -207,7 +213,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . $articulo_movimiento->getEstante() . "', "
                 . (int)$articulo_movimiento->getPosicion() . ") "
                 . "ON DUPLICATE KEY UPDATE "
-                . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
+                . "derivado_stock = derivado_stock - {$articulo_movimiento->getCantidad()}, "
                 . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
                 . "derivado_saldo = derivado_stock * derivado_precio ";
         
@@ -220,7 +226,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-        if ($Objeto->getFkTipoComprobante() === 5) {
+         
+        if ($Objeto->getFkTipoComprobante() == 5) {
             return $movimientoBien;
         } else {
             return $idMovimientoCreado;

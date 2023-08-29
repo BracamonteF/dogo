@@ -39,8 +39,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 <?php
                 /* Escenario 2: Se cargó exitosamente. Se carga flag PRG_OK en sesion. */
                 if (substr($_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'], -6, 1) == "/") {
+                    
                     $temporal = str_replace("'", "", $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG']);
                     $movimientoBien = str_replace(",", "", $temporal);
+                   
                     $_SESSION[Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_OK;
 
                 ?>
@@ -54,7 +56,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <p>
                         <h3>Movimiento de Bienes: <?php echo $movimientoBien ?></h3>
                         </p>
-                        <a name="" id="" class="btn btn-success" href="../lib/generar_informe.php?tipo=5" onclick=""><i class="oi oi-print"></i> Imprimir Movimieno de Bienes</a>
+                        <a name="" id="" class="btn btn-success" href="../lib/generar_informe.php?tipo=5" onclick=""><i class="oi oi-print"> </i> Imprimir Movimieno de Bienes</a>
 
                 <?php
                     }

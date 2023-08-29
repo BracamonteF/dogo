@@ -19,6 +19,7 @@ if (count($_POST) > 0) {
     $Mapper = new \Mappers\MovimientoSalida();
 
     try {
+       
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['Objeto'] = $_POST;
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);
     } catch (\Exception $th) {

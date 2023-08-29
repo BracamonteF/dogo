@@ -278,6 +278,19 @@ INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `movimiento_bien`
+--
+
+CREATE TABLE `movimiento_bien` (
+  `anio` year NOT NULL,
+  `fk_distrito` int NOT NULL DEFAULT '1',
+  `numero` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `destino`
 --
 
@@ -2779,6 +2792,12 @@ ALTER TABLE `articulo`
 --
 ALTER TABLE `autorizacion_ingreso`
   ADD PRIMARY KEY (`anio`);
+
+--
+-- Indices de la tabla `movimiento_bien`
+--
+ALTER TABLE `movimiento_bien` 
+ ADD PRIMARY KEY (`anio`, `fk_distrito`);
 
 --
 -- Indices de la tabla `destino`
