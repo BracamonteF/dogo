@@ -182,9 +182,9 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" target="_blank" href="https://www.agvp.gob.ar:2096/"><i class="bi bi-envelope-at"> </i> Webmail </a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="http://localhost/intranet"><i class="bi bi-check-square"> </i> Intranet </a>
+                    <a class="dropdown-item" href="http://<?php echo \Cruda\Constantes::IP; ?>/intranet"><i class="bi bi-check-square"> </i> Intranet </a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="#"><i class="bi bi-person"></i> Mis Datos</a>
+                    <a class="dropdown-item" href="http://<?php echo \Cruda\Constantes::IP; ?>/flow/Vista/Usuario.Blanqueo.php?id=<?php echo $_SESSION['id_usuario']; ?>&from=agvp_dogo"><i class="bi bi-key"></i> Blanquear Contraseña</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="../Vista/Sesion.Salir.php"><i class="oi oi-account-logout"></i> Salir</a>
                 </div>
