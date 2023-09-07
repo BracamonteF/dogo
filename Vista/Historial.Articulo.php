@@ -12,6 +12,7 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
 
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
+    <link rel="stylesheet" href="../lib/style.css" />
     <?php include_once '../lib/includesJs.php'; ?>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Articulos</title>
 </head>
@@ -19,100 +20,68 @@ $Coleccion = new \Modelo\ArticuloColeccion($Array);
 <body>
     <?php include_once '../gui/navbar.php'; ?>
     <div class="container-fluid">
-        <div class="card ">
+        <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
-                    <i class="oi oi-list"> </i> Panel de Control - Articulos
+                    <i class="oi oi-list"> </i> Historial de Articulo
                 </h5>
             </div>
             <div class="card-body">
-                <p>
-                    <a href="Articulo.Agregar.php" class="btn btn-success">
-                        <i class="oi oi-plus"> </i> Agregar
-                    </a>
-                </p>
-
-                <script>
-                    var columnasSinSort = [3];
-                </script>
-                <script src="../gui/tablaSort.js"></script>
-                <table id="csvtable" class="table table-striped table-hover table-responsive-sm table-sm btn-lg">
-                    <thead>
-                        <tr class="table-info">
-                            <th class="exporta">Nomenclador</th>
-                            <th class="exporta">Descripci&oacute;n</th>
-                            <th class="exporta">Unidad</th>
-                            <th style="text-align: center; width: 13%">Opciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($Coleccion->getColeccion() as $Item) { ?>
-                            <?php
-                            /*
-                            Explicación - descripción
-                            $idCuenta = $Item->getFk_cuenta();
-                            $arrayBD = $Mapper->findCuentaById($idCuenta);
-                            $CuentaInstanciada = new \Modelo\Cuenta($arrayBD);
-                            $Item->setCuenta($CuentaInstanciada);
-                            */
-                            $Item->setNomenclador(new \Modelo\Nomenclador($Mapper->findNomencladorById($Item->getFk_nomenclador())));
-                            if ($Item->getFk_unidadMedida())
-                                $Item->setUnidadMedida(new \Modelo\UnidadMedida($Mapper->findUnidadMedidaById($Item->getFk_unidadMedida())));
-                            ?>
-                            <tr>
-                                <td title="<?= $Item->getNomenclador(); ?>">
-                                    <?= $Item->getNomenclador()->getId(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getDescripcion(); ?>
-                                </td>
-                                <td>
-                                    <?= $Item->getUnidadMedida(); ?>
-                                </td>
-                                <td style="text-align: center; width: 13%">
-                                    <a name="" id="" class="btn btn-outline-warning" href="Articulo.Editar.php?id=<?= $Item->getId(); ?>" role="button"><i class="oi oi-pencil"> </i> Editar</a>
-                                    <a name="" id="generar_barcode_<?= $Item->getId(); ?>" class="btn btn-outline-success" href="#" data-toggle="modal" data-target="#modalCodigo" role="button" onclick="codigo(<?= $Item->getId(); ?>)"><i class="bi bi-upc"> </i> Código</a>
-                                </td>
-                            </tr>
-                        <?php
-                        } ?>
-
-                    </tbody>
-                </table>
-            </div>
-            <!-- Modal -->
-            <div class="modal fade" id="modalCodigo" aria-hidden="true" tabindex="-1">
-                <div class="modal-dialog modal-dialog-centered" style=" max-width: 900px !important; width: auto !important; margin: 0 auto;">
-                    <div class="modal-content">
-                        <div class="modal-header bg-secondary">
-                            <h5 class="modal-title" style="color: aliceblue;">Código de Barras</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
+               <!-- <div class="contenedor-historial">
+                    <div class="contenedor-titulo">
+                        <div class="titulo entradas">
+                        <div class="contenedor-mensaje">
+                            ENTRADAS
                         </div>
-                        <div class="modal-body" id="modal_body" style="display: flex; justify-content: center;">
-
-                            <form action="#" id="modalForm" method="post">
-                                <img style="align-items: center;" id="img_print" src="" />
-                            </form>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                            <input type="button" id="printButton" class="btn btn-success" value="imprimir" />
+                        <div class="titulo salidas">
+                        <div class="contenedor-mensaje">
+                            SALIDAS
+                        </div>
                         </div>
                     </div>
                 </div>
+                <div class="contenedor-historial">
+                    <div class="historial">
+
+                        <div class="mensaje entrada">
+                            <div class="contenedor-mensaje">
+                                <p style="font-size: 20"><i class="bi bi-plus-circle-fill" style="zoom: 150%"></i><em> 02/09/2023 - Kit de filtros toyota 2.8 [50/$58000] </em></p>
+                                <p style="padding-left: 5%"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> PROVEEDOR:</b> Distribuidora Bahía Blanca [CUIT: 30158945362]</p>
+                                <p style="padding-left: 5%; margin-top: -15"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> AGENTE:</b> Valeria Ayan</p>
+                            </div>
+                        </div>
+                        <div class="mensaje salida">
+                            <div class="contenedor-mensaje">
+                                <p style="font-size: 20"><i class="bi bi-dash-circle-fill" style="zoom: 150%"></i><em> 10/09/2023 - Kit de filtros toyota 2.8 [3/$58000] </em></p>
+                                <p style="padding-left: 5%"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> DESTINO:</b> Movil VP-PT437 [DOMINIO: LQV897]</p>
+                                <p style="padding-left: 5%; margin-top: -15"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> AGENTE:</b> Gustavo La Capra</p>
+                            </div>
+                        </div>
+                        <div class="mensaje salida">
+                            <div class="contenedor-mensaje">
+                                <p style="font-size: 20"><i class="bi bi-dash-circle-fill" style="zoom: 150%"></i><em> 12/09/2023 - Kit de filtros toyota 2.8 [2/$58000] </em></p>
+                                <p style="padding-left: 5%"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> DESTINO:</b> Distrito Rio Gallegos</p>
+                                <p style="padding-left: 5%; margin-top: -15"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> AGENTE:</b> Valeria Ayan</p>
+                            </div>
+                        </div>
+                        <div class="mensaje entrada">
+                            <div class="contenedor-mensaje">
+                                <p style="font-size: 20"><i class="bi bi-plus-circle-fill" style="zoom: 150%"></i><em> 15/10/2023 - Kit de filtros toyota 2.8 [10/$75000] </em></p>
+                                <p style="padding-left: 5%"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> PROVEEDOR:</b> Distribuidora Bahía Blanca [CUIT: 30158945362]</p>
+                                <p style="padding-left: 5%; margin-top: -15"><i class="bi bi-circle-fill" style="zoom: 50%"></i><b> AGENTE:</b> Valeria Ayan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>-->
+
+
+
+
+
+                
             </div>
         </div>
-        <div class="card-footer">
-            <p>Opciones</p>
-            <p>
-                <a href="Articulo.Agregar.php" class="btn btn-success">
-                    <i class="oi oi-plus"> </i> Agregar
-                </a>
-            </p>
-        </div>
-    </div>
     </div>
     <?php include_once "../gui/footer.php"; ?>
 </body>
@@ -150,7 +119,6 @@ $pdf->write1DBarcode($barcodeWithText, 'C39', '', '', '', 18, 0.4, '', 'N');
 $pdf->Output('barcode.pdf', 'I');*/
 ?>
 <script type="text/javascript">
-    
     $('#printButton').on('click', function() {
 
         const contenidoModal = document.querySelector('.modal-body').innerHTML;
@@ -184,7 +152,7 @@ $pdf->Output('barcode.pdf', 'I');*/
 
         ventanaImpresion.addEventListener('afterprint', function() {
             ventanaImpresion.close();
-            // Redirigir a la página HTML original
+            //Redirigir a la página HTML original
             //window.location.reload();
         });
 

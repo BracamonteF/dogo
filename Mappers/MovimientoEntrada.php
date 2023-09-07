@@ -139,6 +139,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             . " WHERE autorizacion_ingreso >= '{$numeroInicial}' "
             . " AND autorizacion_ingreso <= '{$numeroFinal}' "
             . " AND distrito = '{$_SESSION['distrito']}' "
+            . " GROUP BY id "
             . " ORDER BY id ASC ";
 
         $this->resultset = $this->bdconexion->query($this->query);
@@ -151,6 +152,8 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
         $MapperArticulos = new \Mappers\ArticuloMovimiento();
         $ArticulosMovimientos = $MapperArticulos->findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal);
+        $cantidadArticlosTotal = count($ArticulosMovimientos->fetch_all(MYSQLI_ASSOC));
+        mysqli_data_seek($ArticulosMovimientos, 0);
 
         $Entradas = array();
         $i = 0;
@@ -159,19 +162,27 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
         foreach ($EntradasAutorizacionIngreso as $EntradaAutorizacionIngreso) {
 
-            $Articulo = mysqli_fetch_row($ArticulosMovimientos);
-
-            while ($Articulo[1] <= $EntradaAutorizacionIngreso['id'] && $i < count($EntradasAutorizacionIngreso)) {
+            $Articulo = mysqli_fetch_row($ArticulosMovimientos); 
+            $id = $Articulo[1];
+            while ($id <= $EntradaAutorizacionIngreso['id'] && $i < $cantidadArticlosTotal) {
 
                 $EntradaAutorizacionIngreso["articulos"][$i]["descripcion"] = $Articulo[2];
                 $EntradaAutorizacionIngreso["articulos"][$i]["cantidad"] = $Articulo[4];
                 $EntradaAutorizacionIngreso["articulos"][$i]["precio_unitario"] = $Articulo[5];
 
-                $Articulo = mysqli_fetch_row($ArticulosMovimientos);
-                $contador++;
-                $i++;
+                $Articulo = mysqli_fetch_row($ArticulosMovimientos); 
+                
+                if($Articulo == null){
+                    $i = $cantidadArticlosTotal;
+                }else{
+                    $id = $Articulo[1];
+                }
+
+                $contador++; 
+                $i++; 
             }
-            mysqli_data_seek($ArticulosMovimientos, $contador - 1);
+            
+            mysqli_data_seek($ArticulosMovimientos, $contador - 1); 
 
             $Entradas[] = $EntradaAutorizacionIngreso;
         }

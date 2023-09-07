@@ -1,28 +1,104 @@
 /*--- Css de boton de switch toggle ---*/
 /* The switch - the box around the slider */
-.input-container{
+
+.contenedor-historial {
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.historial {
+    display: flex;
+    flex-direction: column;
+}
+
+.mensaje {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.contenedor-titulo {
+    display: flex;
+}
+.titulo {
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    
+}
+
+.entradas {
+    align-self: flex-start;
+    background-color: #59b65c;
+    color:#faf7f7;
+    font-size: large;
+    text-align: center;
+    font-weight: bold; 
+    width: 45%;
+    margin-right: 4%;
+}
+
+.salidas {
+    align-self: flex-end;
+    background-color: #ad4444;
+    color: #faf7f7;
+    font-size: large;
+    text-align: center;
+    font-weight: bold; 
+    width: 45%;
+    margin-left: 4%;
+}
+
+.entrada {
+    align-self: flex-start;
+    background-color: #8dcf8f;
+    color: #333;
+    width: 45%;
+}
+
+.salida {
+    align-self: flex-end;
+    background-color: #da7a7a;
+    color: #333;
+    width: 45%;
+}
+
+.contenedor-mensaje {
+    padding: 5px;
+}
+
+
+
+
+
+
+
+
+.input-container {
     display: flex;
     align-items: end;
 }
-.input-container p{
+
+.input-container p {
     margin-bottom: 0%;
 }
+
 .switch {
     position: relative;
     display: inline-block;
     width: 60px;
     height: 34px;
-  }
-  
-  /* Hide default HTML checkbox */
-  .switch input {
+}
+
+/* Hide default HTML checkbox */
+.switch input {
     opacity: 0;
     width: 0;
     height: 0;
-  }
-  
-  /* The slider */
-  .slider {
+}
+
+/* The slider */
+.slider {
     position: absolute;
     cursor: pointer;
     top: 0;
@@ -32,9 +108,9 @@
     background-color: #ccc;
     -webkit-transition: .4s;
     transition: .4s;
-  }
-  
-  .slider:before {
+}
+
+.slider:before {
     position: absolute;
     content: "";
     height: 26px;
@@ -44,30 +120,31 @@
     background-color: white;
     -webkit-transition: .4s;
     transition: .4s;
-  }
-  
-  input:checked + .slider {
+}
+
+input:checked+.slider {
     background-color: #2196F3;
-  }
-  
-  input:focus + .slider {
+}
+
+input:focus+.slider {
     box-shadow: 0 0 1px #2196F3;
-  }
-  
-  input:checked + .slider:before {
+}
+
+input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
-  }
-  
-  /* Rounded sliders */
-  .slider.round {
+}
+
+/* Rounded sliders */
+.slider.round {
     border-radius: 34px;
-  }
-  
-  .slider.round:before {
+}
+
+.slider.round:before {
     border-radius: 50%;
-  }
+}
+
 /*--- Fin Css de boton de switch toggle ---*/
 
 input[type="number"]::-webkit-inner-spin-button,
@@ -107,7 +184,7 @@ input[type="number"]::-moz-number-spin-box {
     position: relative;
     height: 35vh;
     width: 100%;
-   
+
 }
 
 .jumbotron-titulo {
@@ -120,7 +197,7 @@ input[type="number"]::-moz-number-spin-box {
 
 .jumbotron-subtitulo {
     position: static;
-    
+
 }
 
 .jumbo-icon {
