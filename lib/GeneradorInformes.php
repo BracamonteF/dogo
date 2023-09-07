@@ -370,7 +370,7 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->AddPage();
 
         $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_por_autorizacion_ingreso.png">');
-
+       
         /* SECCIÓN DEL INFORME: TABLA */
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
                 <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Rango:</b> desde  {$numeroInicial} - hasta  {$numeroFinal} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 

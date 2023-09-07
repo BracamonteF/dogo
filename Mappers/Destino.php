@@ -72,13 +72,14 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findDistritoById($id)
     {
         $this->query = "SELECT * " .
-            " FROM {$this->nombreTabla} WHERE tipo = 'distrito' AND fk_distrito = " . $id;
+            " FROM distritos.distritos WHERE id = " . $id;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-
+        var_dump($this->resultset->fetch_all(MYSQLI_ASSOC));
+        die;
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
