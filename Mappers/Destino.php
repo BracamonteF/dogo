@@ -78,8 +78,7 @@ class Destino extends \Cruda\BDMapper implements \Cruda\MapperInterface
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-        var_dump($this->resultset->fetch_all(MYSQLI_ASSOC));
-        die;
+  
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
