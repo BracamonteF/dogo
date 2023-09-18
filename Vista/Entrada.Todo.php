@@ -84,16 +84,15 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
                             <th>Autorizaci&oacute;n Ingreso</th>
-                            <th class="exporta" style="width: 30%">Proveedor
+                            <th class="exporta" style="width: 25%">Proveedor
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            </th>
+                            </th> 
+                            <th class="exporta">Orden de Compra</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
                             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
-                                <th style="text-align: center; width: 13%">Opciones</th>
+                                <th style="text-align: center; width: 15%">Opciones</th>
                             <?php } ?>
                         </tr>
                     </thead>

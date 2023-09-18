@@ -241,18 +241,22 @@ $(document).ready(function () {
             orderable: false
         },
         {
-            data: '5', //tipo_comprobante
+            data: '5', //oreden_compra
             orderable: false
         },
         {
-            data: '6', //derivado_total_comprobante
+            data: '6', //tipo_comprobante
+            orderable: false
+        },
+        {
+            data: '7', //derivado_total_comprobante
             orderable: false
         },
         {
             data: '0' //id
         },
         {
-            data: '7', 
+            data: '8', 
             visible: false 
         },       
         ],
