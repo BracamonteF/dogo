@@ -55,6 +55,28 @@ function verificaStockTodos() {
     });
 }
 
+function validarDecimal(id) {
+
+    const input = document.getElementById("preciounitario_" + id);
+    const valor = input.value;
+    var submitBtn = document.getElementById("guardar");
+    var errorPrecioUnitario = document.getElementById("error_precio_unitario");
+    errorPrecioUnitario.style.display = "none";
+    submitBtn.disabled = false;
+    
+    // Rechazar la entrada si contiene letras o más de un punto
+    if (!/^\d+(\.\d{0,2})?$/.test(valor)) {
+        //input.value = ""; // Limpiar el valor
+        submitBtn.disabled = true;
+        errorPrecioUnitario.style.display = "inline"
+
+    } else {
+        errorPrecioUnitario.style.display = "none";
+        submitBtn.disabled = false;
+        calculaTotal(id);
+    }
+}
+
 function verificarVacío() {
     var submitBtn = document.getElementById("guardar");
     var errorVacio = document.getElementById("error_vacio");
@@ -140,7 +162,7 @@ function agregarLinea(ui) {
     }
 
     linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
-    linea += '<td><input required type="number" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /></td>';
+    linea += '<td><input required type="text" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="validarDecimal(' + ui.item.id + ')";/></td>';
     linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
     linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
     linea += '<td style="text-align: center;">';
@@ -150,6 +172,7 @@ function agregarLinea(ui) {
     $("#tBody").append('<tr id=formRow_' + ui.item.id + '>' + linea + '</tr>');
     $("#btnSubmit").remove();
     $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="https://www.google.com/search?q=unit+converter"><input id="conversor" name="conversor" type="button"  class="btn btn-lg btn-success" value="Conversor de Unidades" /></a></td></tr>');
+    $("#tBody").append('<span class="text-danger" id="error_precio_unitario" name="error_precio_unitario" style="display: none;">El precio unitario es un número invalido</span>');
     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe cargar por lo menos un artículo</span>');
 
     $("#ubicacion_" + ui.item.id).focus();
@@ -231,7 +254,7 @@ $(document).ready(function () {
                         linea += '</select></td>';
                     }
                     linea += '<td><div class="input-container"><input required type="number" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /><p>(' + obj.unidad + ')</p></div></td>';
-                    linea += '<td><input required type="number" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; /></td>';
+                    linea += '<td><input required type="text" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; onchange="validarDecimal(' + obj.idArticulo + ')"/></td>';
                     linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
@@ -241,6 +264,7 @@ $(document).ready(function () {
                     $("#tBody").append('<tr id=formRow_' + obj.idArticulo + '>' + linea + '</tr>');
                     $("#btnSubmit").remove();
                     $("#tFoot").append('<tr id="btnSubmit"><td colspan="5"><input id="guardar" name="guardar" type="submit" class="btn btn-lg btn-primary" value="Guardar" /> <a href="Entrada.Todo.php"><input id="cancelar" name="cancelar" type="button"  class="btn btn-lg btn-outline-danger" value="Cancelar" /></a> <a href="https://www.google.com/search?q=unit+converter"><input id="conversor" name="conversor" type="button"  class="btn btn-lg btn-success" value="Conversor de Unidades" /></a></td></tr>');
+                    $("#tBody").append('<span class="text-danger" id="error_precio_unitario" name="error_precio_unitario" style="display: none;">El precio unitario es un número invalido</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_stock" name="error_stock" style="display: none;">No hay suficiente stock de algún artículo</span>');
                     $("#tFoot").append('<span class="text-danger" id="error_vacio" name="error_vacio" style="display: none;">Debe existir por lo menos un artículo</span>');
 
@@ -286,3 +310,7 @@ $(function () {
         }
     });
 });
+
+
+
+

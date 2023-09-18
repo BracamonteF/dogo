@@ -204,16 +204,18 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
                 . "VALUES ( "
                 . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+                . $_SESSION["distrito"] . ", "
                 . 1 . ") "
                 . "ON DUPLICATE KEY UPDATE "
-                . "numero = numero + 1";
+                . "numero = numero + 1 ";
+            
 
             $this->ejecutarQuery();
 
             //Retorna ultima autorizacion de ingreso de año indicado
             $this->query = "SELECT numero "
                 . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
-                . "WHERE Ai.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . " ";
+                . "WHERE Ai.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . " AND Ai.fk_distrito = " . $_SESSION["distrito"];
 
             $this->resultset = $this->bdconexion->query($this->query);
             $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];

@@ -388,8 +388,12 @@ class GeneradorInformes extends TCPDF
                 <tbody>
                 EOD;
 
-        foreach ($entradas as $entrada) {
+        $totalMovimientos = 0.00;
 
+        foreach ($entradas as $entrada) {
+            
+
+            $totalMovimientos = $totalMovimientos + floatval(substr($entrada["derivado_total_comprobante"], 1));
             $fecha = substr($entrada['fecha_movimiento'], 0, 10);
 
             $cuerpoHtmlDocumento .= <<<EOD
@@ -443,10 +447,21 @@ class GeneradorInformes extends TCPDF
                     </tr>
                     EOD;
         }
+        $total = <<<EOD
+        <table cellpadding="5">
+            <tbody>           
+                <tr   nobr="true">
+                    <td></td>
+                    <td></td>
+                    <td bgcolor="#EA6B4D" align="center"><b>TOTAL MOVIMIENTOS:</b> $ {$totalMovimientos}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        EOD;
+        $documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>' . $total);
 
-        $cuerpoHtmlDocumento .= '</tbody></table>';
-
-        $documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
+        //$documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
 
         ob_end_clean();
 

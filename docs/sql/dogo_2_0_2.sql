@@ -265,6 +265,7 @@ INSERT INTO `articulo_codificador` (`id_nomenclador`, `id_ultimo_articulo`) VALU
 
 CREATE TABLE `autorizacion_ingreso` (
   `anio` year NOT NULL,
+  `fk_distrito` int NOT NULL DEFAULT '1',
   `numero` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
@@ -272,8 +273,8 @@ CREATE TABLE `autorizacion_ingreso` (
 -- Volcado de datos para la tabla `autorizacion_ingreso`
 --
 
-INSERT INTO `autorizacion_ingreso` (`anio`, `numero`) VALUES
-(2023, 6);
+INSERT INTO `autorizacion_ingreso` (`anio`, `fk_distrito`, `numero`) VALUES
+(2023, 1, 6);
 
 -- --------------------------------------------------------
 
@@ -2791,7 +2792,7 @@ ALTER TABLE `articulo`
 -- Indices de la tabla `autorizacion_ingreso`
 --
 ALTER TABLE `autorizacion_ingreso`
-  ADD PRIMARY KEY (`anio`);
+  ADD PRIMARY KEY (`anio`, `fk_distrito`);
 
 --
 -- Indices de la tabla `movimiento_bien`
