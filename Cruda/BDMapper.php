@@ -95,7 +95,6 @@ class BDMapper implements \Cruda\MapperInterface {
     }
 
     /**
-     * 
      * @param int $id
      * @return array Array asociativo con el registro de la BD. 
      * Cada elemento del array es un campo de la tabla / vista.

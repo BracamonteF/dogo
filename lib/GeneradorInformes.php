@@ -377,12 +377,13 @@ class GeneradorInformes extends TCPDF
                  <table cellpadding="5">
                 <thead>
                     <tr bgcolor="#F7DF08">
-                        <th align="center" style="width:10%"><b>Nº</b></th>
-                        <th align="center" style="width:10%"><b>Aº Ingreso</b></th>
+                        <th align="center" style="width:8%"><b>Nº</b></th>
+                        <th align="center" style="width:8%"><b>A.I.</b></th>
                         <th align="center" style="width:10%"><b>Fecha</b></th>
-                        <th align="center" style="width:40%"><b>Proveedor</b></th>
-                        <th align="center" style="width:15%"><b>Comprobante</b></th>
-                        <th align="center" style="width:15%"><b>Total</b></th>
+                        <th align="center" style="width:30%"><b>Proveedor (CUIT/CUIL)</b></th>
+                        <th align="center" style="width:15%"><b>O.C. (AÑO)</b></th>
+                        <th align="center" style="width:15%"><b>Comprobante (Nº) </b></th>
+                        <th align="center" style="width:14%"><b>Total</b></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -391,19 +392,19 @@ class GeneradorInformes extends TCPDF
         $totalMovimientos = 0.00;
 
         foreach ($entradas as $entrada) {
-            
 
             $totalMovimientos = $totalMovimientos + floatval(substr($entrada["derivado_total_comprobante"], 1));
             $fecha = substr($entrada['fecha_movimiento'], 0, 10);
 
             $cuerpoHtmlDocumento .= <<<EOD
                 <tr  bgcolor="#C5C58B" nobr="true">
-                    <td align="center" style="width:10%">{$entrada['id']}</td>
-                    <td align="center" style="width:10%">{$entrada['autorizacion_ingreso']}</td>
+                    <td align="center" style="width:8%">{$entrada['id']}</td>
+                    <td align="center" style="width:8%">{$entrada['autorizacion_ingreso']}</td>
                     <td align="center" style="width:10%">{$fecha}</td>
-                    <td align="center" style="width:40%">{$entrada['razon_social']})</td>
-                    <td align="center" style="width:15%">{$entrada["tipo_comprobante"]}</td>
-                    <td align="center" style="width:15%">{$entrada["derivado_total_comprobante"]}</td>
+                    <td align="center" style="width:30%">{$entrada['razon_social']}</td>
+                    <td align="center" style="width:15%">{$entrada['orden_compra']}</td>
+                    <td align="center" style="width:15%">{$entrada['tipo_comprobante']}</td>
+                    <td align="center" style="width:14%">{$entrada['derivado_total_comprobante']}</td>
                 </tr>
                 <tr  nobr="true" >
                     <td align="center" colspan="6">

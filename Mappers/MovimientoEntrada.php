@@ -23,7 +23,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaDistritoArticulo = "distrito_articulo";
-        $this->nombreViewEntrada = "vw_movimiento_entrada";
+        $this->nombreViewEntrada = "vw_movimiento_entrada_nueva";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -134,7 +134,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     public function entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal)
     {
         $this->query = "SELECT id, fecha_movimiento, "
-            . " numero_comprobante, CONCAT('$ ',derivado_total_comprobante) AS derivado_total_comprobante, autorizacion_ingreso, razon_social, CONCAT(tipo_comprobante,' - (', numero_comprobante ,')') AS tipo_comprobante "
+            . " numero_comprobante, CONCAT('$ ',derivado_total_comprobante) AS derivado_total_comprobante, orden_compra, autorizacion_ingreso, razon_social, tipo_comprobante "
             . " FROM {$this->nombreViewEntrada} "
             . " WHERE autorizacion_ingreso >= '{$numeroInicial}' "
             . " AND autorizacion_ingreso <= '{$numeroFinal}' "
