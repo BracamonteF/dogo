@@ -325,16 +325,16 @@ input[type="number"]::-moz-number-spin-box {
 }
 
 .btn-combio-distrito{
-    background: none; /* Elimina el fondo */
+    background: #FFC107; /* Elimina el fondo */
     border: none; /* Elimina el borde si lo hubiera */
     display: block;
     padding: 0.5rem 1rem;
-    color: rgba(255, 255, 255, 1);
+    
 }
 
 .btn-combio-distrito:hover{
     color: rgba(255, 255, 255, 1);
-    background-color: #666;
+    background-color: #eec13a;
 }
 .body {
     position: relative;
