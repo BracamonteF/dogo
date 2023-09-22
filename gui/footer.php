@@ -5,7 +5,7 @@
             </div>
             <div class="col-md-4 col-sm-12">
                 <p class="text-center text-warning">
-                    Dise&ntilde;ado por AGVP
+                    Desarrollado por Inform&aacute;tica AGVP
                 </p>
             </div>
             <div class="col-md-4 col-sm-12">
