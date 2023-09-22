@@ -324,6 +324,18 @@ input[type="number"]::-moz-number-spin-box {
     user-select: none;
 }
 
+.btn-combio-distrito{
+    background: none; /* Elimina el fondo */
+    border: none; /* Elimina el borde si lo hubiera */
+    display: block;
+    padding: 0.5rem 1rem;
+    color: rgba(255, 255, 255, 1);
+}
+
+.btn-combio-distrito:hover{
+    color: rgba(255, 255, 255, 1);
+    background-color: #666;
+}
 .body {
     position: relative;
     padding-bottom: 3em;

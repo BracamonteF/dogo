@@ -162,7 +162,14 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     </a>
                 </li>
             <?php } ?>
-
+            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC) && isset($objetoDistritoContrario)){ ?>
+                <li class="navbar-item">
+                    <button id="boton-cambio-distrito" class="btn btn-combio-distrito" onclick="CambiarDistrito();">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Cambiar a <?php echo $objetoDistritoContrario->getDescripcion(); ?>
+                    </button>
+                </li>
+            <?php } ?>
             <!-- Por si algun dia se quiere implementar un switch: 
             <label class="switch">
                 <label for="switch">RG:</label>
