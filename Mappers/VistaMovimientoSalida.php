@@ -29,9 +29,10 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         $MapperArticulos = new \Mappers\ArticuloMovimiento();
         $MapperDestinos = new \Mappers\Destino();
         $Salidas = array();
+        //$Salida = array();
         $destinos = array();
         $ArrayFindAllDestinos = $MapperDestinos->findAllDescripcionCompleta();
-
+        //$DestinoBuscado = "";
         //VERIFICACION PERIODO SELECCIONADO
         if (!isset($fechaInicial) || empty($fechaInicial)) {
             $fechaInicial = "2023-01-01 23:59:59";
@@ -53,6 +54,7 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         }
 
         foreach ($destinosAInformar as $destinoAInformar) {
+           
 
             $this->query = "SELECT * FROM " . $this->nombreTabla . ' WHERE destino = ' . $destinoAInformar . ' AND distrito = ' . $distrito . ' AND fecha_movimiento >= "' . $fechaInicial . '" AND fecha_movimiento <= "' . $fechaFinal .'"';
 
@@ -67,7 +69,7 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
 
                 foreach ($destinos as $destino) {
 
-                    if ($salidasDestino[0]["destino"] == $destino["id"] && $destino["distrito"] == $distrito) {
+                    if ($salidasDestino[0]["destino"] == $destino["id"] ) {
 
                         $Salida["destino"] = $destino["label"];
                         $DestinoBuscado = $destino["id"];

@@ -237,6 +237,7 @@ class GeneradorInformes extends TCPDF
         $d = 1;
 
         foreach ($destinatarios as $destinatario) {
+           
             $totalMovimientos = 0;
             $cd = <<<EOD
             <tr  bgcolor="#C5C58B" nobr="true">

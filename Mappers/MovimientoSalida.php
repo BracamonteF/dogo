@@ -543,7 +543,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $MapperDestinos = new \Mappers\Destino();
 
-            $destinosTodos = $MapperDestinos->findIdDestinoByDistrito();
+            $destinosTodos = $MapperDestinos->findAll();
 
             foreach ($destinosTodos as $destinoTodo) {
 
