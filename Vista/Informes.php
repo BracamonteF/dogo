@@ -192,40 +192,40 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     <!-- INICIO TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
 
-                    
+
                     <!-- FIN TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
                     <input id="submit" type="submit" class="btn btn-success" onclick="" value="Generar PDF" />
                     <span id="error_rango" class="text-danger">El rango exede las 500 autorizaciones solo puede ver las entradas.<br></span>
                 </form>
                 <hr>
-                <div  id="tablaEntradaRangoAutorizacionIngreso">
-                    
-                        <script type="text/javascript" src="../gui/Informe.tablaEntradaRangoAutorizacionIngreso.js"></script>
-                        <label>
-                            <h5><b>Entradas</b></h5>
-                        </label>
-                        
-                        <input type="hidden" name="distrito" id="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
+                <div id="tablaEntradaRangoAutorizacionIngreso">
 
-                        <table id="csvtabletablaEntradaRangoAutorizacionIngreso" class="table table-striped table-hover table-responsive-sm table-sm">
-                            <thead>
-                                <tr class="table-info">
-                                    <th class="exporta">Index</th>
-                                    <th style="width: 5%"></th>
-                                    <th class="exporta">Nº</th>
-                                    <th>Autorizaci&oacute;n Ingreso</th>
-                                    <th class="exporta">Fecha</th>
-                                    <th class="exporta" style="width: 40%">Proveedor
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                    </th>
-                                    <th class="exporta">Comprobante</th>
-                                    <th class="exporta">Total</th>
-                                </tr>
-                            </thead>
-                        </table>
-                    </div>
+                    <script type="text/javascript" src="../gui/Informe.tablaEntradaRangoAutorizacionIngreso.js"></script>
+                    <label>
+                        <h5><b>Entradas</b></h5>
+                    </label>
+
+                    <input type="hidden" name="distrito" id="distrito" class="form-control" aria-describedby="emailHelp" value="<?= $_SESSION['distrito']; ?>" required>
+
+                    <table id="csvtabletablaEntradaRangoAutorizacionIngreso" class="table table-striped table-hover table-responsive-sm table-sm">
+                        <thead>
+                            <tr class="table-info">
+                                <th class="exporta">Index</th>
+                                <th style="width: 5%"></th>
+                                <th class="exporta">Nº</th>
+                                <th>Autorizaci&oacute;n Ingreso</th>
+                                <th class="exporta">Fecha</th>
+                                <th class="exporta" style="width: 40%">Proveedor
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </th>
+                                <th class="exporta">Comprobante</th>
+                                <th class="exporta">Total</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
                 <input id="listar" type="button" class="btn btn-primary" onclick="listar()" value="Ver Entradas" />
 
             </div>
@@ -242,7 +242,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
 <script>
     $(document).ready(function() {
-        //Oculta los componentes de los informes al inicio
+       //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();
         $("#error_rango").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
@@ -252,6 +252,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
+
+        $("#informes").prop("selectedIndex", 1);
     });
 
     function calcularHasta() {
@@ -260,15 +262,15 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         var entradaTbl = document.getElementById("tablaEntradaRangoAutorizacionIngreso");
         var errorStocks = document.getElementById("error_rango");
         errorStocks.style.display = "none";
-        submitBtn.hidden = false; 
+        submitBtn.hidden = false;
         entradaTbl.hidden = true;
         $('#numero_hasta').removeClass('is-invalid');
-        if (($("#numero_hasta").val() * 1 - $("#numero_desde").val() * 1) > 500) { 
+        if (($("#numero_hasta").val() * 1 - $("#numero_desde").val() * 1) > 500) {
             submitBtn.hidden = true;
             listarBtn.hidden = false;
             $('#numero_hasta').addClass('is-invalid');
             errorStocks.style.display = "block";
-           
+
             //submitBtn.disabled = true;
         }
     }
