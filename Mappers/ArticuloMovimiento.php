@@ -24,6 +24,38 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
         return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento );
     }
 
+    public function findArticuloEntradaByIdMovimientoAndTipoBien($idMovimiento, $tipoBien)
+    {
+        if($tipoBien == 'consumo'){
+            $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '2' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;
+        }else if($tipoBien == 'fijo'){
+            $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '4' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;
+        }
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function findArticuloSalidaByIdMovimientoAndTipoBien($idMovimiento, $tipoBien)
+    {
+        if($tipoBien == 'consumo'){
+            $this->query = "SELECT * FROM vw_movimiento_articulo_salida Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '2' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;
+        }else if($tipoBien == 'fijo'){
+            $this->query = "SELECT * FROM vw_movimiento_articulo_salida Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '4' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;
+        }
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if(!$this->resultset){
+            throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     public function findByRangoAutorizaciónIngreso($numeroInicial, $numeroFinal)
     {
         $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where autorizacion_ingreso >= {$numeroInicial} AND autorizacion_ingreso <= {$numeroFinal} AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC " ;

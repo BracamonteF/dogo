@@ -16,6 +16,7 @@ if (count($_POST) > 0) {
     }
     
     $ObjetoCreado->setArticulos_movimiento($Articulos); 
+    $ObjetoCreado->setTipo("SALIDA");
     $Mapper = new \Mappers\MovimientoSalida();
 
     try {

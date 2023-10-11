@@ -27,7 +27,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var string
      */
-    protected $fecha_movimiento, $Fecha_comprobante_asociado;
+    protected $fecha_movimiento, $Fecha_comprobante_asociado, $tipo;
 
     function __construct($arrayDatos)
     {
@@ -251,6 +251,27 @@ class MovimientoSalida extends \Modelo\Movimiento
     public function setNumero_comprobante($numero_comprobante)
     {
         $this->numero_comprobante = $numero_comprobante;
+
+    }
+
+    /**
+     * Get the value of tipo
+     *
+     * @return  string
+     */ 
+    public function getTipo()
+    {
+        return $this->tipo;
+    }
+
+    /**
+     * Set the value of tipo
+     *
+     * @param  string  $tipo
+     */ 
+    public function setTipo(string $tipo)
+    {
+        $this->tipo = $tipo;
 
     }
 }

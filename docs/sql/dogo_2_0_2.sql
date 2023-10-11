@@ -2495,6 +2495,7 @@ CREATE TABLE `movimiento` (
   `fk_distrito` int NOT NULL,
   `numero_comprobante` int NOT NULL,
   `fk_tipo_comprobante` int NOT NULL,
+  `derivado_total_comprobante` double(12,2) DEFAULT NULL,
   `fecha_movimiento` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `fecha_registro` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
@@ -2542,8 +2543,7 @@ CREATE TABLE `movimiento_entrada` (
   `fk_proveedor` int NOT NULL,
   `autorizacion_ingreso` int NOT NULL,
   `numero_orden_compra` int NOT NULL,
-  `anio_orden_compra` year NOT NULL,
-  `derivado_total_comprobante` double(12,2) DEFAULT NULL
+  `anio_orden_compra` year NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
@@ -2566,8 +2566,7 @@ CREATE TABLE `movimiento_salida` (
   `fk_destino` int NOT NULL,
   `Tipo_comprobante_asociado` varchar(250) DEFAULT NULL,
   `Numero_comprobante_asociado` int DEFAULT NULL,
-  `Fecha_comprobante_asociado` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `derivado_total_comprobante` double(12,2) DEFAULT NULL
+  `Fecha_comprobante_asociado` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 -- --------------------------------------------------------
@@ -2747,7 +2746,15 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_entrada`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, concat(`move`.`numero_orden_compra`, " (", `move`.`anio_orden_compra`, ")") AS `orden_compra` , `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, concat(`move`.`numero_orden_compra`, " (", `move`.`anio_orden_compra`, ")") AS `orden_compra` , `mov`.`fk_distrito` AS `distrito`, `prov`.`razon_social` AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, `comp`.`descripcion` AS `tipo_comprobante` FROM (((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) ;
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vw_movimiento_entrada_salida_movimiento_bienes`
+--
+DROP VIEW IF EXISTS `vw_movimiento_entrada_salida_movimiento_bienes`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_salida_movimiento_bienes`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `mov`.`fk_tipo_comprobante` AS `tipo_comprobante`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `mov`.`fk_distrito` AS `distrito`, GROUP_CONCAT(`art`.`descripcion`) AS `articulo`, `mova`.`estado` AS `estado`, `mova`.`cantidad` AS `cantidad`, `mova`.`precio_unitario` AS `precio_unitario`, `um`.`descripcion` AS `unidad_medida` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `movimiento_salida` `movs` on((`mov`.`id` = `movs`.`fk_movimiento`))) join `movimiento_articulo` `mova` on((`mov`.`id` = `mova`.`fk_movimiento`))) join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) join `unidad_medida` `um` on((`art`.`fk_unidad_medida` = `um`.`id`)))GROUP BY `mov`.`numero_comprobante`;
 -- --------------------------------------------------------
 
 --
@@ -2756,7 +2763,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 
 DROP VIEW IF EXISTS `vw_movimiento_entrada_nueva`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_nueva`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `move`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, CONVERT(concat(`move`.`numero_orden_compra`, " (", `move`.`anio_orden_compra`, ")") USING utf8) AS `orden_compra`, `mov`.`fk_distrito` AS `distrito`, CONVERT(concat(`prov`.`razon_social`, " (", `prov`.`cuit_cuil`, ")") USING utf8) AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, CONVERT(concat(`comp`.`descripcion`, " (", `mov`.`numero_comprobante`, ")") USING utf8) AS `tipo_comprobante`, GROUP_CONCAT(`art`.`descripcion`) AS `articulo` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `movimiento_articulo` `mova` on((`mov`.`id` = `mova`.`fk_movimiento`))) join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) GROUP BY `mov`.`numero_comprobante`;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_nueva`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, CONVERT(concat(`move`.`numero_orden_compra`, " (", `move`.`anio_orden_compra`, ")") USING utf8) AS `orden_compra`, `mov`.`fk_distrito` AS `distrito`, CONVERT(concat(`prov`.`razon_social`, " (", `prov`.`cuit_cuil`, ")") USING utf8) AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, CONVERT(concat(`comp`.`descripcion`, " (", `mov`.`numero_comprobante`, ")") USING utf8) AS `tipo_comprobante`, GROUP_CONCAT(`art`.`descripcion`) AS `articulo` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on((`mov`.`id` = `move`.`fk_movimiento`))) join `proveedor` `prov` on((`prov`.`id` = `move`.`fk_proveedor`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `movimiento_articulo` `mova` on((`mov`.`id` = `mova`.`fk_movimiento`))) join `articulo` `art` on((`mova`.`fk_articulo` = `art`.`id`))) GROUP BY `mov`.`numero_comprobante`;
 
 -- --------------------------------------------------------
 
@@ -2765,7 +2772,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, CONVERT(concat(`comp`.`descripcion`, " (", `mov`.`numero_comprobante`, ")") USING utf8) AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `movs`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on((`mov`.`id` = `movs`.`fk_movimiento`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `destino` `des` on((`movs`.`fk_destino` = `des`.`id`))) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where (`destino`.`descripcion` is not null) union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on((`destino`.`id` = `destino_movil`.`fk_destino`)))) `des_aux` on((`des_aux`.`id` = `des`.`id`))) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, CONVERT(concat(`comp`.`descripcion`, " (", `mov`.`numero_comprobante`, ")") USING utf8) AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on((`mov`.`id` = `movs`.`fk_movimiento`))) join `tipo_comprobante` `comp` on((`mov`.`fk_tipo_comprobante` = `comp`.`id`))) join `destino` `des` on((`movs`.`fk_destino` = `des`.`id`))) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where (`destino`.`descripcion` is not null) union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on((`destino`.`id` = `destino_movil`.`fk_destino`)))) AS `des_aux` on((`des_aux`.`id` = `des`.`id`))) ;
 
 -- --------------------------------------------------------
 

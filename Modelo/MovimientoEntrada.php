@@ -19,7 +19,7 @@ class MovimientoEntrada extends \Modelo\Movimiento {
      *
      * @var string
      */
-    private $autorizacionIngreso;
+    private $autorizacionIngreso, $tipo;
 
      /**
      *
@@ -202,4 +202,24 @@ class MovimientoEntrada extends \Modelo\Movimiento {
         $this->totalComprobante = $totalComprobante;
     }
     
+
+    /**
+     * Get the value of tipo
+     *
+     * @return  string
+     */ 
+    public function getTipo()
+    {
+        return $this->tipo;
+    }
+
+    /**
+     * Set the value of tipo
+     *
+     * @param  string  $tipo
+     */ 
+    public function setTipo(string $tipo)
+    {
+        $this->tipo = $tipo;
+    }
 }

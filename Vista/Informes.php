@@ -20,6 +20,10 @@ $ColeccionInformes = [
     [
         "id" => 4,
         "nombre" => "Entradas por rango de autorizaciones de ingreso"
+    ],
+    [
+        "id" => 7,
+        "nombre" => "Entradas o Salidas por rango de movimiento de bienes"
     ]
 
 ];
@@ -189,6 +193,64 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
+                    <!-- INICIO FORMULARIO ENTRADAS/SALIDA POR RANGO DE MOVIMIENTO DE BIENES -->
+                    <div class="form-row" id="formularioEntradaSalidaRangoMovimientoBienes">
+                        <div class="form-group col">
+                            <h5><b>Seleccione rango de fechas</b></h5>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="movimiento_desde">Desde</label>
+                                    <input type="number" id="movimiento_desde" name="movimiento_desde" class="form-control" min="0" aria-describedby="movimiento_desdeHelp" pattern="^[0-9]+" onblur="calcularHasta(); showBotonVer()" required>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="movimiento_hasta">Hasta</label>
+                                    <input type="number" id="movimiento_hasta" name="movimiento_hasta" class="form-control" aria-describedby="movimiento_desdeHelp" onblur="calcularHasta(); showBotonVer();" required>
+                                </div>
+                            </div>
+                            <small aria-label="movimiento_desdeHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
+                            <small aria-label="movimiento_desdeHelp"></i> &nbsp;&nbsp;&nbsp;&nbsp;Recuerde que para generar un PDF del informe el rango <b>no debe ser mayor a 500</b> movimientos de bienes.</small><br />
+
+                            <hr>
+                            <h5><b>Seleccione tipo de movimiento</b></h5>
+                            <div class="row">
+                                <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
+                                    <input class="form-check-input" type="radio" name="tipoMovimiento" id="entrada" value="entrada">
+                                    <label class="form-check-label" for="entrada">
+                                        Entrada
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
+                                    <input class="form-check-input" type="radio" name="tipoMovimiento" id="salida"  value="salida" checked>
+                                    <label class="form-check-label" for="salida">
+                                        Salida
+                                    </label>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <h5><b>Seleccione tipo de bien</b></h5>
+                            <div class="row">
+                                <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
+                                    <input class="form-check-input" type="radio" name="tipoBien" id="consumo" value="consumo" checked>
+                                    <label class="form-check-label" for="consumo">
+                                        Bien de consumo
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
+                                    <input class="form-check-input" type="radio" name="tipoBien" id="fijo" value="fijo" >
+                                    <label class="form-check-label" for="fijo">
+                                        Bien de uso (Activo fijo)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FIN FORMULARIO ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES -->
+
                     <!-- INICIO TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
 
@@ -242,17 +304,17 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 
 <script>
     $(document).ready(function() {
-       //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
+        //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();
         $("#error_rango").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#listar").hide();
         $("#submit").show();
         $("#formularioEntradaRangoAutorizacionIngreso").hide();
+        $("#formularioEntradaSalidaRangoMovimientoBienes").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
-
         $("#informes").prop("selectedIndex", 1);
     });
 
@@ -302,8 +364,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#listar").hide();
         $("#formularioEntradaRangoAutorizacionIngreso").hide();
+        $("#formularioEntradaSalidaRangoMovimientoBienes").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
+        $("#movimiento_desde").removeAttr("required");
+        $("#movimiento_hasta").removeAttr("required");
 
 
         //Modifica el action del formulario segun informe correspondiente
@@ -326,6 +391,13 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             $("#numero_hasta").val("");
             $("#numero_desde").prop("required", true);
             $("#numero_hasta").prop("required", true);
+        }
+        if (id == 7) {
+            $("#formularioEntradaSalidaRangoMovimientoBienes").show();
+            $("#movimiento_desde").val("");
+            $("#movimiento_hasta").val("");
+            $("#movimiento_desde").prop("required", true);
+            $("#movimiento_hasta").prop("required", true);
         }
     }
 </script>

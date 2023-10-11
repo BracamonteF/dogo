@@ -115,6 +115,50 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         return $Salidas;
     }
 
+    public function movimientoPorRangoMovimientoBienes($movimientoInicial, $movimientoFinal, $tipoBien)
+    {
+        $this->query = "SELECT * FROM {$this->nombreTabla} "
+            . " WHERE numero_comprobante >= {$movimientoInicial} "
+            . " AND numero_comprobante <= {$movimientoFinal} "
+            . " AND distrito = {$_SESSION['distrito']} "
+            . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' ";
+       
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        $MovimientoBienes = $this->resultset->fetch_all(MYSQLI_ASSOC);
+        $MapperArticulos = new \Mappers\ArticuloMovimiento();
+        $Movimientos = array();
+
+        $i = 0;
+        foreach ($MovimientoBienes as $Movimiento) {
+
+            $ArticulosByMovimiento = $MapperArticulos->findArticuloSalidaByIdMovimientoAndTipoBien($Movimiento["id"], $tipoBien);
+
+            $j = 0;
+            foreach ($ArticulosByMovimiento as $Articulo) {
+
+                $Movimiento["detalle"][$j]["descripcion"] = $Articulo["descripcion"];
+                $Movimiento["detalle"][$j]["estado"] = $Articulo["estado"];
+                $Movimiento["detalle"][$j]["unidad_medida"] = $Articulo["unidad_medida"];
+                $Movimiento["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
+                $Movimiento["detalle"][$j]["precio_unitario"] = $Articulo["precio_unitario"];
+                $Movimiento["detalle"][$j]["total_articulo"] = $Articulo["precio_unitario"]*$Articulo["cantidad"];
+
+                ++$j;
+            }
+            $Movimiento["fecha_movimiento"] = substr($Movimiento["fecha_movimiento"], 0, 10);
+            $Movimientos["data"][$i] = $Movimiento;
+            ++$i;
+        }
+
+        return $Movimientos;
+    }
+
+
     public function findById($id)
     {
         return parent::findById($id);

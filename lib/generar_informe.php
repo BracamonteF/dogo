@@ -66,7 +66,21 @@ switch ($tipoInforme) {
 
         break;
 
+    case 7: //ENTRADAS O SALIDAS POR MOVIMIENTO DE BIENES (RANGO)
 
+        $distrito = $_SESSION["distrito"];
+        $movimientoInicial = filter_input(INPUT_POST, "movimiento_desde", FILTER_SANITIZE_STRING);
+        $movimientoFinal = filter_input(INPUT_POST, "movimiento_hasta", FILTER_SANITIZE_STRING);
+        $tipoMovimiento = filter_input(INPUT_POST, "tipoMovimiento", FILTER_SANITIZE_STRING);
+        $tipoBien = filter_input(INPUT_POST, "tipoBien", FILTER_SANITIZE_STRING);
+
+        if($tipoMovimiento == 'entrada'){
+            GeneradorInformes::generarInformeEntradasMovimietnoBienes($distrito, $movimientoInicial, $movimientoFinal, $tipoBien);
+        }else if($tipoMovimiento == 'salida'){
+            GeneradorInformes::generarInformeSalidasMovimietnoBienes($distrito, $movimientoInicial, $movimientoFinal, $tipoBien);
+        }
+
+        break;
 
     default:
         header("Location: ./Entrada.Todo.php");

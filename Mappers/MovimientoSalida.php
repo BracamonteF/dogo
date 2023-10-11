@@ -110,7 +110,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
-                . "VALUES (NULL, "
+                . "VALUES (NULL, '"
+                . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
                 . $_SESSION['distrito'] . ", ";
             if ($Objeto->getFkTipoComprobante() == 5) {
                 $movimientoBien = "";
@@ -151,9 +152,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
 
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
-                . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
+                . (float)($Objeto->getTotal_comprobante()) . ", '" 
+                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 
+         
             $this->ejecutarQuery();
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
@@ -165,8 +168,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getDestino()) . ", '"
                 . $Objeto->getTipo_comprobante_asociado() . "', "
                 . (int)($Objeto->getNumero_comprobante_asociado()) . ", '"
-                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "', "
-                . (int)($Objeto->getTotal_comprobante()) . ")";
+                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "')";
 
             $this->ejecutarQuery();
 
@@ -253,6 +255,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $this->query .= "numero_comprobante = '" . $Objeto->getNumero_comprobante() . "', ";
             }
             $this->query .= "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
+                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", " 
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -269,7 +272,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "Tipo_comprobante_asociado = '" . $Objeto->getTipo_comprobante_asociado() . "', "
                 . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", "
                 . "Fecha_comprobante_asociado = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "', "
-                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
             $this->ejecutarQuery();

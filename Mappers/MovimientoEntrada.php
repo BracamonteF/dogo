@@ -15,6 +15,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     var $nombreTablaAutorizacionIngreso;
     var $nombreTablaDistritoArticulo;
     var $nombreViewEntrada;
+    var $nombreViewEntradaSalidaMovimientoBienes;
 
     function __construct()
     {
@@ -222,11 +223,13 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
-                . "VALUES (NULL, "
+                . "VALUES (NULL, '"
+                . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
                 . $_SESSION["distrito"] . ", "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
-                . "'" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
+                . (float)($Objeto->getTotal_comprobante()) . ", '" //Atributo derivado derivado_total_comprobante
+                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
                 . "CURDATE())"; //Fecha real de carga
 
             $this->ejecutarQuery();
@@ -241,8 +244,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . (int)($Objeto->getfk_proveedor()) . ", "
                 . $ultimaAutorizacionIngreso . ", "
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
-                . (int)($Objeto->getAnio_orden_compra()) . ", "
-                . (float)($Objeto->getTotal_comprobante()) . ")"; //Atributo derivado derivado_total_comprobante
+                . (int)($Objeto->getAnio_orden_compra()) . ")"; 
 
             $this->ejecutarQuery();
 
@@ -312,6 +314,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $this->query = "UPDATE {$this->nombreTablaMovimiento} SET "
                 . "numero_comprobante = " . (int)($Objeto->getNumero_comprobante()) . ", "
                 . "fk_tipo_comprobante = " . (int)($Objeto->getFk_tipo_comprobante()) . ", "
+                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -327,7 +330,6 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . "fk_proveedor = " . (int)($Objeto->getfk_proveedor()) . ", "
                 . "numero_orden_compra = " . (int)($Objeto->getNumero_orden_compra()) . ", "
                 . "anio_orden_compra = " . (int)($Objeto->getAnio_orden_compra()) . ", "
-                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoEntrada}";
 
             $this->ejecutarQuery();

@@ -27,18 +27,20 @@ class Entrada extends \Cruda\ModeloGenerico
      *
      * @var string
      */
-    protected $anio_orden_compra, $fecha_movimiento, $razon_social, $cuit_cuil, $tipo_comprobante;
+    protected $anio_orden_compra, $fecha_movimiento, $razon_social, $cuit_cuil, $tipo_comprobante, $tipo;
 
     function __construct($arrayDatos)
     {
         parent::mapeoAtributosArray($arrayDatos);
     }
 
-    public function getComprobante(){
+    public function getComprobante()
+    {
         return $this->tipo_comprobante . " (" . $this->numero_comprobante . ")";
     }
 
-    public function getProveedor(){
+    public function getProveedor()
+    {
         return $this->razon_social . " (" . $this->cuit_cuil . ")";
     }
 
@@ -211,7 +213,7 @@ class Entrada extends \Cruda\ModeloGenerico
      * Get the value of articulos_movimiento
      *
      * @return  ArticuloMovimiento[]
-     */ 
+     */
     public function getArticulos_movimiento()
     {
         return $this->articulos_movimiento;
@@ -221,7 +223,7 @@ class Entrada extends \Cruda\ModeloGenerico
      * Set the value of articulos_movimiento
      *
      * @param  array  $articulos_movimiento
-     */ 
+     */
     public function setArticulos_movimiento($articulos_movimiento)
     {
         foreach ($articulos_movimiento as $articulo_movimiento) {
@@ -229,27 +231,27 @@ class Entrada extends \Cruda\ModeloGenerico
         }
     }
 
-        /**
-         * Get the value of derivado_total_comprobante
-         */ 
-        public function getTotal_comprobante()
-        {
-                return $this->derivado_total_comprobante;
-        }
+    /**
+     * Get the value of derivado_total_comprobante
+     */
+    public function getTotal_comprobante()
+    {
+        return $this->derivado_total_comprobante;
+    }
 
-        /**
-         * Set the value of derivado_total_comprobante
-         */ 
-        public function setTotal_comprobante($derivado_total_comprobante)
-        {
-                $this->derivado_total_comprobante = $derivado_total_comprobante;
-        }
+    /**
+     * Set the value of derivado_total_comprobante
+     */
+    public function setTotal_comprobante($derivado_total_comprobante)
+    {
+        $this->derivado_total_comprobante = $derivado_total_comprobante;
+    }
 
     /**
      * Get the value of numero
      *
      * @return  int
-     */ 
+     */
     public function getNumero()
     {
         return $this->numero;
@@ -259,25 +261,45 @@ class Entrada extends \Cruda\ModeloGenerico
      * Set the value of numero
      *
      * @param  int  $numero
-     */ 
+     */
     public function setNumero(int $numero)
     {
         $this->numero = $numero;
     }
 
-        /**
-         * Get the value of autorizacion_ingreso
-         */ 
-        public function getAutorizacion_ingreso()
-        {
-                return $this->autorizacion_ingreso;
-        }
+    /**
+     * Get the value of autorizacion_ingreso
+     */
+    public function getAutorizacion_ingreso()
+    {
+        return $this->autorizacion_ingreso;
+    }
 
-        /**
-         * Set the value of autorizacion_ingreso
-         */ 
-        public function setAutorizacion_ingreso($autorizacion_ingreso)
-        {
-                $this->autorizacion_ingreso = $autorizacion_ingreso;
-        }
+    /**
+     * Set the value of autorizacion_ingreso
+     */
+    public function setAutorizacion_ingreso($autorizacion_ingreso)
+    {
+        $this->autorizacion_ingreso = $autorizacion_ingreso;
+    }
+
+    /**
+     * Get the value of tipo
+     *
+     * @return  string
+     */
+    public function getTipo()
+    {
+        return $this->tipo;
+    }
+
+    /**
+     * Set the value of tipo
+     *
+     * @param  string  $tipo
+     */
+    public function setTipo(string $tipo)
+    {
+        $this->tipo = $tipo;
+    }
 }
