@@ -24,7 +24,12 @@ $ColeccionInformes = [
     [
         "id" => 7,
         "nombre" => "Entradas o Salidas por rango de movimiento de bienes"
+    ],
+    [
+        "id" => 8,
+        "nombre" => "Entradas por orden de compra"
     ]
+
 
 ];
 
@@ -251,6 +256,26 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES -->
 
+                     <!-- INICIO FORMULARIO ENTRADAS POR NUMERO DE ORDEN DE COMPRA -->
+                     <div class="form-row" id="formularioEntradaOrdenCompra">
+                        <div class="form-group col">
+                            <h5><b>Seleccione Orden de Compra</b></h5>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="numeroOrden">Nº Orden de Compra</label>
+                                    <input type="number" id="numeroOrden" name="numeroOrden" class="form-control" min="0" aria-describedby="numeroOrden_desdeHelp" pattern="^[0-9]+" required>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <label for="anoOrden">Año Orden de Compra</label>
+                                    <input type="number" id="anoOrden" name="anoOrden" class="form-control" aria-describedby="anoOrden_desdeHelp" onblur="calcularHasta(); showBotonVer();" required>
+                                </div>
+                            </div>
+                            <small aria-label="movimiento_desdeHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
+                            <small aria-label="movimiento_desdeHelp"></i> &nbsp;&nbsp;&nbsp;&nbsp;Recuerde que para generar un PDF del informe el rango <b>no debe ser mayor a 500</b> movimientos de bienes.</small><br />
+                        </div>
+                    </div>
+                    <!-- FIN FORMULARIO ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES -->
+
                     <!-- INICIO TABLA ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO -->
 
 
@@ -311,6 +336,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#listar").hide();
         $("#submit").show();
         $("#formularioEntradaRangoAutorizacionIngreso").hide();
+        $("#formularioEntradaOrdenCompra").hide();
         $("#formularioEntradaSalidaRangoMovimientoBienes").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
@@ -364,6 +390,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
         $("#listar").hide();
         $("#formularioEntradaRangoAutorizacionIngreso").hide();
+        $("#formularioEntradaOrdenCompra").hide();
         $("#formularioEntradaSalidaRangoMovimientoBienes").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
@@ -398,6 +425,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             $("#movimiento_hasta").val("");
             $("#movimiento_desde").prop("required", true);
             $("#movimiento_hasta").prop("required", true);
+        }
+        if (id == 8) {
+            $("#formularioEntradaOrdenCompra").show();
         }
     }
 </script>

@@ -34,7 +34,7 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
             . " AND numero_comprobante <= {$movimientoFinal} "
             . " AND distrito = {$_SESSION['distrito']} "
             . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' ";
-       
+
         $this->resultset = $this->bdconexion->query($this->query);
 
         if (!$this->resultset) {
@@ -58,7 +58,7 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
                 $Movimiento["detalle"][$j]["unidad_medida"] = $Articulo["unidad_medida"];
                 $Movimiento["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
                 $Movimiento["detalle"][$j]["precio_unitario"] = $Articulo["precio_unitario"];
-                $Movimiento["detalle"][$j]["total_articulo"] = $Articulo["precio_unitario"]*$Articulo["cantidad"];
+                $Movimiento["detalle"][$j]["total_articulo"] = $Articulo["precio_unitario"] * $Articulo["cantidad"];
 
                 ++$j;
             }
@@ -67,6 +67,48 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
             ++$i;
         }
 
+        return $Movimientos;
+    }
+
+    public function movimientoPorOrdenCompra($numeroOrden, $anoOrden)
+    {
+        $this->query = "SELECT * FROM {$this->nombreTabla} "
+            . " WHERE SUBSTRING_INDEX(orden_compra, ' ',1) = '{$numeroOrden}' "
+            . " AND SUBSTRING_INDEX(orden_compra, ' ',-1) = '({$anoOrden})' "
+            . " AND distrito = {$_SESSION['distrito']} ";
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        $MovimientoBienes = $this->resultset->fetch_all(MYSQLI_ASSOC);
+        $MapperArticulos = new \Mappers\ArticuloMovimiento();
+        $Movimientos = array();
+
+        $i = 0;
+        foreach ($MovimientoBienes as $Movimiento) {
+
+            $ArticulosByMovimiento = $MapperArticulos->findArticuloEntradaByIdMovimiento($Movimiento["id"]);
+
+            $j = 0;
+            foreach ($ArticulosByMovimiento as $Articulo) {
+
+                $Movimiento["detalle"][$j]["descripcion"] = $Articulo["descripcion"];
+                $Movimiento["detalle"][$j]["estado"] = $Articulo["estado"];
+                $Movimiento["detalle"][$j]["unidad_medida"] = $Articulo["unidad_medida"];
+                $Movimiento["detalle"][$j]["cantidad"] = $Articulo["cantidad"];
+                $Movimiento["detalle"][$j]["precio_unitario"] = $Articulo["precio_unitario"];
+                $Movimiento["detalle"][$j]["total_articulo"] = $Articulo["precio_unitario"] * $Articulo["cantidad"];
+
+                ++$j;
+            }
+            $Movimiento["fecha_movimiento"] = substr($Movimiento["fecha_movimiento"], 0, 10);
+            $Movimientos["data"][$i] = $Movimiento;
+            ++$i;
+        }
+ 
         return $Movimientos;
     }
 }

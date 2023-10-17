@@ -74,13 +74,25 @@ switch ($tipoInforme) {
         $tipoMovimiento = filter_input(INPUT_POST, "tipoMovimiento", FILTER_SANITIZE_STRING);
         $tipoBien = filter_input(INPUT_POST, "tipoBien", FILTER_SANITIZE_STRING);
 
-        if($tipoMovimiento == 'entrada'){
+        if ($tipoMovimiento == 'entrada') {
             GeneradorInformes::generarInformeEntradasMovimietnoBienes($distrito, $movimientoInicial, $movimientoFinal, $tipoBien);
-        }else if($tipoMovimiento == 'salida'){
+        } else if ($tipoMovimiento == 'salida') {
             GeneradorInformes::generarInformeSalidasMovimietnoBienes($distrito, $movimientoInicial, $movimientoFinal, $tipoBien);
         }
 
         break;
+
+    case 8: //ENTRADAS POR ORDEN DE COMPRA
+
+        $distrito = $_SESSION["distrito"];
+        $numeroOrden = filter_input(INPUT_POST, "numeroOrden", FILTER_SANITIZE_STRING);
+        $anoOrden = filter_input(INPUT_POST, "anoOrden", FILTER_SANITIZE_STRING);
+
+            GeneradorInformes::generarInformeEntradasPorOrdenCompra($distrito, $numeroOrden, $anoOrden);
+  
+
+        break;
+
 
     default:
         header("Location: ./Entrada.Todo.php");
