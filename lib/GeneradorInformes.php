@@ -1179,13 +1179,14 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->Footer();
         $documentoPdf->SetTextColorArray(array(0, 0, 0));
         $documentoPdf->AddPage();
+        $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_orden_compra.png">');
 
         $totalMovimientos = 0.00;
         $d = 1;
         foreach ($movimientos['data'] as $movimiento) {
 
             $totalMovimientos = $totalMovimientos + floatval($movimiento["derivado_total_comprobante"]);
-            $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_orden_compra.png">');
+            
 
             /* SECCIÓN DEL INFORME: TABLA */
             $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
