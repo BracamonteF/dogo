@@ -8,7 +8,6 @@ require_once("./tcpdf/config/tcpdf_config.php");
  */
 class GeneradorInformes extends TCPDF
 {
-
     private static $estiloCssContenido = <<<EOD
             <style type="text/css">
                 table {
@@ -16,7 +15,8 @@ class GeneradorInformes extends TCPDF
                 }
             </style>
             EOD;
-    //ARTICULOS CON STOCK
+
+    //INFORME DE ARTICULOS CON STOCK
     static function generarInformeStockArticulos($distrito = null, $articulos = null)
     {
 
@@ -100,8 +100,7 @@ class GeneradorInformes extends TCPDF
 
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-    //ARTICULOS SIN STOCK
+    //INFORME DE ARTICULOS SIN STOCK
     static function generarInformeSinStockArticulos($distrito = null, $articulos = null)
     {
 
@@ -180,11 +179,9 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Articulos_sin_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-
-
+    //INFORME DE SALIDAS A DESTINOS
     static function generarInformeSalidaDestinos($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
     {
         $MapperDestino = new \Mappers\Destino();
@@ -339,10 +336,9 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Salidas_Destinos_desde_" . $desde . "_hasta_" . $hasta . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-
+    //INFORME DE ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO
     static function generarInformeEntradasAutorizacionIngreso($numeroInicial = null, $numeroFinal = null, $distrito = null)
     {
 
@@ -485,9 +481,9 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Entradas_Autorizacion_Ingreso_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Autorizacion_Ingreso_desde_" . $numeroInicial . "_hasta_" . $numeroFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
-
+    //DOCUMENTO MOVIMIENTO DE BIENES
     static function generarMovimietnoBienes($distrito = null, $movimientoBienes = null)
     {
 
@@ -652,9 +648,9 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Movimiento_Bien_Nº_" . $movimientoBienes . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
+    //DOCUMENTO AUTORIZACION DE INGRESO
     static function generarAutorizacionIngreso($distrito = null, $movimientoBienes = null)
     {
 
@@ -818,10 +814,10 @@ class GeneradorInformes extends TCPDF
             $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
             $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-            return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+            return $documentoPdf->Output("DOGO_Autorizacion_Ingreso_Nº_" . $movimientoBienes . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
         }
     }
-
+    //INFORME DE ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES
     static function generarInformeEntradasMovimietnoBienes($distrito = null, $movimientoInicial = null, $movimientoFinal = null, $tipoBien = null)
     {
 
@@ -991,9 +987,9 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Entradas_Movimiento_Bien_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Movimiento_Bien_desde_" . $movimientoInicial . "_hasta_" . $movimientoFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
-
+    //INFORME DE SALIDAS POR RANGO DE MOVIMIENTO DE BIENES
     static function generarInformeSalidasMovimietnoBienes($distrito = null, $movimientoInicial = null, $movimientoFinal = null, $tipoBien = null)
     {
 
@@ -1157,9 +1153,9 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Salidas_Movimiento_Bien_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Salidas_Movimiento_Bien_desde_" . $movimientoInicial . "_hasta_" . $movimientoFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
-
+    //INFORME DE ENTRADAS POR ORDEN DE COMPRA
     static function generarInformeEntradasPorOrdenCompra($distrito = null, $numeroOrden = null, $anoOrden = null)
     {
 
@@ -1313,6 +1309,6 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Entradas_Orden_Compra_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Orden_Compra_" . "Nº" . $numeroOrden . "-" . $anoOrden . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 }
