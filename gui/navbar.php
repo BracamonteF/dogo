@@ -4,10 +4,10 @@
  * @see https://getbootstrap.com/docs/4.0/components/navbar/
  * 
  */
-$distritoCambio = ($_SESSION['distrito'] == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+/*$distritoCambio = ($_SESSION['distrito'] == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
 $mapperDistrito = new \Mappers\Distrito();
 $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio));
-
+*/
 ?>
 <style>
     .navbar {
@@ -162,11 +162,11 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     </a>
                 </li>
             <?php } ?>
-            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC) && isset($objetoDistritoContrario)){ ?>
+            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC) && isset($enElMenu)){ ?>
                 <li class="navbar-item">
                     <button id="boton-cambio-distrito" class="btn btn-combio-distrito" onclick="CambiarDistrito();">
                         <i class="bi bi-arrow-clockwise"></i>
-                        Cambiar a <?php echo $objetoDistritoContrario->getDescripcion(); ?>
+                        Cambiar a <?php echo $DistritoContrarioDesc; ?>
                     </button>
                 </li>
             <?php } ?>

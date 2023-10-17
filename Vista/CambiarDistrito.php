@@ -13,23 +13,26 @@ $distritoActual = $_SESSION['distrito'];
 $objetoDistritoViejo = new \Modelo\Distrito($mapperDistrito->findById($_SESSION['distrito']));
 
 // Cambiar el valor del distrito
-$nuevoDistrito = ($distritoActual == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+//$nuevoDistrito = ($distritoActual == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_RIO_GALLEGOS)
+        $nuevoDistrito = Cruda\Constantes::DISTRITO_SEDE_CENTRA;
+    elseif($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA)
+        $nuevoDistrito = Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
 
-// Actualizar la variable de sesión con el nuevo valor
+        // Actualizar la variable de sesión con el nuevo valor
 $_SESSION['distrito'] = $nuevoDistrito;
 
 
 try{
-    $mapperUsuario->cambiarDistrito($_SESSION['nombre_usuario'], $_SESSION['distrito']);
+    $mapperUsuario->cambiarDistrito($_SESSION['nombre_usuario'], $nuevoDistrito);
 }
 catch (\Exception $ex){
     throw $ex;
 }
-$objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($_SESSION['distrito']));
+$objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($nuevoDistrito));
 
 // Crear un array con el nuevo distrito
-$response = array('distrito' => $_SESSION['distrito'], 'nombre_distrito' => $objetoDistrito->getDescripcion(), "distrito_viejo" => $objetoDistritoViejo->getDescripcion());
+$response = array('distrito' => $nuevoDistrito, 'nombre_distrito' => $objetoDistrito->getDescripcion(), "distrito_viejo" => $objetoDistritoViejo->getDescripcion());
 
 // Devolver la respuesta al JavaScript
 echo json_encode($response);
-?>
