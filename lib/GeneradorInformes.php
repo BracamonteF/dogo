@@ -349,8 +349,8 @@ class GeneradorInformes extends TCPDF
         $MapperDestino = new \Mappers\Destino();
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
 
-        $MapperMovimientoEntrada = new \Mappers\MovimientoEntrada();
-        $entradas = $MapperMovimientoEntrada->entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal);
+        $MapperVistaMovimientoEntrada = new \Mappers\VistaMovimientoEntrada();
+        $entradas = $MapperVistaMovimientoEntrada->entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal);
 
         $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
@@ -408,13 +408,16 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:14%">{$entrada['derivado_total_comprobante']}</td>
                 </tr>
                 <tr  nobr="true" >
-                    <td align="center" colspan="6">
+                    <td align="center" colspan="7">
                     <table WIDTH=100% >
                     <thead >
                         <tr >
-                            <th align="center" style="width:60%"><b>Artículo</b></th>
-                            <th align="center" style="width:20%"><b>Cantidad</b></th>
+                            <th align="center" style="width:35%"><b>Artículo</b></th>
+                            <th align="center" style="width:5%"><b>E.</b></th>
+                            <th align="center" style="width:10%"><b>U.M.</b></th>
+                            <th align="center" style="width:10%"><b>Cantidad</b></th>
                             <th align="center" style="width:20%"><b>Precio Unitario</b></th>
+                            <th align="center" style="width:20%"><b>Total Artículo</b></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -425,18 +428,24 @@ class GeneradorInformes extends TCPDF
                 if ($i % 2 != 0) {
                     $cuerpoHtmlDocumento .= <<<EOD
                         <tr bgcolor="#F7F6EF" nobr="true" >
-                            <td align="left" style="width:60%">{$articulo["descripcion"]}</td>
-                            <td align="center" style="width:20%">{$articulo["cantidad"]}</td>
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
                             <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
                         </tr>
                         EOD;
                 } else {
 
                     $cuerpoHtmlDocumento .= <<<EOD
                         <tr nobr="true" >
-                            <td align="left" style="width:60%">{$articulo["descripcion"]}</td>
-                            <td align="center" style="width:20%">{$articulo["cantidad"]}</td>
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
                             <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
                         </tr>
                         EOD;
                 }

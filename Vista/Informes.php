@@ -340,6 +340,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
         $("#formularioEntradaSalidaRangoMovimientoBienes").hide();
         $("#numero_desde").removeAttr("required");
         $("#numero_hasta").removeAttr("required");
+        $("#numeroOrden").removeAttr("required");
+        $("#anoOrden").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
         $("#informes").prop("selectedIndex", 1);
     });
