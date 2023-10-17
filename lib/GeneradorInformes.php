@@ -485,7 +485,7 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Autorizacion_Ingreso_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 
     static function generarMovimietnoBienes($distrito = null, $movimientoBienes = null)
@@ -991,7 +991,7 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Movimiento_Bien_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 
     static function generarInformeSalidasMovimietnoBienes($distrito = null, $movimientoInicial = null, $movimientoFinal = null, $tipoBien = null)
@@ -1157,7 +1157,7 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Salidas_Movimiento_Bien_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 
     static function generarInformeEntradasPorOrdenCompra($distrito = null, $numeroOrden = null, $anoOrden = null)
@@ -1313,6 +1313,6 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Orden_Compra_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 }
