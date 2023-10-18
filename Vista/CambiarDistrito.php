@@ -14,10 +14,14 @@ $objetoDistritoViejo = new \Modelo\Distrito($mapperDistrito->findById($_SESSION[
 
 // Cambiar el valor del distrito
 //$nuevoDistrito = ($distritoActual == \Cruda\Constantes::DISTRITO_RIO_GALLEGOS) ? \Cruda\Constantes::DISTRITO_SEDE_CENTRA : \Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
-if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_RIO_GALLEGOS)
-        $nuevoDistrito = Cruda\Constantes::DISTRITO_SEDE_CENTRA;
-    elseif($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA)
+if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_RIO_GALLEGOS){
+    $nuevoDistrito = Cruda\Constantes::DISTRITO_SEDE_CENTRA;
+    $claseJumbo = "jumbo-sede";
+    }
+    elseif($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA){
         $nuevoDistrito = Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+        $claseJumbo = "jumbo-distrito";
+    }
 
         // Actualizar la variable de sesión con el nuevo valor
 $_SESSION['distrito'] = $nuevoDistrito;

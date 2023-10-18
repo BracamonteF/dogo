@@ -169,13 +169,22 @@ input[type="number"]::-moz-number-spin-box {
     left: 0;
     right: 0;
     z-index: -1;
-    background-image: url("img/Jumbo_bg.jpg");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
     height: 100%;
     width: 100%;
     filter: brightness(0.5);
+}
+
+.jumbo-sede::before{
+    background-image: url("img/Jumbo_bg_SC.jpg");
+    transition: background-image 0.5s linear;
+}
+
+.jumbo-distrito::before{
+    background-image: url("img/Jumbo_bg.jpg");
+    transition: background-image 0.5s linear;
 }
 
 .jumbo-pic {

@@ -8,23 +8,23 @@
 </head>
 
 <body>
-    <?php 
+    <?php
     $enElMenu = True;
-    
     $mapperDistrito = new \Mappers\Distrito();
     $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($_SESSION['distrito']));
-    $id_distirto_contrario = Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
-    if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_RIO_GALLEGOS)
-        $id_distirto_contrario = Cruda\Constantes::DISTRITO_SEDE_CENTRA;
-    elseif($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA)
+    $id_distirto_contrario = Cruda\Constantes::DISTRITO_SEDE_CENTRA;
+    $claseJumbo = "jumbo-distrito";
+    if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA) {
         $id_distirto_contrario = Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
+        $claseJumbo = "jumbo-sede";       
+    }
     $objetoDistritoContrario = new \Modelo\Distrito($mapperDistrito->findById($id_distirto_contrario));
     $DistritoDesc = $objetoDistrito->getDescripcion();
-    $DistritoContrarioDesc = $objetoDistritoContrario->getDescripcion();
+    $DistritoContrarioDesc = $objetoDistritoContrario->getDescripcion(); 
     include_once __DIR__ . '/../gui/navbar.php';
     ?>
 
-    <div class="jumbotron p-0 jumbo-pic jumbotron-fluid text-white">
+    <div id="jumbo" class="jumbotron p-0 jumbo-pic jumbotron-fluid text-white <?php echo $claseJumbo ?>">
         <div class="container">
             <h1 class="display-4 jumbotron-titulo">¡Hola, <?php echo $_SESSION['nombre_completo'] ?>!</h1>
             <p class="lead">Usted est&aacute; en el sistema de Dep&oacute;sitos</p>
@@ -46,8 +46,8 @@
             </div>
         </div>
     </div>
-    
-    
+
+
     <?php include './menu.jumbo.php' ?>
     <br />
     <?php include_once __DIR__ . '/../gui/footer.php'; ?>
