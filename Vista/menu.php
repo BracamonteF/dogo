@@ -16,19 +16,27 @@
     $claseJumbo = "jumbo-distrito";
     if ($_SESSION['distrito'] == Cruda\Constantes::DISTRITO_SEDE_CENTRA) {
         $id_distirto_contrario = Cruda\Constantes::DISTRITO_RIO_GALLEGOS;
-        $claseJumbo = "jumbo-sede";       
+        $claseJumbo = "jumbo-sede";
     }
     $objetoDistritoContrario = new \Modelo\Distrito($mapperDistrito->findById($id_distirto_contrario));
     $DistritoDesc = $objetoDistrito->getDescripcion();
-    $DistritoContrarioDesc = $objetoDistritoContrario->getDescripcion(); 
+    $DistritoContrarioDesc = $objetoDistritoContrario->getDescripcion();
     include_once __DIR__ . '/../gui/navbar.php';
     ?>
 
     <div id="jumbo" class="jumbotron p-0 jumbo-pic jumbotron-fluid text-white <?php echo $claseJumbo ?>">
-        <div class="container">
+        <div id="contenedor" class="container">
             <h1 class="display-4 jumbotron-titulo">¡Hola, <?php echo $_SESSION['nombre_completo'] ?>!</h1>
             <p class="lead">Usted est&aacute; en el sistema de Dep&oacute;sitos</p>
-            <p class="lead" id="sistema-distrito">Distrito: <?php echo $DistritoDesc; ?></p>
+            <?php if ($DistritoDesc == "Sede Central") { ?>
+                <p class="lead" id="sistema-distrito">
+                <h3 id="ubicacion">Sede Central</h3>
+                </p>
+            <?php } else { ?>
+                <p class="lead" id="sistema-distrito">
+                <h3 id="ubicacion">Distrito <?php echo $DistritoDesc; ?></h3>
+                </p>
+            <?php } ?>
             <!--
             El viejo botón de cambio de distrito:     
             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC)) { ?>

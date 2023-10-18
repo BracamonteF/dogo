@@ -9,7 +9,12 @@ function CambiarDistrito() {
       // Manejar la respuesta desde PHP
       if (data.distrito) {
         // Actualizar el texto en la página con el nuevo distrito
-        document.getElementById('sistema-distrito').innerHTML = "Distrito: " + data.nombre_distrito + ".";
+        if (jumbo.classList.contains("jumbo-sede")) {
+          document.getElementById('ubicacion').innerHTML = "Distrito " + data.nombre_distrito;
+        } else if (jumbo.classList.contains("jumbo-distrito")) {
+          document.getElementById('ubicacion').innerHTML = "Sede Central";
+        }
+
         document.getElementById('boton-cambio-distrito').innerHTML = "<i class='bi bi-arrow-clockwise'></i> Cambiar a " + data.distrito_viejo;
 
         if (jumbo.classList.contains("jumbo-sede")) {
@@ -21,7 +26,7 @@ function CambiarDistrito() {
           jumbo.classList.remove("jumbo-distrito");
           jumbo.classList.add("jumbo-sede");
         }
-        
+
         console.log(data.distrito);
       } else {
         // Manejar algún error
