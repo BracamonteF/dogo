@@ -8,7 +8,6 @@ require_once("./tcpdf/config/tcpdf_config.php");
  */
 class GeneradorInformes extends TCPDF
 {
-
     private static $estiloCssContenido = <<<EOD
             <style type="text/css">
                 table {
@@ -16,7 +15,8 @@ class GeneradorInformes extends TCPDF
                 }
             </style>
             EOD;
-    //ARTICULOS CON STOCK
+
+    //INFORME DE ARTICULOS CON STOCK
     static function generarInformeStockArticulos($distrito = null, $articulos = null)
     {
 
@@ -100,8 +100,7 @@ class GeneradorInformes extends TCPDF
 
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-    //ARTICULOS SIN STOCK
+    //INFORME DE ARTICULOS SIN STOCK
     static function generarInformeSinStockArticulos($distrito = null, $articulos = null)
     {
 
@@ -180,11 +179,9 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Articulos_sin_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-
-
+    //INFORME DE SALIDAS A DESTINOS
     static function generarInformeSalidaDestinos($fechaActual = null, $fechaInicial = null, $fechaFinal = null, $distrito = null, $destinos = null)
     {
         $MapperDestino = new \Mappers\Destino();
@@ -339,18 +336,17 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Salidas_Destinos_desde_" . $desde . "_hasta_" . $hasta . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
-
+    //INFORME DE ENTRADAS POR RANGO DE AUTORIZACION DE INGRESO
     static function generarInformeEntradasAutorizacionIngreso($numeroInicial = null, $numeroFinal = null, $distrito = null)
     {
 
         $MapperDestino = new \Mappers\Destino();
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
 
-        $MapperMovimientoEntrada = new \Mappers\MovimientoEntrada();
-        $entradas = $MapperMovimientoEntrada->entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal);
+        $MapperVistaMovimientoEntrada = new \Mappers\VistaMovimientoEntrada();
+        $entradas = $MapperVistaMovimientoEntrada->entradasPorRangoAutorizacionIngreso($numeroInicial, $numeroFinal);
 
         $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
@@ -408,13 +404,16 @@ class GeneradorInformes extends TCPDF
                     <td align="center" style="width:14%">{$entrada['derivado_total_comprobante']}</td>
                 </tr>
                 <tr  nobr="true" >
-                    <td align="center" colspan="6">
+                    <td align="center" colspan="7">
                     <table WIDTH=100% >
                     <thead >
                         <tr >
-                            <th align="center" style="width:60%"><b>Artículo</b></th>
-                            <th align="center" style="width:20%"><b>Cantidad</b></th>
+                            <th align="center" style="width:35%"><b>Artículo</b></th>
+                            <th align="center" style="width:5%"><b>E.</b></th>
+                            <th align="center" style="width:10%"><b>U.M.</b></th>
+                            <th align="center" style="width:10%"><b>Cantidad</b></th>
                             <th align="center" style="width:20%"><b>Precio Unitario</b></th>
+                            <th align="center" style="width:20%"><b>Total Artículo</b></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -425,18 +424,24 @@ class GeneradorInformes extends TCPDF
                 if ($i % 2 != 0) {
                     $cuerpoHtmlDocumento .= <<<EOD
                         <tr bgcolor="#F7F6EF" nobr="true" >
-                            <td align="left" style="width:60%">{$articulo["descripcion"]}</td>
-                            <td align="center" style="width:20%">{$articulo["cantidad"]}</td>
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
                             <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
                         </tr>
                         EOD;
                 } else {
 
                     $cuerpoHtmlDocumento .= <<<EOD
                         <tr nobr="true" >
-                            <td align="left" style="width:60%">{$articulo["descripcion"]}</td>
-                            <td align="center" style="width:20%">{$articulo["cantidad"]}</td>
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
                             <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
                         </tr>
                         EOD;
                 }
@@ -476,9 +481,9 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Autorizacion_Ingreso_desde_" . $numeroInicial . "_hasta_" . $numeroFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
-
+    //DOCUMENTO MOVIMIENTO DE BIENES
     static function generarMovimietnoBienes($distrito = null, $movimientoBienes = null)
     {
 
@@ -643,9 +648,9 @@ class GeneradorInformes extends TCPDF
         $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
         $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+        return $documentoPdf->Output("DOGO_Movimiento_Bien_Nº_" . $movimientoBienes . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
-
+    //DOCUMENTO AUTORIZACION DE INGRESO
     static function generarAutorizacionIngreso($distrito = null, $movimientoBienes = null)
     {
 
@@ -809,10 +814,10 @@ class GeneradorInformes extends TCPDF
             $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
             $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
 
-            return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
+            return $documentoPdf->Output("DOGO_Autorizacion_Ingreso_Nº_" . $movimientoBienes . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
         }
     }
-
+    //INFORME DE ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES
     static function generarInformeEntradasMovimietnoBienes($distrito = null, $movimientoInicial = null, $movimientoFinal = null, $tipoBien = null)
     {
 
@@ -982,9 +987,9 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Entradas_Movimiento_Bien_desde_" . $movimientoInicial . "_hasta_" . $movimientoFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
-
+    //INFORME DE SALIDAS POR RANGO DE MOVIMIENTO DE BIENES
     static function generarInformeSalidasMovimietnoBienes($distrito = null, $movimientoInicial = null, $movimientoFinal = null, $tipoBien = null)
     {
 
@@ -1148,6 +1153,162 @@ class GeneradorInformes extends TCPDF
         fwrite($fi,$cuerpoHtmlDocumento);
         fclose($fi); */
 
-        return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+        return $documentoPdf->Output("DOGO_Salidas_Movimiento_Bien_desde_" . $movimientoInicial . "_hasta_" . $movimientoFinal . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
+    }
+    //INFORME DE ENTRADAS POR ORDEN DE COMPRA
+    static function generarInformeEntradasPorOrdenCompra($distrito = null, $numeroOrden = null, $anoOrden = null)
+    {
+
+        $MapperDestino = new \Mappers\Destino();
+        $NombreDistrito = $MapperDestino->findDistritoById($distrito);
+
+        $MapperMovimiento = new \Mappers\VistaMovimientoEntrada();
+        $movimientos = $MapperMovimiento->movimientoPorOrdenCompra($numeroOrden, $anoOrden);
+
+
+
+        $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
+
+        $fechaGenerado = date("d/m/Y");
+
+        /* INFORMACIÓN BÁSICA DEL DOCUMENTO */
+        $documentoPdf->SetCreator(PDF_CREATOR);
+        $documentoPdf->SetKeywords("Deposito Operativo de Gestión Online, DOGO, PDF, Informe");
+
+        /* PROPIEDADES DEL DOCUMENTO */
+        $documentoPdf->SetAutoPageBreak(true, PDF_MARGIN_BOTTOM);
+        $documentoPdf->SetFont(PDF_FONT_NAME_MAIN, "", PDF_FONT_SIZE_MAIN - 2);
+        $documentoPdf->setFooterData(array(128, 128, 128), array(230, 230, 230));
+        $documentoPdf->setFooterFont(array(PDF_FONT_NAME_DATA, "", PDF_FONT_SIZE_DATA));
+        $documentoPdf->setFooterMargin(PDF_MARGIN_FOOTER);
+        $documentoPdf->Footer();
+        $documentoPdf->SetTextColorArray(array(0, 0, 0));
+        $documentoPdf->AddPage();
+        $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_orden_compra.png">');
+
+        $totalMovimientos = 0.00;
+        $d = 1;
+        foreach ($movimientos['data'] as $movimiento) {
+
+            $totalMovimientos = $totalMovimientos + floatval($movimiento["derivado_total_comprobante"]);
+            
+
+            /* SECCIÓN DEL INFORME: TABLA */
+            $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+                <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Orden de Compra:</b> Nº {$numeroOrden} - {$anoOrden} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
+                 <table cellpadding="5">
+                <thead>
+                    <tr bgcolor="#F7DF08">
+                    <th align="center" style="width:15%"><b>Nº</b></th>
+                    <th align="center" style="width:10%"><b>A.I.</b></th>
+                    <th align="center" style="width:10%"><b>Fecha</b></th>
+                    <th align="center" style="width:20%"><b>Comprobante</b></th>
+                    <th align="center" style="width:30%"><b>Proveedor (CUIT/CUIL)</b></th>
+                    <th align="center" style="width:15%"><b>Total</b></th>
+                    </tr>
+                </thead>
+                <tbody>
+                EOD;
+
+            $fecha = substr($movimiento['fecha_movimiento'], 0, 10);
+
+            $cuerpoHtmlDocumento .= <<<EOD
+                <tr  bgcolor="#C5C58B" nobr="true">
+                    <td align="center" style="width:15%"><b>{$movimiento['id']}</b></td>
+                    <td align="center" style="width:10%">{$movimiento['autorizacion_ingreso']}</td>
+                    <td align="center" style="width:10%">{$fecha}</td>
+                    <td align="center" style="width:20%">{$movimiento['tipo_comprobante']}</td>
+                    <td align="center" style="width:30%">{$movimiento['razon_social']}</td>
+                    <td align="center" style="width:15%"><b>$ {$movimiento['derivado_total_comprobante']}</b></td>
+                </tr>
+                    <tr  nobr="true" >
+                    <td align="center" colspan="5">
+                    <table WIDTH=100% >
+                    <thead >
+                        <tr >
+                            <th align="center" style="width:35%"><b>Artículo</b></th>
+                            <th align="center" style="width:5%"><b>E.</b></th>
+                            <th align="center" style="width:10%"><b>U.M.</b></th>
+                            <th align="center" style="width:10%"><b>Cantidad</b></th>
+                            <th align="center" style="width:20%"><b>Precio Unitario</b></th>
+                            <th align="center" style="width:20%"><b>Total Artículo</b></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                EOD;
+            $i = 0;
+            foreach ($movimiento["detalle"] as $articulo) {
+
+                if ($i % 2 != 0) {
+                    $cuerpoHtmlDocumento .= <<<EOD
+                        <tr bgcolor="#F7F6EF" nobr="true" >
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
+                        </tr>
+                        EOD;
+                } else {
+
+                    $cuerpoHtmlDocumento .= <<<EOD
+                        <tr nobr="true" >
+                            <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
+                            <td align="center" style="width:5%">{$articulo["estado"]}</td>
+                            <td align="center" style="width:10%">{$articulo["unidad_medida"]}</td>
+                            <td align="center" style="width:10%">{$articulo["cantidad"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["precio_unitario"]}</td>
+                            <td align="center" style="width:20%">$ {$articulo["total_articulo"]}</td>
+                        </tr>
+                        EOD;
+                }
+                $i++;
+            }
+            $cuerpoHtmlDocumento .= <<<EOD
+                    </tbody>
+                    </table>
+                    </td>
+                    </tr>
+                    EOD;
+
+
+
+            $documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>');
+
+            if ($d < sizeof($movimientos['data'])) {
+
+                $documentoPdf->AddPage();
+            }
+
+            $d++;
+        }
+        $total = <<<EOD
+                <table cellpadding="5">
+                    <tbody>           
+                        <tr   nobr="true">
+                            <td></td>
+                            <td></td>
+                            <td bgcolor="#EA6B4D" align="center"><b>TOTAL MOVIMIENTOS:</b> $ {$totalMovimientos}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                EOD;
+        //$documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
+        $documentoPdf->writeHTML($total);
+
+        ob_end_clean();
+
+        $fechaGeneradoNombreArchivo = str_replace("/", "-", $fechaGenerado); // Se reemplaza "/" por "-".
+        $fechaGeneradoNombreArchivo = str_replace(" ", "-", $fechaGeneradoNombreArchivo); // Se reemplaza " " por "-".
+        $fechaGeneradoNombreArchivo = str_replace(":", "", $fechaGeneradoNombreArchivo); // Se eliminan ":".
+
+        /* $fi=fopen("c:\\DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".html","a")
+        or die("NO se pudo crear el archivo");
+        fwrite($fi,$cuerpoHtmlDocumento);
+        fclose($fi); */
+
+        return $documentoPdf->Output("DOGO_Entradas_Orden_Compra_" . "Nº" . $numeroOrden . "-" . $anoOrden . "_fecha_" . $fechaGeneradoNombreArchivo . ".pdf", "D");
     }
 }
