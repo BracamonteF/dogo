@@ -366,10 +366,16 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->SetTextColorArray(array(0, 0, 0));
         $documentoPdf->AddPage();
 
-        $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_por_autorizacion_ingreso.png">');
+
 
         /* SECCIÓN DEL INFORME: TABLA */
-        $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+
+
+        $totalMovimientos = 0.00;
+        $d = 1;
+        foreach ($entradas as $entrada) {
+            $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_por_autorizacion_ingreso.png">');
+            $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
                 <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Rango:</b> desde  {$numeroInicial} - hasta  {$numeroFinal} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
                  <table cellpadding="5">
                 <thead>
@@ -386,22 +392,18 @@ class GeneradorInformes extends TCPDF
                 <tbody>
                 EOD;
 
-        $totalMovimientos = 0.00;
-
-        foreach ($entradas as $entrada) {
-
             $totalMovimientos = $totalMovimientos + floatval(substr($entrada["derivado_total_comprobante"], 1));
             $fecha = substr($entrada['fecha_movimiento'], 0, 10);
 
-            $cuerpoHtmlDocumento .= <<<EOD
+            $cd = <<<EOD
                 <tr  bgcolor="#C5C58B" nobr="true">
                     <td align="center" style="width:8%">{$entrada['id']}</td>
-                    <td align="center" style="width:8%">{$entrada['autorizacion_ingreso']}</td>
+                    <td align="center" style="width:8%"><b>{$entrada['autorizacion_ingreso']}</b></td>
                     <td align="center" style="width:10%">{$fecha}</td>
                     <td align="center" style="width:30%">{$entrada['razon_social']}</td>
                     <td align="center" style="width:15%">{$entrada['orden_compra']}</td>
                     <td align="center" style="width:15%">{$entrada['tipo_comprobante']}</td>
-                    <td align="center" style="width:14%">{$entrada['derivado_total_comprobante']}</td>
+                    <td align="center" style="width:14%"><b>{$entrada['derivado_total_comprobante']}</b></td>
                 </tr>
                 <tr  nobr="true" >
                     <td align="center" colspan="7">
@@ -422,7 +424,7 @@ class GeneradorInformes extends TCPDF
             foreach ($entrada["articulos"] as $articulo) {
 
                 if ($i % 2 != 0) {
-                    $cuerpoHtmlDocumento .= <<<EOD
+                    $cd .= <<<EOD
                         <tr bgcolor="#F7F6EF" nobr="true" >
                             <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
                             <td align="center" style="width:5%">{$articulo["estado"]}</td>
@@ -434,7 +436,7 @@ class GeneradorInformes extends TCPDF
                         EOD;
                 } else {
 
-                    $cuerpoHtmlDocumento .= <<<EOD
+                    $cd .= <<<EOD
                         <tr nobr="true" >
                             <td align="left" style="width:35%">{$articulo["descripcion"]}</td>
                             <td align="center" style="width:5%">{$articulo["estado"]}</td>
@@ -447,14 +449,24 @@ class GeneradorInformes extends TCPDF
                 }
                 $i++;
             }
-            $cuerpoHtmlDocumento .= <<<EOD
+            $cd .= <<<EOD
                     </tbody>
                     </table>
                     </td>
                     </tr>
                     EOD;
+            $documentoPdf->writeHTML($cuerpoHtmlDocumento . $cd . '</tbody></table><br/><br/><br/>');
+            //$documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>');
+
+            if ($d < sizeof($entradas)) {
+
+                $documentoPdf->AddPage();
+            }
+
+
+            $d++;
         }
-        $total = <<<EOD
+        /* $total = <<<EOD
         <table cellpadding="5">
             <tbody>           
                 <tr   nobr="true">
@@ -466,7 +478,7 @@ class GeneradorInformes extends TCPDF
             </tbody>
         </table>
         EOD;
-        $documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>' . $total);
+        $documentoPdf->writeHTML($total);*/
 
         //$documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
 
@@ -1165,8 +1177,6 @@ class GeneradorInformes extends TCPDF
         $MapperMovimiento = new \Mappers\VistaMovimientoEntrada();
         $movimientos = $MapperMovimiento->movimientoPorOrdenCompra($numeroOrden, $anoOrden);
 
-
-
         $documentoPdf = new GeneradorInformes('L', PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
         $fechaGenerado = date("d/m/Y");
@@ -1187,28 +1197,25 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/entradas_orden_compra.png">');
 
         $totalMovimientos = 0.00;
-        $d = 1;
+        /* SECCIÓN DEL INFORME: TABLA */
+        $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+                <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Orden de Compra:</b> Nº {$numeroOrden} - {$anoOrden} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
+                 <table cellpadding="5">
+                    <thead>
+                        <tr bgcolor="#F7DF08">
+                        <th align="center" style="width:15%"><b>Nº</b></th>
+                        <th align="center" style="width:10%"><b>A.I.</b></th>
+                        <th align="center" style="width:10%"><b>Fecha</b></th>
+                        <th align="center" style="width:20%"><b>Comprobante</b></th>
+                        <th align="center" style="width:30%"><b>Proveedor (CUIT/CUIL)</b></th>
+                        <th align="center" style="width:15%"><b>Total</b></th>
+                        </tr>
+                    </thead>
+                <tbody>
+                EOD;
         foreach ($movimientos['data'] as $movimiento) {
 
             $totalMovimientos = $totalMovimientos + floatval($movimiento["derivado_total_comprobante"]);
-            
-
-            /* SECCIÓN DEL INFORME: TABLA */
-            $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha Generado:</b> {$fechaGenerado} &nbsp;&nbsp;&nbsp;&nbsp; <b>Orden de Compra:</b> Nº {$numeroOrden} - {$anoOrden} &nbsp;&nbsp;&nbsp;&nbsp; <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]}</p> 
-                 <table cellpadding="5">
-                <thead>
-                    <tr bgcolor="#F7DF08">
-                    <th align="center" style="width:15%"><b>Nº</b></th>
-                    <th align="center" style="width:10%"><b>A.I.</b></th>
-                    <th align="center" style="width:10%"><b>Fecha</b></th>
-                    <th align="center" style="width:20%"><b>Comprobante</b></th>
-                    <th align="center" style="width:30%"><b>Proveedor (CUIT/CUIL)</b></th>
-                    <th align="center" style="width:15%"><b>Total</b></th>
-                    </tr>
-                </thead>
-                <tbody>
-                EOD;
 
             $fecha = substr($movimiento['fecha_movimiento'], 0, 10);
 
@@ -1271,18 +1278,8 @@ class GeneradorInformes extends TCPDF
                     </td>
                     </tr>
                     EOD;
-
-
-
-            $documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>');
-
-            if ($d < sizeof($movimientos['data'])) {
-
-                $documentoPdf->AddPage();
-            }
-
-            $d++;
         }
+
         $total = <<<EOD
                 <table cellpadding="5">
                     <tbody>           
@@ -1296,7 +1293,7 @@ class GeneradorInformes extends TCPDF
                 </table>
                 EOD;
         //$documentoPdf->writeHTML($cuerpoHtmlDocumento); // Se escribe el código HTML correspondiente a la tabla.
-        $documentoPdf->writeHTML($total);
+        $documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>' . $total);
 
         ob_end_clean();
 

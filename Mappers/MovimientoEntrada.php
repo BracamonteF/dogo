@@ -270,7 +270,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "fk_proveedor = " . (int)($Objeto->getfk_proveedor()) . ", "
                 . "numero_orden_compra = " . (int)($Objeto->getNumero_orden_compra()) . ", "
-                . "anio_orden_compra = " . (int)($Objeto->getAnio_orden_compra()) . ", "
+                . "anio_orden_compra = " . (int)($Objeto->getAnio_orden_compra()) . " "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoEntrada}";
 
             $this->ejecutarQuery();
