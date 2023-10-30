@@ -2499,7 +2499,7 @@ CREATE TABLE `movimiento` (
   `derivado_total_comprobante` double(12,2) DEFAULT NULL,
   `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
   `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp(),
-  `estado` enum('ACTIVO','ANULADO',) NOT NULL,
+  `estado` enum('ACTIVO','ANULADO') NOT NULL,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
