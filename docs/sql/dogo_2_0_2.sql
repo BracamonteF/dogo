@@ -2498,7 +2498,8 @@ CREATE TABLE `movimiento` (
   `fk_tipo_comprobante` int(11) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL,
   `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
-  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp(),
+  `estado` enum('ACTIVO','ANULADO',) NOT NULL,
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -3076,9 +3077,27 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- Estructura para la vista `vw_movimiento_entrada_nueva`
 --
 DROP TABLE IF EXISTS `vw_movimiento_entrada_nueva`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_nueva`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, convert(concat(`move`.`numero_orden_compra`,' (',`move`.`anio_orden_compra`,')') using utf8) AS `orden_compra`, `mov`.`fk_distrito` AS `distrito`, convert(concat(`prov`.`razon_social`,' (',`prov`.`cuit_cuil`,')') using utf8) AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, convert(concat(`comp`.`descripcion`,' (',`mov`.`numero_comprobante`,')') using utf8) AS `tipo_comprobante`, group_concat(`art`.`descripcion` separator ',') AS `articulo` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `movimiento_articulo` `mova` on(`mov`.`id` = `mova`.`fk_movimiento`)) join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`)) GROUP BY `mova`.`fk_movimiento`  ;
-
+CREATE ALGORITHM=UNDEFINED DEFINER=root@localhost SQL SECURITY DEFINER VIEW vw_movimiento_entrada_nueva AS
+SELECT 
+    mov.id AS id, 
+    mov.fecha_movimiento AS fecha_movimiento, 
+    mov.numero_comprobante AS numero_comprobante, 
+    mov.derivado_total_comprobante AS derivado_total_comprobante, 
+    move.autorizacion_ingreso AS autorizacion_ingreso, 
+    convert(concat(move.numero_orden_compra, ' (', move.anio_orden_compra, ')') using utf8) AS orden_compra, 
+    mov.fk_distrito AS distrito, 
+    convert(concat(prov.razon_social, ' (', prov.cuit_cuil, ')') using utf8) AS razon_social, 
+    prov.cuit_cuil AS cuit_cuil, 
+    convert(concat(comp.descripcion, ' (', mov.numero_comprobante, ')') using utf8) AS tipo_comprobante, 
+    group_concat(art.descripcion separator ',') AS articulo,
+    mov.estado AS estado
+FROM ((((movimiento mov
+JOIN movimiento_entrada move ON (mov.id = move.fk_movimiento))
+JOIN proveedor prov ON (prov.id = move.fk_proveedor))
+JOIN tipo_comprobante comp ON (mov.fk_tipo_comprobante = comp.id))
+JOIN movimiento_articulo mova ON (mov.id = mova.fk_movimiento))
+JOIN articulo art ON (mova.fk_articulo = art.id)
+GROUP BY mova.fk_movimiento;
 -- --------------------------------------------------------
 
 --
