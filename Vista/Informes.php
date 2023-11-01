@@ -227,7 +227,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </div>
                             <div class="row">
                                 <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
-                                    <input class="form-check-input" type="radio" name="tipoMovimiento" id="salida"  value="salida" checked>
+                                    <input class="form-check-input" type="radio" name="tipoMovimiento" id="salida" value="salida" checked>
                                     <label class="form-check-label" for="salida">
                                         Salida
                                     </label>
@@ -246,7 +246,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             </div>
                             <div class="row">
                                 <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
-                                    <input class="form-check-input" type="radio" name="tipoBien" id="fijo" value="fijo" >
+                                    <input class="form-check-input" type="radio" name="tipoBien" id="fijo" value="fijo">
                                     <label class="form-check-label" for="fijo">
                                         Bien de uso (Activo fijo)
                                     </label>
@@ -256,8 +256,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                     <!-- FIN FORMULARIO ENTRADAS POR RANGO DE MOVIMIENTO DE BIENES -->
 
-                     <!-- INICIO FORMULARIO ENTRADAS POR NUMERO DE ORDEN DE COMPRA -->
-                     <div class="form-row" id="formularioEntradaOrdenCompra">
+                    <!-- INICIO FORMULARIO ENTRADAS POR NUMERO DE ORDEN DE COMPRA -->
+                    <div class="form-row" id="formularioEntradaOrdenCompra">
                         <div class="form-group col">
                             <h5><b>Seleccione Orden de Compra</b></h5>
                             <div class="row">
@@ -321,13 +321,13 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             </div>
         </div>
 
-
     </div>
 
     <?php include_once "../gui/footer.php"; ?>
 </body>
 
 <script>
+
     $(document).ready(function() {
         //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();
