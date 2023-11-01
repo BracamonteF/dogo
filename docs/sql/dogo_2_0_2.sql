@@ -1736,7 +1736,7 @@ INSERT INTO `destino_agente` (`id`, `fk_destino`, `nombre`, `documento`, `cuil`)
 (236, 236, 'CRETTON NORMAN ARIEL', 18363237, '20183632370'),
 (237, 237, 'CUELLO PABLO DANIEL', 31198651, '20311986512'),
 (238, 238, 'CUMAR ALEJANDRO FABIÁN', 28787858, '20287878584'),
-(239, 239, 'D\'AMICA ELENA DEL CARMEN', 28560160, '27285601601'),
+(239, 239, "D\'AMICA ELENA DEL CARMEN", 28560160, '27285601601'),
 (240, 240, 'DADIN DAMIAN VICTOR HUGO', 30836725, '20308367259'),
 (241, 241, 'DARUICH RAUL OSVALDO', 12617229, '20126172290'),
 (242, 242, 'DELFINO CARLOS FEDERICO', 27191322, '20271913223'),
@@ -2498,7 +2498,8 @@ CREATE TABLE `movimiento` (
   `fk_tipo_comprobante` int(11) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL,
   `fecha_movimiento` timestamp NOT NULL DEFAULT current_timestamp(),
-  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp(),
+  `estado` enum('ACTIVO','ANULADO') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
@@ -3076,9 +3077,27 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 -- Estructura para la vista `vw_movimiento_entrada_nueva`
 --
 DROP TABLE IF EXISTS `vw_movimiento_entrada_nueva`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_entrada_nueva`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `move`.`autorizacion_ingreso` AS `autorizacion_ingreso`, convert(concat(`move`.`numero_orden_compra`,' (',`move`.`anio_orden_compra`,')') using utf8) AS `orden_compra`, `mov`.`fk_distrito` AS `distrito`, convert(concat(`prov`.`razon_social`,' (',`prov`.`cuit_cuil`,')') using utf8) AS `razon_social`, `prov`.`cuit_cuil` AS `cuit_cuil`, convert(concat(`comp`.`descripcion`,' (',`mov`.`numero_comprobante`,')') using utf8) AS `tipo_comprobante`, group_concat(`art`.`descripcion` separator ',') AS `articulo` FROM (((((`movimiento` `mov` join `movimiento_entrada` `move` on(`mov`.`id` = `move`.`fk_movimiento`)) join `proveedor` `prov` on(`prov`.`id` = `move`.`fk_proveedor`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `movimiento_articulo` `mova` on(`mov`.`id` = `mova`.`fk_movimiento`)) join `articulo` `art` on(`mova`.`fk_articulo` = `art`.`id`)) GROUP BY `mova`.`fk_movimiento`  ;
-
+CREATE ALGORITHM=UNDEFINED DEFINER=root@localhost SQL SECURITY DEFINER VIEW vw_movimiento_entrada_nueva AS
+SELECT 
+    mov.id AS id, 
+    mov.fecha_movimiento AS fecha_movimiento, 
+    mov.numero_comprobante AS numero_comprobante, 
+    mov.derivado_total_comprobante AS derivado_total_comprobante, 
+    move.autorizacion_ingreso AS autorizacion_ingreso, 
+    convert(concat(move.numero_orden_compra, ' (', move.anio_orden_compra, ')') using utf8) AS orden_compra, 
+    mov.fk_distrito AS distrito, 
+    convert(concat(prov.razon_social, ' (', prov.cuit_cuil, ')') using utf8) AS razon_social, 
+    prov.cuit_cuil AS cuit_cuil, 
+    convert(concat(comp.descripcion, ' (', mov.numero_comprobante, ')') using utf8) AS tipo_comprobante, 
+    group_concat(art.descripcion separator ',') AS articulo,
+    mov.estado AS estado
+FROM ((((movimiento mov
+JOIN movimiento_entrada move ON (mov.id = move.fk_movimiento))
+JOIN proveedor prov ON (prov.id = move.fk_proveedor))
+JOIN tipo_comprobante comp ON (mov.fk_tipo_comprobante = comp.id))
+JOIN movimiento_articulo mova ON (mov.id = mova.fk_movimiento))
+JOIN articulo art ON (mova.fk_articulo = art.id)
+GROUP BY mova.fk_movimiento;
 -- --------------------------------------------------------
 
 --
@@ -3086,7 +3105,40 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `vw_movimiento_salida`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida`  AS SELECT `mov`.`id` AS `id`, `mov`.`fecha_movimiento` AS `fecha_movimiento`, `mov`.`numero_comprobante` AS `numero_comprobante`, convert(concat(`comp`.`descripcion`,' (',`mov`.`numero_comprobante`,')') using utf8) AS `tipo_comprobante`, `mov`.`fk_distrito` AS `distrito`, `mov`.`derivado_total_comprobante` AS `derivado_total_comprobante`, `des`.`id` AS `destino`, `des_aux`.`nombre_destino` AS `nombre_destino`, convert(concat('(',`movs`.`Numero_comprobante_asociado`,') ',`movs`.`Tipo_comprobante_asociado`) using utf8) AS `comprobante_asociado` FROM ((((`movimiento` `mov` join `movimiento_salida` `movs` on(`mov`.`id` = `movs`.`fk_movimiento`)) join `tipo_comprobante` `comp` on(`mov`.`fk_tipo_comprobante` = `comp`.`id`)) join `destino` `des` on(`movs`.`fk_destino` = `des`.`id`)) join (select `destino`.`id` AS `id`,`destino`.`descripcion` AS `nombre_destino` from `destino` where `destino`.`descripcion` is not null union select `destino_agente`.`fk_destino` AS `id`,`destino_agente`.`nombre` AS `nombre_destino` from `destino_agente` union select `destino_movil`.`fk_destino` AS `id`,concat(`destino`.`legajo`,' - ',`destino_movil`.`dominio`) AS `nombre_destino` from (`destino_movil` join `destino` on(`destino`.`id` = `destino_movil`.`fk_destino`))) `des_aux` on(`des_aux`.`id` = `des`.`id`))  ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vw_movimiento_salida` AS
+SELECT 
+    mov.id AS id, 
+    mov.fecha_movimiento AS fecha_movimiento, 
+    mov.numero_comprobante AS numero_comprobante, 
+    convert(concat(comp.descripcion,' (',mov.numero_comprobante,')') using utf8) AS tipo_comprobante, 
+    mov.fk_distrito AS distrito, 
+    mov.derivado_total_comprobante AS derivado_total_comprobante, 
+    des.id AS destino, 
+    des_aux.nombre_destino AS nombre_destino, 
+    convert(concat('(',movs.Numero_comprobante_asociado,') ',movs.Tipo_comprobante_asociado) using utf8) AS comprobante_asociado,
+    mov.estado AS estado  -- Agregar el campo "estado" de la tabla "movimiento"
+FROM (
+    (
+        (
+            (movimiento mov
+            JOIN movimiento_salida movs ON mov.id = movs.fk_movimiento)
+            JOIN tipo_comprobante comp ON mov.fk_tipo_comprobante = comp.id
+        )
+        JOIN destino des ON movs.fk_destino = des.id
+    )
+    JOIN (
+        SELECT destino.id AS id, destino.descripcion AS nombre_destino 
+        FROM destino 
+        WHERE destino.descripcion IS NOT NULL 
+        UNION 
+        SELECT destino_agente.fk_destino AS id, destino_agente.nombre AS nombre_destino 
+        FROM destino_agente 
+        UNION 
+        SELECT destino_movil.fk_destino AS id, CONCAT(destino.legajo, ' - ', destino_movil.dominio) AS nombre_destino 
+        FROM destino_movil 
+        JOIN destino ON destino.id = destino_movil.fk_destino
+    ) des_aux ON des_aux.id = des.id
+);
 
 -- --------------------------------------------------------
 
