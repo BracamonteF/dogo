@@ -238,7 +238,15 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <h5><b>Seleccione tipo de bien</b></h5>
                             <div class="row">
                                 <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
-                                    <input class="form-check-input" type="radio" name="tipoBien" id="consumo" value="consumo" checked>
+                                    <input class="form-check-input" type="radio" name="tipoBien" id="todos" value="todos" checked>
+                                    <label class="form-check-label" for="todos">
+                                        Todos
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div style="padding-left: 35px;" class="form-check col-md-2 col-sm-12">
+                                    <input class="form-check-input" type="radio" name="tipoBien" id="consumo" value="consumo">
                                     <label class="form-check-label" for="consumo">
                                         Bien de consumo
                                     </label>

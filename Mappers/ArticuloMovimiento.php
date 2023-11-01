@@ -26,7 +26,9 @@ class ArticuloMovimiento extends \Cruda\BDMapper implements \Cruda\MapperInterfa
 
     public function findArticuloEntradaByIdMovimientoAndTipoBien($idMovimiento, $tipoBien)
     {
-        if ($tipoBien == 'consumo') {
+        if ($tipoBien == 'todos') {
+            $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where fk_movimiento = $idMovimiento AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC ";
+        } else if ($tipoBien == 'consumo') {
             $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '2' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC ";
         } else if ($tipoBien == 'fijo') {
             $this->query = "SELECT * FROM vw_movimiento_articulo_entrada Where fk_movimiento = $idMovimiento AND SUBSTRING(descripcion, 1, 1) = '4' AND distrito = '{$_SESSION['distrito']}' ORDER BY fk_movimiento ASC ";
