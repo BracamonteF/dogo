@@ -150,7 +150,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . 1 . ") "
                 . "ON DUPLICATE KEY UPDATE "
                 . "numero = numero + 1 ";
-            
+
 
             $this->ejecutarQuery();
 
@@ -171,8 +171,8 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ", '" //Atributo derivado derivado_total_comprobante
                 . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
-                . "CURDATE())"; //Fecha real de carga
-
+                . "CURDATE(), " //Fecha real de carga
+                . "'ACTIVO');"; //estado
             $this->ejecutarQuery();
 
             $idMovimientoCreado = $this->bdconexion->insert_id;
@@ -185,7 +185,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . (int)($Objeto->getfk_proveedor()) . ", "
                 . $ultimaAutorizacionIngreso . ", "
                 . (int)($Objeto->getNumero_orden_compra()) . ", "
-                . (int)($Objeto->getAnio_orden_compra()) . ")"; 
+                . (int)($Objeto->getAnio_orden_compra()) . ")";
 
             $this->ejecutarQuery();
 
@@ -541,6 +541,44 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         return (bool) $this->resultset->num_rows;
     }
 
+    /**
+     * 
+     * @param \Modelo\Entrada $Objeto
+     * @return bool 
+     */
+
+     public function anular($Objeto)
+     {
+         $this->query = "UPDATE {$this->nombreTablaMovimiento} "
+             . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+ 
+         try {
+             $this->ejecutarQuery();
+         } catch (\Exception $ex) {
+             throw $ex;
+         }
+ 
+         return true;
+     }
+
+    /**
+     * @return array 
+     */
+    function findNomencladorById($idNomenclador)
+    {
+        $MapperNomenclador = new \Mappers\Nomenclador();
+        return $MapperNomenclador->findById($idNomenclador);
+    }
+
+    /**
+     * @return array 
+     */
+    function findUnidadMedidaById($idUnidadMedida)
+    {
+        $MapperUnidadMedida = new \Mappers\UnidadMedida();
+        return $MapperUnidadMedida->findById($idUnidadMedida);
+    }
+
     /* function verificarAutorizacionIngreso($anio)
     {
         //Transacción que permite guardar el siguiente númeo de autorización de ingreso
@@ -576,23 +614,4 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $this->bdconexion->autocommit(true);
         return $ultimaAutorizacionIngreso;
     }*/
-
-
-    /**
-     * @return array 
-     */
-    function findNomencladorById($idNomenclador)
-    {
-        $MapperNomenclador = new \Mappers\Nomenclador();
-        return $MapperNomenclador->findById($idNomenclador);
-    }
-
-    /**
-     * @return array 
-     */
-    function findUnidadMedidaById($idUnidadMedida)
-    {
-        $MapperUnidadMedida = new \Mappers\UnidadMedida();
-        return $MapperUnidadMedida->findById($idUnidadMedida);
-    }
 }

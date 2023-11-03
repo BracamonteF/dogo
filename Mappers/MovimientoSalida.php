@@ -154,7 +154,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ", '" 
                 . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
-                . "CURDATE())"; //Fecha real de carga
+                . "CURDATE(), " //Fecha real de carga
+                . "'ACTIVO');"; //estado
 
          
             $this->ejecutarQuery();
@@ -587,4 +588,23 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return (bool) $this->resultset->num_rows;
     }
+    /**
+     * 
+     * @param \Modelo\Salida $Objeto
+     * @return bool 
+     */
+
+     public function anular($Objeto)
+     {
+         $this->query = "UPDATE {$this->nombreTablaMovimiento} "
+             . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+ 
+         try {
+             $this->ejecutarQuery();
+         } catch (\Exception $ex) {
+             throw $ex;
+         }
+ 
+         return true;
+     }
 }
