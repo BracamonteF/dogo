@@ -490,8 +490,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                             $this->ejecutarQuery();
                         } else {
-
-                            return "stock" . $articuloEliminado->getDescripcion();
+                            return "stock " . $articuloEliminado->getDescripcion();
                         }
                     }
                 }
@@ -547,19 +546,57 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
      * @return bool 
      */
 
-     public function anular($Objeto)
-     {
-         $this->query = "UPDATE {$this->nombreTablaMovimiento} "
-             . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
- 
-         try {
-             $this->ejecutarQuery();
-         } catch (\Exception $ex) {
-             throw $ex;
-         }
- 
-         return true;
-     }
+    public function anular($Objeto)
+    {
+        $this->bdconexion->autocommit(false);
+        try {
+            //RECORRIDO PARA VERIFICAR INSERTADOS y EDITADOS
+            foreach ($Objeto->getArticulos_movimiento() as $articuloEliminado) {
+
+                //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A EDITAR
+                $this->query = "SELECT * "
+                    . "FROM {$this->nombreTablaMovimientoArticulo} AS MA "
+                    . "WHERE MA.fk_movimiento = " . $Objeto->getId();
+
+                $this->resultset = $this->bdconexion->query($this->query);
+                $articulosExistentes = $this->resultset->fetch_all(MYSQLI_ASSOC);
+
+                foreach ($articulosExistentes as $articuloExistente) {
+
+                    if ($articuloEliminado->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
+
+                        //VERIFICAR STOCK 
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                            . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
+
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockArticulo = (int) $this->resultset->fetch_all(MYSQLI_ASSOC)[0]["stock"];
+
+                        if ($stockArticulo - $articuloEliminado->getCantidad() >= 0) { //HAY STOCK PARA DECREMENTAR
+
+                            //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
+                            $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                                . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad())
+                                . " WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
+
+                            $this->ejecutarQuery();
+                        } else {
+                            return "stock " . $articuloEliminado->getDescripcion();
+                        }
+                    }
+                }
+            }
+            $this->query = "UPDATE {$this->nombreTablaMovimiento} "
+                . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            $this->bdconexion->rollback();
+            throw $ex;
+        }
+        $this->bdconexion->commit();
+        $this->bdconexion->autocommit(true);
+        return true;
+    }
 
     /**
      * @return array 

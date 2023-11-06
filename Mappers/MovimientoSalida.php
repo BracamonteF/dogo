@@ -79,11 +79,11 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->bdconexion->autocommit(false);
 
-        try { 
+        try {
             $ultimoMovimientoBienes = "";
             $idDistrito = "";
             if ($Objeto->getFkTipoComprobante() == 5) {
-               
+
                 //INSERT tabla movimiento_bien (contador)
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
                     . "VALUES ( '"
@@ -105,7 +105,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $movimietonBienes = $this->resultset->fetch_all(MYSQLI_ASSOC)[0];
                 $ultimoMovimientoBienes = $movimietonBienes["numero"];
                 $idDistrito = $movimietonBienes["fk_distrito"];
-
             }
 
             //INSERT tabla movimiento (supertipo)
@@ -115,7 +114,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . $_SESSION['distrito'] . ", ";
             if ($Objeto->getFkTipoComprobante() == 5) {
                 $movimientoBien = "";
-                
+
                 if ($Objeto->getNumero_Comprobante() == "") {
 
                     switch ($idDistrito) {
@@ -152,12 +151,12 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
 
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
-                . (float)($Objeto->getTotal_comprobante()) . ", '" 
+                . (float)($Objeto->getTotal_comprobante()) . ", '"
                 . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "', "
                 . "CURDATE(), " //Fecha real de carga
                 . "'ACTIVO');"; //estado
 
-         
+
             $this->ejecutarQuery();
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
@@ -205,21 +204,21 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                 //INSERT tabla distrito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
-                . "VALUES ("
-                . (int)($_SESSION['distrito']) . ", "
-                . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                . (int)($articulo_movimiento->getCantidad()) . ", "
-                . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
-                . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
-                . $articulo_movimiento->getZona() . "', "
-                . (int)$articulo_movimiento->getEstanteria() . ", '"
-                . $articulo_movimiento->getEstante() . "', "
-                . (int)$articulo_movimiento->getPosicion() . ") "
-                . "ON DUPLICATE KEY UPDATE "
-                . "derivado_stock = derivado_stock - {$articulo_movimiento->getCantidad()}, "
-                . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
-                . "derivado_saldo = derivado_stock * derivado_precio ";
-        
+                    . "VALUES ("
+                    . (int)($_SESSION['distrito']) . ", "
+                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
+                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . $articulo_movimiento->getZona() . "', "
+                    . (int)$articulo_movimiento->getEstanteria() . ", '"
+                    . $articulo_movimiento->getEstante() . "', "
+                    . (int)$articulo_movimiento->getPosicion() . ") "
+                    . "ON DUPLICATE KEY UPDATE "
+                    . "derivado_stock = derivado_stock - {$articulo_movimiento->getCantidad()}, "
+                    . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
+                    . "derivado_saldo = derivado_stock * derivado_precio ";
+
                 $this->ejecutarQuery();
             }
         } catch (\Exception $ex) {
@@ -229,7 +228,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
-         
+
         if ($Objeto->getFkTipoComprobante() == 5) {
             return $movimientoBien;
         } else {
@@ -256,7 +255,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $this->query .= "numero_comprobante = '" . $Objeto->getNumero_comprobante() . "', ";
             }
             $this->query .= "fk_tipo_comprobante = " . (int)($Objeto->getFkTipoComprobante()) . ", "
-                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", " 
+                . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
@@ -594,17 +593,50 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @return bool 
      */
 
-     public function anular($Objeto)
-     {
-         $this->query = "UPDATE {$this->nombreTablaMovimiento} "
-             . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
- 
-         try {
-             $this->ejecutarQuery();
-         } catch (\Exception $ex) {
-             throw $ex;
-         }
- 
-         return true;
-     }
+    public function anular($Objeto)
+    {
+        $this->bdconexion->autocommit(false);
+        try {
+            foreach ($Objeto->getArticulos_movimiento() as $articuloEiminar) {
+
+                //RECUPERA LOS ARTICULOS EXISTENTES DEL MOVIMIENTO A ELIMINAR
+                $this->query = "SELECT * "
+                    . "FROM {$this->nombreTablaMovimientoArticulo} AS MA "
+                    . "WHERE MA.fk_movimiento = " . $Objeto->getId();
+
+                $this->resultset = $this->bdconexion->query($this->query);
+                $articulosExistentes = $this->resultset->fetch_all(MYSQLI_ASSOC);
+
+                foreach ($articulosExistentes as $articuloExistente) {
+
+                    if ($articuloEiminar->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
+
+                        //RECUPERA STOCK ACTUAL PARA SUMAR AL STOCK DEL ARTICULO A ELIMINAR
+                        $this->query = "SELECT * FROM distrito_articulo "
+                            . "WHERE distrito_articulo.fk_articulo = " . $articuloEiminar->getFk_articulo() . " AND distrito_articulo.fk_distrito = " . $_SESSION['distrito'];
+
+                        $this->resultset = $this->bdconexion->query($this->query);
+                        $stockExistente = $this->resultset->fetch_assoc()['derivado_stock'];
+
+                        //UPDATE tabla distrito_articulo (modifica stock)
+                        $this->query = "UPDATE distrito_articulo SET "
+                            . "derivado_stock = " . $stockExistente + $articuloEiminar->getCantidad() . " "
+                            . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEiminar->getFk_articulo()}";
+
+                        $this->ejecutarQuery();
+                    }
+                }
+            }
+            $this->query = "UPDATE {$this->nombreTablaMovimiento} "
+                . "SET estado = 'ANULADO' WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
+
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            $this->bdconexion->rollback();
+            throw $ex;
+        }
+        $this->bdconexion->commit();
+        $this->bdconexion->autocommit(true);
+        return true;
+    }
 }
