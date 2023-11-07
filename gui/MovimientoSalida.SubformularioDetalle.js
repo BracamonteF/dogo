@@ -13,7 +13,9 @@ function modificaCantidadEditar(id) {
 }
 
 function verificaStockFilaModificar(id) {
+    
     var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
+    alert($('#cantidad_' + id).val());
     $('#cantidad_' + id).val(cantidadFloat);
     var cantidadStock = $('#stock_real_' + id).val();
     console.log(cantidadStock);
@@ -225,14 +227,15 @@ function verificarFecha(fecha = null) {
                         linea += obj.posicion;
                     }
                     linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><div class="input-container"><input required type="number" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.cantidad + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
+                    linea += '<td><div class="input-container"><input required type="number" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /><p>('+ obj.unidad +')</p></div></td>';
                     //linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
-                    linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + obj.idArticulo + ')";>';
+                    linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidadEditar(' + obj.idArticulo + ')";>';
+                   // alert(obj.precio);
                     if (obj.precio != undefined) {//if (Array.isArray(obj.precio)) {
                         //var i = 0;
                         obj.precio.forEach(function (precio) {
-                            selected = (precio.precio_unitario == obj.precio_real) ? "selected" : "";
-                            linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
+                            selected = (precio.precio_unitario == obj.precio_real) ? "selected" : ""; 
+                           linea += '<option value="' + precio.precio_unitario + '" ' + selected + '>$ ' + precio.precio_unitario + ' | ' + precio.fecha_movimiento + '</option>';
                             //i++;
                         });
                     } else {
@@ -312,7 +315,6 @@ $(function () {
                 input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
             })
         },
-
         select: function (event, ui) {
             agregarLinea(ui);
         }
