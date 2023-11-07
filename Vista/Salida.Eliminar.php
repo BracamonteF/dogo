@@ -21,7 +21,7 @@ foreach ($ArticulosByMovimiento as $Articulo) {
 }
 $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
 
-$ObjetoEliminado = $Mapper->delete($ObjetoCreado);
+$ObjetoEliminado = $Mapper->anular($ObjetoCreado);
 ?>
 
 <html lang="es">
