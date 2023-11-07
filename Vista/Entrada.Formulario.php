@@ -38,7 +38,8 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         <div class="ui-widget">
             <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
                 <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
-                    <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getId() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
+                   
+                    <option value="<?= $TipoComprobante->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_tipo_comprobante() == $TipoComprobante->getId())) echo "selected"; ?>><?= $TipoComprobante->getDescripcion(); ?></option>
                 <?php } ?>
             </select>
         </div>
@@ -51,11 +52,11 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
     <div class="form-group col-md-2">
         <label for="n_orden_compra">Nº Orden de Compra</label>
-        <input type="text" name="numero_orden_compra" class="form-control" aria-describedby="numeroOrdenComprasHelp" />
+        <input type="text" name="numero_orden_compra" class="form-control" aria-describedby="numeroOrdenComprasHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_orden_compra()) : null; ?>"/>
     </div>
     <div class="form-group col-md-2">
         <label for="anio_orden_compra">Año Orden de Compra</label>
-        <input type="text" name="anio_orden_compra" class="form-control" aria-describedby="anioOrdenCompraHelp" />
+        <input type="text" name="anio_orden_compra" class="form-control" aria-describedby="anioOrdenCompraHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getAnio_orden_compra()) : null; ?>"/>
     </div>
 </div>
 

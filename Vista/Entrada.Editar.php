@@ -16,6 +16,8 @@ foreach ($ArticulosByMovimiento as $Articulo) {
     $ArticulosMovimiento[] = new \Modelo\ArticuloMovimiento($Articulo);
 }
 $ObjetoCreado->setArticulos_movimiento($ArticulosMovimiento);
+//var_dump($ObjetoCreado);
+//die;
 ?>
 <html lang="es">
 

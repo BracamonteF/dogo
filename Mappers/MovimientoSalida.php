@@ -258,9 +258,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", " 
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
-
+               
             $this->ejecutarQuery();
-
+ 
             //UPDATE tabla movimiento_salida (subtipo)
 
             $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
@@ -271,7 +271,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
                 . "Tipo_comprobante_asociado = '" . $Objeto->getTipo_comprobante_asociado() . "', "
                 . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", "
-                . "Fecha_comprobante_asociado = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "', "
+                . "Fecha_comprobante_asociado = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
             $this->ejecutarQuery();
@@ -361,6 +361,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                     $this->ejecutarQuery();
                 }
+
             }
 
             //RECORRIDO PARA VERIFICAR ELIMINADOS
