@@ -2376,34 +2376,56 @@ INSERT INTO `destino_movil` (`id`, `fk_destino`, `dominio`) VALUES
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `distrito_articulo`
+-- Estructura de tabla para la tabla `deposito`
 --
 
-CREATE TABLE `distrito_articulo` (
-  `fk_distrito` int(11) NOT NULL,
+CREATE TABLE `deposito` (
+  `id` int(11) NOT NULL,
+  `fk_distrito` int(11) NOT NULL DEFAULT 1,
+  `legajo` varchar(45) DEFAULT NULL,
+  `descripcion` varchar(250) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- Volcado de datos para la tabla `deposito`
+--
+
+INSERT INTO `deposito` (`id`, `fk_distrito`, `legajo`, `descripcion`) VALUES
+(1, 1, NULL, 'Deposito 1 Río Gallegos'),
+(2, 8, NULL, 'Deposito 1 Sede Central'),
+(3, 8, 'VP-PD-1', 'Desposito de Gasoil');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `deposito_articulo`
+--
+
+CREATE TABLE `deposito_articulo` (
+  `fk_deposito` int(11) NOT NULL,
   `fk_articulo` int(11) NOT NULL,
   `derivado_stock` int(11) NOT NULL,
   `derivado_precio` double(12,2) NOT NULL,
   `derivado_saldo` double(12,2) NOT NULL,
-  `zona` varchar(1) NOT NULL,
-  `estanteria` int(11) NOT NULL,
+  `zona` varchar(1) DEFAULT NULL,
+  `estanteria` int(11) DEFAULT NULL,
   `estante` varchar(1) DEFAULT NULL,
   `posicion` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
--- Volcado de datos para la tabla `distrito_articulo`
+-- Volcado de datos para la tabla `deposito_articulo`
 --
 
-INSERT INTO `distrito_articulo` (`fk_distrito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`, `zona`, `estanteria`, `estante`, `posicion`) VALUES
-(1, 1, 602, 256.00, 154112.00, 'A', 1, 'B', 3),
+INSERT INTO `deposito_articulo` (`fk_deposito`, `fk_articulo`, `derivado_stock`, `derivado_precio`, `derivado_saldo`, `zona`, `estanteria`, `estante`, `posicion`) VALUES
+(1, 1, 602, 256.00, 154112.00, NULL, NULL, NULL, NULL),
 (1, 4, 7, 54000.00, 378000.00, 'H', 9, 'G', 3),
 (1, 6, 54, 25000.00, 1350000.00, 'I', 1, 'A', 1),
 (1, 24, 15, 500.00, 7500.00, 'D', 4, 'C', 3),
-(8, 1, 195, 420.00, 81900.00, 'C', 3, 'D', 9),
-(8, 4, 8, 58566.00, 468528.00, 'B', 1, 'A', 1),
-(8, 13, 2, 25.00, 50.00, 'G', 17, 'H', 8),
-(8, 24, 16, 5.25, 84.00, 'B', 1, 'A', 1);
+(3, 1, 195, 420.00, 81900.00, NULL, NULL, NULL, NULL),
+(2, 4, 8, 58566.00, 468528.00, 'B', 1, 'A', 1),
+(2, 13, 2, 25.00, 50.00, 'G', 17, 'H', 8),
+(2, 24, 16, 5.25, 84.00, 'B', 1, 'A', 1);
 
 -- --------------------------------------------------------
 
@@ -3180,6 +3202,13 @@ ALTER TABLE `destino_agente`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `cuil` (`cuil`),
   ADD KEY `fk_AGENTE_DESTINO` (`fk_destino`);
+  
+--
+-- Indices de la tabla `deposito`
+--
+ALTER TABLE `deposito`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_DISTRITO_DEPOSITO` (`fk_distrito`);
 
 --
 -- Indices de la tabla `destino_movil`
@@ -3189,12 +3218,12 @@ ALTER TABLE `destino_movil`
   ADD KEY `fk_MOVIL_DESTINO` (`fk_destino`);
 
 --
--- Indices de la tabla `distrito_articulo`
+-- Indices de la tabla `deposito_articulo`
 --
-ALTER TABLE `distrito_articulo`
-  ADD PRIMARY KEY (`fk_distrito`,`fk_articulo`),
-  ADD KEY `fk_DISTRITO_ARTICULO` (`fk_articulo`),
-  ADD KEY `fk_ARTICULO_DISTRITO` (`fk_distrito`);
+ALTER TABLE `deposito_articulo`
+  ADD PRIMARY KEY (`fk_deposito`,`fk_articulo`),
+  ADD KEY `fk_DEPOSITO_ARTICULO` (`fk_articulo`),
+  ADD KEY `fk_ARTICULO_DEPOSITO` (`fk_deposito`);
 
 --
 -- Indices de la tabla `distrito_proveedor`

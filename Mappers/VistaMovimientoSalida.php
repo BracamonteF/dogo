@@ -56,7 +56,7 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
         foreach ($destinosAInformar as $destinoAInformar) {
            
 
-            $this->query = "SELECT * FROM " . $this->nombreTabla . ' WHERE destino = ' . $destinoAInformar . ' AND distrito = ' . $distrito . ' AND fecha_movimiento >= "' . $fechaInicial . '" AND fecha_movimiento <= "' . $fechaFinal .'"';
+            $this->query = "SELECT * FROM " . $this->nombreTabla . ' WHERE destino = ' . $destinoAInformar . ' AND distrito = ' . $distrito . ' AND fecha_movimiento >= "' . $fechaInicial . '" AND fecha_movimiento <= "' . $fechaFinal . '" AND estado = "ACTIVO"';
 
             $this->resultset = $this->bdconexion->query($this->query);
 
@@ -121,7 +121,8 @@ class VistaMovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInte
             . " WHERE numero_comprobante >= {$movimientoInicial} "
             . " AND numero_comprobante <= {$movimientoFinal} "
             . " AND distrito = {$_SESSION['distrito']} "
-            . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' ";
+            . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' "
+            . " AND estado = 'ACTIVO'";
        
         $this->resultset = $this->bdconexion->query($this->query);
 

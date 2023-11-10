@@ -33,7 +33,8 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
             . " WHERE numero_comprobante >= {$movimientoInicial} "
             . " AND numero_comprobante <= {$movimientoFinal} "
             . " AND distrito = {$_SESSION['distrito']} "
-            . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' ";
+            . " AND SUBSTRING(tipo_comprobante, 1, 4) = 'Movi' "
+            . " AND estado = 'ACTIVO'";
 
         $this->resultset = $this->bdconexion->query($this->query);
 
@@ -75,16 +76,18 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
         $this->query = "SELECT * FROM {$this->nombreTabla} "
             . " WHERE SUBSTRING_INDEX(orden_compra, ' ',1) = '{$numeroOrden}' "
             . " AND SUBSTRING_INDEX(orden_compra, ' ',-1) = '({$anoOrden})' "
-            . " AND distrito = {$_SESSION['distrito']} ";
+            . " AND distrito = {$_SESSION['distrito']} "
+            . " AND estado = 'ACTIVO' ";
 
         $this->resultset = $this->bdconexion->query($this->query);
-
+        
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
 
         $MovimientoBienes = $this->resultset->fetch_all(MYSQLI_ASSOC);
-        $MapperArticulos = new \Mappers\ArticuloMovimiento();
+     
+       $MapperArticulos = new \Mappers\ArticuloMovimiento();
         $Movimientos = array();
 
         $i = 0;
@@ -120,6 +123,7 @@ class VistaMovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInt
             . " WHERE autorizacion_ingreso >= '{$numeroInicial}' "
             . " AND autorizacion_ingreso <= '{$numeroFinal}' "
             . " AND distrito = '{$_SESSION['distrito']}' "
+            . " AND estado = 'ACTIVO' "
             . " GROUP BY id "
             . " ORDER BY id ASC ";
 
