@@ -975,7 +975,7 @@ class GeneradorInformes extends TCPDF
                     EOD;
 
                     $documentoPdf->writeHTML($cd . '</tbody></table><br/><br/><br/>');
-
+             
                     if ($d < sizeof($movimientos['data'])) {
 
                         $documentoPdf->AddPage();
@@ -983,7 +983,7 @@ class GeneradorInformes extends TCPDF
 
                     $d++;
                 }
-                $d++;
+        
             }
             //$documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>');
 
