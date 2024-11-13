@@ -5,7 +5,7 @@ if (!empty($_POST['id'])) {
 
     $MapperArtculos = new \Mappers\ArticuloMovimiento();
     $ArticulosByMovimiento = $MapperArtculos->findByIdMovimiento($_POST['id']);
-    $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+    $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
     $MapperArtculosIndividuales = new \Mappers\Articulo();
     $Entrada = array();
 
@@ -18,12 +18,12 @@ if (!empty($_POST['id'])) {
         $unidad = explode(" - ", $medida->getDescripcion())[0];
 
         $stock = 0;
-        if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
-            $stock = $DistritoArticulo["derivado_stock"];
-            $zona = $DistritoArticulo["zona"];
-            $estanteria = $DistritoArticulo["estanteria"];
-            $estante = $DistritoArticulo["estante"];
-            $posicion = $DistritoArticulo["posicion"];
+        if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
+            $stock = $DepositoArticulo["derivado_stock"];
+            $zona = $DepositoArticulo["zona"];
+            $estanteria = $DepositoArticulo["estanteria"];
+            $estante = $DepositoArticulo["estante"];
+            $posicion = $DepositoArticulo["posicion"];
         }
         $Entrada['data'][$j]["idMovimiento"] = $_POST['id'];
         $Entrada['data'][$j]["distrito"] = $_SESSION['distrito'];

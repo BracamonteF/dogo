@@ -2,7 +2,7 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
-$Mapper = new \Mappers\DistritoArticulo();
+$Mapper = new \Mappers\DepositoArticulo();
 $idestanteriaMovida = $Mapper->moverEstanteria($_POST['zonaActual'], $_POST['estanteria'], $_POST['zonaNueva']);
 
 ?>

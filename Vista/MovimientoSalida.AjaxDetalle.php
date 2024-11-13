@@ -3,7 +3,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $MapperArticulos = new \Mappers\Articulo();
 $ArrayFindAll = $MapperArticulos->findBusqueda($_GET['term']);
-$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+$MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
 
 $salida = array();
@@ -21,22 +21,22 @@ foreach ($ArrayFindAll as $Articulo) {
     $estante = ""; 
     $posicion = ""; 
 
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
+    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
         
-        $stock = $DistritoArticulo["derivado_stock"];
+        $stock = $DepositoArticulo["derivado_stock"];
        
-        if($DistritoArticulo["zona"] != null){
+        if($DepositoArticulo["zona"] != null){
 
-            $zona = $DistritoArticulo["zona"];
+            $zona = $DepositoArticulo["zona"];
         }
-        if($DistritoArticulo["estanteria"] != null){
-            $estanteria = $DistritoArticulo["estanteria"];
+        if($DepositoArticulo["estanteria"] != null){
+            $estanteria = $DepositoArticulo["estanteria"];
         }
-        if($DistritoArticulo["estante"] != null){
-            $estante = $DistritoArticulo["estante"];
+        if($DepositoArticulo["estante"] != null){
+            $estante = $DepositoArticulo["estante"];
         }
-        if($DistritoArticulo["posicion"] != null){
-            $posicion = $DistritoArticulo["posicion"];
+        if($DepositoArticulo["posicion"] != null){
+            $posicion = $DepositoArticulo["posicion"];
         }
 
         $UltimosPrecios = $MapperArticulos->getPrecios($Articulo["id"], $_GET['fecha']);

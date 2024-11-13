@@ -6,14 +6,14 @@ namespace Mappers;
  * Mapper de la clase DistritoArtículo
  * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
  */
-class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
+class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
 
     protected $nombreView;
 
     function __construct()
     {
-        $this->nombreTabla = "distrito_articulo";
+        $this->nombreTabla = "deposito_articulo";
         $this->nombreView = "vw_distrito_articulo";
         $this->nombreAtributoId = "id";
         parent::__construct();
@@ -26,16 +26,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findAll($filtrosBusqueda = null)
     {
-
         return parent::findAll($filtrosBusqueda);
-        /*$this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
-
-        $this->resultset = $this->bdconexion->query($this->query);
-        if (!$this->resultset) {
-            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
-        }
-
-        return $this->resultset->fetch_all(MYSQLI_ASSOC);*/
     }
 
     public function findEstanteriasByZona($zona)
@@ -104,6 +95,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 
+    //Función que busca por distritos
     public function stockArticulos($distrito = null, $articulos = null)
     {
         $articulosEncontrados = array();
@@ -127,10 +119,18 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         foreach ($articulosAInformar as $articuloAInformar) {
 
             if ($distrito == null) {
-                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock > 0');
+                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = '
+                    . $articuloAInformar
+                    . ' AND derivado_stock > 0');
             }
             if ($distrito != null) {
-                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock > 0');
+                $articuloBuscado = $this->findArticulos(
+                    " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
+                      INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+                      WHERE fk_articulo = " . $articuloAInformar .
+                        " AND distritos.id = " . $distrito .
+                        " AND derivado_stock > 0"
+                );
             }
             if ($articuloBuscado != false) {
                 $articulosEncontrados[] = $articuloBuscado;
@@ -140,6 +140,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $articulosEncontrados;
     }
 
+    //Función que busca por distritos
     public function sinStockArticulos($distrito = null, $articulos = null)
     {
         $articulosEncontrados = array();
@@ -166,7 +167,13 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND derivado_stock = 0');
             }
             if ($distrito != null) {
-                $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = ' . $articuloAInformar . ' AND fk_distrito = ' . $distrito . ' AND derivado_stock = 0');
+                $articuloBuscado = $this->findArticulos(
+                    " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
+                      INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+                      WHERE fk_articulo = " . $articuloAInformar
+                        . " AND distritos.id = " . $distrito
+                        . " AND derivado_stock = 0"
+                );
             }
             if ($articuloBuscado != false) {
                 $articulosEncontrados[] = $articuloBuscado;
@@ -183,7 +190,11 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     public function findUbicacionById($id)
     {
-        $this->query = "SELECT * FROM distrito_articulo WHERE fk_distrito = " . $_SESSION['distrito'] . " AND fk_articulo = " . $id;
+        $this->query = "SELECT * FROM " . $this->nombreTabla .
+            " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
+               INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+               WHERE distritos.id = " . $_SESSION['distrito'] .
+            " AND " . $this->nombreTabla . ".fk_articulo = " . $id;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
@@ -209,7 +220,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     /**
      * 
-     * @param \Modelo\DistritoArticulo $Objeto
+     * @param \Modelo\DepositoArticulo $Objeto
      * @return Int 
      */
     public function insert($Objeto)
@@ -217,7 +228,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         $this->query = "INSERT INTO {$this->nombreTabla} "
             . "VALUES ( "
-            . $this->bdconexion->escape_string($Objeto->getFk_distrito()) . ", "
+            . $this->bdconexion->escape_string($Objeto->getFk_deposito()) . ", "
             . $this->bdconexion->escape_string($Objeto->getFk_articulo()) . ", "
             . $this->bdconexion->escape_string($Objeto->getDerivado_stock()) . ", "
             . $this->bdconexion->escape_string($Objeto->getDerivado_precio()) . ", "
@@ -234,7 +245,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     /**
      * 
-     * @param \Modelo\DistritoArticulo $Objeto
+     * @param \Modelo\DepositoArticulo $Objeto
      *
      */
     function update($Objeto)
@@ -244,7 +255,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             . "estanteria = " . $Objeto->getEstanteria() . ", "
             . "estante = '" . $Objeto->getEstante() . "', "
             . "posicion = " . $Objeto->getPosicion() . " "
-            . "WHERE fk_distrito = {$Objeto->getFk_distrito()} AND fk_articulo = {$Objeto->getFk_articulo()}";
+            . "WHERE fk_deposito = {$Objeto->getFk_deposito()} AND fk_articulo = {$Objeto->getFk_articulo()}";
 
         try {
             $this->ejecutarQuery();
@@ -254,15 +265,16 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return true;
     }
 
+    //Función que busca por distritos
     function findArticuloDistrito($fk_distrito, $fk_articulo)
     {
 
-        $this->query = "SELECT * FROM " .
-            $this->nombreTabla .
-            " WHERE fk_articulo = " .
-            $fk_articulo .
-            " AND fk_distrito = " .
-            $fk_distrito;
+        $this->query = "SELECT * FROM " . $this->nombreTabla .
+            " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
+        INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+        WHERE " . $this->nombreTabla . ".fk_articulo = " . $fk_articulo .
+            " AND distritos.id = " . $fk_distrito;
+
         $this->resultset = $this->bdconexion->query($this->query);
 
         if (!$this->resultset) {
@@ -277,7 +289,7 @@ class DistritoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         try {
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "zona = '{$zonaNueva}' "
-                . "WHERE zona = '{$zonaActual}' AND estanteria = {$estanteria} AND fk_distrito = '{$_SESSION['distrito']}'";
+                . "WHERE zona = '{$zonaActual}' AND estanteria = {$estanteria}'";
 
 
             $this->ejecutarQuery();

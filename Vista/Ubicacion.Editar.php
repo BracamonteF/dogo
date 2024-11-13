@@ -2,8 +2,8 @@
 include_once __DIR__ . '/../Cruda/Core.Init.php';
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR); 
 
-$Mapper = new \Mappers\DistritoArticulo();
-$ObjetoCreado = new \Modelo\DistritoArticulo($Mapper->findUbicacionById($_GET['id'])[0]);
+$Mapper = new \Mappers\DepositoArticulo();
+$ObjetoCreado = new \Modelo\DepositoArticulo($Mapper->findUbicacionById($_GET['id'])[0]);
 
 ?>
 <html lang="es">

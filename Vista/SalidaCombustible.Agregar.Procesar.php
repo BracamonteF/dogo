@@ -6,8 +6,8 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 if (count($_POST) > 0) {
 
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
-    $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $_POST["fk_articulo"]))
+    $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
+    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $_POST["fk_articulo"]))
         $precio = $_POST["preciounitario"];
     
     $Articulos[] = new \Modelo\ArticuloMovimiento(array(

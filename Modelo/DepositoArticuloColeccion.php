@@ -1,13 +1,13 @@
 <?php 
 namespace Modelo;
-class DistritoArticuloColeccion extends \Cruda\ColeccionGenerica {
+class DepositoArticuloColeccion extends \Cruda\ColeccionGenerica {
     
     public function __construct($array) {
-        parent::__construct($array, DistritoArticulo::class);
+        parent::__construct($array, DepositoArticulo::class);
     }
     
     /**
-    * @return DistritoArticulo[]
+    * @return DepositoArticulo[]
     */
     public function getColeccion() {
     	return parent::getColeccion();

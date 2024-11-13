@@ -3,9 +3,9 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::ABM_NOMENCLADOR);
 
-$Mapper = new \Mappers\DistritoArticulo();
+$Mapper = new \Mappers\DepositoArticulo();
 $Array = $Mapper->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
-$Coleccion = new \Modelo\DistritoArticuloColeccion($Array);
+$Coleccion = new \Modelo\DepositoArticuloColeccion($Array);
 $MapperArticulo = new \Mappers\Articulo();
 
 ?>

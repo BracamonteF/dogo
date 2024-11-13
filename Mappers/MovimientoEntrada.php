@@ -13,7 +13,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     var $nombreTablaMovimientoArticulo;
     var $nombreTablaMovimiento;
     var $nombreTablaAutorizacionIngreso;
-    var $nombreTablaDistritoArticulo;
+    var $nombreTablaDepositoArticulo;
     var $nombreViewEntrada;
     var $nombreViewEntradaSalidaMovimientoBienes;
 
@@ -23,7 +23,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
-        $this->nombreTablaDistritoArticulo = "distrito_articulo";
+        $this->nombreTablaDepositoArticulo = "distrito_articulo";
         $this->nombreViewEntrada = "vw_movimiento_entrada_nueva";
         $this->nombreAtributoId = "id";
         parent::__construct();
@@ -204,7 +204,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 $this->ejecutarQuery();
 
                 //INSERT tabla distrito_articulo
-                $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
+                $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                     . "VALUES ("
                     . (int)($_SESSION['distrito']) . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
@@ -311,7 +311,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
                         //VERIFICAR STOCK 
-                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDepositoArticulo} AS DA "
                             . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
 
                         $this->resultset = $this->bdconexion->query($this->query);
@@ -331,7 +331,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                             $this->ejecutarQuery();
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
-                            $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                            $this->query = "UPDATE {$this->nombreTablaDepositoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo - $diferencia) . ", "
                                 . "derivado_precio = " . (float)($precio_supremo) . ", "
                                 . "derivado_saldo = " . (float)($precio_supremo * ($stockArticulo - $diferencia)) . ", "
@@ -366,7 +366,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     $this->ejecutarQuery();
 
                     //INSERT tabla distrito_articulo
-                    $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
+                    $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                         . "VALUES ("
                         . $_SESSION['distrito'] . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
@@ -470,7 +470,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     if ($articuloEliminado->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
                         //VERIFICAR STOCK 
-                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDepositoArticulo} AS DA "
                             . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
 
                         $this->resultset = $this->bdconexion->query($this->query);
@@ -484,7 +484,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                             $this->ejecutarQuery();
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
-                            $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                            $this->query = "UPDATE {$this->nombreTablaDepositoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad())
                                 . " WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
 
@@ -566,7 +566,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     if ($articuloEliminado->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
                         //VERIFICAR STOCK 
-                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDepositoArticulo} AS DA "
                             . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
 
                         $this->resultset = $this->bdconexion->query($this->query);
@@ -575,7 +575,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                         if ($stockArticulo - $articuloEliminado->getCantidad() >= 0) { //HAY STOCK PARA DECREMENTAR
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
-                            $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                            $this->query = "UPDATE {$this->nombreTablaDepositoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo - $articuloEliminado->getCantidad())
                                 . " WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloEliminado->getFk_articulo()}";
 

@@ -3,17 +3,17 @@
 namespace Modelo;
 
 /**
- * Description of DistritoArticulo
+ * Description of DepositoArticulo
  *
  * @author usuario
  */
-class DistritoArticulo extends \Cruda\ModeloGenerico {
+class DepositoArticulo extends \Cruda\ModeloGenerico {
 
     /**
      *
      * @var int
      */
-    protected $fk_distrito, $fk_articulo, $derivado_stock, $estanteria, $posicion;
+    protected $fk_deposito, $fk_articulo, $derivado_stock, $estanteria, $posicion;
    
     /**
      *
@@ -37,9 +37,9 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      *
      * @return  int
      */ 
-    public function getFk_distrito()
+    public function getFk_deposito()
     {
-        return $this->fk_distrito;
+        return $this->fk_deposito;
     }
 
     /**
@@ -87,9 +87,9 @@ class DistritoArticulo extends \Cruda\ModeloGenerico {
      *
      * @param  int  $fk_distrito
      */ 
-    public function setFk_distrito(int $fk_distrito)
+    public function setFk_deposito(int $fk_deposito)
     {
-        $this->fk_distrito = $fk_distrito;
+        $this->fk_deposito = $fk_deposito;
     }
 
     /**

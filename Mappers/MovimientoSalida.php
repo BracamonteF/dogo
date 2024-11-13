@@ -13,7 +13,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
     var $nombreTablaMovimientoArticulo;
     // var $nombreTablaAutorizacionIngreso;
-    var $nombreTablaDistritoArticulo;
+    var $nombreTablaDepositoArticulo;
     var $nombreViewSalida;
     var $nombreTablaMovimiento;
     var $nombreTablaMovimientoBien;
@@ -25,7 +25,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         // $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaMovimientoBien = "movimiento_bien";
-        $this->nombreTablaDistritoArticulo = "distrito_articulo";
+        $this->nombreTablaDepositoArticulo = "distrito_articulo";
         $this->nombreViewSalida = "vw_movimiento_salida";
         $this->nombreAtributoId = "id";
 
@@ -183,10 +183,10 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $this->resultset = $this->bdconexion->query($this->query);
                 $fechaUltimaSalida = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
 
-                $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
-                $DistritoArticulo = new \Modelo\DistritoArticulo($MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
+                $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
+                $DepositoArticulo = new \Modelo\DepositoArticulo($MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
 
-                $precio_definitivo = ($Objeto->getFechaMovimiento() >= $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DistritoArticulo->getDerivado_precio();
+                $precio_definitivo = ($Objeto->getFechaMovimiento() >= $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DepositoArticulo->getDerivado_precio();
                 echo $Objeto->getFechaMovimiento() . "   ---   ";
                 echo $fechaUltimaSalida . "   ---   ";
                 echo $precio_definitivo;
@@ -203,7 +203,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $this->ejecutarQuery();
 
                 //INSERT tabla distrito_articulo
-                $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
+                $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                     . "VALUES ("
                     . (int)($_SESSION['distrito']) . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
@@ -294,7 +294,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     if ($articuloNuevo->getFk_articulo() == $articuloExistente['fk_articulo']) { //COMPARAR ID ARTICULO e ID MOVIMIENTO
 
                         //VERIFICAR STOCK 
-                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDistritoArticulo} AS DA "
+                        $this->query = "SELECT derivado_stock AS stock FROM {$this->nombreTablaDepositoArticulo} AS DA "
                             . "WHERE DA.fk_distrito = " . $_SESSION['distrito'] . " AND DA.fk_articulo = " . $articuloExistente['fk_articulo'];
 
                         $this->resultset = $this->bdconexion->query($this->query);
@@ -314,7 +314,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                             $this->ejecutarQuery();
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
-                            $this->query = "UPDATE {$this->nombreTablaDistritoArticulo} SET "
+                            $this->query = "UPDATE {$this->nombreTablaDepositoArticulo} SET "
                                 . "derivado_stock = " . (int)($stockArticulo + $diferencia) . ", "
                                 . "derivado_saldo = derivado_precio * " . ($stockArticulo + $diferencia) . " "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
@@ -344,7 +344,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     $this->ejecutarQuery();
 
                     //INSERT tabla distrito_articulo
-                    $this->query = "INSERT INTO {$this->nombreTablaDistritoArticulo} "
+                    $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                         . "VALUES ("
                         . (int)($_SESSION['distrito']) . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "

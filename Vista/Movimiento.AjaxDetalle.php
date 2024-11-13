@@ -3,7 +3,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 $MapperArticulos = new \Mappers\Articulo();
 $ArrayFindAll = $MapperArticulos->findBusqueda($_GET['term']);
-$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+$MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
 $salida = array();
 foreach ($ArrayFindAll as $Articulo) {
@@ -19,12 +19,12 @@ foreach ($ArrayFindAll as $Articulo) {
     $estante = "";
     $posicion = "";
 
-    if ($DistritoArticulo = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
-        $stock = $DistritoArticulo["derivado_stock"];
-        $zona = $DistritoArticulo["zona"];
-        $estanteria = $DistritoArticulo["estanteria"];
-        $estante = $DistritoArticulo["estante"];
-        $posicion = $DistritoArticulo["posicion"];
+    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $Articulo["id"])) {
+        $stock = $DepositoArticulo["derivado_stock"];
+        $zona = $DepositoArticulo["zona"];
+        $estanteria = $DepositoArticulo["estanteria"];
+        $estante = $DepositoArticulo["estante"];
+        $posicion = $DepositoArticulo["posicion"];
     }
 
     $salida[] =  array("id" => $Articulo["id"], "label" => $Articulo["descripcioncompleta"], "stock" => $stock, "zona" => $zona, "estanteria" => $estanteria, "estante" => $estante, "posicion" => $posicion, "unidad" => $unidad);

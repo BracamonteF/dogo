@@ -41,10 +41,10 @@ $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 
-$MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+$MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
-$Gasoil = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
-$Nafta = $MapperDistritoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
+$Gasoil = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
+$Nafta = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
 
 $MapperArticulo = new \Mappers\Articulo();
 

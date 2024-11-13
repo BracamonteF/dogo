@@ -20,12 +20,12 @@ class GeneradorInformes extends TCPDF
     static function generarInformeStockArticulos($distrito = null, $articulos = null)
     {
 
-        $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+        $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
         $MapperDestino = new \Mappers\Destino();
 
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
 
-        $articulosBuscados = $MapperDistritoArticulo->stockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
+        $articulosBuscados = $MapperDepositoArticulo->stockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
 
         $documentoPdf = new GeneradorInformes(PDF_PAGE_FORMAT, PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
@@ -104,12 +104,12 @@ class GeneradorInformes extends TCPDF
     static function generarInformeSinStockArticulos($distrito = null, $articulos = null)
     {
 
-        $MapperDistritoArticulo = new \Mappers\DistritoArticulo();
+        $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
         $MapperDestino = new \Mappers\Destino();
 
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
 
-        $articulosBuscados = $MapperDistritoArticulo->sinStockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
+        $articulosBuscados = $MapperDepositoArticulo->sinStockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
 
         $documentoPdf = new GeneradorInformes(PDF_PAGE_FORMAT, PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
