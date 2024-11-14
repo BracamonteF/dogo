@@ -287,8 +287,7 @@ $(document).ready(function () {
 });
 
 
-
-$(function () { 
+$(function () {
     $("#fk_articulo").autocomplete({
         source: function(request, response) {
             $.ajax({
@@ -299,31 +298,40 @@ $(function () {
                     term: request.term // El término de búsqueda del usuario
                 },
                 success: function(data) {
-                    // Verificamos que la respuesta sea un array y lo pasamos a la función response
+                    // Verificar si la respuesta es un string JSON (debe ser analizado)
+                    if (typeof data === "string") {
+                        try {
+                            data = JSON.parse(data); // Intentar analizar la respuesta como JSON
+                        } catch (e) {
+                            response([]); // Si hay un error en el parseo, no hay datos
+                            return;
+                        }
+                    }
+                    
+                    // Ahora verificamos si la respuesta es un array
                     if (Array.isArray(data) && data.length > 0) {
+                        // Mapear datos para agregar 'value' si no está presente
                         var mappedData = data.map(function(item) {
                             return {
-                                label: item.label,  // Mantener el 'label' tal cual
-                                value: item.label      // Usar el 'id' como 'value'
+                                label: item.label,  // Mantener el 'label'
+                                value: item.id      // Usar 'id' como 'value'
                             };
                         });
-                
-                        response(mappedData); 
+
+                        response(mappedData);  // Pasar los datos mapeados al autocompletado
                     } else {
-                        response([]); // Si no hay resultados, no mostramos nada
+                        response([]);  // Si no hay resultados, pasamos un array vacío
                     }
                 },
                 error: function(xhr, status, error) {
-                    response([]); // En caso de error en la solicitud, mostramos un array vacío
+                    response([]); // En caso de error, mostramos un array vacío
                 }
             });
         },
         minLength: 1, // Mínimo de caracteres para comenzar a mostrar sugerencias
         response: function(event, ui) {
-            console.log("ui.content:", ui.content);  // Depuración: mostramos lo que contiene 'ui.content'
-            // Verificamos que ui.content tenga al menos un elemento
             if (ui.content && ui.content.length === 1) {
-                console.log("Se encontró solo un resultado:", ui.content[0]);
+    
                 var input = document.getElementById("fk_articulo");
 
                 new Promise(function(resolve, reject) {
@@ -336,13 +344,11 @@ $(function () {
             }
         },
         select: function(event, ui) {
-            // El valor seleccionado será la propiedad 'label', ya que no hay 'value'
-            // Si deseas hacer algo con el 'label', puedes acceder a ui.item.label
-            console.log("Se seleccionó: " + ui.item.label);  // Esto es lo que el usuario selecciona
             agregarLinea(ui);  // Llama a la función para agregar la línea con el objeto completo 'ui'
         }
     });
 });
+
 
     
     
