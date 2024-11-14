@@ -3,8 +3,8 @@
 namespace Mappers;
 
 /**
- * Mapper de la clase DistritoArtículo
- * @author Eder dos Santos - esantos@uarg.unpa.edu.ar
+ * Mapper de la clase DepositoArticulo
+ * @author Facundo Bracamonte
  */
 class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
@@ -14,7 +14,7 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     function __construct()
     {
         $this->nombreTabla = "deposito_articulo";
-        $this->nombreView = "vw_distrito_articulo";
+        $this->nombreView = "vw_deposito_articulo";
         $this->nombreAtributoId = "id";
         parent::__construct();
     }
@@ -298,4 +298,22 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         return true;
     }
+
+     //Función que busca por deposito
+     function findArticuloDeposito($fk_deposito, $fk_articulo)
+     {
+ 
+         $this->query = "SELECT * FROM " . $this->nombreTabla .
+             " WHERE fk_articulo = " . $fk_articulo .
+             " AND fk_deposito = " . $fk_deposito;
+ 
+         $this->resultset = $this->bdconexion->query($this->query);
+ 
+         if (!$this->resultset) {
+             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+         }
+ 
+         return $this->resultset->fetch_assoc();
+     }
+ 
 }

@@ -287,12 +287,73 @@ $(document).ready(function () {
 });
 
 
-$(function () {
+
+$(function () { 
     $("#fk_articulo").autocomplete({
+        source: function(request, response) {
+            $.ajax({
+                url: "Movimiento.AjaxDetalle.php",
+                type: "POST",
+                data: {
+                    deposito: $("#fk_deposito").val(),
+                    term: request.term // El término de búsqueda del usuario
+                },
+                success: function(data) {
+                    // Verificamos que la respuesta sea un array y lo pasamos a la función response
+                    if (Array.isArray(data) && data.length > 0) {
+                        var mappedData = data.map(function(item) {
+                            return {
+                                label: item.label,  // Mantener el 'label' tal cual
+                                value: item.label      // Usar el 'id' como 'value'
+                            };
+                        });
+                
+                        response(mappedData); 
+                    } else {
+                        response([]); // Si no hay resultados, no mostramos nada
+                    }
+                },
+                error: function(xhr, status, error) {
+                    response([]); // En caso de error en la solicitud, mostramos un array vacío
+                }
+            });
+        },
+        minLength: 1, // Mínimo de caracteres para comenzar a mostrar sugerencias
+        response: function(event, ui) {
+            console.log("ui.content:", ui.content);  // Depuración: mostramos lo que contiene 'ui.content'
+            // Verificamos que ui.content tenga al menos un elemento
+            if (ui.content && ui.content.length === 1) {
+                console.log("Se encontró solo un resultado:", ui.content[0]);
+                var input = document.getElementById("fk_articulo");
+
+                new Promise(function(resolve, reject) {
+                    resolve();
+                }).then(function() {
+                    // Simulamos la tecla flecha abajo y luego Enter
+                    input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));  // Tecla de flecha abajo
+                    input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));  // Tecla de Enter
+                });
+            }
+        },
+        select: function(event, ui) {
+            // El valor seleccionado será la propiedad 'label', ya que no hay 'value'
+            // Si deseas hacer algo con el 'label', puedes acceder a ui.item.label
+            console.log("Se seleccionó: " + ui.item.label);  // Esto es lo que el usuario selecciona
+            agregarLinea(ui);  // Llama a la función para agregar la línea con el objeto completo 'ui'
+        }
+    });
+});
+
+    
+    
+    /*$("#fk_articulo").autocomplete({
+        
         source: "Movimiento.AjaxDetalle.php",
+        type: "post",
+        data:  {deposito: $("#fk_deposito").val()},
         minLength: 1,
         response: function (event, ui) {
-
+            alert(deposito);
             var input = document.getElementById("fk_articulo");
             new Promise(function (resolve, reject) {
                 if (ui.content.length === 1) {
@@ -308,8 +369,8 @@ $(function () {
             agregarLinea(ui)
 
         }
-    });
-});
+    });*/
+
 
 
 

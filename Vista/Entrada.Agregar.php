@@ -37,10 +37,11 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <script>
         $('#tablaArticulos').hide();
         $('#error_comprobante').hide();
-        
+
         function comprobarComprobante() {
             verificaDatosComprobante();
         }
+      
         $(document).keydown(function(e) {
             if (e.keyCode === 107) {
                 e.preventDefault(); 

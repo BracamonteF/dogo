@@ -8,6 +8,11 @@ $ColeccionProveedores = new \Modelo\ProveedorColeccion($ArrayFindAll);
 $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_entrada = 1 ");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
+
+
+$MapperDepositos = new \Mappers\Deposito();
+$ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = ".$_SESSION['distrito']);
+$ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 ?>
 
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
@@ -33,8 +38,20 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 </div>
 
 <div class="form-row">
-    <div class="form-group col-md-4">
-        <label for="combobox">Tipo de Comprobante</label>
+    <div class="form-group col-md-3">
+        <label for="fk_deposito">Deposito</label>
+        <div class="ui-widget">
+            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+                   
+                    <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group col-md-3">
+        <label for="fk_tipo_comprobante">Tipo de Comprobante</label>
         <div class="ui-widget">
             <select id="fk_tipo_comprobante" name="fk_tipo_comprobante" class="form-control" aria-describedby="emailHelp" required onchange="comprobarComprobante();">
                 <?php foreach ($ColeccionTiposComprobante->getColeccion() as $TipoComprobante) { ?>
@@ -45,18 +62,18 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
         </div>
     </div>
 
-    <div class="form-group col-md-4">
+    <div class="form-group col-md-2">
         <label for="numero_comprobante">N&uacute;mero del Comprobante</label>
         <input id="numero_comprobante" type="number" name="numero_comprobante" class="form-control" aria-describedby="numeroComprobanteHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_comprobante()) : null; ?>" onchange="comprobarComprobante();" />
     </div>
 
     <div class="form-group col-md-2">
-        <label for="n_orden_compra">Nº Orden de Compra</label>
-        <input type="text" name="numero_orden_compra" class="form-control" aria-describedby="numeroOrdenComprasHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_orden_compra()) : null; ?>"/>
+        <label for="numero_orden_compra">Nº Orden de Compra</label>
+        <input type="text" id="numero_orden_compra" name="numero_orden_compra" class="form-control" aria-describedby="numeroOrdenComprasHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getNumero_orden_compra()) : null; ?>"/>
     </div>
     <div class="form-group col-md-2">
         <label for="anio_orden_compra">Año Orden de Compra</label>
-        <input type="text" name="anio_orden_compra" class="form-control" aria-describedby="anioOrdenCompraHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getAnio_orden_compra()) : null; ?>"/>
+        <input type="text" id="anio_orden_compra" name="anio_orden_compra" class="form-control" aria-describedby="anioOrdenCompraHelp" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getAnio_orden_compra()) : null; ?>"/>
     </div>
 </div>
 
@@ -64,7 +81,7 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 <hr />
 <div class="form-row" id="tablaArticulos">
     <div class="form-group col">
-        <label for="fk_articulo">
+        <label for="Combobox">
             <h5><b>2. <?= isset($ObjetoCreado) ? 'Articulos' : 'Buscar Art&iacute;culos'; ?></b></h5>
         </label>
         <div class="ui-widget">
