@@ -313,8 +313,16 @@ $(function () {
                         // Mapear datos para agregar 'value' si no está presente
                         var mappedData = data.map(function(item) {
                             return {
-                                label: item.label,  // Mantener el 'label'
-                                value: item.id      // Usar 'id' como 'value'
+                                id: item.id,  
+                                value: item.id, 
+                                label: item.label,  
+                                value: item.id,
+                                stock: item.stock,
+                                zona: item.zona,
+                                estanteria: item.estanteria,
+                                estante: item.estante,
+                                posicion: item.posicion,
+                                unidad: item.unidad
                             };
                         });
 
