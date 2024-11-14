@@ -23,7 +23,7 @@ if (count($_POST) > 0) {
 
     $ObjetoCreado->setArticulos_movimiento($Articulos);
     $ObjetoCreado->setTipo("ENTRADA");
-
+ 
     $Mapper = new \Mappers\MovimientoEntrada();
 
     try {

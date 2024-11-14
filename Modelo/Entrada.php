@@ -14,7 +14,7 @@ class Entrada extends \Cruda\ModeloGenerico
      *
      * @var int
      */
-    protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion, $numero,
+    protected $fk_tipo_comprobante, $fk_area_solicita, $fk_distrito_recepcion, $numero, $fk_deposito,
         $fk_proveedor, $fk_distrito, $numero_orden_compra, $numero_comprobante, $derivado_total_comprobante, $autorizacion_ingreso;
 
     /**
@@ -135,6 +135,22 @@ class Entrada extends \Cruda\ModeloGenerico
     public function setFk_distrito($fk_distrito)
     {
         $this->fk_distrito = $fk_distrito;
+    }
+
+    /**
+     * Get the value of fk_deposito
+     */
+    public function getFk_deposito()
+    {
+        return $this->fk_deposito;
+    }
+
+    /**
+     * Set the value of fk_deposito
+     */
+    public function setFk_deposito($fk_deposito)
+    {
+        $this->fk_deposito = $fk_deposito;
     }
 
     /**

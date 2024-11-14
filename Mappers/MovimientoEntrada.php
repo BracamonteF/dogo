@@ -23,7 +23,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
-        $this->nombreTablaDepositoArticulo = "distrito_articulo";
+        $this->nombreTablaDepositoArticulo = "deposito_articulo";
         $this->nombreViewEntrada = "vw_movimiento_entrada_nueva";
         $this->nombreAtributoId = "id";
         parent::__construct();
@@ -188,7 +188,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . (int)($Objeto->getAnio_orden_compra()) . ")";
 
             $this->ejecutarQuery();
-
+           
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
 
                 //INSERT tabla movimiento_articulo
@@ -203,10 +203,10 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                 $this->ejecutarQuery();
 
-                //INSERT tabla distrito_articulo
+                //INSERT tabla deposito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                     . "VALUES ("
-                    . (int)($_SESSION['distrito']) . ", "
+                    . (int)($Objeto->getFk_deposito()) . ", " 
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
@@ -226,6 +226,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                 $this->ejecutarQuery();
             }
+
         } catch (\Exception $ex) {
 
             $this->bdconexion->rollback();
