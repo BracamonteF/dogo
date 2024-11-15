@@ -167,6 +167,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                 . "VALUES (NULL, '"
                 . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
                 . $_SESSION["distrito"] . ", "
+                . (int)($Objeto->getFk_deposito()) . ", "
                 . (int)($Objeto->getNumero_comprobante()) . ", "
                 . (int)($Objeto->getFk_tipo_comprobante()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ", '" //Atributo derivado derivado_total_comprobante

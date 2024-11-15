@@ -39,6 +39,10 @@ $fechaDesdeYmd = isset($_POST['fecha_desde']) ? $_POST['fecha_desde'] : DateHand
 $fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_DMY);
 $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
 
+$MapperDepositos = new \Mappers\Deposito();
+$ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = ".$_SESSION['distrito']);
+$ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
+
 ?>
 
 <html lang="es">
@@ -46,7 +50,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
+    <?php include_once '../lib/includeComboboxJQueryUI.php' ?> 
     <script type="text/javascript" src="../gui/InformeStockArticulo.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/InformeSalidaDestino.SubformularioDetalle.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Informes</title>
@@ -83,6 +87,17 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     <!-- INICIO FORMULARIO ARTICULOS SELECCIONADOS CON STOCK -->
                     <div class="form-row" id="tablaStockArticulos">
                         <div class="form-group col">
+                            <label for="fk_deposito">
+                                <h5><b>Seleccionar Deposito</b></h5>
+                            </label>
+                            <div class="ui-widget">
+                                <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                                    <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+                                        <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                            <hr>
                             <label for="fk_articulo_stock">
                                 <h5><b>Seleccionar Art&iacute;culos</b></h5>
                             </label>
@@ -335,7 +350,6 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 </body>
 
 <script>
-
     $(document).ready(function() {
         //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
         $("#tablaSinStockArticulos").hide();

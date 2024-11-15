@@ -2516,6 +2516,7 @@ CREATE TABLE `movimiento` (
   `id` int(11) NOT NULL,
   `tipo` enum('ENTRADA','SALIDA') NOT NULL,
   `fk_distrito` int(11) NOT NULL,
+  `fk_deposito` int(11) NOT NULL,
   `numero_comprobante` int(11) NOT NULL,
   `fk_tipo_comprobante` int(11) NOT NULL,
   `derivado_total_comprobante` double(12,2) DEFAULT NULL,
@@ -2528,29 +2529,29 @@ CREATE TABLE `movimiento` (
 -- Volcado de datos para la tabla `movimiento`
 --
 
-INSERT INTO `movimiento` (`id`, `tipo`, `fk_distrito`, `numero_comprobante`, `fk_tipo_comprobante`, `derivado_total_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
-(1, 'ENTRADA', 1, 1, 1, 510800.55, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
-(2, 'ENTRADA', 1, 2, 1, 20000.00, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
-(3, 'ENTRADA', 8, 3, 1, 84000.00, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
-(4, 'ENTRADA', 1, 100, 1, 50.00, '2023-09-12 06:00:00', '2023-09-12 06:00:00'),
-(5, 'ENTRADA', 8, 65, 1, 27.90, '2023-09-18 06:00:00', '2023-09-18 06:00:00'),
-(6, 'ENTRADA', 8, 188, 5, 26.20, '2023-09-18 06:00:00', '2023-09-18 06:00:00'),
-(7, 'SALIDA', 8, 1, 5, 11.00, '2023-09-19 06:00:00', '2023-09-19 06:00:00'),
-(8, 'SALIDA', 8, 100, 7, 2100.00, '2023-09-19 06:00:00', '2023-09-19 06:00:00'),
-(9, 'SALIDA', 1, 1, 5, 63560.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
-(10, 'ENTRADA', 8, 18, 1, 5000.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
-(11, 'ENTRADA', 8, 25, 1, 60.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
-(12, 'ENTRADA', 1, 100, 5, 292830.00, '2023-09-27 06:00:00', '2023-09-27 06:00:00'),
-(13, 'ENTRADA', 8, 50, 5, 76.25, '2023-09-28 06:00:00', '2023-09-28 06:00:00'),
-(15, 'ENTRADA', 1, 21, 1, 600.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(16, 'SALIDA', 1, 2, 5, 300.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(17, 'SALIDA', 1, 18, 7, 1500.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(18, 'SALIDA', 1, 100, 6, 59560.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(19, 'SALIDA', 1, 50, 7, 360.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(20, 'ENTRADA', 1, 65, 5, 421200.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
-(21, 'ENTRADA', 1, 51, 5, 125000.00, '2023-10-04 03:00:00', '2023-10-04 03:00:00'),
-(22, 'SALIDA', 1, 3, 5, 125000.00, '2023-10-04 03:00:00', '2023-10-04 03:00:00'),
-(23, 'ENTRADA', 1, 14, 5, 232044.00, '2023-10-09 03:00:00', '2023-10-09 03:00:00');
+INSERT INTO `movimiento` (`id`, `tipo`, `fk_distrito`, `fk_deposito`, `numero_comprobante`, `fk_tipo_comprobante`, `derivado_total_comprobante`, `fecha_movimiento`, `fecha_registro`) VALUES
+(1, 'ENTRADA', 8, 3, 1, 1, 510800.55, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
+(2, 'ENTRADA', 1, 1, 2, 1, 20000.00, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
+(3, 'ENTRADA', 8, 3, 550, 1, 84000.00, '2023-09-08 06:00:00', '2023-09-08 06:00:00'),
+(4, 'ENTRADA', 1, 1, 100, 1, 50.00, '2023-09-12 06:00:00', '2023-09-12 06:00:00'),
+(5, 'ENTRADA', 1, 1, 65, 1, 27.90, '2023-09-18 06:00:00', '2023-09-18 06:00:00'),
+(6, 'ENTRADA', 1, 1, 188, 5, 26.20, '2023-09-18 06:00:00', '2023-09-18 06:00:00'),
+(7, 'SALIDA', 8, 3, 1, 5, 11.00, '2023-09-19 06:00:00', '2023-09-19 06:00:00'),
+(8, 'SALIDA', 8, 2, 100, 7, 2100.00, '2023-09-19 06:00:00', '2023-09-19 06:00:00'),
+(9, 'SALIDA', 8, 3, 1, 5, 63560.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
+(10, 'ENTRADA', 8, 2, 18, 1, 5000.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
+(11, 'ENTRADA', 8, 2, 25, 1, 60.00, '2023-09-26 06:00:00', '2023-09-26 06:00:00'),
+(12, 'ENTRADA', 1, 1, 100, 5, 292830.00, '2023-09-27 06:00:00', '2023-09-27 06:00:00'),
+(13, 'ENTRADA', 1, 1, 50, 5, 76.25, '2023-09-28 06:00:00', '2023-09-28 06:00:00'),
+(15, 'ENTRADA', 1, 1, 21, 1, 600.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(16, 'SALIDA', 1, 1, 2, 5, 300.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(17, 'SALIDA', 1, 1, 18, 7, 1500.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(18, 'SALIDA', 1, 1, 100, 6, 59560.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(19, 'SALIDA', 1, 1, 50, 7, 360.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(20, 'ENTRADA', 1, 1, 65, 5, 421200.00, '2023-10-03 06:00:00', '2023-10-03 06:00:00'),
+(21, 'ENTRADA', 1, 1, 51, 5, 125000.00, '2023-10-04 03:00:00', '2023-10-04 03:00:00'),
+(22, 'SALIDA', 1, 1, 3, 5, 125000.00, '2023-10-04 03:00:00', '2023-10-04 03:00:00'),
+(23, 'ENTRADA', 1, 1, 14, 5, 232044.00, '2023-10-09 03:00:00', '2023-10-09 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -3102,6 +3103,7 @@ DROP TABLE IF EXISTS `vw_movimiento_entrada_nueva`;
 CREATE ALGORITHM=UNDEFINED DEFINER=root@localhost SQL SECURITY DEFINER VIEW vw_movimiento_entrada_nueva AS
 SELECT 
     mov.id AS id, 
+    dep.descripcion AS deposito,
     mov.fecha_movimiento AS fecha_movimiento, 
     mov.numero_comprobante AS numero_comprobante, 
     mov.derivado_total_comprobante AS derivado_total_comprobante, 
@@ -3113,7 +3115,8 @@ SELECT
     convert(concat(comp.descripcion, ' (', mov.numero_comprobante, ')') using utf8) AS tipo_comprobante, 
     group_concat(art.descripcion separator ',') AS articulo,
     mov.estado AS estado
-FROM ((((movimiento mov
+FROM (((((movimiento mov
+JOIN deposito dep ON (mov.fk_deposito = dep.id))
 JOIN movimiento_entrada move ON (mov.id = move.fk_movimiento))
 JOIN proveedor prov ON (prov.id = move.fk_proveedor))
 JOIN tipo_comprobante comp ON (mov.fk_tipo_comprobante = comp.id))

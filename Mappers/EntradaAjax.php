@@ -33,12 +33,13 @@ class EntradaAjax
 
         $this->columns = array(
             array('db' => 'fecha_movimiento',  'dt' => 2),
-            array('db' => 'autorizacion_ingreso',  'dt' => 3),
-            array('db' => 'razon_social',  'dt' => 4),
-            array('db' => 'orden_compra',  'dt' => 5),
-            array('db' => 'tipo_comprobante',  'dt' => 6),
-            array('db' => 'derivado_total_comprobante',  'dt' => 7),
-            array('db' => 'articulo',  'dt' => 8),
+            array('db' => 'deposito',  'dt' => 3),
+            array('db' => 'autorizacion_ingreso',  'dt' => 4),
+            array('db' => 'razon_social',  'dt' => 5),
+            array('db' => 'orden_compra',  'dt' => 6),
+            array('db' => 'tipo_comprobante',  'dt' => 7),
+            array('db' => 'derivado_total_comprobante',  'dt' => 8),
+            array('db' => 'articulo',  'dt' => 9),
             array('db' => 'id',  'dt' => 10),
             array(
                 'db' => 'id',

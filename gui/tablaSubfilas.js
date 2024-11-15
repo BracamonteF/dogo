@@ -233,32 +233,37 @@ $(document).ready(function () {
             orderable: false
         },
         {
-            data: '3', //autorizacion_ingreso
+            data: '3', //deposito
+            orderable: false 
+        },       
+        {
+            data: '4', //autorizacion_ingreso
             orderable: false
         },
         {
-            data: '4', //razon_social
+            data: '5', //razon_social
             orderable: false
         },
         {
-            data: '5', //oreden_compra
+            data: '6', //oreden_compra
             orderable: false
         },
         {
-            data: '6', //tipo_comprobante
+            data: '7', //tipo_comprobante
             orderable: false
         },
         {
-            data: '7', //derivado_total_comprobante
+            data: '8', //derivado_total_comprobante
             orderable: false
         },
         {
             data: '0' //id
         },
+        
         {
-            data: '8', 
-            visible: false 
-        },       
+            data: '9', 
+            visible: false  
+        },   
         ],
         
         

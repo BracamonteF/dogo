@@ -83,6 +83,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Index</th>
                             <th style="width: 3%"></th>
                             <th class="exporta">Fecha Entrada</th>
+                            <th class="exporta">Deposito</th>
                             <th>Autorizaci&oacute;n Ingreso</th>
                             <th class="exporta" style="width: 25%">Proveedor
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
