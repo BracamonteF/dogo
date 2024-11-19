@@ -19,7 +19,7 @@ class DestinoMovil extends Destino {
      *
      * @var string
      */
-    protected $dominio;
+    protected $dominio, $habilitado;
 
     function __construct($arrayDatos) {
 
@@ -66,6 +66,27 @@ class DestinoMovil extends Destino {
     public function setDominio(string $dominio)
     {
         $this->dominio = $dominio;
+    }
+
+     /**
+     * Get the value of habilitado
+     *
+     * @return  string
+     */ 
+    public function getHabilitado()
+    {
+        return $this->habilitado;
+    }
+
+    /**
+     * Set the value of habilitado
+     *
+     * @param  string  $habilitado
+     *
+     */ 
+    public function setHabilitado(string $habilitado)
+    {
+        $this->habilitado = $habilitado;
     }
     
 }

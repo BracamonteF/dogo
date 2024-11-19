@@ -1477,7 +1477,8 @@ INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `
 (1177, 'AGENTE', '456456', '', '', 1),
 (1178, 'AGENTE', '123', '', '', 1),
 (1179, 'DISTRITO', '123454568522', '', '', 1),
-(1180, 'MOVIL', 'VP-PT437', NULL, NULL, 1);
+(1180, 'MOVIL', 'VP-PT437', NULL, NULL, 1),
+(1181, 'MOVIL', 'VP-PT599', NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -2363,15 +2364,17 @@ INSERT INTO `destino_agente` (`id`, `fk_destino`, `nombre`, `documento`, `cuil`)
 CREATE TABLE `destino_movil` (
   `id` int(11) NOT NULL,
   `fk_destino` int(11) NOT NULL,
-  `dominio` varchar(10) NOT NULL
+  `dominio` varchar(10) NOT NULL,
+  `habilitado` enum('SI','NO') NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `destino_movil`
 --
 
-INSERT INTO `destino_movil` (`id`, `fk_destino`, `dominio`) VALUES
-(1, 1180, 'OHJ455');
+INSERT INTO `destino_movil` (`id`, `fk_destino`, `dominio`, `habilitado`) VALUES
+(1, 1180, 'OHJ455', 'SI'),
+(2, 1181, 'PML145', 'NO');
 
 -- --------------------------------------------------------
 

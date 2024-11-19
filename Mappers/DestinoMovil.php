@@ -63,7 +63,8 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTabla} "
                 . "VALUES (NULL, "
                 . $destinoID . ", '"
-                . $this->bdconexion->escape_string($Objeto->getDominio()) . "')";
+                . $this->bdconexion->escape_string($Objeto->getDominio()) . "', '"
+                . $this->bdconexion->escape_string($Objeto->getHabilitado()). "')";
 
             $this->ejecutarQuery();
 
@@ -89,6 +90,7 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
             // Actualiza Movil
             $this->query = "UPDATE {$this->nombreTabla} SET "
                 . "dominio = '" . $this->bdconexion->escape_string($Objeto->getDominio()) . "', "
+                . "habilitado = '" . $this->bdconexion->escape_string($Objeto->getHabilitado()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
 
             $this->ejecutarQuery();

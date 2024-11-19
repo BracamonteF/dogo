@@ -1,4 +1,7 @@
-<?php 
+<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
+<?php
+
 /** @var \Modelo\DestinoMovil $ObjetoCreado */
 $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
 ?>
@@ -24,5 +27,15 @@ $ObjetoCreado = isset($ObjetoCreado) ? $ObjetoCreado : null;
     </div>
 </div>
 <span id="error_legajo_repetido" class="text-danger">Legajo ya cargado (duplicado)!</span>
+<div class="form-row">
+    <div class="form-group col-md-12">
+        <!-- Campo oculto para garantizar que siempre se envíe un valor -->
+        <input type="hidden" name="habilitado" value="NO">
+        <!-- Checkbox que actualiza el valor del campo 'habilitado' cuando está marcado -->
+        <input type="checkbox" id="habilitado" name="habilitado" value="SI" checked data-toggle="toggle" data-size="sm" data-onstyle="success" data-on="Si" data-off="No">
+        <label for="habilitado">Habilitado</label>
+    </div>
+</div>
+
 <input type="submit" id="confirmar" class="btn btn-lg btn-primary" value="Guardar" style="margin-right: 4; margin-left: 5;" />
 <a href="DestinoMovil.Todo.php"><input id="cancelar" name="cancelar" type="button" class="btn btn-lg btn-outline-danger" value="Cancelar" /></a>
