@@ -314,9 +314,8 @@ $(function () {
                         var mappedData = data.map(function(item) {
                             return {
                                 id: item.id,  
-                                value: item.id, 
+                                value: item.label, 
                                 label: item.label,  
-                                value: item.id,
                                 stock: item.stock,
                                 zona: item.zona,
                                 estanteria: item.estanteria,

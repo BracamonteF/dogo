@@ -7,6 +7,7 @@ if (isset($_POST)) {
     $ArrayFindAll = $MapperArticulos->findBusqueda($_POST['term']);
     $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
+
     $salida = array();
     foreach ($ArrayFindAll as $Articulo) {
         $ArticuloReal = new \Modelo\Articulo($MapperArticulos->findById($Articulo["id"]));

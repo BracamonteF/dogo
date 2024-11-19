@@ -11,7 +11,6 @@ setlocale(LC_TIME, 'es_AR.utf8');
  */
  class Constantes {
 
-    
     const NOMBRE_SISTEMA = "Dep&oacutesitos";
     const ID_SISTEMA = "DOGO";
     
@@ -27,4 +26,5 @@ setlocale(LC_TIME, 'es_AR.utf8');
 
     const DISTRITO_RIO_GALLEGOS = 1;
     const DISTRITO_SEDE_CENTRA = 8;
+    
 }
