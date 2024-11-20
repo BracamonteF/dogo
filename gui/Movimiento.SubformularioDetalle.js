@@ -63,7 +63,7 @@ function validarDecimal(id) {
     var errorPrecioUnitario = document.getElementById("error_precio_unitario");
     errorPrecioUnitario.style.display = "none";
     submitBtn.disabled = false;
-    
+
     // Rechazar la entrada si contiene letras o más de un punto
     if (!/^\d+(\.\d{0,2})?$/.test(valor)) {
         //input.value = ""; // Limpiar el valor
@@ -107,58 +107,66 @@ function agregarLinea(ui) {
     linea += '<input type="hidden" name="fk_articulo[' + ui.item.id + ']" value="' + ui.item.id + '" />';
     linea += ui.item.label + '</td>';
 
-    if (ocultarubicacion) {
-        linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" value="' + ui.item.zona + '" readonly/></td>';
-    } else {
-        linea += '<td><select name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.zona) ? "selected" : "";
-        linea += '<option ' + selected + ' ></option>'
-        for (let letra = 65; letra <= 74; letra++) {
-            let letraActual = String.fromCharCode(letra);
-            let selected = (letraActual == ui.item.zona) ? "selected" : "";
-            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+    //COMPRUEBA SI ES GASOIL O NAFTA Y EVITA LOS CAMPOS DE UBICACION PORQUE ESOS PRODUCTS NO VAN EN ESTANTERIAS
+    if (ui.item.label != "256.1 - GASOIL - Sin Marca - Sin Modelo" && ui.item.label != "256.12 - NAFTA SUPER - Sin Marca - Sin Modelo") {
+        if (ocultarubicacion) {
+            linea += '<td><input type="text" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" value="' + ui.item.zona + '" readonly/></td>';
+        } else {
+            linea += '<td><select name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+            let selected = ("" == ui.item.zona) ? "selected" : "";
+            linea += '<option ' + selected + ' ></option>'
+            for (let letra = 65; letra <= 74; letra++) {
+                let letraActual = String.fromCharCode(letra);
+                let selected = (letraActual == ui.item.zona) ? "selected" : "";
+                linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+            }
+            linea += '</select></td>';
         }
-        linea += '</select></td>';
-    }
 
-    if (ocultarubicacion) {
-        linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" value="' + ui.item.estanteria + '" readonly/></td>';
-    } else {
-        linea += '<td><select name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.estanteria) ? "selected" : "";
-        linea += '<option ' + selected + ' ></option>'
-        for (let i = 1; i <= 25; i++) {
-            let selected = (i == ui.item.estanteria) ? "selected" : "";
-            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+        if (ocultarubicacion) {
+            linea += '<td><input type="text" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" value="' + ui.item.estanteria + '" readonly/></td>';
+        } else {
+            linea += '<td><select name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+            let selected = ("" == ui.item.estanteria) ? "selected" : "";
+            linea += '<option ' + selected + ' ></option>'
+            for (let i = 1; i <= 25; i++) {
+                let selected = (i == ui.item.estanteria) ? "selected" : "";
+                linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+            }
+            linea += '</select></td>';
         }
-        linea += '</select></td>';
-    }
 
-    if (ocultarubicacion) {
-        linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" value="' + ui.item.estante + '" readonly/></td>';
-    } else {
-        linea += '<td><select name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp">'
-        let selected = ("" == ui.item.estante) ? "selected" : "";
-        linea += '<option ' + selected + ' ></option>'
-        for (let letra = 65; letra <= 74; letra++) {
-            let letraActual = String.fromCharCode(letra);
-            let selected = (letraActual == ui.item.estante) ? "selected" : "";
-            linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
-        }
-        linea += '</select></td>';
-    }
+        if (ocultarubicacion) {
+            linea += '<td><input type="text" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" value="' + ui.item.estante + '" readonly/></td>';
+        } else {
+            linea += '<td><select name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp">'
+            let selected = ("" == ui.item.estante) ? "selected" : "";
+            linea += '<option ' + selected + ' ></option>'
+            for (let letra = 65; letra <= 74; letra++) {
+                let letraActual = String.fromCharCode(letra);
+                let selected = (letraActual == ui.item.estante) ? "selected" : "";
+                linea += '<option ' + selected + ' value="' + letraActual + '">' + letraActual + '</option>'
+            }
+            linea += '</select></td>';
+        } 
 
-    if (ocultarubicacion) {
-        linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" value="' + ui.item.posicion + '" readonly/></td>';
-    } else {
-        linea += '<td><select name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
-        let selected = ("" == ui.item.posicion) ? "selected" : "";
-        linea += '<option ' + selected + ' ></option>'
-        for (let i = 1; i <= 10; i++) {
-            let selected = (i == ui.item.posicion) ? "selected" : "";
-            linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+        if (ocultarubicacion) {
+            linea += '<td><input type="text" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" value="' + ui.item.posicion + '" readonly/></td>';
+        } else {
+            linea += '<td><select name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" class="form-control" aria-describedby="zonaHelp" required>'
+            let selected = ("" == ui.item.posicion) ? "selected" : "";
+            linea += '<option ' + selected + ' ></option>'
+            for (let i = 1; i <= 10; i++) {
+                let selected = (i == ui.item.posicion) ? "selected" : "";
+                linea += '<option ' + selected + ' value="' + i + '">' + i + '</option>'
+            }
+            linea += '</select></td>';
         }
-        linea += '</select></td>';
+    }else{
+            linea += '<td><input type="hidden" class="form-control" name="zona[' + ui.item.id + ']" id="zona_' + ui.item.id + '" /></td>';
+            linea += '<td><input type="hidden" class="form-control" name="estanteria[' + ui.item.id + ']" id="estanteria_' + ui.item.id + '" /></td>';
+            linea += '<td><input type="hidden" class="form-control" name="estante[' + ui.item.id + ']" id="estante_' + ui.item.id + '" /></td>';
+            linea += '<td><input type="hidden" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" /></td>';
     }
 
     linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
@@ -289,7 +297,7 @@ $(document).ready(function () {
 
 $(function () {
     $("#fk_articulo").autocomplete({
-        source: function(request, response) {
+        source: function (request, response) {
             $.ajax({
                 url: "Movimiento.AjaxDetalle.php",
                 type: "POST",
@@ -297,7 +305,7 @@ $(function () {
                     deposito: $("#fk_deposito").val(),
                     term: request.term // El término de búsqueda del usuario
                 },
-                success: function(data) {
+                success: function (data) {
                     // Verificar si la respuesta es un string JSON (debe ser analizado)
                     if (typeof data === "string") {
                         try {
@@ -307,15 +315,15 @@ $(function () {
                             return;
                         }
                     }
-                    
+
                     // Ahora verificamos si la respuesta es un array
                     if (Array.isArray(data) && data.length > 0) {
                         // Mapear datos para agregar 'value' si no está presente
-                        var mappedData = data.map(function(item) {
+                        var mappedData = data.map(function (item) {
                             return {
-                                id: item.id,  
-                                value: item.label, 
-                                label: item.label,  
+                                id: item.id,
+                                value: item.label,
+                                label: item.label,
                                 stock: item.stock,
                                 zona: item.zona,
                                 estanteria: item.estanteria,
@@ -330,35 +338,35 @@ $(function () {
                         response([]);  // Si no hay resultados, pasamos un array vacío
                     }
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     response([]); // En caso de error, mostramos un array vacío
                 }
             });
         },
         minLength: 1, // Mínimo de caracteres para comenzar a mostrar sugerencias
-        response: function(event, ui) {
+        response: function (event, ui) {
             if (ui.content && ui.content.length === 1) {
-    
+
                 var input = document.getElementById("fk_articulo");
 
-                new Promise(function(resolve, reject) {
+                new Promise(function (resolve, reject) {
                     resolve();
-                }).then(function() {
+                }).then(function () {
                     // Simulamos la tecla flecha abajo y luego Enter
                     input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 40 }));  // Tecla de flecha abajo
                     input.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));  // Tecla de Enter
                 });
             }
         },
-        select: function(event, ui) {
+        select: function (event, ui) {
             agregarLinea(ui);  // Llama a la función para agregar la línea con el objeto completo 'ui'
         }
     });
 });
 
 
-    
- 
+
+
 
 
 
