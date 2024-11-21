@@ -1,5 +1,9 @@
 var list = new Array;
 
+function listaVacia(){
+    return (list.length === 0);
+}
+
 function calculaTotal(id) {
     var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
     $('#cantidad_' + id).val(cantidadFloat);
@@ -98,7 +102,10 @@ function removerLinea(id) {
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
     verificarVacío();
+}
 
+function limpiarLineas(){
+    [...list].forEach((idArticulo) => removerLinea(idArticulo));
 }
 
 function agregarLinea(ui) {

@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_ENTRADAS); 
+\Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_ENTRADAS);
 
 ?>
 
@@ -41,14 +41,14 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
         function comprobarComprobante() {
             verificaDatosComprobante();
         }
-      
+
         $(document).keydown(function(e) {
             if (e.keyCode === 107) {
-                e.preventDefault(); 
-                if(!$("#tablaArticulos").is(":hidden"))
+                e.preventDefault();
+                if (!$("#tablaArticulos").is(":hidden"))
                     $("#fk_articulo").focus();
             }
-            if (e.key === '-') {     
+            if (e.key === '-') {
                 // Obtener el nombre del elemento HTML activo
                 const activeElementParent = document.activeElement.closest('[id^="formRow_"]');
                 // Extraer el valor de x
@@ -74,6 +74,27 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
         });
 
+        let previousValue = null;
+
+        // Almacenar el valor previo cuando el select gana el foco
+        $("#fk_deposito").focus(function() {
+            previousValue = $(this).val(); // Captura el valor antes del cambio
+        });
+
+        // Detectar el cambio y usar el valor previo
+        $("#fk_deposito").change(function() {
+
+            if (!listaVacia()) {
+                let mensajeConfirmacion = "Se borraran los articulos ingresados hasta ahora, ¿Está seguro de continuar?"
+                let confirmacion = window.confirm(mensajeConfirmacion);
+                if (confirmacion) {
+                    limpiarLineas(); // Ejecutar tu función
+                    previousValue = $(this).val();
+                }
+                $(this).val(previousValue);
+            }
+
+        });
     </script>
     <?php include_once "../gui/footer.php"; ?>
 
