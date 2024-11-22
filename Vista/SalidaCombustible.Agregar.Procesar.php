@@ -7,7 +7,7 @@ if (count($_POST) > 0) {
 
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
     $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
-    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $_POST["fk_articulo"]))
+    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDeposito('1', $_POST["fk_articulo"]))
         $precio = $_POST["preciounitario"];
     
     $Articulos[] = new \Modelo\ArticuloMovimiento(array(

@@ -43,10 +43,15 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
 
 $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
-$Gasoil = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], 1);
-$Nafta = $MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], 108);
+$Gasoil = $MapperDepositoArticulo->findArticuloDeposito($_SESSION['distrito'], 1);
+$Nafta = $MapperDepositoArticulo->findArticuloDeposito($_SESSION['distrito'], 108);
 
 $MapperArticulo = new \Mappers\Articulo();
+
+//COLECCION DE SOLO DEPOSITOS DE COMBUSTIBLE
+$MapperDepositos = new \Mappers\Deposito();
+$ArrayFindAll = $MapperDepositos->findAllCombustible($_SESSION['distrito']);
+$ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
@@ -65,6 +70,17 @@ $MapperArticulo = new \Mappers\Articulo();
 <?php } ?>
 
 <div class="form-row">
+    <div class="form-group col-md-12">
+        <label for="fk_deposito">Depósito</label>
+        <div class="ui-widget">
+            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+
+                    <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
         <div class="ui-widget">
