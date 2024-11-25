@@ -22,9 +22,25 @@ class Deposito extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findAll($filtrosBusqueda);
     }
 
+    public function esDeCombustible($depostio)
+    {
+        $this->query = "SELECT combustible FROM " . $this->nombreTabla . " WHERE id = " . $depostio;
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+    
+        if ($this->resultset->fetch_all(MYSQLI_ASSOC)[0]["combustible"] == "SI") {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public function findAllCombustible($distrito)
     {
-        $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE fk_distrito = ".$distrito." AND combustible = 'SI'";
+        $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE fk_distrito = " . $distrito . " AND combustible = 'SI'";
         $this->resultset = $this->bdconexion->query($this->query);
 
         if (!$this->resultset) {
@@ -39,5 +55,4 @@ class Deposito extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
         return parent::findById($id);
     }
-
 }

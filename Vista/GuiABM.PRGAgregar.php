@@ -80,7 +80,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                         <p>
                         <h3>Autorización de Ingreso: <?php echo $autorizacionIngreso ?></h3>
                         </p>
-                        <a name="autorizacion" id="autorizacion" class="btn btn-success" href="../lib/generar_informe.php?tipo=6" onclick=""><i class="oi oi-print"> </i> Imprimir Autorización de Ingreso</a>
+                        <!--<a name="autorizacion" id="autorizacion" class="btn btn-success" href="../lib/generar_informe.php?tipo=6" onclick=""><i class="oi oi-print"> </i> Imprimir Autorización de Ingreso</a>-->
 
                 <?php
                     }

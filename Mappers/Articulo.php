@@ -27,17 +27,22 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return parent::findAll($filtrosBusqueda);
     }
 
-    public function findBusqueda($filtrosBusqueda)
+    public function findBusqueda($filtrosBusqueda, $depostioCombustible = null)
     {
+        if ($depostioCombustible) {
+            
+            $this->query = "SELECT * " .
+                " FROM {$this->view} WHERE id = 1 OR id = 108"; // BUSQUEDA SOBRE VALORES ABSOLUTOS EN FUTURO MODIFICAR POR SI SE AGREGA OTRO TIPO DE COMBUSTIBLE EJ: NAFTA INFINIA
+        } else {
+            $filtroSplit = explode(" ", $filtrosBusqueda);
+            $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
+            for ($x = 1; $x < sizeof($filtroSplit); $x++) {
+                $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+            }
 
-        $filtroSplit = explode(" ", $filtrosBusqueda);
-        $condicionWhere = " WHERE descripcioncompleta LIKE '%{$filtroSplit[0]}%' ";
-        for ($x = 1; $x < sizeof($filtroSplit); $x++) {
-            $condicionWhere .= " AND descripcioncompleta LIKE '%{$filtroSplit[$x]}%' ";
+            $this->query = "SELECT * " .
+                " FROM {$this->view} " . $condicionWhere;
         }
-
-        $this->query = "SELECT * " .
-            " FROM {$this->view} " . $condicionWhere;
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
