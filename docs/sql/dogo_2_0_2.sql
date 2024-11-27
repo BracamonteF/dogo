@@ -3120,13 +3120,13 @@ SELECT
     convert(concat(comp.descripcion, ' (', mov.numero_comprobante, ')') using utf8) AS tipo_comprobante, 
     group_concat(art.descripcion separator ',') AS articulo,
     mov.estado AS estado
-FROM (((((movimiento mov
+FROM ((((((movimiento mov
 JOIN deposito dep ON (mov.fk_deposito = dep.id))
 JOIN movimiento_entrada move ON (mov.id = move.fk_movimiento))
 JOIN proveedor prov ON (prov.id = move.fk_proveedor))
 JOIN tipo_comprobante comp ON (mov.fk_tipo_comprobante = comp.id))
 JOIN movimiento_articulo mova ON (mov.id = mova.fk_movimiento))
-JOIN articulo art ON (mova.fk_articulo = art.id)
+JOIN articulo art ON (mova.fk_articulo = art.id))
 GROUP BY mova.fk_movimiento;
 -- --------------------------------------------------------
 
