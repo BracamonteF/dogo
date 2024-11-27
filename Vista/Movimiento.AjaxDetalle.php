@@ -3,10 +3,10 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
 if (isset($_POST)) {
     $MapperDeposito = new \Mappers\Deposito();
-    $depostoCombustible = $MapperDeposito->esDeCombustible($_POST['deposito']);
+    $depositoCombustible = $MapperDeposito->esDeCombustible($_POST['deposito']);
 
     $MapperArticulos = new \Mappers\Articulo();
-    $ArrayFindAll = $MapperArticulos->findBusqueda($_POST['term'], $depostoCombustible);
+    $ArrayFindAll = $MapperArticulos->findBusqueda($_POST['term'], $depositoCombustible);
     $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
 
