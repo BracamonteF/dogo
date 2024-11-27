@@ -45,7 +45,8 @@ $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
 $Gasoil = $MapperDepositoArticulo->findArticuloDeposito($_SESSION['distrito'], 1);
 $Nafta = $MapperDepositoArticulo->findArticuloDeposito($_SESSION['distrito'], 108);
-
+var_dump($Gasoil);
+die;
 $MapperArticulo = new \Mappers\Articulo();
 
 //COLECCION DE SOLO DEPOSITOS DE COMBUSTIBLE

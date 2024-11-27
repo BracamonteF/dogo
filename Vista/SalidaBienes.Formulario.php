@@ -41,10 +41,25 @@ $MapperTiposComprobante = new \Mappers\TipoComprobante();
 $ArrayFindAll = $MapperTiposComprobante->findAll(" WHERE es_salida = 1");
 $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll);
 
+$MapperDepositos = new \Mappers\Deposito();
+$ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
+$ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
+
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 
 <div class="form-row">
+    <div class="form-group col-md-12">
+        <label for="fk_deposito">Deposito Origen</label>
+        <div class="ui-widget">
+            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+
+                    <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
         <div class="ui-widget">
@@ -69,7 +84,9 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="fecha_movimiento">Fecha de Comprobante</label>
         <div class="ui-widget">
-            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getFecha_movimiento()) : date('Y-m-d', time()); ?>" onblur="comprobarComprobante(); <?php if(isset($ObjetoCreado)){ echo ('verificarFecha(1)'); } ?>" />
+            <input type="date" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getFecha_movimiento()) : date('Y-m-d', time()); ?>" onblur="comprobarComprobante(); <?php if (isset($ObjetoCreado)) {
+                                                                                                                                                                                                                                                            echo ('verificarFecha(1)');
+                                                                                                                                                                                                                                                        } ?>" />
         </div>
     </div>
 </div>
@@ -80,14 +97,14 @@ $ColeccionTiposComprobante = new \Modelo\TipoComprobanteColeccion($ArrayFindAll)
     <div class="form-group col-md-4">
         <label for="Tipo_comprobante_asociado">Tipo de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="text" name="Tipo_comprobante_asociado" class="form-control" id="Tipo_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTipo_comprobante_asociado()) : null;?>" readonly />
+            <input type="text" name="Tipo_comprobante_asociado" class="form-control" id="Tipo_comprobante_asociado" value="<?= isset($ObjetoCreado) ? htmlspecialchars($ObjetoCreado->getTipo_comprobante_asociado()) : null; ?>" readonly />
         </div>
     </div>
 
     <div class="form-group col-md-4">
         <label for="Numero_comprobante_asociado">Nº de Comprobante Asociado</label>
         <div class="ui-widget">
-            <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante_asociado() : null;?>" />
+            <input type="number" name="Numero_comprobante_asociado" class="form-control" id="Numero_comprobante_asociado" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getNumero_comprobante_asociado() : null; ?>" />
         </div>
     </div>
 
