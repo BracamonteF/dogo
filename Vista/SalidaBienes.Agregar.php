@@ -120,6 +120,29 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             }
 
         }
+
+        let previousValue = null;
+
+        // Almacenar el valor previo cuando el select gana el foco
+        $("#fk_deposito").focus(function() {
+            previousValue = $(this).val(); // Captura el valor antes del cambio
+        });
+
+        // Detectar el cambio y usar el valor previo
+        $("#fk_deposito").change(function() {
+
+            if (!listaVacia()) {
+                let mensajeConfirmacion = "Se borraran los articulos ingresados hasta ahora, ¿Está seguro de continuar?"
+                let confirmacion = window.confirm(mensajeConfirmacion);
+                if (confirmacion) {
+                    limpiarLineas(); // Ejecutar tu función
+                    previousValue = $(this).val();
+                }
+                $(this).val(previousValue);
+            }
+
+        });
+        
     </script>
 
     <?php include_once "../gui/footer.php"; ?>

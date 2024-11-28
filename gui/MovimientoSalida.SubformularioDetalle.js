@@ -1,5 +1,9 @@
 var list = new Array;
 
+function listaVacia(){
+    return (list.length === 0);
+}
+
 function modificaCantidad(id) {
     verificaStockFila(id);
     verificaStockTodos();
@@ -137,6 +141,10 @@ function removerLinea(id) {
     $("#totalComp").val(totalComprobante);
     verificarVacío();
 
+}
+
+function limpiarLineas(){
+    [...list].forEach((idArticulo) => removerLinea(idArticulo));
 }
 
 function agregarLinea(ui) {
