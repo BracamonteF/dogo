@@ -200,6 +200,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 
 <script>
     $('#error_comprobante').hide();
+    $('#error_stock').hide();
     $('#btnConfirmar').show();
 
     function comprobarComprobante() {

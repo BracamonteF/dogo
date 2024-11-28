@@ -3,11 +3,12 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 //\Cruda\SessionManager::checkPermisoRedirect(\Cruda\PermisosSistema::ABM_GENERAL);
 \Cruda\SessionManager::checkPermisoRedirect(\Cruda\Permisos::CARGAR_SALIDAS);
 
+
 if (count($_POST) > 0) {
 
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
     $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
-    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDeposito('1', $_POST["fk_articulo"]))
+    if ($DepositoArticulo = $MapperDepositoArticulo->findArticuloDeposito($_POST["fk_deposito"], $_POST["fk_articulo"]))
         $precio = $_POST["preciounitario"];
     
     $Articulos[] = new \Modelo\ArticuloMovimiento(array(
@@ -25,7 +26,7 @@ if (count($_POST) > 0) {
 
     $Mapper = new \Mappers\MovimientoSalida();
     try {
-        $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado);
+        $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = $Mapper->insert($ObjetoCreado, $_POST["fk_deposito"]);
     } catch (\Exception $th) {
         $_SESSION[\Cruda\Constantes::ID_SISTEMA]['idObjetoPRG'] = \Cruda\BDMapper::PRG_ERROR;
         $Error = $th->getCode();
