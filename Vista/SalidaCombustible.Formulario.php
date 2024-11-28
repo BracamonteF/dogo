@@ -56,12 +56,6 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 ?>
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 <input type="hidden" name="precio_combustible_existente" id="precio_combustible_existente" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getPrecio_unitario() : null; ?>">
-<?php if ($Gasoil != null) { ?>
-    <input type="hidden" id="stock_gasoil" name="stock_gasoil" value="<?= $Gasoil['derivado_stock']; ?>">
-<?php } ?>
-<?php if ($Nafta != null) { ?>
-    <input type="hidden" id="stock_nafta" name="stock_nafta" value="<?= $Nafta['derivado_stock']; ?>">
-<?php } ?>
 
 <?php if (isset($ObjetoCreado)) { ?>
     <input type="hidden" name="fecha_creada" class="form-control" id="fecha_creada" value="<?= isset($ObjetoCreado) ? htmlspecialchars(substr($ObjetoCreado->getFecha_movimiento(), 0, 10)) : date('Y-m-d', time()); ?>" />
@@ -73,7 +67,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
     <div class="form-group col-md-12">
         <label for="fk_deposito">Depósito</label>
         <div class="ui-widget">
-            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required onchange="cambiarStock()">
                 <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
 
                     <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
@@ -84,7 +78,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
     <div class="form-group col-md-4">
         <label for="combobox">Tipo de Comprobante</label>
         <div class="ui-widget">
-            <select id="fk_articulo" name="fk_articulo" class="form-control" onchange="cambioDeVale(event);" aria-describedby="emailHelp" required>
+            <select id="fk_articulo" name="fk_articulo" class="form-control" onchange="cambiarStock();" aria-describedby="emailHelp" required>
                 <option value="1">Vale Gas Oil</option>
                 <option value="108">Vale Nafta</option>
             </select>
@@ -172,23 +166,6 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 </div>
 
 <script>
-    var stock = document.getElementById('stock_gasoil').value;
-    if (document.getElementById('fk_articulo').value === "108")
-        stock = document.getElementById('stock_nafta').value;
-    $("#stock").val(stock);
-    $('#btnConfirmar').hide();
-    $('#error_comprobante').hide();
-    $('#error_stock').hide();
-
-    function cambioDeVale(event) {
-        console.log("dsadas");
-        const selectedOption = event.target.value;
-        var stock = document.getElementById('stock_gasoil').value;
-        if (selectedOption === "108")
-            stock = document.getElementById('stock_nafta').value;
-        $("#stock").val(stock);
-    }
-
     function comprobarStock() {
         if ($('#cantidad').val() != "") {
             var litros_a_sacar = $('#cantidad').val();
@@ -306,5 +283,42 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 
             }
         });
+    }
+</script>
+
+<script>
+    window.addEventListener("load", cambiarStock());
+
+    //TODO: mejorar usando parametros por POST a la consulta ajax
+    function cambiarStock() {
+        // URL del archivo PHP que genera el JSON
+        const url = 'SalidaCombustible.AjaxStock.php';
+
+        // Realizar la solicitud
+        fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Error en la solicitud: ${response.status}`);
+                }
+                return response.json(); // Convertir la respuesta a JSON
+            })
+            .then(data => {
+                // Acceder y trabajar con los datos
+                console.log('Datos recibidos:', data);
+                deposito = document.getElementById("fk_deposito").value;
+                articulo = document.getElementById("fk_articulo").value;
+
+                // Por ejemplo, recorrer los datos y mostrarlos
+                data.forEach(item => {
+                    if (item.fk_deposito == deposito && item.fk_articulo == articulo) {
+                        document.getElementById("stock").value = item.derivado_stock;
+                    }
+                    console.log(`Depósito: ${item.fk_deposito}, Artículo: ${item.fk_articulo}, Stock: ${item.derivado_stock}`);
+                });
+            })
+            .catch(error => {
+                // Manejar errores
+                console.error('Error al obtener los datos:', error);
+            });
     }
 </script>
