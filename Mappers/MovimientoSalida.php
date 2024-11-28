@@ -25,7 +25,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         // $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
         $this->nombreTablaMovimientoBien = "movimiento_bien";
-        $this->nombreTablaDepositoArticulo = "distrito_articulo";
+        $this->nombreTablaDepositoArticulo = "deposito_articulo";
         $this->nombreViewSalida = "vw_movimiento_salida";
         $this->nombreAtributoId = "id";
 
@@ -74,16 +74,17 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @param \Modelo\MovimientoSalida $Objeto
      * @return Int 
      */
-    public function insert($Objeto)
+    public function insert($Objeto, $deposito = null)
     {
-
+        
         $this->bdconexion->autocommit(false);
 
         try {
             $ultimoMovimientoBienes = "";
             $idDistrito = "";
+        
             if ($Objeto->getFkTipoComprobante() == 5) {
-
+               
                 //INSERT tabla movimiento_bien (contador)
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
                     . "VALUES ( '"
@@ -111,7 +112,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, '"
                 . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
-                . $_SESSION['distrito'] . ", ";
+                . $_SESSION['distrito'] . ", "
+                . $deposito . ", ";
             if ($Objeto->getFkTipoComprobante() == 5) {
                 $movimientoBien = "";
 
@@ -184,7 +186,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $fechaUltimaSalida = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
 
                 $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
-                $DepositoArticulo = new \Modelo\DepositoArticulo($MapperDepositoArticulo->findArticuloDistrito($_SESSION['distrito'], $articulo_movimiento->getFk_articulo()));
+                $DepositoArticulo = new \Modelo\DepositoArticulo($MapperDepositoArticulo->findArticuloDeposito($deposito, $articulo_movimiento->getFk_articulo()));
 
                 $precio_definitivo = ($Objeto->getFechaMovimiento() >= $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DepositoArticulo->getDerivado_precio();
                 echo $Objeto->getFechaMovimiento() . "   ---   ";
@@ -202,10 +204,10 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
                 $this->ejecutarQuery();
 
-                //INSERT tabla distrito_articulo
+                //INSERT tabla deposito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                     . "VALUES ("
-                    . (int)($_SESSION['distrito']) . ", "
+                    . (int)($deposito) . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
@@ -220,6 +222,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "derivado_saldo = derivado_stock * derivado_precio ";
 
                 $this->ejecutarQuery();
+
             }
         } catch (\Exception $ex) {
             $this->bdconexion->rollback();
