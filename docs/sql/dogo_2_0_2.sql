@@ -2676,6 +2676,8 @@ CREATE TABLE `movimiento_salida` (
   `fk_destino` int(11) NOT NULL,
   `Tipo_comprobante_asociado` varchar(250) DEFAULT NULL,
   `Numero_comprobante_asociado` int(11) DEFAULT NULL,
+  `transito` enum('SI','NO') DEFAULT NULL,
+  `transportista` varchar(250) DEFAULT NULL,
   `Fecha_comprobante_asociado` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -2683,15 +2685,15 @@ CREATE TABLE `movimiento_salida` (
 -- Volcado de datos para la tabla `movimiento_salida`
 --
 
-INSERT INTO `movimiento_salida` (`id`, `fk_movimiento`, `fk_solicitante`, `fk_destino`, `Tipo_comprobante_asociado`, `Numero_comprobante_asociado`, `Fecha_comprobante_asociado`) VALUES
-(1, 7, 857, 856, 'Pedido de Elementos', 564, '2023-09-28 17:13:02'),
-(2, 8, 856, 1180, 'Orden de Compra', 321, '2023-09-28 17:13:05'),
-(3, 9, 857, 858, 'Pedido de Elementos', 321, '2023-09-28 17:13:08'),
-(30, 16, 857, 858, 'Pedido de Elementos', 15, '2023-10-03 03:00:00'),
-(31, 17, 856, 1180, 'Orden de Compra', 321, '2023-10-03 03:00:00'),
-(32, 18, 856, 1180, 'Vale', 321, '2023-10-03 03:00:00'),
-(33, 19, 857, 856, 'Orden de Compra', 564, '2023-10-03 03:00:00'),
-(34, 22, 856, 857, 'Pedido de Elementos', 45, '2023-10-04 03:00:00');
+INSERT INTO `movimiento_salida` (`id`, `fk_movimiento`, `fk_solicitante`, `fk_destino`, `Tipo_comprobante_asociado`, `Numero_comprobante_asociado`, `transito`, `transportista`, `Fecha_comprobante_asociado`) VALUES
+(1, 7, 857, 856, 'Pedido de Elementos', 564, NULL, NULL, '2023-09-28 17:13:02'),
+(2, 8, 856, 1180, 'Orden de Compra', 321, NULL, NULL, '2023-09-28 17:13:05'),
+(3, 9, 857, 858, 'Pedido de Elementos', 321, NULL, NULL, '2023-09-28 17:13:08'),
+(30, 16, 857, 858, 'Pedido de Elementos', 15, NULL, NULL, '2023-10-03 03:00:00'),
+(31, 17, 856, 1180, 'Orden de Compra', 321, NULL, NULL, '2023-10-03 03:00:00'),
+(32, 18, 856, 1180, 'Vale', 321, NULL, NULL, '2023-10-03 03:00:00'),
+(33, 19, 857, 856, 'Orden de Compra', 564, NULL, NULL, '2023-10-03 03:00:00'),
+(34, 22, 856, 857, 'Pedido de Elementos', 45, NULL, NULL, '2023-10-04 03:00:00');
 
 -- --------------------------------------------------------
 
@@ -3146,7 +3148,9 @@ SELECT
     des.id AS destino, 
     des_aux.nombre_destino AS nombre_destino, 
     convert(concat('(',movs.Numero_comprobante_asociado,') ',movs.Tipo_comprobante_asociado) using utf8) AS comprobante_asociado,
-    mov.estado AS estado  -- Agregar el campo "estado" de la tabla "movimiento"
+    mov.estado AS estado,  -- Agregar el campo "estado" de la tabla "movimiento"
+    movs.transito AS transito,
+    movs.transportista AS transportista
 FROM (
     (
         (
