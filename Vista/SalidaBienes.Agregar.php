@@ -16,7 +16,25 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
     <!--<script type="text/javascript" src="../gui/Entrada.VerificaComprobante.js"></script> -->
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Elementos</title>
+    <style>
+        .custom-combobox-input[readonly] {
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+        }
 
+        input[readonly],
+        textarea[readonly],
+        select[readonly] {
+            pointer-events: none;
+        }
+
+        a[aria-disabled="true"] {
+            color: gray;
+            cursor: not-allowed;
+            text-decoration: none;
+            pointer-events: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -105,6 +123,20 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             }
         }
 
+        function visibilidadTransportista() {
+            if ($("#transito").val() === 'NO') {
+                $("#transito").val('SI');
+                $("#transportista").removeAttr('readonly');
+                $("#btntransportista").removeAttr('aria-disabled');
+
+            } else {
+                $("#transito").val('NO');
+                $("#transportista").attr('readonly', true);
+                $("#btntransportista").attr('aria-disabled', true);
+            }
+            alert($("#transito").val());
+        }
+
         function comprobarComprobante() {
 
             if ($('#fk_tipo_comprobante').val() === '5') {
@@ -128,6 +160,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             previousValue = $(this).val(); // Captura el valor antes del cambio
         });
 
+
         // Detectar el cambio y usar el valor previo
         $("#fk_deposito").change(function() {
 
@@ -142,7 +175,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             }
 
         });
-        
     </script>
 
     <?php include_once "../gui/footer.php"; ?>

@@ -19,7 +19,7 @@
                         value = selected.val() ? selected.text() : "";
 
                     // this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").addClass("form-control").autocomplete({
-                    this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").attr("required", paramRequired).addClass("custom-combobox-input ui-widget ui-widget-content ui-state-default ui-corner-left").autocomplete({
+                    this.input = $("<input>").appendTo(this.wrapper).val(value).attr("title", "").attr("required", paramRequired).attr("id", "transportista").addClass("custom-combobox-input ui-widget ui-widget-content ui-state-default ui-corner-left").autocomplete({
                         delay: 0,
                         minLength: 0,
                         source: this._source.bind(this),
@@ -53,7 +53,7 @@
                     var input = this.input,
                         wasOpen = false;
 
-                    $("<a>").attr("tabIndex", -1).attr("title", "Show All Items").tooltip().appendTo(this.wrapper).button({
+                    $("<a>").attr("tabIndex", -1).attr("title", "Show All Items").attr("id", "btntransportista").tooltip().appendTo(this.wrapper).button({
                         icons: {
                             primary: "ui-icon-triangle-1-s"
                         }

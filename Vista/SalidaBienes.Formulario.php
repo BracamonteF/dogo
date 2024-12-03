@@ -15,6 +15,7 @@ $ArrayFindAllObras = $MapperDestinos->findDescripcionCompletaObras("");
 $ArrayFindAllDistritos = $MapperDestinos->findDescripcionCompletaDistritos("");
 
 $salida = array();
+$transportistas = array();
 
 foreach ($ArrayFindAllDistritos as $Distrito) {
     $salida[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
@@ -30,6 +31,7 @@ foreach ($ArrayFindAllExternos as $Externo) {
 }
 foreach ($ArrayFindAllAgentes as $Agente) {
     $salida[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
+    $transportistas[] =  array("id" => $Agente["id"], "label" => $Agente["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllMoviles as $Movil) {
     $salida[] =  array("id" => $Movil["id"], "label" => $Movil["descripcioncompleta"]);
@@ -45,10 +47,33 @@ $MapperDepositos = new \Mappers\Deposito();
 $ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
 $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 
+
 ?>
+
+<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
+
 <input type="hidden" name="id" id="id" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getId() : null; ?>">
 
 <div class="form-row">
+    <div class="form-group col-md-1">
+        <label for="habilitado">En transito</label>
+        <!-- Campo oculto para garantizar que siempre se envíe un valor -->
+        <div>
+            <input type="hidden" name="transito" value="NO">
+            <!-- Checkbox que actualiza el valor del campo 'habilitado' cuando está marcado -->
+            <input type="checkbox" id="transito" name="transito" value="SI" checked data-toggle="toggle" data-size="m" data-onstyle="success" data-on="Si" data-off="No" onchange="visibilidadTransportista();">
+        </div>
+    </div>
+    <div class="form-group col-md-11">
+        <label for="combobox3">Transportista</label>
+        <select id="combobox3" name="fk_transportista" class="form-control" aria-describedby="proveedorHelp" required>
+            <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
+            <?php foreach ($transportistas as $transportista) { ?>
+                <option value="<?= $transportista["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getDestino() == $transportista["id"])) echo "selected"; ?>><?= $transportista["label"]; ?></option>
+            <?php } ?>
+        </select>
+    </div>
     <div class="form-group col-md-12">
         <label for="fk_deposito">Deposito Origen</label>
         <div class="ui-widget">
