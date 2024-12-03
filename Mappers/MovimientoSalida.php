@@ -74,17 +74,17 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
      * @param \Modelo\MovimientoSalida $Objeto
      * @return Int 
      */
-    public function insert($Objeto, $deposito = null)
+    public function insert($Objeto)
     {
-        
+
         $this->bdconexion->autocommit(false);
 
         try {
             $ultimoMovimientoBienes = "";
             $idDistrito = "";
-        
+
             if ($Objeto->getFkTipoComprobante() == 5) {
-               
+
                 //INSERT tabla movimiento_bien (contador)
                 $this->query = "INSERT INTO {$this->nombreTablaMovimientoBien} "
                     . "VALUES ( '"
@@ -108,12 +108,14 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $idDistrito = $movimietonBienes["fk_distrito"];
             }
 
+           
+
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, '"
                 . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
                 . $_SESSION['distrito'] . ", "
-                . $deposito . ", ";
+                . (int)($Objeto->getFk_deposito()) . ", ";
             if ($Objeto->getFkTipoComprobante() == 5) {
                 $movimientoBien = "";
 
@@ -151,6 +153,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $this->query .= " '" . ($Objeto->getNumero_Comprobante()) . "', ";
             }
 
+            
+
 
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ", '"
@@ -170,6 +174,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getDestino()) . ", '"
                 . $Objeto->getTipo_comprobante_asociado() . "', "
                 . (int)($Objeto->getNumero_comprobante_asociado()) . ", '"
+                . $Objeto->getTransito() . "', "
+                . $Objeto->getTransportista() . ", '"
                 . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "')";
 
             $this->ejecutarQuery();
@@ -186,7 +192,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $fechaUltimaSalida = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['fecha'];
 
                 $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
-                $DepositoArticulo = new \Modelo\DepositoArticulo($MapperDepositoArticulo->findArticuloDeposito($deposito, $articulo_movimiento->getFk_articulo()));
+                $DepositoArticulo = new \Modelo\DepositoArticulo($MapperDepositoArticulo->findArticuloDeposito((int)($Objeto->getFk_deposito()) , $articulo_movimiento->getFk_articulo()));
 
                 $precio_definitivo = ($Objeto->getFechaMovimiento() >= $fechaUltimaSalida) ? $articulo_movimiento->getPrecio_unitario() : $DepositoArticulo->getDerivado_precio();
                 echo $Objeto->getFechaMovimiento() . "   ---   ";
@@ -207,7 +213,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 //INSERT tabla deposito_articulo
                 $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
                     . "VALUES ("
-                    . (int)($deposito) . ", "
+                    . (int)($Objeto->getFk_deposito())  . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
                     . (int)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
@@ -222,7 +228,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "derivado_saldo = derivado_stock * derivado_precio ";
 
                 $this->ejecutarQuery();
-
             }
         } catch (\Exception $ex) {
             $this->bdconexion->rollback();
@@ -261,9 +266,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "derivado_total_comprobante = " . (float)($Objeto->getTotal_comprobante()) . ", "
                 . "fecha_movimiento = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFechaMovimiento()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$Objeto->getId()}";
-               
+
             $this->ejecutarQuery();
- 
+
             //UPDATE tabla movimiento_salida (subtipo)
 
             $MapperMovimientoSalida = new \Mappers\MovimientoSalida();
@@ -274,6 +279,8 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "fk_destino = " . (int)($Objeto->getDestino()) . ", "
                 . "Tipo_comprobante_asociado = '" . $Objeto->getTipo_comprobante_asociado() . "', "
                 . "Numero_comprobante_asociado = " . (int)($Objeto->getNumero_comprobante_asociado()) . ", "
+                . "transito = '" . $Objeto->getTransito() . "', "
+                . "transportista = '" . $Objeto->getTransportista() . "', "
                 . "Fecha_comprobante_asociado = '" . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_comprobante_asociado()) . "' "
                 . "WHERE {$this->nombreAtributoId} = {$IdMovimientoSalida}";
 
@@ -364,7 +371,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                     $this->ejecutarQuery();
                 }
-
             }
 
             //RECORRIDO PARA VERIFICAR ELIMINADOS

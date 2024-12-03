@@ -134,7 +134,6 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 $("#transportista").attr('readonly', true);
                 $("#btntransportista").attr('aria-disabled', true);
             }
-            alert($("#transito").val());
         }
 
         function comprobarComprobante() {

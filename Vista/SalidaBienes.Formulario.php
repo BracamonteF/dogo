@@ -67,7 +67,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
     </div>
     <div class="form-group col-md-11">
         <label for="combobox3">Transportista</label>
-        <select id="combobox3" name="fk_transportista" class="form-control" aria-describedby="proveedorHelp" required>
+        <select id="combobox3" name="transportista" class="form-control" aria-describedby="proveedorHelp" required>
             <option <?php if (!isset($ObjetoCreado)) echo "selected" ?>></option>
             <?php foreach ($transportistas as $transportista) { ?>
                 <option value="<?= $transportista["id"]; ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getDestino() == $transportista["id"])) echo "selected"; ?>><?= $transportista["label"]; ?></option>

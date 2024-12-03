@@ -21,13 +21,13 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var int
      */
-    protected $numero_comprobante, $movimiento, $fk_destino, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante, $Tipo_comprobante_asociado, $Numero_comprobante_asociado;
+    protected $numero_comprobante, $movimiento, $fk_destino, $transportista, $fk_deposito, $derivado_total_comprobante, $fk_solicitante, $fk_tipo_comprobante, $Tipo_comprobante_asociado, $Numero_comprobante_asociado;
 
     /**
      *
      * @var string
      */
-    protected $fecha_movimiento, $Fecha_comprobante_asociado, $tipo;
+    protected $fecha_movimiento, $Fecha_comprobante_asociado, $tipo,  $transito;
 
     function __construct($arrayDatos)
     {
@@ -70,14 +70,10 @@ class MovimientoSalida extends \Modelo\Movimiento
      * Set the value of fk_solicitante
      *
      * @param int $fk_solicitante
-     *
-     * @return self
      */
     public function setFkSolicitante($fk_solicitante)
     {
         $this->fk_solicitante = $fk_solicitante;
-
-        return $this;
     }
 
     /**
@@ -273,5 +269,65 @@ class MovimientoSalida extends \Modelo\Movimiento
     {
         $this->tipo = $tipo;
 
+    }
+
+    /**
+     * Get the value of transportista
+     *
+     * @return  int
+     */ 
+    public function getTransportista()
+    {
+        return $this->transportista;
+    }
+
+    /**
+     * Set the value of transportista
+     *
+     * @param  int  $transportista
+     */ 
+    public function setTransportista(string $transportista)
+    {
+        $this->transportista = $transportista;
+    }
+
+    /**
+     * Get the value of transito
+     *
+     * @return  string
+     */ 
+    public function getTransito()
+    {
+        return $this->transito;
+    }
+
+    /**
+     * Set the value of transito
+     *
+     * @param  string  $transito
+     */ 
+    public function setTransito(string $transito)
+    {
+        $this->transito = $transito;
+    }
+
+    /**
+     * Get the value of fk_deposito
+     *
+     * @return  int
+     */ 
+    public function getFk_deposito()
+    {
+        return $this->fk_deposito;
+    }
+
+    /**
+     * Set the value of fk_deposito
+     *
+     * @param  int  $fk_deposito
+     */ 
+    public function setFk_deposito(int $fk_deposito)
+    {
+        $this->fk_deposito = $fk_deposito;
     }
 }
