@@ -108,8 +108,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 $idDistrito = $movimietonBienes["fk_distrito"];
             }
 
-           
-
+            
             //INSERT tabla movimiento (supertipo)
             $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
                 . "VALUES (NULL, '"
@@ -152,9 +151,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
             } else {
                 $this->query .= " '" . ($Objeto->getNumero_Comprobante()) . "', ";
             }
-
-            
-
+           
 
             $this->query .= (int)($Objeto->getFkTipoComprobante()) . ", "
                 . (float)($Objeto->getTotal_comprobante()) . ", '"
@@ -173,11 +170,15 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getFkSolicitante()) . ", "
                 . (int)($Objeto->getDestino()) . ", '"
                 . $Objeto->getTipo_comprobante_asociado() . "', "
-                . (int)($Objeto->getNumero_comprobante_asociado()) . ", '"
-                . $Objeto->getTransito() . "', "
-                . $Objeto->getTransportista() . ", '"
-                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "')";
-
+                . (int)($Objeto->getNumero_comprobante_asociado()) . ", ";
+                if ($Objeto->getFkTipoComprobante() == 5) {
+                    $this->query .= "' " . $Objeto->getTransito() . "', ";
+                    $this->query .= $Objeto->getTransportista() . ", '";
+                }else{
+                    $this->query .= "NULL, NULL, '";
+                }
+                $this->query .= \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "')";
+            
             $this->ejecutarQuery();
 
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {

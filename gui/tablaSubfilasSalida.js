@@ -86,6 +86,19 @@ $(document).ready(function () {
         },
         {
             data: '3', //fecha_movimiento
+            render: function(data, type, row, meta) {
+                // Verifica que el dato no esté vacío
+                if (data) {
+                    var date = new Date(data);  // Convierte el string de la fecha en un objeto Date
+                    var day = ("0" + date.getDate()).slice(-2);  // Día con dos dígitos
+                    var month = ("0" + (date.getMonth() + 1)).slice(-2);  // Mes con dos dígitos
+                    var year = date.getFullYear();  // Año
+
+                    // Retorna la fecha en formato "dd/mm/yyyy"
+                    return day + '/' + month + '/' + year;
+                }
+                return data;  // Si no hay fecha, devuelve el valor original
+            }, 
             orderable: false
         },
         {
@@ -96,11 +109,12 @@ $(document).ready(function () {
             data: '5', //tipo_comprobante
             orderable: false
         },
-       /* {
-            data: '6' //numero_comprobante
-        },*/
         {
             data: '6', //derivado_total_comprobante
+            render: function(data, type, row, meta) {
+                // Antepone el signo $
+                return '$ ' + parseFloat(data).toFixed(2);  // Ajusta el número de decimales 
+            },
             orderable: false
         },
         {
@@ -109,53 +123,6 @@ $(document).ready(function () {
         },
         ],
     
-       /* buttons: [
-            //            'copy', 'csv', 'excel', 'pdf', 'print',
-            {
-                extend: 'excel',
-                text: 'Exportar a Excel (Alt+X)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'x',
-                    altKey: true
-                },
-            },
-            {
-                extend: 'print',
-                action: function (e, dt, button, config) {
-
-                    dt_print(e, dt, button, config, true)
-                },
-                // true here means table has child rows 
-                text: 'Imprimir (Alt+P)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'p',
-                    altKey: true
-                }
-            },
-            {
-                extend: 'pdf',
-                text: 'Exportar a PDF',
-                exportOptions: {
-                    columns: ".exporta"
-                }
-            }
-            ,
-                        {
-                            extend: 'copy',
-                            text: 'Copiar en Portapeles (Alt+C)',
-                            key: {
-                                key: 'c',
-                                altKey: true
-                            }
-                        }
-
-        ],*/
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
         }
