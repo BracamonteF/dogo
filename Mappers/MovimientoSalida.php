@@ -171,7 +171,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . (int)($Objeto->getDestino()) . ", '"
                 . $Objeto->getTipo_comprobante_asociado() . "', "
                 . (int)($Objeto->getNumero_comprobante_asociado()) . ", ";
-                if ($Objeto->getFkTipoComprobante() == 5) {
+                if ($Objeto->getFkTipoComprobante() == 5 && $Objeto->getTransito() == 'SI') {
                     $this->query .= "' " . $Objeto->getTransito() . "', ";
                     $this->query .= $Objeto->getTransportista() . ", '";
                 }else{

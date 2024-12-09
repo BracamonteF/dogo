@@ -17,7 +17,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Salida de Elementos</title>
     <style>
-        .custom-combobox-input[readonly] {
+        .custom-combobox-input[disabled] {
             background-color: #f0f0f0;
             cursor: not-allowed;
         }
@@ -123,18 +123,58 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
             }
         }
 
-        function visibilidadTransportista() {
-            if ($("#transito").val() === 'NO') {
-                $("#transito").val('SI');
-                $("#transportista").removeAttr('readonly');
-                $("#btntransportista").removeAttr('aria-disabled');
 
+        function visibilidadTransportista() {
+            // Obtener el estado del switch
+            var enTransito = document.getElementById('transito').checked;
+
+            // Obtener el select de tipo comprobante
+            var tipoComprobante = document.getElementById('fk_tipo_comprobante');
+
+            //Obtener el input de transportista 
+            var transportista = document.getElementById('transportista');
+
+            //Obtener el select de transportista
+            var select_transportista = document.getElementById('combobox3');
+
+            //Obtener el boton de transportista 
+            var btntransportista = document.getElementById('btntransportista');
+
+            // Buscar la opción "Movimiento de Bienes"
+            var opciones = tipoComprobante.getElementsByTagName('option');
+            var movimientoBienesOption = null;
+
+            // Buscar la opción "Movimiento de Bienes" en las opciones
+            for (var i = 0; i < opciones.length; i++) {
+                if (opciones[i].text === 'Movimiento de Bienes') {
+                    movimientoBienesOption = opciones[i];
+                    break;
+                }
+            }
+
+            // Si está en tránsito, seleccionar "Movimiento de Bienes" y deshabilitar el select
+            if (enTransito && movimientoBienesOption) {
+                transportista.disabled = false;
+                transportista.setAttribute('required', true);
+                select_transportista.setAttribute('required', true);
+                btntransportista.ariaDisabled = false;
+                tipoComprobante.value = movimientoBienesOption.value; // Seleccionar "Movimiento de Bienes"
+                tipoComprobante.disabled = true; // Hacer readonly (deshabilitar)
+                comprobarComprobante();
             } else {
-                $("#transito").val('NO');
-                $("#transportista").attr('readonly', true);
-                $("#btntransportista").attr('aria-disabled', true);
+                transportista.disabled = true;
+                transportista.removeAttribute('required');
+                select_transportista.removeAttribute('required');
+                transportista.value = "";
+                btntransportista.ariaDisabled = true;   
+                tipoComprobante.disabled = false; // Habilitar para que se pueda cambiar
             }
         }
+
+        // Ejecutar la función al cargar la página
+        $(document).ready(function() {
+            visibilidadTransportista(); // Ejecutar al inicio para establecer el estado correcto
+        });
 
         function comprobarComprobante() {
 
