@@ -262,7 +262,7 @@ function cargarArticulos(idMovimiento) {
 }
 
 
-
+ 
 
 
 

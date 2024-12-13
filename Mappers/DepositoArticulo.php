@@ -46,7 +46,7 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
-
+        
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
@@ -96,11 +96,13 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     }
 
     //Función que busca por distritos
-    public function stockArticulos($distrito = null, $articulos = null)
+    public function stockArticulos($deposito = null, $distrito = null, $articulos = null)
     {
+       
         $articulosEncontrados = array();
         $articulosBD = array();
         $articulosAInformar = array();
+        $articuloBuscado = null;
 
         if (isset($articulos) && !empty($articulos)) {
             $articulosAInformar = $articulos;
@@ -115,24 +117,35 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
             $articulosAInformar = $articulosBD;
         }
-
+        
         foreach ($articulosAInformar as $articuloAInformar) {
 
-            if ($distrito == null) {
+            if ($distrito == 0) { //BUSCA ARTICULOS CON STOCK EN TODOS LOS DISTRITOS
                 $articuloBuscado = $this->findArticulos(' WHERE fk_articulo = '
                     . $articuloAInformar
                     . ' AND derivado_stock > 0');
+            } else { //BUSCA ARTICULOS CON STOCK EN EL DISTRITO SELECCIONADO
+                if ($deposito == 0) { //BUSCA ARTICULOS CON STOCK EN TODOS LOS DEPOSITOS DEL DISTRITO SELECCIONADO
+                    $articuloBuscado = $this->findArticulos(
+                        " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id" .
+                            " INNER JOIN distritos.distritos ON depositos.fk_distrito = distritos.distritos.id" .
+                            " WHERE fk_articulo = " . $articuloAInformar .
+                            " AND distritos.distritos.id = " . $distrito .
+                            " AND derivado_stock > 0"
+                    );
+                } else { //BUSCA ARTICULOS CON STOCK EN EL DEPOSITOS SELECCIONADO DEL DISTRITO SELECCIONADO
+                   
+                    $articuloBuscado = $this->findArticulos(
+                        " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id" .
+                            " INNER JOIN distritos.distritos ON deposito.fk_distrito = distritos.distritos.id" .
+                            " WHERE fk_articulo = " . $articuloAInformar .
+                            " AND distritos.distritos.id = " . $distrito .
+                            " AND fk_deposito = " . $deposito .
+                            " AND derivado_stock > 0"
+                    );
+                }
             }
-            if ($distrito != null) {
-                $articuloBuscado = $this->findArticulos(
-                    " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
-                      INNER JOIN distritos ON depositos.fk_distrito = distritos.id
-                      WHERE fk_articulo = " . $articuloAInformar .
-                        " AND distritos.id = " . $distrito .
-                        " AND derivado_stock > 0"
-                );
-            }
-            if ($articuloBuscado != false) {
+            if ($articuloBuscado != null) {
                 $articulosEncontrados[] = $articuloBuscado;
             }
         }
@@ -299,36 +312,35 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return true;
     }
 
-     //Función que busca por deposito
-     function findArticuloDeposito($fk_deposito, $fk_articulo)
-     {
- 
-         $this->query = "SELECT * FROM " . $this->nombreTabla .
-             " WHERE fk_articulo = " . $fk_articulo .
-             " AND fk_deposito = " . $fk_deposito;
- 
-         $this->resultset = $this->bdconexion->query($this->query);
- 
-         if (!$this->resultset) {
-             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
-         }
- 
-         return $this->resultset->fetch_assoc();
-     }
+    //Función que busca por deposito
+    function findArticuloDeposito($fk_deposito, $fk_articulo)
+    {
 
-     function findArticulo($fk_articulo)
-     {
- 
-         $this->query = "SELECT * FROM " . $this->nombreTabla .
-             " WHERE fk_articulo = " . $fk_articulo;
- 
-         $this->resultset = $this->bdconexion->query($this->query);
- 
-         if (!$this->resultset) {
-             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
-         }
- 
-         return $this->resultset->fetch_all(MYSQLI_ASSOC);
-     }
- 
+        $this->query = "SELECT * FROM " . $this->nombreTabla .
+            " WHERE fk_articulo = " . $fk_articulo .
+            " AND fk_deposito = " . $fk_deposito;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_assoc();
+    }
+
+    function findArticulo($fk_articulo)
+    {
+
+        $this->query = "SELECT * FROM " . $this->nombreTabla .
+            " WHERE fk_articulo = " . $fk_articulo;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
 }
