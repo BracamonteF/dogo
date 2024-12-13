@@ -495,6 +495,20 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $eliminado;
     }
 
+
+    // VERRRRR
+    public function findAllTransito($distrito)
+    {
+        $this->query = "SELECT * FROM " . $this->nombreViewSalida . " WHERE distrito = " . $distrito . " AND transito = 'SI'";
+        $this->resultset = $this->bdconexion->query($this->query);
+
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+    
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
     public function findSalidaPeriodo($fechaDesde, $fechaHasta)
     {
         $this->query = "SELECT id, fecha_movimiento, "

@@ -16,10 +16,12 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
     var $nombreTablaDepositoArticulo;
     var $nombreViewEntrada;
     var $nombreViewEntradaSalidaMovimientoBienes;
+    var $nombreTablaSalida;
 
     function __construct()
     {
         $this->nombreTabla = "movimiento_entrada";
+        $this->nombreTablaSalida = "movimiento_salida";
         $this->nombreTablaMovimientoArticulo = "movimiento_articulo";
         $this->nombreTablaMovimiento = "movimiento";
         $this->nombreTablaAutorizacionIngreso = "autorizacion_ingreso";
@@ -227,6 +229,121 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
 
                 $this->ejecutarQuery();
             }
+
+        } catch (\Exception $ex) {
+
+            $this->bdconexion->rollback();
+            throw $ex;
+        }
+
+        $this->bdconexion->commit();
+        $this->bdconexion->autocommit(true);
+        return $ultimaAutorizacionIngreso;
+    }
+
+    /**
+     * 
+     * @param \Modelo\Entrada $Objeto
+     * @return Int 
+     */
+    public function insertTransito($Objeto)
+    {
+        $this->bdconexion->autocommit(false);
+
+        try {
+            //INSERT tabla atorizacion_ingreso (contador)
+            $this->query = "INSERT INTO {$this->nombreTablaAutorizacionIngreso} "
+                . "VALUES ( "
+                . "'" . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . "', "
+                . $_SESSION["distrito"] . ", "
+                . 1 . ") "
+                . "ON DUPLICATE KEY UPDATE "
+                . "numero = numero + 1 ";
+
+
+            $this->ejecutarQuery();
+
+            //Retorna ultima autorizacion de ingreso de año indicado
+            $this->query = "SELECT numero "
+                . "FROM {$this->nombreTablaAutorizacionIngreso} Ai "
+                . "WHERE Ai.anio = " . substr(\Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()), 0, 4) . " AND Ai.fk_distrito = " . $_SESSION["distrito"];
+
+            $this->resultset = $this->bdconexion->query($this->query);
+            $ultimaAutorizacionIngreso = (int)$this->resultset->fetch_all(MYSQLI_ASSOC)[0]["numero"];
+
+            //INSERT tabla movimiento (supertipo)
+            $this->query = "INSERT INTO {$this->nombreTablaMovimiento} "
+                . "VALUES (NULL, '"
+                . $this->bdconexion->escape_string($Objeto->getTipo()) . "', "
+                . $_SESSION["distrito"] . ", "
+                . (int)($Objeto->getFk_deposito()) . ", "
+                . (int)($Objeto->getNumero_comprobante()) . ", "
+                . (int)($Objeto->getFk_tipo_comprobante()) . ", "
+                . (float)($Objeto->getTotal_comprobante()) . ", '" //Atributo derivado derivado_total_comprobante
+                . \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_movimiento()) . "', "
+                . "CURDATE(), " //Fecha real de carga
+                . "'ACTIVO');"; //estado
+            $this->ejecutarQuery();
+
+            $idMovimientoCreado = $this->bdconexion->insert_id;
+
+            //INSERT tabla movimiento_entrada (subtipo)
+            $this->query = "INSERT INTO {$this->nombreTabla} "
+                . "VALUES (NULL, "
+                . $idMovimientoCreado . ", "
+                . "NULL, "
+                . "NULL, "
+                . $ultimaAutorizacionIngreso . ", "
+                . "NULL, "
+                . "NULL)";
+
+            $this->ejecutarQuery();
+      
+            foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
+
+                //INSERT tabla movimiento_articulo
+                $this->query = "INSERT INTO {$this->nombreTablaMovimientoArticulo} "
+                    . "VALUES (NULL, "
+                    . $idMovimientoCreado . ", "
+                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (int)($articulo_movimiento->getEstado()) . ", "
+                    . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
+
+                $this->ejecutarQuery();
+
+                //INSERT tabla deposito_articulo
+                $this->query = "INSERT INTO {$this->nombreTablaDepositoArticulo} "
+                    . "VALUES ("
+                    . (int)($Objeto->getFk_deposito()) . ", " 
+                    . (int)($articulo_movimiento->getFk_articulo()) . ", "
+                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
+                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . $articulo_movimiento->getZona() . "', "
+                    . $articulo_movimiento->getEstanteria() . ", '"
+                    . $articulo_movimiento->getEstante() . "', "
+                    . $articulo_movimiento->getPosicion() . " ) "
+                    . "ON DUPLICATE KEY UPDATE "
+                    . "derivado_stock = derivado_stock + {$articulo_movimiento->getCantidad()}, "
+                    . "derivado_precio = {$articulo_movimiento->getPrecio_unitario()}, "
+                    . "derivado_saldo = derivado_stock * derivado_precio, "
+                    . "zona = '{$articulo_movimiento->getZona()}', "
+                    . "estanteria = {$articulo_movimiento->getEstanteria()}, "
+                    . "estante = '{$articulo_movimiento->getEstante()}', "
+                    . "posicion = {$articulo_movimiento->getPosicion()} ";
+
+                $this->ejecutarQuery();
+            }
+             
+              //Modifica el estado "EN TRANSITO" movimiento_salida (subtipo)
+            $this->query = "UPDATE {$this->nombreTablaSalida} SET "
+                . "transito = 'NO'"
+                . "WHERE fk_movimiento = {$Objeto->getId()}";
+
+            $this->ejecutarQuery();
+
 
         } catch (\Exception $ex) {
 
@@ -530,6 +647,25 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
             . "WHERE Mov.id = Ent.fk_movimiento "
             . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND Ent.fk_proveedor = {$fk_proveedor} "
+            . "AND YEAR(Mov.fecha_movimiento) = {$anio} "
+            . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
+
+        try {
+            $this->ejecutarQuery();
+        } catch (\Exception $ex) {
+            throw $ex;
+        }
+
+        return (bool) $this->resultset->num_rows;
+    }
+
+    function verificarComprobanteTransito($numero_comprobante,$fk_tipo_comprobante, $anio)
+    {
+
+        $this->query = "SELECT Mov.*, Ent.* "
+            . "FROM {$this->nombreTablaMovimiento} Mov, {$this->nombreTabla} Ent "
+            . "WHERE Mov.id = Ent.fk_movimiento "
+            . "AND Mov.numero_comprobante = {$numero_comprobante} "
             . "AND YEAR(Mov.fecha_movimiento) = {$anio} "
             . "AND Mov.fk_tipo_comprobante = {$fk_tipo_comprobante} ";
 

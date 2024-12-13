@@ -1473,11 +1473,6 @@ INSERT INTO `destino` (`id`, `tipo`, `legajo`, `descripcion`, `observaciones`, `
 (1172, 'EXTERNO', NULL, 'Ministerio de Desarrollo Social', NULL, 8),
 (1173, 'EXTERNO', NULL, 'Ministerio de Salud', NULL, 8),
 (1174, 'EXTERNO', NULL, 'Jubilacion Transitoria', NULL, 8),
-(1175, 'AGENTE', '123', '', '', 1),
-(1176, 'AGENTE', '1234', '', '', 1),
-(1177, 'AGENTE', '456456', '', '', 1),
-(1178, 'AGENTE', '123', '', '', 1),
-(1179, 'DISTRITO', '123454568522', '', '', 1),
 (1180, 'MOVIL', 'VP-PT437', NULL, NULL, 1),
 (1181, 'MOVIL', 'VP-PT599', NULL, NULL, 1);
 

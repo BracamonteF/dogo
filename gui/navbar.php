@@ -38,6 +38,7 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                         <?php if ($PermisoCargarEntradas) { ?>
 
                             <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
+                        <a class="dropdown-item" href="../Vista/Transito.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Transito [Entradas]</a>
                         <?php } ?>
                         <?php if ($PermisoCargarSalidas) { ?>
                             <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>

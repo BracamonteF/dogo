@@ -38,6 +38,8 @@ class Deposito extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
     }
 
+   
+
     public function findAllCombustible($distrito)
     {
         $this->query = "SELECT * FROM " . $this->nombreTabla . " WHERE fk_distrito = " . $distrito . " AND combustible = 'SI'";

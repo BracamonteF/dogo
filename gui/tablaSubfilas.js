@@ -181,7 +181,8 @@ $(document).ready(function () {
 */
         ],
         "language": {
-            "url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
+            //"url": "//cdn.datatables.net/plug-ins/2.0.2/i18n/es-ES.json"
+            "url": "../Cruda/Spanish.json"
         }
     });
 

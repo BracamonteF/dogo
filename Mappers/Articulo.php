@@ -11,12 +11,14 @@ use Cruda\BDConexion;
 class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 {
     var $view;
+    var $viewTransito;
     var $nombreTablaDistritoArtuclo;
 
     function __construct()
     {
         $this->nombreTabla = "articulo";
         $this->view = "vw_articulo_descripcion_completa";
+        $this->viewTransito = "vw_movimiento_articulo_salida";
         $this->nombreTablaDistritoArtuclo = "distrito_articulo";
         $this->nombreAtributoId = "id";
         parent::__construct();
@@ -30,7 +32,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findBusqueda($filtrosBusqueda, $depostioCombustible = null)
     {
         if ($depostioCombustible) {
-            
+
             $this->query = "SELECT * " .
                 " FROM {$this->view} WHERE id = 1 OR id = 108"; // BUSQUEDA SOBRE VALORES ABSOLUTOS EN FUTURO MODIFICAR POR SI SE AGREGA OTRO TIPO DE COMBUSTIBLE EJ: NAFTA INFINIA
         } else {
@@ -51,6 +53,20 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
+
+    public function findArticulosTransito($idMovimiento)
+    {
+        $this->query = "SELECT * FROM {$this->viewTransito} WHERE fk_movimiento = " . $idMovimiento;
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
 
     public function findById($id)
     {
