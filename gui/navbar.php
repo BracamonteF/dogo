@@ -27,25 +27,27 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent-333">
         <ul class="navbar-nav mr-auto">
-            <li class="nav-item dropdown">
-                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="oi oi-bolt"> </i>
-                    Acciones Rápidas
-                    <i class="fa fa-caret-down"></i>
-                </a>
-                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_ENTRADAS)) { ?>
+            <?php if ($PermisoCargarEntradas || $PermisoCargarSalidas) { ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="oi oi-bolt"> </i>
+                        Acciones Rápidas
+                        <i class="fa fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                        <?php if ($PermisoCargarEntradas) { ?>
 
-                        <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
+                            <a class="dropdown-item" href="../Vista/Entrada.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Entradas</a>
                         <a class="dropdown-item" href="../Vista/Transito.Agregar.php"><i class="bi bi-box-arrow-in-right"></i> Transito [Entradas]</a>
-                    <?php } ?>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_SALIDAS)) { ?>
-                        <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
-                        <a class="dropdown-item" href="../Vista/SalidaBienes.Agregar.php"><i class="bi bi-arrow-left-right"></i> Bienes</a>
-                        <a class="dropdown-item" href="../Vista/OrdenDeTrabajo.Agregar.php"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
-                    <?php } ?>
-                </div>
-            </li>
+                        <?php } ?>
+                        <?php if ($PermisoCargarSalidas) { ?>
+                            <a class="dropdown-item" href="../Vista/SalidaCombustible.Agregar.php"><i class="bi bi-fuel-pump"></i></i> Combustible</a>
+                            <a class="dropdown-item" href="../Vista/SalidaBienes.Agregar.php"><i class="bi bi-arrow-left-right"></i> Bienes</a>
+                            <a class="dropdown-item" href="../Vista/OrdenDeTrabajo.Agregar.php"><i class="bi bi-tools"></i> &Oacute;rdenes</a>
+                        <?php } ?>
+                    </div>
+                </li>
+            <?php } ?>
             <li class="nav-item dropdown">
                 <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="bi bi-arrow-left-right"> </i>
@@ -61,48 +63,50 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     <?php } ?>
                 </div>
             </li>
-            <li class="nav-item dropdown">
-                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="oi oi-cog"> </i>
-                    Par&aacute;metros
-                    <i class="fa fa-caret-down"></i>
-                </a>
-                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR)) { ?>
+            <?php if ($PermisoNomenclador || $PermisoUnidadMedida || $PermisoProveedoeres || $PermisoTiposDeComprobante) { ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="oi oi-cog"> </i>
+                        Par&aacute;metros
+                        <i class="fa fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                        <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR)) { ?>
 
-                        <a class="dropdown-item" href="../Vista/Articulo.Todo.php">
-                            <i class="bi bi-box2"></i>
-                            Art&iacute;culos
-                        </a>
-                        <a class="dropdown-item" href="../Vista/Modelo.Todo.php">
-                            <i class="bi bi-gear-wide-connected"></i>
-                            Modelos
-                        </a>
-                        <a class="dropdown-item" href="../Vista/Marca.Todo.php">
-                            <i class="bi bi-patch-check"></i>
-                            Marcas
-                        </a>
-                    <?php } ?>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_PROVEEDORES)) { ?>
-                        <a class="dropdown-item" href="../Vista/Proveedor.Todo.php">
-                            <i class="bi bi-truck"></i></i>
-                            Proveedores
-                        </a>
-                    <?php } ?>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE)) { ?>
-                        <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php">
-                            <i class="bi bi-receipt-cutoff"></i>
-                            Tipos de Comprobantes
-                        </a>
-                    <?php } ?>
-                    <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA)) { ?>
-                        <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php">
-                            <i class="bi bi-rulers"></i>
-                            Unidades de Medida
-                        </a>
-                    <?php } ?>
-                </div>
-            </li>
+                            <a class="dropdown-item" href="../Vista/Articulo.Todo.php">
+                                <i class="bi bi-box2"></i>
+                                Art&iacute;culos
+                            </a>
+                            <a class="dropdown-item" href="../Vista/Modelo.Todo.php">
+                                <i class="bi bi-gear-wide-connected"></i>
+                                Modelos
+                            </a>
+                            <a class="dropdown-item" href="../Vista/Marca.Todo.php">
+                                <i class="bi bi-patch-check"></i>
+                                Marcas
+                            </a>
+                        <?php } ?>
+                        <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_PROVEEDORES)) { ?>
+                            <a class="dropdown-item" href="../Vista/Proveedor.Todo.php">
+                                <i class="bi bi-truck"></i></i>
+                                Proveedores
+                            </a>
+                        <?php } ?>
+                        <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE)) { ?>
+                            <a class="dropdown-item" href="../Vista/TipoComprobante.Todo.php">
+                                <i class="bi bi-receipt-cutoff"></i>
+                                Tipos de Comprobantes
+                            </a>
+                        <?php } ?>
+                        <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA)) { ?>
+                            <a class="dropdown-item" href="../Vista/UnidadMedida.Todo.php">
+                                <i class="bi bi-rulers"></i>
+                                Unidades de Medida
+                            </a>
+                        <?php } ?>
+                    </div>
+                </li>
+            <?php } ?>
             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_DESTINATARIOS)) { ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -130,31 +134,30 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     </div>
                 </li>
             <?php } ?>
-            <?php // if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_DESTINATARIOS)) { 
-            ?>
-            <li class="nav-item dropdown">
-                <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="oi oi-plus"> </i>
-                    Adicionales
-                    <i class="fa fa-caret-down"></i>
-                </a>
-                <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
-                    <a class="dropdown-item" href="../Vista/Ubicacion.Todo.php">
-                        <i class="bi bi-car-front-fill"></i>
-                        Ubicaciones
+
+            <?php if ($PermisoCargarEntradas || $PermisoCargarSalidas) { ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="oi oi-plus"> </i>
+                        Adicionales
+                        <i class="fa fa-caret-down"></i>
                     </a>
-                    <a class="dropdown-item" data-toggle="modal" data-target="#modalClave" onclick="foco()">
-                        <i class="bi bi-ladder"></i>
-                        Mover Estantería
-                    </a>
-                    <a class="dropdown-item" href="../Vista/Historial.Articulo.php">
-                        <i class="bi bi-people-fill"></i>
-                        Historial
-                    </a>
-                </div>
-            </li>
-            <?php // } 
-            ?>
+                    <div class="dropdown-menu dropdown-default" aria-labelledby="navbarDropdownMenuLink-333">
+                        <a class="dropdown-item" href="../Vista/Ubicacion.Todo.php">
+                            <i class="bi bi-car-front-fill"></i>
+                            Ubicaciones
+                        </a>
+                        <a class="dropdown-item" data-toggle="modal" data-target="#modalClave" onclick="foco()">
+                            <i class="bi bi-ladder"></i>
+                            Mover Estantería
+                        </a>
+                        <a class="dropdown-item" href="../Vista/Historial.Articulo.php">
+                            <i class="bi bi-people-fill"></i>
+                            Historial
+                        </a>
+                    </div>
+                </li>
+            <?php } ?>
             <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::VER_REPORTES)) { ?>
                 <li class="navbar-item">
                     <a class="nav-link" href="../Vista/Informes.php">
@@ -163,7 +166,7 @@ $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio
                     </a>
                 </li>
             <?php } ?>
-            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC) && isset($enElMenu)){ ?>
+            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CAMBIO_DE_DISTRITO_RG_SC) && isset($enElMenu)) { ?>
                 <li class="navbar-item">
                     <button id="boton-cambio-distrito" class="btn btn-combio-distrito" onclick="CambiarDistrito();">
                         <i class="bi bi-arrow-clockwise"></i>

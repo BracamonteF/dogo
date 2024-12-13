@@ -21,6 +21,15 @@
     $objetoDistritoContrario = new \Modelo\Distrito($mapperDistrito->findById($id_distirto_contrario));
     $DistritoDesc = $objetoDistrito->getDescripcion();
     $DistritoContrarioDesc = $objetoDistritoContrario->getDescripcion();
+    $PermisoCargarEntradas = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_ENTRADAS));
+    $PermisoCargarSalidas = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_SALIDAS));
+    $PermisoNomenclador = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR));
+    $PermisoProveedoeres = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_PROVEEDORES));
+    $PermisoTiposDeComprobante = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE));
+    $PermisoUnidadMedida = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA));
+
+
+
     include_once __DIR__ . '/../gui/navbar.php';
     ?>
 

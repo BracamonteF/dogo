@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1deb5ubuntu1
+-- version 5.2.1-4.fc40
 -- https://www.phpmyadmin.net/
 --
--- Servidor: localhost:3306
--- Tiempo de generación: 05-07-2023 a las 11:30:20
--- Versión del servidor: 8.0.33-0ubuntu0.22.04.2
--- Versión de PHP: 8.1.2-1ubuntu2.11
+-- Servidor: localhost
+-- Tiempo de generación: 13-12-2024 a las 15:29:59
+-- Versión del servidor: 8.0.39
+-- Versión de PHP: 8.3.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -204,8 +204,11 @@ CREATE TABLE `usuario` (
 
 INSERT INTO `usuario` (`id`, `nombre_usuario`, `mail`, `whatsapp`, `password`, `nombre_completo`, `distrito`) VALUES
 (1, 'victor', 'Valentinvictor@agvp.gob.ar', '2966313352', '$argon2i$v=19$m=65536,t=4,p=1$OU5JWDZvL3RwOHNob201VQ$DE5TFVbJxFom4ZfpFgoOqI8g0ZhCIsy79DWehUAAZVw', 'Victor Hugo Valentin', 1),
-(2, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 1),
-(3, 'valeria', 'asd@asd.com', '-', '$argon2i$v=19$m=65536,t=4,p=1$NmRBUDdrQ1ZhSkJtNzhxMA$AOqxYp0yu0G45vLbWeuZAYSdPlfKNSeBiW4MWXvId7E', 'Valeria', 1);
+(2, 'fbraca', 'facundo@agvp', '2966', '$argon2i$v=19$m=65536,t=4,p=1$WEVrbHZEVjNWZEJteW9PQw$LLZeaxTZrRhunB3h/yNO4UyRiBH+dWKoVx/oyjgpfDM', 'Facundo Bracamonte', 8),
+(3, 'valeria', 'asd@asd.com', '-', '$argon2i$v=19$m=65536,t=4,p=1$NmRBUDdrQ1ZhSkJtNzhxMA$AOqxYp0yu0G45vLbWeuZAYSdPlfKNSeBiW4MWXvId7E', 'Valeria', 1),
+(9, 'test', 'asd@gmail.com', '2966545634', '$argon2i$v=19$m=65536,t=4,p=1$WT8wWF61YTVK2Zxk87GD1g$XHmJCEA/4nQfo1OOVm7PfeW1RGvIzVeVslMALbzvSHw', 'Test', 1),
+(10, 'rodolfo', 'asd@gmail.com', '2966545634', '$argon2i$v=19$m=65536,t=4,p=1$lcjPaukikiZWGf49H714bg$ewfx5466bBSLb/6tVdez9F+WgM2zIwelzHAJa2qZWwQ', 'Rodolfo Justiniano', 2),
+(11, 'presidencia', 'afasd@gmail.com', '2966545333', '$argon2i$v=19$m=65536,t=4,p=1$e2qgnxUIZfrVMRp6bJjMBw$TNDIapcckwSqy7OpAMQhASb5e9rLCaNzKwcVPYnGXWw', 'Julio Bujer', 8);
 
 -- --------------------------------------------------------
 
@@ -237,7 +240,16 @@ INSERT INTO `usuario_rol` (`fk_usuario`, `fk_rol`, `fecha_desde`) VALUES
 (2, 9, '2023-06-01 14:11:33'),
 (2, 10, '2023-06-01 14:11:33'),
 (2, 12, '2023-06-01 14:11:33'),
-(2, 14, '2023-06-01 14:11:33');
+(2, 14, '2023-06-01 14:11:33'),
+(9, 6, '2024-12-13 12:28:32'),
+(10, 7, '2024-12-13 12:40:31'),
+(10, 8, '2024-12-13 12:40:31'),
+(10, 9, '2024-12-13 12:40:31'),
+(10, 10, '2024-12-13 12:40:31'),
+(10, 11, '2024-12-13 12:40:31'),
+(10, 12, '2024-12-13 12:40:31'),
+(10, 13, '2024-12-13 12:40:31'),
+(11, 8, '2024-12-13 13:08:33');
 
 --
 -- Índices para tablas volcadas
@@ -318,7 +330,7 @@ ALTER TABLE `sistema`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- Restricciones para tablas volcadas
