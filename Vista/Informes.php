@@ -40,7 +40,7 @@ $fechaHastaDmy = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHandler::getFechaActual(DateHandler::FORMATO_YMD);
 
 $MapperDepositos = new \Mappers\Deposito();
-$ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = ".$_SESSION['distrito']);
+$ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
 $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 
 ?>
@@ -50,7 +50,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 <head>
     <?php include_once '../lib/includesCss.php'; ?>
     <?php include_once '../lib/includesJs.php'; ?>
-    <?php include_once '../lib/includeComboboxJQueryUI.php' ?> 
+    <?php include_once '../lib/includeComboboxJQueryUI.php' ?>
     <script type="text/javascript" src="../gui/InformeStockArticulo.SubformularioDetalle.js"></script>
     <script type="text/javascript" src="../gui/InformeSalidaDestino.SubformularioDetalle.js"></script>
     <title><?= Cruda\Constantes::NOMBRE_SISTEMA; ?> - Informes</title>
@@ -92,13 +92,14 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
                             </label>
                             <div class="ui-widget">
                                 <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                                    <option value=0>Todos</option>
                                     <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
-                                        <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                                        <option value="<?= $Deposito->getId() ?>"><?= $Deposito->getDescripcion(); ?></option>
                                     <?php } ?>
                                 </select>
                             </div>
                             <hr>
-                            <label for="fk_articulo_stock">
+                            <label for="fk_articulo">
                                 <h5><b>Seleccionar Art&iacute;culos</b></h5>
                             </label>
                             <div class="ui-widget">
@@ -125,6 +126,17 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
                     <!-- INICIO FORMULARIO ARTICULOS SELECCIONADOS SIN STOCK -->
                     <div class="form-row" id="tablaSinStockArticulos">
                         <div class="form-group col">
+                            <label for="fk_deposito">
+                                <h5><b>Seleccionar Deposito</b></h5>
+                            </label>
+                            <div class="ui-widget">
+                                <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                                    <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+                                        <option value="<?= $Deposito->getId() ?>"><?= $Deposito->getDescripcion(); ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                            <hr>
                             <label for="fk_articulo">
                                 <h5><b>Seleccionar Art&iacute;culos</b></h5>
                             </label>
@@ -352,6 +364,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
 <script>
     $(document).ready(function() {
         //alert("CAMBIAR"); //Oculta los componentes de los informes al inicio
+        //$('#tablaStockArticulos').hide();
         $("#tablaSinStockArticulos").hide();
         $("#error_rango").hide();
         $("#tablaEntradaRangoAutorizacionIngreso").hide();
@@ -365,7 +378,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
         $("#numeroOrden").removeAttr("required");
         $("#anoOrden").removeAttr("required");
         $("#tablaSalidaDestinos").hide();
-        $("#informes").prop("selectedIndex", 1);
+        $("#informes").prop("selectedIndex", 0);
     });
 
     function calcularHasta() {
@@ -408,6 +421,8 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
         let id = val.substring(32);
 
         //Oculta los componentes de los informes no seleccionados
+        $("#fk_articulo").val("");
+        $("#fk_articulo_stock").val("");
         $('#tablaStockArticulos').hide();
         $("#tablaSinStockArticulos").hide();
         $("#tablaSalidaDestinos").hide();
@@ -422,35 +437,31 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
         $("#movimiento_hasta").removeAttr("required");
 
 
+
         //Modifica el action del formulario segun informe correspondiente
         $("#Informes").attr("action", val);
 
         //Muestra los componentes del informe seleccionado
         if (id == 1) {
             $("#tablaStockArticulos").show();
-        }
-        if (id == 2) {
+        } else if (id == 2) {
             $("#tablaSinStockArticulos").show();
-        }
-        if (id == 3) {
+        } else if (id == 3) {
             $("#tablaSalidaDestinos").show();
-        }
-        if (id == 4) {
+        } else if (id == 4) {
             $("#formularioEntradaRangoAutorizacionIngreso").show();
             $("#submit").hide();
             $("#numero_desde").val("");
             $("#numero_hasta").val("");
             $("#numero_desde").prop("required", true);
             $("#numero_hasta").prop("required", true);
-        }
-        if (id == 7) {
+        } else if (id == 7) {
             $("#formularioEntradaSalidaRangoMovimientoBienes").show();
             $("#movimiento_desde").val("");
             $("#movimiento_hasta").val("");
             $("#movimiento_desde").prop("required", true);
             $("#movimiento_hasta").prop("required", true);
-        }
-        if (id == 8) {
+        } else if (id == 8) {
             $("#formularioEntradaOrdenCompra").show();
         }
     }

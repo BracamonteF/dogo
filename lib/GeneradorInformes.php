@@ -17,20 +17,20 @@ class GeneradorInformes extends TCPDF
             EOD;
 
     //INFORME DE ARTICULOS CON STOCK
-    static function generarInformeStockArticulos($distrito = null, $articulos = null)
+    static function generarInformeStockArticulos($deposito = null, $distrito = null, $articulos = null)
     {
 
         $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
         $MapperDestino = new \Mappers\Destino();
 
-        $NombreDistrito = $MapperDestino->findDistritoById($distrito);
+        $NombreDistrito = $MapperDestino->findDistritoById(8);
 
-        $articulosBuscados = $MapperDepositoArticulo->stockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
+        $articulosBuscados = $MapperDepositoArticulo->stockArticulos($deposito, $distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
 
         $documentoPdf = new GeneradorInformes(PDF_PAGE_FORMAT, PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
         $fechaGenerado = date("d/m/Y");
-
+       
         /* INFORMACIÓN BÁSICA DEL DOCUMENTO */
         $documentoPdf->SetCreator(PDF_CREATOR);
         $documentoPdf->SetKeywords("Deposito Operativo de Gestión Online, DOGO, PDF, Informe");
