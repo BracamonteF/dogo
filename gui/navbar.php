@@ -8,6 +8,12 @@
 $mapperDistrito = new \Mappers\Distrito();
 $objetoDistrito = new \Modelo\Distrito($mapperDistrito->findById($distritoCambio));
 */
+$PermisoCargarEntradas = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_ENTRADAS));
+$PermisoCargarSalidas = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::CARGAR_SALIDAS));
+$PermisoNomenclador = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_NOMENCLADOR));
+$PermisoProveedoeres = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_PROVEEDORES));
+$PermisoTiposDeComprobante = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_TIPOS_DE_COMPROBANTE));
+$PermisoUnidadMedida = (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::ABM_UNIDAD_DE_MEDIDA));
 ?>
 <style>
     .navbar {
