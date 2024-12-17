@@ -25,14 +25,28 @@ $ColeccionSalidasTransito = new \Modelo\MovimientoSalidaColeccion($ArrayFindAll)
         <label for="fk_entrada_transito">Entrada en Transito</label>
         <div class="ui-widget">
         <input type="hidden" id="id" name="id" class="form-control" aria-describedby="id" required >
-            <select id="fk_entrada_transito" name="fk_entrada_transito" class="form-control" aria-describedby="fk_entrada_transito" required onchange="cargarArticulos(this.value);">
+            <select id="fk_entrada_transito" name="fk_entrada_transito" class="form-control" aria-describedby="fk_entrada_transito" required onchange="cargarArticulos(this.value, <?php echo (int)$_SESSION['distrito']; ?>);">
                 <?php foreach ($ColeccionSalidasTransito->getColeccion() as $SalidaTransito) { ?>
-                    <option value="<?= $SalidaTransito->getId() ?>"><?= date("d/m/Y", strtotime(substr($SalidaTransito->getFecha_movimiento(), 0, 10))) . " - Movimiento: " . $SalidaTransito->getId() . " - Destino: " . $SalidaTransito->getNombre(); ?></option>
+                    <option value="<?= $SalidaTransito->getId() ?>"><?= date("d/m/Y", strtotime(substr($SalidaTransito->getFecha_movimiento(), 0, 10))) . " - Movimiento: " . $SalidaTransito->getId() . " - Destino: " . $SalidaTransito->getNombre_destino(); ?></option>
                 <?php } ?>
             </select>
         </div>
     </div>
 </div>
+
+<div class="form-row">
+    <div class="form-group col-md-12">
+    <label for="fk_deposito">Deposito</label>
+        <div class="ui-widget">
+            <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="fk_deposito" required>
+                <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
+                    <option value="<?= $Deposito->getId() ?>"> <?php if ($Deposito->getCombustible() == "SI") echo $Deposito->getLegajo() . " - " ?><?= $Deposito->getDescripcion()?></option>
+                <?php } ?>
+            </select>
+        </div>
+    </div>
+</div>
+
 <div class="form-row">
     <div class="form-group col-md-2">
         <label for="fecha">Fecha de Ingreso</label>
@@ -40,12 +54,12 @@ $ColeccionSalidasTransito = new \Modelo\MovimientoSalidaColeccion($ArrayFindAll)
             <input type="text" name="fecha" class="form-control" id="fecha" value="" required disabled/>
             <input type="hidden" name="fecha_movimiento" class="form-control" id="fecha_movimiento" value="" required />
         </div>
-    </div>
+    </div> 
     <div class="form-group col-md-5">
-        <label for="descripcion_deposito">Deposito</label>
-        <input id="fk_deposito" type="hidden" name="fk_deposito" class="form-control" aria-describedby="fk_depositoHelp" value="" required/>
-        <input id="descripcion_deposito" type="text" name="descripcion_deposito" class="form-control" aria-describedby="descripcion_depositoHelp" value="" required disabled/>
-    </div>
+        <label for="fk_distrito_origen">Origen</label>
+        <input id="fk_distrito_origen" type="hidden" name="fk_distrito_origen" class="form-control" aria-describedby="fk_depositoHelp" value="" required/>
+        <input id="distrito_origen" type="text" name="distrito_origen" class="form-control" aria-describedby="deposito_origennHelp" value="" required disabled/>
+    </div> 
     <div class="form-group col-md-3">
         <label for="tipo_comprobante">Tipo de Comprobante</label>
         <div class="ui-widget">

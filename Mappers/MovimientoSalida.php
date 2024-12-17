@@ -159,7 +159,6 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . "CURDATE(), " //Fecha real de carga
                 . "'ACTIVO');"; //estado
 
-
             $this->ejecutarQuery();
             $idMovimientoCreado = $this->bdconexion->insert_id;
 
@@ -172,13 +171,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                 . $Objeto->getTipo_comprobante_asociado() . "', "
                 . (int)($Objeto->getNumero_comprobante_asociado()) . ", ";
                 if ($Objeto->getFkTipoComprobante() == 5 && $Objeto->getTransito() == 'SI') {
-                    $this->query .= "' " . $Objeto->getTransito() . "', ";
+                    $this->query .= " '" . $Objeto->getTransito() . "', ";
                     $this->query .= $Objeto->getTransportista() . ", '";
                 }else{
                     $this->query .= "NULL, NULL, '";
                 }
                 $this->query .= \Cruda\DateHandler::convertDmyTOymd($Objeto->getFecha_Comprobante_Asociado()) . "')";
-            
+ 
             $this->ejecutarQuery();
 
             foreach ($Objeto->getArticulos_movimiento() as $articulo_movimiento) {
@@ -499,13 +498,13 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
     // VERRRRR
     public function findAllTransito($distrito)
     {
-        $this->query = "SELECT * FROM " . $this->nombreViewSalida . " WHERE distrito = " . $distrito . " AND transito = 'SI'";
+        $this->query = "SELECT * FROM " . $this->nombreViewSalida . " WHERE destino = " . $distrito . " AND transito = 'SI'";
         $this->resultset = $this->bdconexion->query($this->query);
 
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
-    
+
         return $this->resultset->fetch_all(MYSQLI_ASSOC);
     }
 

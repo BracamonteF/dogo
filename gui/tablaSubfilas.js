@@ -90,78 +90,39 @@ $(document).ready(function () {
                     return day + '/' + month + '/' + year;
                 }
                 return data;  // Si no hay fecha, devuelve el valor original
-            }, 
-            orderable: false
+            }
         },
         {
-            data: '3', //deposito
-            orderable: false 
+            data: '3' //deposito
         },       
         {
-            data: '4', //autorizacion_ingreso
-            orderable: false
+            data: '4' //autorizacion_ingreso
         },
         {
-            data: '5', //razon_social
-            orderable: false
+            data: '5' //razon_social
         },
         {
-            data: '6', //oreden_compra
-            orderable: false
+            data: '6' //oreden_compra
         },
         {
-            data: '7', //tipo_comprobante
-            orderable: false
+            data: '7' //tipo_comprobante
         },
         {
-            data: '8', //derivado_total_comprobante
+            data: 8, //derivado_total_comprobante
             render: function(data, type, row, meta) {
                 // Antepone el signo $
                 return '$ ' + parseFloat(data).toFixed(2);  // Ajusta el número de decimales 
-            },
-            orderable: false
-        },
+            }
+        },  
         {
             data: '0' //id
-        },
-        
-        {
-            data: '9', 
-            visible: false  
-        },   
+        }
         ],
         
         
        dom: 'ftip',
         buttons: [
-            //            'copy', 'csv', 'excel', 'pdf', 'print',
-           /* {
-                extend: 'excel',
-                text: 'Exportar a Excel (Alt+X)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'x',
-                    altKey: true
-                },
-            },
-            {
-                extend: 'print',
-                action: function (e, dt, button, config) {
-
-                    dt_print(e, dt, button, config, true)
-                },
-                // true here means table has child rows 
-                text: 'Imprimir (Alt+P)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'p',
-                    altKey: true
-                }
-            },*/
+           
             {
                 extend: 'pdf',
                 text: 'Exportar a PDF',
@@ -169,16 +130,6 @@ $(document).ready(function () {
                     columns: ".exporta"
                 }
             }
-            /*,
-                        {
-                            extend: 'copy',
-                            text: 'Copiar en Portapeles (Alt+C)',
-                            key: {
-                                key: 'c',
-                                altKey: true
-                            }
-                        }
-*/
         ],
         "language": {
             //"url": "//cdn.datatables.net/plug-ins/2.0.2/i18n/es-ES.json"

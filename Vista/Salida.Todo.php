@@ -68,13 +68,13 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                     </div>
                 </form>
 
-                <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
+                <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_SALIDAS)) { ?>
                     <script>
                         var columnasSinSort = [1, 7];
                     </script>
                 <?php } else { ?>
                     <script>
-                        var columnasSinSort = [1, 6];
+                        var columnasSinSort = [1];
                     </script>
                 <?php } ?>
 
@@ -93,7 +93,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta">Tipo Comprobante</th>
                             <!-- <th class="exporta">Nº Comprobante</th>-->
                             <th class="exporta">Total Comprobante</th>
-                            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
+                            <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_SALIDAS)) { ?>
                                 <th style="text-align: center; width: 13%">Opciones</th>
                             <?php } ?>
                         </tr>
@@ -106,6 +106,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     <?php include_once "../gui/footer.php"; ?>
 
 </body>
+
 </html>
 
 <script type="text/javascript" src="../gui/genericoVerificarClaveAdministrador.js"></script>

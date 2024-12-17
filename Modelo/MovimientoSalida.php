@@ -27,7 +27,7 @@ class MovimientoSalida extends \Modelo\Movimiento
      *
      * @var string
      */
-    protected $fecha_movimiento, $Fecha_comprobante_asociado, $tipo,  $transito;
+    protected $fecha_movimiento, $Fecha_comprobante_asociado, $tipo,  $transito, $nombre_destino;
 
     function __construct($arrayDatos)
     {
@@ -329,5 +329,29 @@ class MovimientoSalida extends \Modelo\Movimiento
     public function setFk_deposito(int $fk_deposito)
     {
         $this->fk_deposito = $fk_deposito;
+    }
+
+    /**
+     * Get the value of nombre_destino
+     *
+     * @return  string
+     */ 
+    public function getNombre_destino()
+    {
+        return $this->nombre_destino;
+    }
+
+    /**
+     * Set the value of nombre_destino
+     *
+     * @param  string  $nombre_destino
+     *
+     * @return  self
+     */ 
+    public function setNombre_destino(string $nombre_destino)
+    {
+        $this->nombre_destino = $nombre_destino;
+
+        return $this;
     }
 }

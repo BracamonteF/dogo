@@ -217,6 +217,9 @@ function cargarArticulos(idMovimiento) {
                 //Obtine el pimer elemento del array con los datos de (Fecha, Deposito, Nº comprobante)
                 var deposito = data[0];
 
+                var distrito_origen = deposito["distrito_origen"];
+                var descripcion_distrito_origen = deposito["descripcion_distrito_origen"];
+
                 var idMovimientoSalida = deposito["id"];
                 //Formateo de Fecha
                 var fecha = new Date(Date.UTC(
@@ -230,8 +233,7 @@ function cargarArticulos(idMovimiento) {
                 var anio = fecha.getUTCFullYear();
 
                 var fechaFormateada = `${dia}/${mes}/${anio}`;
-                var fk_deposito = deposito["fk_deposito"];
-                
+
                 //Obtiene numero de comprobante de primer elemento 
                 var numeroComprobante = deposito["numero_comprobante"];
                 var tipoComprobante = deposito["fk_tipo_comprobante"];
@@ -241,7 +243,8 @@ function cargarArticulos(idMovimiento) {
                 $("#id").val(idMovimientoSalida);
                 $("#fecha").val(fechaFormateada);
                 $("#fecha_movimiento").val(fechaFormateada);
-                $("#fk_deposito").val(fk_deposito);
+                $("#fk_distrito_origen").val(distrito_origen);
+                $("#distrito_origen").val(descripcion_distrito_origen);
                 $("#descripcion_deposito").val(deposito["descripcion"]);
                 $("#numero").val(numeroComprobante);
                 $("#numero_comprobante").val(numeroComprobante);
@@ -262,7 +265,7 @@ function cargarArticulos(idMovimiento) {
 }
 
 
- 
+
 
 
 

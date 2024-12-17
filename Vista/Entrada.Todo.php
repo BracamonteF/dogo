@@ -1,6 +1,6 @@
 <?php
 include_once __DIR__ . '/../Cruda/Core.Init.php';
-//\Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::EDITAR_ENTRADAS);
+\Cruda\SessionManager::checkPermisosGeneralyEspecificoRedirect(\Cruda\Permisos::VER_ENTRADAS, \Cruda\Permisos::EDITAR_ENTRADAS);
 
 use \Cruda\DateHandler as DateHandler;
 
@@ -69,11 +69,11 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                 </form>
                 <?php if (\Cruda\SessionManager::checkPermiso(\Cruda\Permisos::EDITAR_ENTRADAS)) { ?>
                     <script>
-                        var columnasSinSort = [1, 7];
+                        var columnasSinSort = [1,9];
                     </script>
                 <?php } else { ?>
                     <script>
-                        var columnasSinSort = [1, 6];
+                        var columnasSinSort = [1];
                     </script>
                 <?php } ?>
 
@@ -88,7 +88,7 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
                             <th class="exporta" style="width: 25%">Proveedor
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            </th> 
+                            </th>
                             <th class="exporta">Orden de Compra</th>
                             <th class="exporta">Comprobante</th>
                             <th class="exporta">Total Comprobante</th>
@@ -129,9 +129,9 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
             },
             dataType: 'json',
             success: function(data) {
-                
+
                 if (data['data']['clave'] == "valida") {
-                   
+
                     let eliminar = $("#eliminar").val();
 
                     if (eliminar == 'true') {
@@ -148,8 +148,8 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
     }
 
     function enviaID(id, eliminar) {
-      
-        $('#idElemento').val(id); 
+
+        $('#idElemento').val(id);
         $('#eliminar').val(eliminar);
 
         $('#modalClave').on('shown.bs.modal', function() {

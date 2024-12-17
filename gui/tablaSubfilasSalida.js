@@ -98,31 +98,37 @@ $(document).ready(function () {
                     return day + '/' + month + '/' + year;
                 }
                 return data;  // Si no hay fecha, devuelve el valor original
-            }, 
-            orderable: false
+            }
         },
         {
-            data: '4', //nombre_destino
-            orderable: false
+            data: '4' //nombre_destino
         },
         {
-            data: '5', //tipo_comprobante
-            orderable: false
+            data: '5' //tipo_comprobante
         },
         {
             data: '6', //derivado_total_comprobante
             render: function(data, type, row, meta) {
                 // Antepone el signo $
                 return '$ ' + parseFloat(data).toFixed(2);  // Ajusta el número de decimales 
-            },
-            orderable: false
+            }
         },
         {
-            data: '0', //id
-            orderable: false
+            data: '0' //id
+
         },
         ],
-    
+        dom: 'ftip',
+        buttons: [
+           
+            {
+                extend: 'pdf',
+                text: 'Exportar a PDF',
+                exportOptions: {
+                    columns: ".exporta"
+                }
+            }
+        ],
         "language": {
             "url": "../Cruda/Spanish.json"
             //"url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"

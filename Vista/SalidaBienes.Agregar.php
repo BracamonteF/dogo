@@ -152,6 +152,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 }
             }
 
+
             // Si está en tránsito, seleccionar "Movimiento de Bienes" y deshabilitar el select
             if (enTransito && movimientoBienesOption) {
                 transportista.disabled = false;
@@ -159,15 +160,15 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
                 select_transportista.setAttribute('required', true);
                 btntransportista.ariaDisabled = false;
                 tipoComprobante.value = movimientoBienesOption.value; // Seleccionar "Movimiento de Bienes"
-                tipoComprobante.disabled = true; // Hacer readonly (deshabilitar)
+                tipoComprobante.setAttribute('readonly', true); // Hacer readonly (deshabilitar)
                 comprobarComprobante();
             } else {
                 transportista.disabled = true;
                 transportista.removeAttribute('required');
                 select_transportista.removeAttribute('required');
                 transportista.value = "";
-                btntransportista.ariaDisabled = true;   
-                tipoComprobante.disabled = false; // Habilitar para que se pueda cambiar
+                btntransportista.ariaDisabled = true;
+                tipoComprobante.removeAttribute('readonly'); // Habilitar para que se pueda cambiar
             }
         }
 

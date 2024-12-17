@@ -4,15 +4,14 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 if (isset($_POST['id'])) {
     $MapperMovimiento = new \Mappers\Movimiento();
     $Movimiento = $MapperMovimiento->findById($_POST['id']);
-    $MapperDeposito = new \Mappers\Deposito();
-    $Deposito = $MapperDeposito->findById($Movimiento["fk_deposito"]);
-
+    $MapperDistrito = new \Mappers\Distrito();
+    $Distrito = $MapperDistrito->findById($Movimiento["fk_distrito"]);
     $MapperArticulos = new \Mappers\Articulo();
     $ArrayFindAll = $MapperArticulos->findArticulosTransito($_POST['id']);
     $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
 
     $salida = array();
-    $salida[] = array("id" => $_POST['id'], "fk_deposito" => $Movimiento["fk_deposito"],"descripcion" => $Deposito["descripcion"],"fecha_movimiento" => $Movimiento["fecha_movimiento"], "numero_comprobante" => $Movimiento["numero_comprobante"], "fk_tipo_comprobante" => $Movimiento["fk_tipo_comprobante"]);
+    $salida[] = array("id" => $_POST['id'], "distrito_origen" => $Distrito["id"],"descripcion_distrito_origen" => $Distrito["descripcion"],"fecha_movimiento" => $Movimiento["fecha_movimiento"], "numero_comprobante" => $Movimiento["numero_comprobante"], "fk_tipo_comprobante" => $Movimiento["fk_tipo_comprobante"]);
 
     if (!empty($ArrayFindAll)) {
         foreach ($ArrayFindAll as $Articulo) {
