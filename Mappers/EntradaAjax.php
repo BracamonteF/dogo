@@ -39,7 +39,7 @@ class EntradaAjax
             array('db' => 'orden_compra',  'dt' => 6),
             array('db' => 'tipo_comprobante',  'dt' => 7),
             array('db' => 'derivado_total_comprobante',  'dt' => 8),
-            array('db' => 'articulo',  'dt' => 9),
+           // array('db' => 'articulo',  'dt' => 9),
             array('db' => 'id',  'dt' => 10),
             array(
                 'db' => 'id',
@@ -50,7 +50,6 @@ class EntradaAjax
                 }
             )
         );
-
 
         $this->table = 'vw_movimiento_entrada_nueva';
     }

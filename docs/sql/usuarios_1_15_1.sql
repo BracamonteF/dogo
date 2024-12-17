@@ -30,8 +30,8 @@ SET time_zone = "+00:00";
 CREATE TABLE `clave_edision` (
   `fk_sistema` int NOT NULL,
   `fk_usuario` int NOT NULL,
-  `clave` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `clave` varchar(500) CHARACTER SET utf8 NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `clave_edision`
@@ -49,9 +49,9 @@ INSERT INTO `clave_edision` (`fk_sistema`, `fk_usuario`, `clave`) VALUES
 
 CREATE TABLE `permiso` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `descripcion` varchar(250) CHARACTER SET utf8 NOT NULL,
   `fk_sistema` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `permiso`
@@ -90,9 +90,9 @@ INSERT INTO `permiso` (`id`, `descripcion`, `fk_sistema`) VALUES
 
 CREATE TABLE `rol` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
+  `descripcion` varchar(250) CHARACTER SET utf8 NOT NULL,
   `fk_sistema` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `rol`
@@ -121,7 +121,7 @@ INSERT INTO `rol` (`id`, `descripcion`, `fk_sistema`) VALUES
 CREATE TABLE `rol_permiso` (
   `fk_rol` int NOT NULL,
   `fk_permiso` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `rol_permiso`
@@ -170,8 +170,8 @@ INSERT INTO `rol_permiso` (`fk_rol`, `fk_permiso`) VALUES
 
 CREATE TABLE `sistema` (
   `id` int NOT NULL,
-  `descripcion` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+  `descripcion` varchar(250) CHARACTER SET utf8 NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `sistema`
@@ -190,13 +190,13 @@ INSERT INTO `sistema` (`id`, `descripcion`) VALUES
 
 CREATE TABLE `usuario` (
   `id` int NOT NULL,
-  `nombre_usuario` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
-  `mail` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL,
-  `whatsapp` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin DEFAULT NULL,
-  `password` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL,
-  `nombre_completo` varchar(250) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+  `nombre_usuario` varchar(250) CHARACTER SET utf8 NOT NULL,
+  `mail` varchar(250) CHARACTER SET utf8 DEFAULT NULL,
+  `whatsapp` varchar(250) CHARACTER SET utf8 DEFAULT NULL,
+  `password` varchar(1000) CHARACTER SET utf8 NOT NULL,
+  `nombre_completo` varchar(250) CHARACTER SET utf8 NOT NULL,
   `distrito` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `usuario`
@@ -220,7 +220,7 @@ CREATE TABLE `usuario_rol` (
   `fk_usuario` int NOT NULL,
   `fk_rol` int NOT NULL,
   `fecha_desde` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_bin;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 --
 -- Volcado de datos para la tabla `usuario_rol`

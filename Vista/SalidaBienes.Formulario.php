@@ -18,7 +18,7 @@ $salida = array();
 $transportistas = array();
 
 foreach ($ArrayFindAllDistritos as $Distrito) {
-    $salida[] =  array("id" => $Distrito["id"], "label" => $Distrito["descripcioncompleta"]);
+    $salida[] =  array("id" => $Distrito["distrito"], "label" => $Distrito["descripcioncompleta"]);
 }
 foreach ($ArrayFindAllAreas as $Area) {
     $salida[] =  array("id" => $Area["id"], "label" => $Area["descripcioncompleta"]);

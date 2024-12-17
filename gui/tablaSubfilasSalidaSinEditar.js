@@ -192,7 +192,7 @@ $(document).ready(function () {
         ajax: {
             type: 'POST',
             url: 'Movimiento.AjaxSSDatosSubfilasSalidas.php',
-            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value},
+            data: {fechaDesde: document.getElementsByName("fecha_desde")[0].value, fechaHasta: document.getElementsByName("fecha_hasta")[0].value, distrito:document.getElementsByName("distrito")[0].value},
             dataSrc: function (data) {
                 return data.data;
             }
@@ -215,7 +215,20 @@ $(document).ready(function () {
             defaultContent: '',
         },
         {
-            data: '2' //fecha_movimiento
+            data: 2, //fecha_movimiento
+            render: function(data, type, row, meta) {
+                // Verifica que el dato no esté vacío
+                if (data) {
+                    var date = new Date(data);  // Convierte el string de la fecha en un objeto Date
+                    var day = ("0" + date.getDate()).slice(-2);  // Día con dos dígitos
+                    var month = ("0" + (date.getMonth() + 1)).slice(-2);  // Mes con dos dígitos
+                    var year = date.getFullYear();  // Año
+
+                    // Retorna la fecha en formato "dd/mm/yyyy"
+                    return day + '/' + month + '/' + year;
+                }
+                return data;  // Si no hay fecha, devuelve el valor original
+            }
         },
         {
             data: '3' //nombre_destino
@@ -227,63 +240,19 @@ $(document).ready(function () {
             data: '5' //numero_comprobante
         },
         {
-            data: '6' //derivado_total_comprobante
+            data: 6, //derivado_total_comprobante
+            render: function(data, type, row, meta) {
+                // Antepone el signo $
+                return '$ ' + parseFloat(data).toFixed(2);  // Ajusta el número de decimales 
+            }
         },
         ],
         
         columnDefs: [{
-            //orderable: false
             orderable: false,
             targets: columnasSinSort
         }],
         dom: 'ftip',
-        /*buttons: [
-            //            'copy', 'csv', 'excel', 'pdf', 'print',
-            {
-                extend: 'excel',
-                text: 'Exportar a Excel (Alt+X)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'x',
-                    altKey: true
-                },
-            },
-            {
-                extend: 'print',
-                action: function (e, dt, button, config) {
-
-                    dt_print(e, dt, button, config, true)
-                },
-                // true here means table has child rows 
-                text: 'Imprimir (Alt+P)',
-                exportOptions: {
-                    columns: ".exporta"
-                },
-                key: {
-                    key: 'p',
-                    altKey: true
-                }
-            },
-            {
-                extend: 'pdf',
-                text: 'Exportar a PDF',
-                exportOptions: {
-                    columns: ".exporta"
-                }
-            }
-            ,
-                        {
-                            extend: 'copy',
-                            text: 'Copiar en Portapeles (Alt+C)',
-                            key: {
-                                key: 'c',
-                                altKey: true
-                            }
-                        }
-
-        ],*/
         "language": {
             "url": "../Cruda/Spanish.json"
             //"url": "//cdn.datatables.net/plug-ins/1.10.20/i18n/Spanish.json"
