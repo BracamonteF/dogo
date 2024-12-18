@@ -80,7 +80,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
             <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
                 <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
 
-                    <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?= $Deposito->getDescripcion(); ?></option>
+                    <option value="<?= $Deposito->getId() ?>" <?php if (isset($ObjetoCreado) && ($ObjetoCreado->getFk_deposito() == $Deposito->getId())) echo "selected"; ?>><?php if ($Deposito->getCombustible() == "SI") echo $Deposito->getLegajo() . " - " ?><?= $Deposito->getDescripcion(); ?></option>
                 <?php } ?>
             </select>
         </div>
