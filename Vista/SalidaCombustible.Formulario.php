@@ -144,7 +144,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
     <div class="form-group col-md-1">
         <label for="cantidad">Cantidad Litros</label>
         <div class="ui-widget">
-            <input id="cantidad" name="cantidad" type="number" class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()" />
+            <input id="cantidad" name="cantidad" type="number" step="0.01"   class="form-control" value="<?= isset($ObjetoCreado) ? $ObjetoCreado->getArticulos_movimiento()[0]->getCantidad() : NULL; ?>" onfocus="this.value=''" required onchange="comprobarStock()" />
         </div>
     </div>
     <div class="form-group col-md-1">

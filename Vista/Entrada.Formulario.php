@@ -97,13 +97,13 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
             </tr>
             <tr>
                 <th class="col-md-6">Art&iacute;culo</th>
-                <th style="width: 8%">Zona</th>
-                <th style="width: 8%">Estanter&iacute;a</th>
-                <th style="width: 8%">Estante</th>
-                <th style="width: 8%">Posici&oacute;n</th>
-                <th>Cantidad</th>
-                <th style="width: 15%">Precio Unitario</th>
-                <th>Stock</th>
+                <th style="width: 4%">Zona</th>
+                <th style="width: 6%">Estanter&iacute;a</th>
+                <th style="width: 4%">Estante</th>
+                <th style="width: 6%">Posici&oacute;n</th>
+                <th style="width: 10%">Cantidad</th>
+                <th style="width: 12%">Precio Unitario</th>
+                <th style="width: 12%">Stock</th>
                 <th>Subtotal</th>
                 <th style="width: 10%; text-align: center;">Opciones</th>
             </tr>

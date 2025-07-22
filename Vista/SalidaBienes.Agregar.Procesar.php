@@ -7,14 +7,16 @@ if (count($_POST) > 0) {
     $ObjetoCreado = new \Modelo\MovimientoSalida($_POST);
  
     // Obtiene los articulos del movimiento del POST
-    foreach ($_POST['fk_articulo'] as $idArticulo => $fkA) {
-
-        $Articulos[] = new \Modelo\ArticuloMovimiento(array("fk_articulo" => $_POST["fk_articulo"][$fkA], 
-                                                            "cantidad" => $_POST["cantidad"][$fkA], 
-                                                            "estado" => 1, 
-                                                            "precio_unitario" => $_POST["preciounitario"][$fkA],
-                                                            "ubicacion" => $_POST["ubicacion"][$fkA]));
-    }
+   foreach ($_POST['fk_articulo'] as $idArticulo => $valor) {
+    $Articulos[] = new \Modelo\ArticuloMovimiento(array(
+        "fk_articulo" => $valor,
+        // Con $idArticulo accedemos a las cantidades y precios correspondientes
+        "cantidad" => floatval(str_replace(',', '.', $_POST["cantidad"][$idArticulo])),
+        "estado" => 1,
+        "precio_unitario" => floatval(str_replace(',', '.', $_POST["preciounitario"][$idArticulo])),
+        "ubicacion" => $_POST["ubicacion"][$idArticulo] ?? null,
+    ));
+}
     
     $ObjetoCreado->setArticulos_movimiento($Articulos); 
     $ObjetoCreado->setTipo("SALIDA");

@@ -204,7 +204,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "VALUES (NULL, "
                     . $idMovimientoCreado . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (float)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getEstado()) . ", "
                     . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";
@@ -215,9 +215,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                     . "VALUES ("
                     . (int)($Objeto->getFk_deposito())  . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                    . (int)($articulo_movimiento->getCantidad()) . ", "
-                    . (int)($articulo_movimiento->getPrecio_unitario()) . ", "
-                    . (int)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
+                    . (float)($articulo_movimiento->getCantidad()) . ", "
+                    . (float)($articulo_movimiento->getPrecio_unitario()) . ", "
+                    . (float)($articulo_movimiento->getCantidad() * $articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $articulo_movimiento->getZona() . "', "
                     . (int)$articulo_movimiento->getEstanteria() . ", '"
                     . $articulo_movimiento->getEstante() . "', "
@@ -316,7 +316,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                             //HACER UPDATE DEL ARTICULO (NO HAY STOCK NEGATIVO)
                             $this->query = "UPDATE {$this->nombreTablaMovimientoArticulo} SET "
-                                . "cantidad = " . (int)($articuloNuevo->getCantidad()) . ", "
+                                . "cantidad = " . (float)($articuloNuevo->getCantidad()) . ", "
                                 . "estado = " . (int)($articuloNuevo->getEstado()) . ", "
                                 . "precio_unitario = " . (float)($articuloNuevo->getPrecio_unitario()) . " "
                                 . "WHERE fk_movimiento = {$Objeto->getId()} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
@@ -325,7 +325,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
                             //HACER UPDATE DISTRITO_ARTICULO (Decrementar stock disponible)
                             $this->query = "UPDATE {$this->nombreTablaDepositoArticulo} SET "
-                                . "derivado_stock = " . (int)($stockArticulo + $diferencia) . ", "
+                                . "derivado_stock = " . (float)($stockArticulo + $diferencia) . ", "
                                 . "derivado_saldo = derivado_precio * " . ($stockArticulo + $diferencia) . " "
                                 . "WHERE fk_distrito = {$_SESSION['distrito']} AND fk_articulo = {$articuloNuevo->getFk_articulo()}";
 
@@ -346,7 +346,7 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . "VALUES (NULL, "
                         . (int)($Objeto->getId()) . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
-                        . (int)($articuloNuevo->getCantidad()) . ", "
+                        . (float)($articuloNuevo->getCantidad()) . ", "
                         . (int)($articuloNuevo->getEstado()) . ", "
                         . (float)($articuloNuevo->getPrecio_unitario()) . ", '"
                         . $this->bdconexion->escape_string($articuloNuevo->getDescripcion()) . "')";
@@ -358,9 +358,9 @@ class MovimientoSalida extends \Cruda\BDMapper implements \Cruda\MapperInterface
                         . "VALUES ("
                         . (int)($_SESSION['distrito']) . ", "
                         . (int)($articuloNuevo->getFk_articulo()) . ", "
-                        . (int)($articuloNuevo->getCantidad()) . ", "
-                        . (int)($articuloNuevo->getPrecio_unitario()) . ", "
-                        . (int)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ", '"
+                        . (float)($articuloNuevo->getCantidad()) . ", "
+                        . (float)($articuloNuevo->getPrecio_unitario()) . ", "
+                        . (float)($articuloNuevo->getCantidad() * $articuloNuevo->getPrecio_unitario()) . ", '"
                         . $articuloNuevo->getZona() . "', "
                         . (int)$articuloNuevo->getEstanteria() . ", '"
                         . $articuloNuevo->getEstante() . "', "

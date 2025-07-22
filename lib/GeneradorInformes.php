@@ -22,15 +22,17 @@ class GeneradorInformes extends TCPDF
 
         $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
         $MapperDestino = new \Mappers\Destino();
+        $MapperDeposito = new \Mappers\Deposito();
 
-        $NombreDistrito = $MapperDestino->findDistritoById(8);
+        $NombreDistrito = $MapperDestino->findDistritoById($distrito);
+        $NombreDeposito = $MapperDeposito->findById($deposito);
 
         $articulosBuscados = $MapperDepositoArticulo->stockArticulos($deposito, $distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
 
         $documentoPdf = new GeneradorInformes(PDF_PAGE_FORMAT, PDF_UNIT, PDF_PAGE_FORMAT, true, "UTF-8", false);
 
         $fechaGenerado = date("d/m/Y");
-       
+
         /* INFORMACIÓN BÁSICA DEL DOCUMENTO */
         $documentoPdf->SetCreator(PDF_CREATOR);
         $documentoPdf->SetKeywords("Deposito Operativo de Gestión Online, DOGO, PDF, Informe");
@@ -48,8 +50,10 @@ class GeneradorInformes extends TCPDF
         $documentoPdf->writeHTML('<img src="./img/imagenes_reportes/articulos_stock.png">');
 
         /* SECCIÓN DEL INFORME: TABLA */
-        $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]} </p>
+        if ($NombreDeposito["combustible"] == "SI") {
+         
+            $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>  Distrito:</b> {$NombreDistrito[0]["descripcion"]} <b>  Depósito:</b> {$NombreDeposito["descripcion"]} - ({$NombreDeposito["legajo"]})</p>
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
@@ -60,6 +64,22 @@ class GeneradorInformes extends TCPDF
                     </thead>
                     <tbody>
                 EOD;
+        } else {
+               
+            $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>  Distrito:</b> {$NombreDistrito[0]["descripcion"]} <b>  Depósito:</b> {$NombreDeposito["descripcion"]} </p>
+                <table cellpadding="5">
+                    <thead>
+                        <tr bgcolor="#F7DF08">
+                            <th align="center" style="width:300px"><b>Artículo</b></th>
+                            <th align="center" style="width:120px"><b>Stock</b></th>
+                            <th align="center" style="width:120px"><b>Unidad de Medida</b></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                EOD;
+        }
+
 
         $i = 0;
 
@@ -101,13 +121,15 @@ class GeneradorInformes extends TCPDF
         return $documentoPdf->Output("DOGO_Articulos_Stock_" . $fechaGeneradoNombreArchivo . ".pdf", "I");
     }
     //INFORME DE ARTICULOS SIN STOCK
-    static function generarInformeSinStockArticulos($distrito = null, $articulos = null)
+    static function generarInformeSinStockArticulos($deposito = null, $distrito = null, $articulos = null)
     {
 
         $MapperDepositoArticulo = new \Mappers\DepositoArticulo();
         $MapperDestino = new \Mappers\Destino();
-
+        $MapperDeposito = new \Mappers\Deposito();
+        
         $NombreDistrito = $MapperDestino->findDistritoById($distrito);
+        $NombreDeposito = $MapperDeposito->findById($deposito);
 
         $articulosBuscados = $MapperDepositoArticulo->sinStockArticulos($distrito, $articulos); //BUSCAR POR ID DE ARTICULOS (ITERADO) SOBRE ID DE DISTRITO ESPECIFICADO-----
 
@@ -133,7 +155,7 @@ class GeneradorInformes extends TCPDF
 
         /* SECCIÓN DEL INFORME: TABLA */
         $cuerpoHtmlDocumento = GeneradorInformes::$estiloCssContenido . <<<EOD
-                <p ><b>Fecha:</b> {$fechaGenerado} <b>Depósito:</b> {$NombreDistrito[0]["descripcion"]} </p>
+                <p ><b>Fecha:</b> {$fechaGenerado} <b>  Distrito:</b> {$NombreDistrito[0]["descripcion"]} <b>  Depósito:</b> {$NombreDeposito["descripcion"]} </p>
                 <table cellpadding="5">
                     <thead>
                         <tr bgcolor="#F7DF08">
@@ -975,7 +997,7 @@ class GeneradorInformes extends TCPDF
                     EOD;
 
                     $documentoPdf->writeHTML($cd . '</tbody></table><br/><br/><br/>');
-             
+
                     if ($d < sizeof($movimientos['data'])) {
 
                         $documentoPdf->AddPage();
@@ -983,7 +1005,6 @@ class GeneradorInformes extends TCPDF
 
                     $d++;
                 }
-        
             }
             //$documentoPdf->writeHTML($cuerpoHtmlDocumento . '</tbody></table><br/><br/><br/>');
 

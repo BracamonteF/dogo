@@ -83,7 +83,7 @@ $PermisoUnidadMedida = $permisosChequeados['PermisoUnidadMedida'];
                     <?php } ?>
                 </div>
             </li>
-            <?php if ($PermisoNomenclador || $PermisoUnidadMedida || $PermisoProveedoeres || $PermisoTiposDeComprobante) { ?>
+            <?php if ($PermisoNomenclador || $PermisoUnidadMedida || $PermisoProveedores || $PermisoTiposDeComprobante) { ?>
                 <li class="nav-item dropdown">
                     <a class="nav-link" id="navbarDropdownMenuLink-333" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="oi oi-cog"> </i>

@@ -4,11 +4,15 @@ function listaVacia(){
     return (list.length === 0);
 }
 
-function calculaTotal(id) {
+/*function calculaTotal(id) {
     var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
+    console.log('Cantidad (raw):', $('#cantidad_' + id).val());
+    console.log('Cantidad (reemplazada):', cantidadFloat);
     $('#cantidad_' + id).val(cantidadFloat);
 
     var precioUnitarioFloat = $('#preciounitario_' + id).val()?.replaceAll(',', '.');
+    console.log('Precio Unitario (raw):', $('#preciounitario_' + id).val());
+    console.log('Precio Unitario (reemplazado):', precioUnitarioFloat);
     $('#preciounitario_' + id).val(precioUnitarioFloat);
 
     $('#total_' + id).val(parseFloat(cantidadFloat * precioUnitarioFloat).toFixed(2));
@@ -17,7 +21,41 @@ function calculaTotal(id) {
     list.forEach(element => totalComprobante += parseFloat($("#total_" + element).val()));
     $("#totalComp").val(totalComprobante);
 
+}*/
+
+function calculaTotal(id) {
+     console.log("Ejecutando calculaTotal para ID:", id); // << este debería aparecer
+    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
+    console.log('Cantidad (raw):', $('#cantidad_' + id).val());
+    console.log('Cantidad (reemplazada):', cantidadFloat);
+    $('#cantidad_' + id).val(cantidadFloat);
+
+    var precioUnitarioFloat = $('#preciounitario_' + id).val()?.replaceAll(',', '.');
+    console.log('Precio Unitario (raw):', $('#preciounitario_' + id).val());
+    console.log('Precio Unitario (reemplazado):', precioUnitarioFloat);
+    $('#preciounitario_' + id).val(precioUnitarioFloat);
+
+    let total = parseFloat(cantidadFloat * precioUnitarioFloat);
+    console.log('Total calculado (sin toFixed):', total);
+
+    let totalFixed = isNaN(total) ? '0.00' : total.toFixed(2);
+    console.log('Total calculado (toFixed 2):', totalFixed);
+
+    $('#total_' + id).val(totalFixed);
+
+    var totalComprobante = 0;
+    list.forEach(element => {
+        let val = parseFloat($("#total_" + element).val());
+        console.log(`Total fila ${element}:`, val);
+        totalComprobante += isNaN(val) ? 0 : val;
+    });
+
+    console.log('Total comprobante (sin toFixed):', totalComprobante);
+
+    $("#totalComp").val(totalComprobante.toFixed(2));
+    console.log('Total comprobante (toFixed 2):', totalComprobante.toFixed(2));
 }
+
 
 
 function modificaCantidad(id) {
@@ -176,9 +214,9 @@ function agregarLinea(ui) {
             linea += '<td><input type="hidden" class="form-control" name="posicion[' + ui.item.id + ']" id="posicion_' + ui.item.id + '" /></td>';
     }
 
-    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
+    linea += '<td><div class="input-container"><input required type="text" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="calculaTotal(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
     linea += '<td><input required type="text" class="form-control" name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" onkeyup="validarDecimal(' + ui.item.id + ')";/></td>';
-    linea += '<td><input type="number" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
+    linea += '<td><input type="text" class="form-control" id="stock_' + ui.item.id + '" value="' + ui.item.stock + '" readonly /></td>';
     linea += '<td><input type="number" class="form-control" id="total_' + ui.item.id + '" readonly /></td>';
     linea += '<td style="text-align: center;">';
     linea += '<a href="#" onclick=removerLinea(' + ui.item.id + '); > <i class="btn btn-danger oi oi-circle-x"> </i></a>';
@@ -268,9 +306,9 @@ $(document).ready(function () {
                         }
                         linea += '</select></td>';
                     }
-                    linea += '<td><div class="input-container"><input required type="number" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /><p>(' + obj.unidad + ')</p></div></td>';
+                    linea += '<td><div class="input-container"><input required type="ext" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onfocusout="modificaCantidad(' + obj.idArticulo + ')"; /><p>(' + obj.unidad + ')</p></div></td>';
                     linea += '<td><input required type="text" class="form-control" name="preciounitario[' + obj.idArticulo + ']" value="' + obj.precio_unitario + '" id="preciounitario_' + obj.idArticulo + '" onkeyup="calculaTotal(' + obj.idArticulo + ')"; onchange="validarDecimal(' + obj.idArticulo + ')"/></td>';
-                    linea += '<td><input type="number" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
+                    linea += '<td><input type="text" class="form-control" id="stock_' + obj.idArticulo + '" value="' + obj.stock + '" readonly /></td>';
                     linea += '<td><input type="number" class="form-control" value="' + obj.cantidad * obj.precio_unitario + '" id="total_' + obj.idArticulo + '" readonly /></td>';
                     linea += '<td style="text-align: center;">';
                     linea += '<button id="eliminar_' + obj.idArticulo + '" class="btn btn-danger" onclick=removerLinea(' + obj.idArticulo + '); ' + desactivar + '> <i class="oi oi-circle-x"> </i></button >';

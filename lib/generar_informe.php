@@ -13,7 +13,7 @@ switch ($tipoInforme) {
     case 1: //ARTICULOS CON STOCK
 
         $distrito = $_SESSION["distrito"];
-        $deposito = $_POST["fk_deposito"];
+        $deposito = $_POST["deposito"];
         $articulos = $_POST["fk_articulo"];
 
         GeneradorInformes::generarInformeStockArticulos( $deposito, $distrito, $articulos);
@@ -23,9 +23,10 @@ switch ($tipoInforme) {
     case 2: //ARTICULOS SIN STOCK
 
         $distrito = $_SESSION["distrito"];
+        $deposito = $_POST["deposito"];
         $articulos = $_POST["fk_articulo"];
 
-        GeneradorInformes::generarInformeSinStockArticulos($distrito, $articulos);
+        GeneradorInformes::generarInformeSinStockArticulos($deposito, $distrito, $articulos);
 
         break;
 

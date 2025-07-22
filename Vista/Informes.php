@@ -42,7 +42,6 @@ $fechaHastaYmd = isset($_POST['fecha_hasta']) ? $_POST['fecha_hasta'] : DateHand
 $MapperDepositos = new \Mappers\Deposito();
 $ArrayFindAll = $MapperDepositos->findAll(" WHERE fk_distrito = " . $_SESSION['distrito']);
 $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
-
 ?>
 
 <html lang="es">
@@ -87,19 +86,21 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
                     <!-- INICIO FORMULARIO ARTICULOS SELECCIONADOS CON STOCK -->
                     <div class="form-row" id="tablaStockArticulos">
                         <div class="form-group col">
-                            <label for="fk_deposito">
+                            <label for="deposito">
                                 <h5><b>Seleccionar Deposito</b></h5>
                             </label>
                             <div class="ui-widget">
-                                <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
+                                <select id="deposito" name="deposito" class="form-control" aria-describedby="depositoHelp" required>
                                     <option value=0>Todos</option>
                                     <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
-                                        <option value="<?= $Deposito->getId() ?>"><?= $Deposito->getDescripcion(); ?></option>
+                                        <option value="<?= $Deposito->getId() ?>">
+                                            <?= ($Deposito->getCombustible() == "SI") ? $Deposito->getDescripcion() . " - (" . $Deposito->getLegajo() . ")" : $Deposito->getDescripcion(); ?>
+                                        </option>
                                     <?php } ?>
                                 </select>
                             </div>
                             <hr>
-                            <label for="fk_articulo">
+                            <label for="fk_articulo_stock">
                                 <h5><b>Seleccionar Art&iacute;culos</b></h5>
                             </label>
                             <div class="ui-widget">
@@ -132,16 +133,18 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
                             <div class="ui-widget">
                                 <select id="fk_deposito" name="fk_deposito" class="form-control" aria-describedby="depositoHelp" required>
                                     <?php foreach ($ColeccionDepositos->getColeccion() as $Deposito) { ?>
-                                        <option value="<?= $Deposito->getId() ?>"><?= $Deposito->getDescripcion(); ?></option>
+                                        <option value="<?= $Deposito->getId() ?>">
+                                            <?= ($Deposito->getCombustible() == "SI") ? $Deposito->getDescripcion() . " - (" . $Deposito->getLegajo() . ")" : $Deposito->getDescripcion(); ?>
+                                        </option>
                                     <?php } ?>
                                 </select>
                             </div>
                             <hr>
-                            <label for="fk_articulo">
+                            <label for="fk_articulo_stock">
                                 <h5><b>Seleccionar Art&iacute;culos</b></h5>
                             </label>
                             <div class="ui-widget">
-                                <input id="fk_articulo" name="fk_articulo" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
+                                <input id="fk_articulo_stock" name="fk_articulo_stock" class="form-control" onfocus="this.value=''" aria-describedby="articuloHelp" />
                                 <small aria-label="articuloHelp"><i class="bi bi-info text-primary"> </i>Ingrese el nombre o c&oacute;digo del Art&iacute;culo. Ejemplos: 256.1, Toyota 256, Toyota Filtro</small><br />
                             </div>
                             <table class="table table-striped table-hover table-responsive table-sm btn-lg">
@@ -232,11 +235,11 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
                             <div class="row">
                                 <div class="col-md-6 col-sm-12">
                                     <label for="movimiento_desde">Desde</label>
-                                    <input type="number" id="movimiento_desde" name="movimiento_desde" class="form-control" min="0" aria-describedby="movimiento_desdeHelp" pattern="^[0-9]+" onblur="calcularHasta(); showBotonVer()" required>
+                                    <input type="number" id="movimiento_desde" name="movimiento_desde" class="form-control" min="0" aria-describedby="movimiento_desdeHelp" pattern="^[0-9]+" onblur="calcularHasta(); showBotonVer()">
                                 </div>
                                 <div class="col-md-6 col-sm-12">
                                     <label for="movimiento_hasta">Hasta</label>
-                                    <input type="number" id="movimiento_hasta" name="movimiento_hasta" class="form-control" aria-describedby="movimiento_desdeHelp" onblur="calcularHasta(); showBotonVer();" required>
+                                    <input type="number" id="movimiento_hasta" name="movimiento_hasta" class="form-control" aria-describedby="movimiento_desdeHelp" onblur="calcularHasta(); showBotonVer();">
                                 </div>
                             </div>
                             <small aria-label="movimiento_desdeHelp"><i class="bi bi-info text-primary"> </i>Debe definir un rango, el informe incluirá únicamente <b>entradas</b> efectuadas dentro de este. (“desde” o “hasta”).</small><br />
@@ -421,7 +424,7 @@ $ColeccionDepositos = new \Modelo\DepositoColeccion($ArrayFindAll);
         let id = val.substring(32);
 
         //Oculta los componentes de los informes no seleccionados
-        $("#fk_articulo").val("");
+        $("#fk_articulo_sin_stock").val("");
         $("#fk_articulo_stock").val("");
         $('#tablaStockArticulos').hide();
         $("#tablaSinStockArticulos").hide();

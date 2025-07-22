@@ -19,7 +19,7 @@ class Destino extends \Cruda\ModeloGenerico {
 
     /**
      *
-     * @var string
+     * @var String
      */
     protected $legajo, $observaciones;
 
@@ -37,7 +37,7 @@ class Destino extends \Cruda\ModeloGenerico {
     /**
      * Get the value of legajo
      *
-     * @return  string
+     * @return  String
      */ 
     public function getLegajo()
     {
@@ -67,7 +67,7 @@ class Destino extends \Cruda\ModeloGenerico {
     /**
      * Get the value of observaciones
      *
-     * @return  string
+     * @return  String
      */ 
     public function getObservaciones()
     {
@@ -77,10 +77,10 @@ class Destino extends \Cruda\ModeloGenerico {
     /**
      * Set the value of legajo
      *
-     * @param  string  $legajo
+     * @param  String  $legajo
      *
      */ 
-    public function setLegajo(string $legajo)
+    public function setLegajo(String $legajo)
     {
         $this->legajo = $legajo;
     }
@@ -88,10 +88,10 @@ class Destino extends \Cruda\ModeloGenerico {
     /**
      * Set the value of observaciones
      *
-     * @param  string  $observaciones
+     * @param  String  $observaciones
      *
      */ 
-    public function setObservaciones(string $observaciones)
+    public function setObservaciones(String $observaciones)
     {
         $this->observaciones = $observaciones;
     }
@@ -102,7 +102,7 @@ class Destino extends \Cruda\ModeloGenerico {
      * @param  int  $tipo
      *
      */ 
-    public function setTipo(string $tipo)
+    public function setTipo(String $tipo)
     {
         $this->tipo = $tipo;
     }
@@ -113,7 +113,7 @@ class Destino extends \Cruda\ModeloGenerico {
      * @param  int  $distrito
      *
      */ 
-    public function setDistrito(string $distrito)
+    public function setDistrito(String $distrito)
     {
         $this->distrito = $distrito;
     }    

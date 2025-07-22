@@ -48,8 +48,8 @@ function verificaStockTodosModifcar() {
 
 
 function verificaStockFila(id) {
-    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
-    $('#cantidad_' + id).val(cantidadFloat);
+    var cantidadFloat = $('#cantidad_' + id).val();//?.replaceAll(',', '.');
+    //$('#cantidad_' + id).val(cantidadFloat);
     var cantidadStock = $('#stock_' + id).val();
 
     $('#stock_' + id).removeClass('is-invalid');
@@ -85,8 +85,8 @@ function verificarVacío() {
 }
 
 function calculaTotal(id) {
-    var cantidadFloat = $('#cantidad_' + id).val()?.replaceAll(',', '.');
-    $('#cantidad_' + id).val(cantidadFloat);
+    var cantidadFloat = $('#cantidad_' + id).val()//?.replaceAll(',', '.');
+    //$('#cantidad_' + id).val(cantidadFloat);
 
     var precioUnitarioFloat = $('#preciounitario_' + id).val()?.replaceAll(',', '.');
     $('#preciounitario_' + id).val(precioUnitarioFloat);
@@ -171,7 +171,7 @@ function agregarLinea(ui) {
     } else {
         linea += '<td><input type="hidden" class="form-control" name="ubicacion[' + ui.item.id + ']" id="ubicacion_' + ui.item.id + '" readonly/></td>';
     }
-    linea += '<td><div class="input-container"><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="modificaCantidad(' + ui.item.id + ')"; /><p>(' + ui.item.unidad + ')</p></div></td>';
+    linea += '<td><div class="input-container"><input required type="number" step="0.01" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onkeyup="modificaCantidad(' + ui.item.id + ')" /><p>(' + ui.item.unidad + ')</p></div></td>';
     //linea += '<td><input required type="number" class="form-control" name="cantidad[' + ui.item.id + ']" id="cantidad_' + ui.item.id + '" onfocusout="modificaCantidad(' + ui.item.id + ')"; /></td>';
     linea += '<td class="no-imprimir" ><select name="preciounitario[' + ui.item.id + ']" id="preciounitario_' + ui.item.id + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidad(' + ui.item.id + ')";>';
     if (ui.item.precio != null) {
@@ -241,7 +241,7 @@ function verificarFecha(fecha = null) {
                         linea += obj.posicion;
                     }
                     linea += '" id="ubicacion_' + obj.idArticulo + '" readonly /></td>';
-                    linea += '<td><div class="input-container"><input required type="number" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /><p>(' + obj.unidad + ')</p></div></td>';
+                    linea += '<td><div class="input-container"><input required type="number" step="any" class="form-control" value="' + obj.cantidad + '" name="cantidad[' + obj.idArticulo + ']" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')" /><p>(' + obj.unidad + ')</p></div></td>';
                     //linea += '<td><input required type="number" class="form-control" name="cantidad[' + obj.idArticulo + ']" value="' + obj.cantidad + '" id="cantidad_' + obj.idArticulo + '" onkeyup="modificaCantidadEditar(' + obj.idArticulo + ')"; /></td>';
                     linea += '<td class="no-imprimir"><select name="preciounitario[' + obj.idArticulo + ']" id="preciounitario_' + obj.idArticulo + '" class="form-control" aria-describedby="proveedorHelp" onchange="modificaCantidadEditar(' + obj.idArticulo + ')";>';
                     // alert(obj.precio);

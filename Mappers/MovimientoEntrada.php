@@ -199,7 +199,7 @@ class MovimientoEntrada extends \Cruda\BDMapper implements \Cruda\MapperInterfac
                     . "VALUES (NULL, "
                     . $idMovimientoCreado . ", "
                     . (int)($articulo_movimiento->getFk_articulo()) . ", "
-                    . (int)($articulo_movimiento->getCantidad()) . ", "
+                    . (float)($articulo_movimiento->getCantidad()) . ", "
                     . (int)($articulo_movimiento->getEstado()) . ", "
                     . (float)($articulo_movimiento->getPrecio_unitario()) . ", '"
                     . $this->bdconexion->escape_string($articulo_movimiento->getDescripcion()) . "')";

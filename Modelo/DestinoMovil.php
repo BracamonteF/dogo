@@ -19,7 +19,7 @@ class DestinoMovil extends Destino {
      *
      * @var string
      */
-    protected $dominio, $habilitado;
+    protected $dominio, $habilitado, $legajo;
 
     function __construct($arrayDatos) {
 
@@ -47,6 +47,17 @@ class DestinoMovil extends Destino {
     }
 
     /**
+     * Get the value of legajo
+     *
+     * @return  string
+     */ 
+    public function getLegajo()
+    {
+        return $this->legajo;
+    }
+
+
+    /**
      * Set the value of destino
      *
      * @param  int  $fk_destino
@@ -66,6 +77,17 @@ class DestinoMovil extends Destino {
     public function setDominio(string $dominio)
     {
         $this->dominio = $dominio;
+    }
+
+     /**
+     * Set the value of legajo
+     *
+     * @param  string  $dominio
+     *
+     */ 
+    public function setLegajo(string $legajo)
+    {
+        $this->legajo = $legajo;
     }
 
      /**

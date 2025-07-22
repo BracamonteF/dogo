@@ -75,7 +75,7 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
     /**
      * Get the value of cantidad
      *
-     * @return  int
+     * @return  float
      */ 
     public function getCantidad()
     {
@@ -85,11 +85,11 @@ class ArticuloMovimiento extends \Cruda\ModeloGenerico {
     /**
      * Set the value of cantidad
      *
-     * @param  int  $cantidad
+     * @param  float  $cantidad
      */ 
-    public function setCantidad(int $cantidad)
+    public function setCantidad(float $cantidad)
     {
-        $this->cantidad = $cantidad;
+       $this->cantidad = (float) str_replace(',', '.', $cantidad);
     }
 
     /**
