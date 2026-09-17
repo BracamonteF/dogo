@@ -217,7 +217,7 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                WHERE distritos.id = " . $_SESSION['distrito'] .
             " AND " . $this->nombreTabla . ".fk_articulo = " . $id;
         
-        var_dump($this->query);
+        //var_dump($this->query);
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
@@ -234,7 +234,7 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
                INNER JOIN distritos ON deposito.fk_distrito = distritos.id
                WHERE distritos.id = " . $_SESSION['distrito'];
         
-        var_dump($this->query);
+        //var_dump($this->query);
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {

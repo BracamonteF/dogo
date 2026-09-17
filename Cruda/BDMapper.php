@@ -85,7 +85,7 @@ class BDMapper implements \Cruda\MapperInterface {
     public function findAll($filtrosBusqueda = null) {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla . $this->bdconexion->escape_string($filtrosBusqueda);
-        var_dump($this->query);
+        /*var_dump($this->query);*/
         $this->resultset = $this->bdconexion->query($this->query);
         if(!$this->resultset){
             throw New \Exception($this->bdconexion->error, $this->bdconexion->errno);

@@ -120,7 +120,7 @@ class DestinoMovil extends \Cruda\BDMapper implements \Cruda\MapperInterface
         }
         
         if ($_SESSION['distrito'] != 8) {
-            $condicionWhere .= " AND distrito LIKE '%{$_SESSION['distrito']}%' ";
+            $condicionWhere /* .= " AND distrito LIKE '%{$_SESSION['distrito']}%' "*/;
         }
         $this->query = "SELECT * " .
             " FROM {$this->view} " . $condicionWhere;
