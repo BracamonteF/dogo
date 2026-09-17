@@ -59,7 +59,7 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         $this->query = "SELECT * FROM {$this->viewTransito} WHERE fk_movimiento = " . $idMovimiento;
 
         $this->resultset = $this->bdconexion->query($this->query);
-        
+
         if (!$this->resultset) {
             throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
         }
@@ -115,21 +115,32 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->resultset = $this->bdconexion->query($this->query);
             $fk_modelo_marca = $this->resultset->fetch_all(MYSQLI_ASSOC)[0]['id'];
 
-            $this->query = "INSERT INTO {$this->nombreTabla} "
-                . "VALUES (NULL, "
-                . (int)($Objeto->getFk_nomenclador()) . ", "
-                . " NULL, "
-                . (int)($Objeto->getFk_unidadMedida()) . ", "
-                . (int)($fk_modelo_marca) . ", '"
-                . strtoupper($this->bdconexion->escape_string($Objeto->getDescripcion())) . "', "
-                . (int)($Objeto->getNumerado()) . ", "
-                . "CURRENT_DATE(), "
-                . (int)($Objeto->getResumen()) . ", '"
-                . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "')";
+            $this->query = "INSERT INTO {$this->nombreTabla} (
+                fk_nomenclador,
+                codigo,
+                fk_unidad_medida,
+                fk_marca_modelo,
+                descripcion, 
+                numerado,
+                fecha_alta,
+                resumen,
+                ubicacion,
+                patrimoneable
+            ) VALUES (
+                " . (int)$Objeto->getFk_nomenclador() . ",
+                NULL,
+                " . (int)$Objeto->getFk_unidadMedida() . ",
+                " . (int)$fk_modelo_marca . ",
+                '" . strtoupper($this->bdconexion->escape_string($Objeto->getDescripcion())) . "',
+                '" . ($Objeto->getNumerado() ? 'S' : 'N') . "',
+                CURRENT_DATE(),
+                '" . ($Objeto->getResumen() ? 'S' : 'N') . "',
+                '" . $this->bdconexion->escape_string($Objeto->getUbicacion()) . "',
+                'NO'
+            )";
 
             $this->ejecutarQuery();
             $idArticuloCreado = $this->bdconexion->insert_id;
-
 
             /**
              * @todo [26/09/22] validar campo de formulario en blanco
@@ -151,7 +162,6 @@ class Articulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
             $this->bdconexion->rollback();
             throw $ex;
         }
-
         $this->bdconexion->commit();
         $this->bdconexion->autocommit(true);
         return $idArticuloCreado;

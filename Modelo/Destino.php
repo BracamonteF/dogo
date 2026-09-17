@@ -11,10 +11,12 @@ class Destino extends \Cruda\ModeloGenerico {
 
     const SUBTIPO_DESTINO_AGENTE = 1; 
     const SUBTIPO_DESTINO_AREA = 2; 
-    const SUBTIPO_DESTINO_DISTRITO = 3; 
-    const SUBTIPO_DESTINO_MOVIL = 4; 
-    const SUBTIPO_DESTINO_OBRA = 5; 
-    const SUBTIPO_DESTINO_GENERICO = 6; 
+    const SUBTIPO_DESTINO_EXTERNO = 3; 
+    const SUBTIPO_DESTINO_DISTRITO = 4; 
+    const SUBTIPO_DESTINO_DELEGACION = 5; 
+    const SUBTIPO_DESTINO_MOVIL = 6; 
+    const SUBTIPO_DESTINO_OBRA = 7; 
+    const SUBTIPO_DESTINO_GENERICO = 8; 
 
 
     /**

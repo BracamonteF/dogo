@@ -24,6 +24,12 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
         return $this->findAll(' WHERE fk_movimiento = ' . $idMovimiento);
     }
 
+    public function findBydistrito($distrito){
+        return $this->findAll(
+            " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id" .
+            " WHERE fk_distrito = " . $distrito);
+    }
+
     public function findAll($filtrosBusqueda = null)
     {
         return parent::findAll($filtrosBusqueda);
@@ -206,10 +212,29 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     public function findUbicacionById($id)
     {
         $this->query = "SELECT * FROM " . $this->nombreTabla .
-            " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
-               INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+            " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id
+               INNER JOIN distritos ON deposito.fk_distrito = distritos.id
                WHERE distritos.id = " . $_SESSION['distrito'] .
             " AND " . $this->nombreTabla . ".fk_articulo = " . $id;
+        
+        var_dump($this->query);
+
+        $this->resultset = $this->bdconexion->query($this->query);
+        if (!$this->resultset) {
+            throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+        }
+
+        return $this->resultset->fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function findUbicacionByDistrito()
+    {
+        $this->query = "SELECT * FROM " . $this->nombreTabla .
+            " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id
+               INNER JOIN distritos ON deposito.fk_distrito = distritos.id
+               WHERE distritos.id = " . $_SESSION['distrito'];
+        
+        var_dump($this->query);
 
         $this->resultset = $this->bdconexion->query($this->query);
         if (!$this->resultset) {
@@ -285,8 +310,8 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
     {
 
         $this->query = "SELECT * FROM " . $this->nombreTabla .
-            " INNER JOIN depositos ON " . $this->nombreTabla . ".fk_deposito = depositos.id
-        INNER JOIN distritos ON depositos.fk_distrito = distritos.id
+            " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id
+        INNER JOIN distritos ON deposito.fk_distrito = distritos.id
         WHERE " . $this->nombreTabla . ".fk_articulo = " . $fk_articulo .
             " AND distritos.id = " . $fk_distrito;
 
@@ -298,6 +323,24 @@ class DepositoArticulo extends \Cruda\BDMapper implements \Cruda\MapperInterface
 
         return $this->resultset->fetch_assoc();
     }
+
+    function findArticuloDistritoAll($fk_distrito, $fk_articulo)
+{
+    $this->query = "SELECT " . $this->nombreTabla . ".* FROM " . $this->nombreTabla .
+        " INNER JOIN deposito ON " . $this->nombreTabla . ".fk_deposito = deposito.id
+        INNER JOIN distritos ON deposito.fk_distrito = distritos.id
+        WHERE " . $this->nombreTabla . ".fk_articulo = " . $fk_articulo .
+        " AND distritos.id = " . $fk_distrito;
+ 
+    $this->resultset = $this->bdconexion->query($this->query);
+ 
+    if (!$this->resultset) {
+        throw new \Exception($this->bdconexion->error, $this->bdconexion->errno);
+    }
+ 
+    return $this->resultset->fetch_all(MYSQLI_ASSOC);
+}
+ 
 
     function moverEstanteria($zonaActual, $estanteria, $zonaNueva)
     {

@@ -23,6 +23,7 @@ function verificaDatosComprobante() {
 
         $("#btnConfirmar").hide();
         $('#error_comprobante').show();
+        console.log(result);
 
         if (result == "NoEncontrado") {
             $("#btnConfirmar").show();

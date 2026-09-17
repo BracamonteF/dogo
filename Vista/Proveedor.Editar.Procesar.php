@@ -42,10 +42,6 @@ $idObjetoEditado = $Mapper->updateCombo($ObjetoCreado, $OjetoDistritoProveedor);
                 </div>
             </div>   
             <div class="row">&nbsp;</div>
-            <?php echo $_SESSION["wea"]; ?>
-            <?php echo $_SESSION["wea2"]; ?>
-            <?php echo $_SESSION["wea0"]; ?>
-
         </div>
         <?php include_once "../gui/footer.php"; ?>
     </body>

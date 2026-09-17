@@ -13,7 +13,7 @@ include_once __DIR__ . '/../Cruda/Core.Init.php';
 <body>
     <?php include_once '../gui/navbar.php'; ?>
     <div class="container-fluid">
-        <div class="card ">
+        <div class="card">
             <div class="card-header">
                 <h5 class="card-title">
                     <i class="oi oi-plus"> </i> Agregar Movil
